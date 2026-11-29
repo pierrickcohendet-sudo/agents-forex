@@ -49,10 +49,11 @@ export async function ecranLecons(section, parametre) {
   try { index = JSON.parse(await texte("lecons/index.json")); }
   catch (e) { q("#lcMain").innerHTML = `<div class="empty">Leçons indisponibles (${esc(e.message)}).</div>`; return; }
   const bases = {};
-  await Promise.all(index.lecons.map(async l => {
+  async function chargerBase(l) {   // lot V17.1 : une base illisible garde son erreur, rien n'est inventé ni écrasé
     try { const t = await texte(`lecons/${l.fichier || l.id + ".md"}`); const f = L.frontMatter(t); bases[l.id] = { ...f, empreinte: L.empreinte(f.corps) }; }
-    catch (e) { bases[l.id] = { meta: {}, corps: `Leçon illisible : ${e.message}`, empreinte: "" }; }
-  }));
+    catch (e) { bases[l.id] = { meta: {}, corps: "", empreinte: "", erreur: e.message }; }
+  }
+  await Promise.all(index.lecons.map(chargerBase));
   const W = (await donnees("lecons_widgets")) || {};
   let stockOk = true, perso = {}, mes = [], notes = {}, etat = {}, bq = {}, caps = {};
   async function charger() {
@@ -115,10 +116,11 @@ export async function ecranLecons(section, parametre) {
     const diff = f.base_changee && voirDiff ? L.differences(perso[l.id].base_corps, b.corps) : null;
     q("#lcMain").innerHTML = `<header class="lc-top"><div class="lc-tools"><span class="lc-pill">${esc(l.cat)}</span>${f.source === "perso" && !l.perso ? '<span class="small">modifiée par moi</span>' : ""}${l.perso ? '<span class="small">ma leçon</span>' : ""}</div>
       <h1 id="lcT" ${edition ? 'contenteditable="true"' : ""}>${esc(titre)}</h1><p class="res" id="lcR" ${edition ? 'contenteditable="true"' : ""}>${esc(resume)}</p>
-      <div class="lc-tools"><button type="button" class="lc-btn" id="lcEd" aria-pressed="${edition}">${edition ? "✓ Terminer" : "✎ Modifier la leçon"}</button>
+      <div class="lc-tools"><button type="button" class="lc-btn" id="lcEd" aria-pressed="${edition}"${f.source === "indisponible" ? ' disabled title="version de base indisponible"' : ""}>${edition ? "✓ Terminer" : "✎ Modifier la leçon"}</button>
         <button type="button" class="lc-btn ok" id="lcLu" aria-pressed="${etat[l.id] === "lu"}">✓ Lue</button><button type="button" class="lc-btn wa" id="lcRv" aria-pressed="${etat[l.id] === "revoir"}">↻ À revoir</button>
-        ${f.source === "perso" && !l.perso ? '<button type="button" class="lc-btn" id="lcReset">Revenir à la version d\'origine</button>' : ""}${l.perso ? '<button type="button" class="lc-btn" id="lcSuppr">Supprimer cette leçon</button>' : ""}</div>
+        ${f.source === "perso" && !l.perso && !b?.erreur ? '<button type="button" class="lc-btn" id="lcReset">Revenir à la version d\'origine</button>' : ""}${l.perso ? '<button type="button" class="lc-btn" id="lcSuppr">Supprimer cette leçon</button>' : ""}</div>
       ${edition && l.perso ? `<label class="small">Catégorie <select class="lc-sel" id="lcCat">${L.CATEGORIES.map(c => `<option ${c === l.cat ? "selected" : ""}>${c}</option>`).join("")}</select></label>` : ""}
+      ${!l.perso && b?.erreur ? `<div class="lc-edithint lc-err" role="alert"><b>Leçon illisible</b> (${esc(b.erreur)}) : la version de base n'est pas disponible ; tes modifications sur cet appareil restent intactes. <button type="button" class="lc-btn" id="lcRetry">Réessayer</button></div>` : ""}
       ${f.base_changee ? `<div class="lc-edithint" role="status"><b>La version de base a changé</b> (fichier modifié sur GitHub depuis ta modification). <button type="button" class="lc-btn" id="lcDiff">${voirDiff ? "Masquer les différences" : "Voir les différences"}</button> <button type="button" class="lc-btn" id="lcGarder">Garder la mienne</button></div>` : ""}
       ${diff ? `<pre class="lc-diff">${diff.filter(x => x.t !== "=" ).map(x => `<span class="${x.t === "+" ? "plus" : "moins"}">${x.t} ${esc(x.texte)}</span>`).join("\n") || "aucune différence de texte"}</pre>` : ""}
       ${edition ? '<div class="lc-edithint">Mode édition : tape « / » pour choisir un bloc (titre, liste, encadré, tableau…), colle une capture (Ctrl+V) ou dépose-la sur un cadre « ＋ ». Les modifications restent sur cet appareil ; « Exporter mes leçons » les sauvegarde.</div>' : ""}
@@ -165,6 +167,7 @@ export async function ecranLecons(section, parametre) {
     if (q("#lcReset")) q("#lcReset").onclick = async () => { delete perso[l.id]; await L.stock.supprimer("perso", l.id); edition = false; nav(); afficher(); };
     if (q("#lcSuppr")) q("#lcSuppr").onclick = async () => { if (!confirm("Supprimer cette leçon et son contenu de cet appareil ?")) return; mes = mes.filter(x => x.id !== l.id); await L.stock.supprimer("mes", l.id); cur = index.lecons[0].id; edition = false; nav(); afficher(); };
     if (q("#lcDiff")) q("#lcDiff").onclick = () => { voirDiff = !voirDiff; afficher(); };
+    if (q("#lcRetry")) q("#lcRetry").onclick = async e => { e.target.disabled = true; e.target.textContent = "Chargement…"; await chargerBase(l); afficher(); };
     if (q("#lcGarder")) q("#lcGarder").onclick = async () => { perso[l.id] = { ...perso[l.id], base_empreinte: b.empreinte, base_corps: b.corps }; await L.stock.ecrire("perso", perso[l.id]); voirDiff = false; afficher(); };
     let minut = null;
     q("#lcNotes").oninput = e => { clearTimeout(minut); minut = setTimeout(async () => { notes[l.id] = nettoyerHtml(e.target.innerHTML); await L.stock.kvEcrire("notes", notes).catch(() => {}); }, 400); };

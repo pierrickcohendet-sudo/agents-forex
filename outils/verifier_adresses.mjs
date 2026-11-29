@@ -1,5 +1,9 @@
 // Vérifie que chaque onglet et chaque adresse de détail s'ouvre sans erreur (correctif du 11/11/2026).
-// Usage : node outils/verifier_adresses.mjs <url de base> [--mobile] [--filtre=devises]
+// Usage : node outils/verifier_adresses.mjs <url de base> [--mobile] [--filtre=devises] [--en-ligne]
+//   --en-ligne (lot V17.1) : base GitHub Pages par défaut, et d'abord une passe HTTP sur les FICHIERS publiés (toutes
+//   les leçons .md, index.json, les ressources de index.html, jusqu'à 5 fichiers de chaque type présent dans docs/) :
+//   un type de fichier que GitHub Pages ne sert pas (ex. .md transformé par Jekyll) échoue ici. À lancer après chaque
+//   push qui ajoute un type de fichier nouveau.
 //   ex. node outils/verifier_adresses.mjs "http://localhost:4173/"
 //       node outils/verifier_adresses.mjs "https://pierrickcohendet-sudo.github.io/agents-forex/"
 // Edge sans interface piloté par le protocole DevTools, sans dépendance. Deux passes :
@@ -8,11 +12,42 @@
 // Échec si : erreur console ou exception, écran en erreur, ou cible absente (fiche de la devise, paire choisie, dossier N).
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
-const base = process.argv[2] || "http://localhost:4173/";
+const enLigne = process.argv.includes("--en-ligne");
+const EN_LIGNE = "https://pierrickcohendet-sudo.github.io/agents-forex/";
+const base = process.argv.slice(2).find(a => !a.startsWith("--")) || (enLigne ? EN_LIGNE : "http://localhost:4173/");
 const mobile = process.argv.includes("--mobile");
+let echecsFichiers = 0;
+if (enLigne) {
+  // Passe HTTP sur les fichiers publiés : code de chaque adresse (sans cache), sans navigateur
+  const code = async chemin => { try { return (await fetch(new URL(chemin, base), { cache: "no-store", redirect: "follow" })).status; } catch (e) { return `réseau (${e.message})`; } };
+  const chemins = new Set(["lecons/index.json", "data/latest.json", "manifest.webmanifest", "sw.js"]);
+  try {
+    const idx = await (await fetch(new URL("lecons/index.json", base), { cache: "no-store" })).json();
+    for (const l of idx.lecons || []) chemins.add(`lecons/${l.fichier || l.id + ".md"}`);
+  } catch (e) { console.log(`ÉCHEC lecons/index.json illisible en ligne (${e.message})`); echecsFichiers++; }
+  const html = await (await fetch(base, { cache: "no-store" })).text();
+  for (const m of html.matchAll(/(?:src|href)="([^"#:]+?)(?:\?[^"]*)?"/g)) if (!m[1].startsWith("/") && !m[1].startsWith("data:")) chemins.add(m[1]);
+  const parType = {};
+  for (const f of execSync("git ls-files docs", { encoding: "utf8" }).split(/\r?\n/).filter(Boolean)) {
+    const rel = f.slice(5), nom = rel.split("/").pop();
+    if (nom.startsWith(".") || !nom.includes(".")) continue;   // .nojekyll et fichiers cachés : jamais servis
+    const ext = nom.split(".").pop().toLowerCase();
+    (parType[ext] ||= []).push(rel);
+  }
+  for (const liste of Object.values(parType)) for (const rel of liste.slice(-5)) chemins.add(rel);
+  const resultats = {};
+  for (const c of chemins) {
+    const r = await code(c); const ext = c.split(".").pop().toLowerCase();
+    (resultats[ext] ||= { ok: 0, ko: [] });
+    if (r === 200) resultats[ext].ok++; else { resultats[ext].ko.push(`${c} : ${r}`); echecsFichiers++; }
+  }
+  for (const [ext, r] of Object.entries(resultats).sort()) console.log(`${r.ko.length ? "ÉCHEC" : "ok   "} fichiers .${ext} : ${r.ok} en 200${r.ko.length ? " ; " + r.ko.join(" ; ") : ""}`);
+  console.log(`${chemins.size} fichiers publiés vérifiés, ${echecsFichiers} échec(s) — ${base}`);
+}
 const filtre = (process.argv.find(a => a.startsWith("--filtre=")) || "").slice(9);   // ex. --filtre=devises (vérification ciblée)
 const EDGE = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
 const PORT = 9800 + Math.floor(Math.random() * 150);
@@ -58,7 +93,8 @@ const adresses = [
   ["engrenages/JPY-2", `!!document.querySelector('#s-engrenages.on td.c.on[data-d="JPY"][data-n="2"]') && document.querySelector("#s-engrenages.on #mxSide")?.textContent.includes("160")`],
   ["engrenages/hebdo", `!!document.querySelector("#s-engrenages.on details.detaille[open]")`],
   // Lot V16 : leçons (une leçon, la recherche)
-  ["lecons/spread", `document.querySelector("#s-lecons.on #lcT")?.textContent === "Le yield spread (écart de taux)" && document.querySelectorAll("#s-lecons.on .lc-tile").length > 3`],
+  ["lecons/spread", `document.querySelector("#s-lecons.on #lcT")?.textContent === "Le yield spread (écart de taux)" && document.querySelectorAll("#s-lecons.on .lc-tile").length > 3 && !document.querySelector("#s-lecons.on .lc-err")`],
+  ["lecons/courbe", `/courbe/i.test(document.querySelector("#s-lecons.on #lcT")?.textContent || "") && !document.querySelector("#s-lecons.on .lc-err") && document.querySelector("#s-lecons.on #lcDoc")?.textContent.trim().length > 200`],
   ["lecons/banques", `document.querySelectorAll("#s-lecons.on .lc-bt tr").length === 10`],
   ["lecons/recherche=VIX", `document.querySelector("#s-lecons.on #lcQ")?.value === "VIX" && document.querySelectorAll("#s-lecons.on .lc-item").length > 0 && document.querySelectorAll("#s-lecons.on .lc-item").length < 15`],
   // Lot V14 : agenda façon ForexFactory (période, devise, panneau d'une publication par son identifiant ForexFactory)
@@ -118,4 +154,4 @@ for (const [adr, cond] of adresses) {
 }
 console.log(`${adresses.length * 2} vérifications, ${echecs} échec(s) — ${base}${mobile ? " (téléphone 390 px)" : " (PC 1280 px)"}`);
 ws.close(); edge.kill();
-process.exit(echecs ? 1 : 0);
+process.exit(echecs || echecsFichiers ? 1 : 0);

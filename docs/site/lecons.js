@@ -110,8 +110,9 @@ export function empreinte(texte) {
 /* base : {corps} (fichier .md) ; perso : {blocs, base_empreinte, base_corps} ou null.
    -> {source : "base" | "perso", blocs, base_changee} */
 export function fusion(base, perso) {
-  if (!perso || !perso.blocs) return { source: "base", blocs: mdVersBlocs(base?.corps || ""), base_changee: false };
-  const changee = !!base && perso.base_empreinte && perso.base_empreinte !== empreinte(base.corps) && !perso.base_gardee_pour?.includes(empreinte(base.corps));
+  // Lot V17.1 : version de base illisible (404…) : jamais « La version de base a changé », les modifications restent
+  if (!perso || !perso.blocs) return { source: base?.erreur ? "indisponible" : "base", blocs: base?.erreur ? [] : mdVersBlocs(base?.corps || ""), base_changee: false };
+  const changee = !!base && !base.erreur && perso.base_empreinte && perso.base_empreinte !== empreinte(base.corps) && !perso.base_gardee_pour?.includes(empreinte(base.corps));
   return { source: "perso", blocs: perso.blocs, base_changee: !!changee };
 }
 /* Différences ligne à ligne entre deux versions de base (plus longue sous-suite commune). */

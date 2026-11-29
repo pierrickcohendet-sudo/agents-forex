@@ -223,3 +223,12 @@ horizontal. Comparer côte à côte avec `docs/design/reference/` et lister les 
   Gris discret, accent au survol. L'adresse est construite en Python (`core/liens_te.py`) ; aucune page voisine mais
   différente (ADP, Tokyo, BRC, Ivey, jauge MI…) : pas de lien plutôt qu'un lien trompeur. Le site ne lit jamais leur site.
 - Page Santé : conditions d'utilisation et robots.txt de chaque source sous son statut légal.
+
+### V17.1 — leçons en ligne
+- `docs/.nojekyll` : GitHub Pages ne passe plus `docs/` dans Jekyll (les `.md` à front matter étaient convertis en
+  `.html` et le `.md` n'était plus publié : 404 en ligne, invisible avec un serveur local).
+- Base illisible : bandeau `.lc-err` « Leçon illisible (raison) : la version de base n'est pas disponible ; tes
+  modifications sur cet appareil restent intactes » avec « Réessayer » ; « Modifier » désactivé s'il n'y a pas de version
+  modifiée, « Revenir à la version d'origine » masqué, jamais « La version de base a changé ».
+- `node outils/verifier_adresses.mjs --en-ligne` : passe HTTP sur les fichiers publiés, puis les adresses ; à lancer
+  après chaque push qui ajoute un type de fichier.

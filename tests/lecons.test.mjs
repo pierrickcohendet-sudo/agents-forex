@@ -52,6 +52,12 @@ assert.equal(f.source, "perso"); assert.equal(f.base_changee, true);            
 const d = L.differences(perso.base_corps, base2.corps);
 assert.deepEqual(d.filter(x => x.t !== "=" && x.texte.trim()), [{ t: "+", texte: "Une ligne ajoutée sur GitHub." }]);
 assert.deepEqual(L.differences("a\nb\nc", "a\nc\nd").filter(x => x.t !== "="), [{ t: "-", texte: "b" }, { t: "+", texte: "d" }]);
+// lot V17.1 : version de base illisible (404 en ligne) : mes modifications restent, jamais « base changée », rien d'inventé
+const illisible = { meta: {}, corps: "", empreinte: "", erreur: "lecons/courbe.md : 404" };
+f = L.fusion(illisible, perso);
+assert.equal(f.source, "perso"); assert.equal(f.blocs[0].texte, "ma version"); assert.equal(f.base_changee, false);
+f = L.fusion(illisible, null);
+assert.equal(f.source, "indisponible"); assert.deepEqual(f.blocs, []); assert.equal(f.base_changee, false);
 
 // ---- recherche et progression
 const lecons = [{ id: "spread", titre: "Le yield spread", resume: "écart" }, { id: "vix", titre: "Le VIX", resume: "peur" }];
