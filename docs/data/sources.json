@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-11-29T12:31:44+00:00",
+ "genere_le": "2026-11-29T20:52:37+00:00",
  "aujourdhui": "2026-11-29",
  "sources": [
   {
@@ -24,7 +24,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "fed_h10",
@@ -48,7 +50,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "ocde_fmi",
@@ -72,7 +76,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "cftc",
@@ -96,7 +102,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "eia",
@@ -119,12 +127,14 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "banques_centrales",
-   "nom": "Bundesbank · BoE · BoJ · MoF Japon · Banque du Canada",
-   "alimente": "Taux souverains 2 et 10 ans, taux effectifs (SONIA, call rate)",
+   "nom": "Bundesbank · BoJ · MoF Japon · Banque du Canada",
+   "alimente": "Taux souverains 2 et 10 ans (EUR, JPY, CAD), call rate japonais",
    "statut": "officielle",
    "statut_libelle": "Officielle",
    "frequence": "quotidienne (jours ouvrés)",
@@ -139,14 +149,187 @@
    },
    "motifs": [
     "Bundesbank",
-    "Banque d'Angleterre",
     "Banque du Japon",
     "Ministère des Finances du Japon",
     "Banque du Canada"
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": "Données publiques des banques centrales, réutilisation avec mention de la source",
+   "robots": "Bundesbank et MoF : pas de robots.txt (404, aucune restriction) ; Banque du Canada : /valet autorisé (vérifié le 29/11/2026)"
+  },
+  {
+   "id": "boe_courbes",
+   "nom": "Banque d'Angleterre · courbes de taux (fichiers statistiques)",
+   "alimente": "Rendements britanniques 2 et 10 ans (courbe nominale zéro-coupon), historique 5 ans",
+   "statut": "officielle",
+   "statut_libelle": "Officielle",
+   "frequence": "quotidienne (jours ouvrés)",
+   "retard_jours": 3,
+   "derniere_donnee": null,
+   "recupere_le": null,
+   "fraicheur": {
+    "etat": "rouge",
+    "age_jours": null,
+    "normal_jours": 4,
+    "texte": "aucune date de donnée"
+   },
+   "motifs": [
+    "Banque d'Angleterre (courbe"
+   ],
+   "a_remplacer": false,
+   "retiree": false,
+   "remplacement": null,
+   "conditions": "Base de données et statistiques de la BoE : UK Open Government Licence (réutilisation libre avec mention de la source), page « Legal » de la BoE",
+   "robots": "/-/media/ autorisé ; /boeapps/iadb INTERDIT (l'IADB n'est plus lue ; le SONIA vient de FRED, IUDSOIA)"
+  },
+  {
+   "id": "rba_f2",
+   "nom": "Banque de réserve d'Australie · tableau F2",
+   "alimente": "Rendements australiens 2 et 10 ans",
+   "statut": "officielle",
+   "statut_libelle": "Officielle",
+   "frequence": "quotidienne (jours ouvrés)",
+   "retard_jours": 2,
+   "derniere_donnee": null,
+   "recupere_le": null,
+   "fraicheur": {
+    "etat": "rouge",
+    "age_jours": null,
+    "normal_jours": 3,
+    "texte": "aucune date de donnée"
+   },
+   "motifs": [
+    "RBA (tableau F2"
+   ],
+   "a_remplacer": false,
+   "retiree": false,
+   "remplacement": null,
+   "conditions": "Licence CC BY 4.0 annoncée par la RBA (page de copyright refusée aux requêtes automatiques : à relire à la main)",
+   "robots": "robots.txt lu à chaque collecte (200 depuis le pipeline le 29/11/2026) ; un 403 du pare-feu n'est jamais contourné"
+  },
+  {
+   "id": "rbnz_b2",
+   "nom": "Banque de réserve de Nouvelle-Zélande · tableau B2",
+   "alimente": "Rendements néo-zélandais 2 et 10 ans (n/d tant que le fichier est refusé ou figé)",
+   "statut": "officielle",
+   "statut_libelle": "Officielle",
+   "frequence": "quotidienne (jours ouvrés)",
+   "retard_jours": 2,
+   "derniere_donnee": null,
+   "recupere_le": null,
+   "fraicheur": {
+    "etat": "rouge",
+    "age_jours": null,
+    "normal_jours": 3,
+    "texte": "aucune date de donnée"
+   },
+   "motifs": [
+    "RBNZ (tableau B2"
+   ],
+   "a_remplacer": false,
+   "retiree": false,
+   "remplacement": null,
+   "conditions": "Licence CC BY 4.0 annoncée par la RBNZ (page de copyright refusée aux requêtes automatiques : à relire à la main)",
+   "robots": "Allow: / (signaux de contenu : search=yes, ai-train=no, use=reference) ; fichier B2 refusé (403) le 29/11/2026, jamais contourné"
+  },
+  {
+   "id": "bns",
+   "nom": "Banque nationale suisse · portail de données",
+   "alimente": "Inflation sous-jacente suisse (cube « plkoprinfla ») ; rendement 2 ans n/d (cube « rendoblim » arrêté en 07/2025)",
+   "statut": "officielle",
+   "statut_libelle": "Officielle",
+   "frequence": "mensuelle",
+   "retard_jours": 30,
+   "derniere_donnee": null,
+   "recupere_le": null,
+   "fraicheur": {
+    "etat": "rouge",
+    "age_jours": null,
+    "normal_jours": 61,
+    "texte": "aucune date de donnée"
+   },
+   "motifs": [
+    "BNS (rendements",
+    "BNS, portail"
+   ],
+   "a_remplacer": false,
+   "retiree": false,
+   "remplacement": null,
+   "conditions": "Données publiques de la BNS, mention de la source",
+   "robots": "User-agent: * sans interdiction (vérifié le 29/11/2026)"
+  },
+  {
+   "id": "ocde",
+   "nom": "OCDE · API SDMX (prix)",
+   "alimente": "Inflation sous-jacente NZD",
+   "statut": "officielle",
+   "statut_libelle": "Officielle",
+   "frequence": "mensuelle",
+   "retard_jours": 45,
+   "derniere_donnee": "2026-11-29",
+   "recupere_le": "2026-11-29",
+   "fraicheur": {
+    "etat": "vert",
+    "age_jours": 0,
+    "normal_jours": 76,
+    "texte": "0 jour (normal : 76 au plus)"
+   },
+   "motifs": [
+    "OCDE (IPC"
+   ],
+   "a_remplacer": false,
+   "retiree": false,
+   "remplacement": null,
+   "conditions": "Licence CC BY 4.0 de l'OCDE (données depuis juillet 2024) ; page des conditions refusée aux requêtes automatiques : à relire à la main",
+   "robots": "pas de robots.txt (404, aucune restriction), vérifié le 29/11/2026"
+  },
+  {
+   "id": "dbnomics",
+   "nom": "DBnomics (agrégateur)",
+   "alimente": "Rien : jamais interrogé",
+   "statut": "api",
+   "statut_libelle": "API sous licence gratuite",
+   "frequence": "quotidienne (jours ouvrés)",
+   "retard_jours": 0,
+   "derniere_donnee": null,
+   "recupere_le": null,
+   "fraicheur": {
+    "etat": "retiree",
+    "age_jours": null,
+    "normal_jours": null,
+    "texte": "retirée le 29/11/2026"
+   },
+   "motifs": [],
+   "a_remplacer": false,
+   "retiree": true,
+   "remplacement": "Non utilisé : son robots.txt interdit l'API aux robots. Les mêmes séries sont prises à la source : OCDE (SDMX), instituts et banques centrales.",
+   "conditions": "Licences des fournisseurs d'origine",
+   "robots": "api.db.nomics.world/robots.txt : « User-agent: * / Disallow: / » (tout accès automatisé interdit), vérifié le 29/11/2026"
+  },
+  {
+   "id": "tradingeconomics",
+   "nom": "Trading Economics",
+   "alimente": "Rien : jamais lu ; seulement des liens « Voir sur Trading Economics ↗ » à ouvrir à la main",
+   "statut": "extraction",
+   "statut_libelle": "Extraction de page",
+   "frequence": "à chaque run",
+   "retard_jours": 0,
+   "derniere_donnee": null,
+   "recupere_le": null,
+   "fraicheur": {
+    "etat": "retiree",
+    "age_jours": null,
+    "normal_jours": null,
+    "texte": "retirée le 29/11/2026"
+   },
+   "motifs": [],
+   "a_remplacer": false,
+   "retiree": true,
+   "remplacement": "Jamais lu de façon automatique : les mêmes chiffres sont pris à leur source officielle.",
+   "conditions": "Licence personnelle, sans republication ; API payante",
+   "robots": "non consulté (aucune requête automatique)"
   },
   {
    "id": "calendriers_officiels",
@@ -170,7 +353,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "tresor",
@@ -193,7 +378,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "alfred",
@@ -216,7 +403,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "fred_calendrier",
@@ -239,7 +428,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "twelve_data",
@@ -262,7 +453,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "gemini",
@@ -272,8 +465,8 @@
    "statut_libelle": "API sous licence gratuite",
    "frequence": "à chaque run",
    "retard_jours": 0,
-   "derniere_donnee": "2026-11-28",
-   "recupere_le": "2026-11-28",
+   "derniere_donnee": "2026-11-29",
+   "recupere_le": "2026-11-29",
    "fraicheur": {
     "etat": "vert",
     "age_jours": 0,
@@ -286,7 +479,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "rss",
@@ -310,7 +505,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "rss_officiels",
@@ -333,7 +530,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "ff_flux",
@@ -356,7 +555,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "officielles",
@@ -381,7 +582,9 @@
    ],
    "a_remplacer": false,
    "retiree": false,
-   "remplacement": null
+   "remplacement": null,
+   "conditions": "ONS et Statistique Canada : licences ouvertes gouvernementales ; Eurostat : réutilisation libre avec mention de la source",
+   "robots": null
   },
   {
    "id": "ff_mois",
@@ -392,7 +595,7 @@
    "frequence": "à chaque run",
    "retard_jours": 0,
    "derniere_donnee": "2026-11-29",
-   "recupere_le": "2026-11-29T12:31:11+00:00",
+   "recupere_le": "2026-11-29T20:52:25+00:00",
    "fraicheur": {
     "etat": "vert",
     "age_jours": 0,
@@ -406,7 +609,9 @@
    ],
    "a_remplacer": true,
    "retiree": false,
-   "remplacement": "Remplacée en partie : la valeur publiée de GBP, CAD et EUR (IPC, chômage, PIB) vient des instituts officiels (ONS, Statistique Canada, Eurostat) qui confirment ForexFactory, USD par FRED/ALFRED, le consensus par le flux public JSON. Gardée pour le reste, faute de source licite gratuite : JPY et NZD (API à clé), AUD (API de l'ABS injoignable), CHF et CNY (pas d'API), PMI (données propriétaires). Interrupteur tableau_macro.forexfactory.page_mois pour la couper. Plafond de 6 requêtes par jour, robots.txt respecté."
+   "remplacement": "Remplacée en partie : la valeur publiée de GBP, CAD et EUR (IPC, chômage, PIB) vient des instituts officiels (ONS, Statistique Canada, Eurostat) qui confirment ForexFactory, USD par FRED/ALFRED, le consensus par le flux public JSON. Gardée pour le reste, faute de source licite gratuite : JPY et NZD (API à clé), AUD (API de l'ABS injoignable), CHF et CNY (pas d'API), PMI (données propriétaires). Interrupteur tableau_macro.forexfactory.page_mois pour la couper. Plafond de 6 requêtes par jour, robots.txt respecté.",
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "tradingview",
@@ -427,7 +632,9 @@
    "motifs": [],
    "a_remplacer": false,
    "retiree": true,
-   "remplacement": "Supprimée : les cours croisés viennent déjà de Twelve Data et de la Fed H.10."
+   "remplacement": "Supprimée : les cours croisés viennent déjà de Twelve Data et de la Fed H.10.",
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "finviz",
@@ -448,7 +655,9 @@
    "motifs": [],
    "a_remplacer": false,
    "retiree": true,
-   "remplacement": "Remplacée par les flux RSS officiels (communiqués Fed, BCE, BoE, BoC) et les flux RSS CNBC / InvestingLive."
+   "remplacement": "Remplacée par les flux RSS officiels (communiqués Fed, BCE, BoE, BoC) et les flux RSS CNBC / InvestingLive.",
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "financialjuice",
@@ -469,7 +678,9 @@
    "motifs": [],
    "a_remplacer": false,
    "retiree": true,
-   "remplacement": "Supprimée : les flux RSS couvrent les titres du jour."
+   "remplacement": "Supprimée : les flux RSS couvrent les titres du jour.",
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "financialsource",
@@ -490,11 +701,13 @@
    "motifs": [],
    "a_remplacer": false,
    "retiree": true,
-   "remplacement": "Supprimée : apport nul pour l'analyse."
+   "remplacement": "Supprimée : apport nul pour l'analyse.",
+   "conditions": null,
+   "robots": null
   }
  ],
  "comptes": {
-  "officielle": 11,
+  "officielle": 16,
   "api": 2,
   "flux": 3,
   "extraction": 1
@@ -502,6 +715,52 @@
  "a_remplacer": 1,
  "retirees": [
   {
+   "id": "dbnomics",
+   "nom": "DBnomics (agrégateur)",
+   "alimente": "Rien : jamais interrogé",
+   "statut": "api",
+   "statut_libelle": "API sous licence gratuite",
+   "frequence": "quotidienne (jours ouvrés)",
+   "retard_jours": 0,
+   "derniere_donnee": null,
+   "recupere_le": null,
+   "fraicheur": {
+    "etat": "retiree",
+    "age_jours": null,
+    "normal_jours": null,
+    "texte": "retirée le 29/11/2026"
+   },
+   "motifs": [],
+   "a_remplacer": false,
+   "retiree": true,
+   "remplacement": "Non utilisé : son robots.txt interdit l'API aux robots. Les mêmes séries sont prises à la source : OCDE (SDMX), instituts et banques centrales.",
+   "conditions": "Licences des fournisseurs d'origine",
+   "robots": "api.db.nomics.world/robots.txt : « User-agent: * / Disallow: / » (tout accès automatisé interdit), vérifié le 29/11/2026"
+  },
+  {
+   "id": "tradingeconomics",
+   "nom": "Trading Economics",
+   "alimente": "Rien : jamais lu ; seulement des liens « Voir sur Trading Economics ↗ » à ouvrir à la main",
+   "statut": "extraction",
+   "statut_libelle": "Extraction de page",
+   "frequence": "à chaque run",
+   "retard_jours": 0,
+   "derniere_donnee": null,
+   "recupere_le": null,
+   "fraicheur": {
+    "etat": "retiree",
+    "age_jours": null,
+    "normal_jours": null,
+    "texte": "retirée le 29/11/2026"
+   },
+   "motifs": [],
+   "a_remplacer": false,
+   "retiree": true,
+   "remplacement": "Jamais lu de façon automatique : les mêmes chiffres sont pris à leur source officielle.",
+   "conditions": "Licence personnelle, sans republication ; API payante",
+   "robots": "non consulté (aucune requête automatique)"
+  },
+  {
    "id": "tradingview",
    "nom": "TradingView (page heat map)",
    "alimente": "Rien d'exploitable : page rendue en JavaScript, 0 titre extrait",
@@ -520,7 +779,9 @@
    "motifs": [],
    "a_remplacer": false,
    "retiree": true,
-   "remplacement": "Supprimée : les cours croisés viennent déjà de Twelve Data et de la Fed H.10."
+   "remplacement": "Supprimée : les cours croisés viennent déjà de Twelve Data et de la Fed H.10.",
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "finviz",
@@ -541,7 +802,9 @@
    "motifs": [],
    "a_remplacer": false,
    "retiree": true,
-   "remplacement": "Remplacée par les flux RSS officiels (communiqués Fed, BCE, BoE, BoC) et les flux RSS CNBC / InvestingLive."
+   "remplacement": "Remplacée par les flux RSS officiels (communiqués Fed, BCE, BoE, BoC) et les flux RSS CNBC / InvestingLive.",
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "financialjuice",
@@ -562,7 +825,9 @@
    "motifs": [],
    "a_remplacer": false,
    "retiree": true,
-   "remplacement": "Supprimée : les flux RSS couvrent les titres du jour."
+   "remplacement": "Supprimée : les flux RSS couvrent les titres du jour.",
+   "conditions": null,
+   "robots": null
   },
   {
    "id": "financialsource",
@@ -583,10 +848,33 @@
    "motifs": [],
    "a_remplacer": false,
    "retiree": true,
-   "remplacement": "Supprimée : apport nul pour l'analyse."
+   "remplacement": "Supprimée : apport nul pour l'analyse.",
+   "conditions": null,
+   "robots": null
   }
  ],
- "alertes": [],
+ "alertes": [
+  {
+   "id": "boe_courbes",
+   "nom": "Banque d'Angleterre · courbes de taux (fichiers statistiques)",
+   "texte": "aucune date de donnée"
+  },
+  {
+   "id": "rba_f2",
+   "nom": "Banque de réserve d'Australie · tableau F2",
+   "texte": "aucune date de donnée"
+  },
+  {
+   "id": "rbnz_b2",
+   "nom": "Banque de réserve de Nouvelle-Zélande · tableau B2",
+   "texte": "aucune date de donnée"
+  },
+  {
+   "id": "bns",
+   "nom": "Banque nationale suisse · portail de données",
+   "texte": "aucune date de donnée"
+  }
+ ],
  "certificats": {
   "vix": {
    "libelle": "VIX",
@@ -824,15 +1112,15 @@
    "serie": "GBP_10a",
    "calendrier": null,
    "date_valeur": "2026-11-25",
-   "recupere_le": "2026-11-29",
-   "statut": "Officielle",
+   "recupere_le": null,
+   "statut": null,
    "controle": "✓",
    "controle_detail": "même valeur dans tous les modules (source canonique unique, contrôle du run)",
    "fraicheur": {
     "etat": "vert",
     "age_jours": 2,
-    "normal_jours": 3,
-    "texte": "2 jours ouvrés (normal : 3 au plus)"
+    "normal_jours": 2,
+    "texte": "2 jours ouvrés (normal : 2 au plus)"
    }
   },
   "JPY_2a": {

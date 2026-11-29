@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-11-29T12:31:38+00:00",
+ "genere_le": "2026-11-29T20:52:31+00:00",
  "debut_historique": "2021-09-28",
  "erreurs_collecte": [],
  "engrenages": {
@@ -98,15 +98,15 @@
        "lecture": "le marché intègre des hausses"
       },
       "taux_reel": {
-       "valeur": 1.18,
+       "valeur": 1.31,
        "unite": "%",
-       "date": "2026-09-01",
-       "source": "calcul : DFF (moyenne du mois) − CPI core a/a (FRED CPILFESL)",
+       "date": "2026-11-26",
+       "source": "calcul : FRED (DFF) − FRED (CPILFESL, glissement sur 12 mois calculé en Python)",
        "frequence": "mensuel",
        "raison": null,
        "var_1s": null,
        "var_4s": null,
-       "percentile_5a": 58,
+       "percentile_5a": 73,
        "n_5a": 60,
        "raison_percentile": null,
        "serie_mensuelle": [
@@ -163,7 +163,16 @@
          1.18
         ]
        ],
-       "note": "mois de référence de l'inflation : 2026-09"
+       "note": "taux effectif du 26/11/2026 (3,88 %) − inflation sous-jacente de septembre 2026 (2,57 %, publiée le 14/10/2026) ; octobre 2026 publié par le BLS (+0,3 % sur un mois), mais variation sur un an non calculable : valeur de 2025-10 non publiée par le BLS (interruption de collecte)",
+       "inflation": {
+        "valeur": 2.57,
+        "periode": "2026-09",
+        "publie": "2026-10-14",
+        "source": "FRED (CPILFESL, glissement sur 12 mois calculé en Python)",
+        "raison_choix": "même publication : source prioritaire",
+        "mois_plus_recent": "2026-10",
+        "raison_mois_plus_recent": "octobre 2026 publié par le BLS (+0,3 % sur un mois), mais variation sur un an non calculable : valeur de 2025-10 non publiée par le BLS (interruption de collecte)"
+       }
       },
       "pente_2_10": {
        "valeur": 25.0,
@@ -838,7 +847,7 @@
       },
       "taux_2a": {
        "valeur": null,
-       "raison": "2 ans non publié en accès libre (BoE IADB : 5, 10 et 20 ans seulement ; vérifié le 24/10/2026) — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée",
+       "raison": "pas de rendement 2 ans gratuit pour ce pays — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée",
        "source": null,
        "percentile_5a": null,
        "var_1s": null,
@@ -1499,7 +1508,7 @@
       },
       "taux_2a": {
        "valeur": null,
-       "raison": "SNB : rendements 2 ans indisponibles par le portail de données (série arrêtée 07/2025, portail en erreur le 24/10/2026) — vérification du 29/11 : HTTP 400, requête refusée (format ou série inconnue) — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée",
+       "raison": "pas de rendement 2 ans gratuit pour ce pays — vérification du 29/11 : HTTP 400, requête refusée (format ou série inconnue) — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée",
        "source": null,
        "percentile_5a": null,
        "var_1s": null,
@@ -2169,7 +2178,7 @@
       },
       "taux_2a": {
        "valeur": null,
-       "raison": "RBA (tableau F2) : accès automatisé refusé (403), jamais contourné — vérification du 29/11 : HTTP 200, répond : intégration possible après contrôle du format — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée",
+       "raison": "pas de rendement 2 ans gratuit pour ce pays — vérification du 29/11 : HTTP 200, répond : intégration possible après contrôle du format — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée",
        "source": null,
        "percentile_5a": null,
        "var_1s": null,
@@ -2236,7 +2245,7 @@
       },
       "taux_2a": {
        "valeur": null,
-       "raison": "RBNZ (tableau B2) : accès automatisé refusé (403), jamais contourné — vérification du 29/11 : HTTP 403, accès automatisé refusé — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée",
+       "raison": "pas de rendement 2 ans gratuit pour ce pays — vérification du 29/11 : HTTP 403, accès automatisé refusé — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée",
        "source": null,
        "percentile_5a": null,
        "var_1s": null,
@@ -4748,13 +4757,13 @@
     {
      "id": "taux_reel_us",
      "libelle": "Taux réel US (directeur − core)",
-     "valeur": 1.18,
-     "texte": "1,18 %",
+     "valeur": 1.31,
+     "texte": "1,31 %",
      "unite": "%",
-     "date": "2026-09-01",
+     "date": "2026-11-26",
      "frequence": "mensuel",
-     "age_jours": 89,
-     "source": "calcul : DFF (moyenne du mois) − CPI core a/a (FRED CPILFESL)",
+     "age_jours": 3,
+     "source": "calcul : FRED (DFF) − FRED (CPILFESL, glissement sur 12 mois calculé en Python)",
      "raison": null,
      "variation": {
       "valeur": 12,
@@ -4762,7 +4771,7 @@
       "periode": "3 mois",
       "texte": "+12 pb sur 3 mois"
      },
-     "percentile_5a": 58,
+     "percentile_5a": 73,
      "n_5a": 60,
      "percentile_autre": null,
      "raison_percentile": null,
@@ -4824,7 +4833,17 @@
       "periode": "12 mois (mensuel)",
       "raison": null
      },
-     "lecture": "mois de référence de l'inflation : 2026-09"
+     "lecture": "taux effectif du 26/11/2026 (3,88 %) − inflation sous-jacente de septembre 2026 (2,57 %, publiée le 14/10/2026) ; octobre 2026 publié par le BLS (+0,3 % sur un mois), mais variation sur un an non calculable : valeur de 2025-10 non publiée par le BLS (interruption de collecte)",
+     "inflation": {
+      "valeur": 2.57,
+      "periode": "2026-09",
+      "publie": "2026-10-14",
+      "source": "FRED (CPILFESL, glissement sur 12 mois calculé en Python)",
+      "raison_choix": "même publication : source prioritaire",
+      "mois_plus_recent": "2026-10",
+      "raison_mois_plus_recent": "octobre 2026 publié par le BLS (+0,3 % sur un mois), mais variation sur un an non calculable : valeur de 2025-10 non publiée par le BLS (interruption de collecte)"
+     },
+     "note": "taux effectif du 26/11/2026 (3,88 %) − inflation sous-jacente de septembre 2026 (2,57 %, publiée le 14/10/2026) ; octobre 2026 publié par le BLS (+0,3 % sur un mois), mais variation sur un an non calculable : valeur de 2025-10 non publiée par le BLS (interruption de collecte)"
     },
     {
      "id": "pente_us",
@@ -10677,7 +10696,7 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-11-29T12:31+00:00",
+   "actualites_maj": "2026-11-29T20:52+00:00",
    "actualites_nb_titres_lus": 76,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
@@ -38744,9 +38763,9 @@
     },
     {
      "devise": "CHF",
-     "valeur": "5.4B",
+     "valeur": "1.3B",
      "consensus": null,
-     "date": "2026-06",
+     "date": "2026-09",
      "source": "FRED (XTEXVA01CHM667S)",
      "raison": null
     },
@@ -39352,7 +39371,7 @@
       },
       {
        "nom": "CHF",
-       "valeur": 6.4
+       "valeur": 1.5
       },
       {
        "nom": "CAD",
@@ -45114,7 +45133,7 @@
     "ForexFactory, page « mois » (extraction de page, déjà lue pour le tableau macro)"
    ],
    "sources_champs": {},
-   "verifie_le": "2026-11-29T12:31:11+00:00",
+   "verifie_le": "2026-11-29T20:52:25+00:00",
    "engrenage": 2,
    "simulateur": null,
    "ff_id": 157098,
@@ -45123,7 +45142,8 @@
    "statuts": {},
    "pourquoi": "Pourquoi c'est important : JPY · banques centrales et taux (décisions, ton et anticipations de taux directeurs).",
    "raison_consensus": "sans objet (pas un chiffre)",
-   "precedent_texte": null
+   "precedent_texte": null,
+   "te": null
   },
   "fil": {
    "jours": [
@@ -45920,13 +45940,13 @@
      },
      {
       "libelle": "Taux réel US (directeur − core)",
-      "texte": "1,18 %",
-      "date": "2026-09-01",
-      "source": "calcul : DFF (moyenne du mois) − CPI core a/a (FRED CPILFESL)",
+      "texte": "1,31 %",
+      "date": "2026-11-26",
+      "source": "calcul : FRED (DFF) − FRED (CPILFESL, glissement sur 12 mois calculé en Python)",
       "raison": null,
       "variation": "+12 pb sur 3 mois",
-      "percentile_5a": 58,
-      "rang": "58e percentile sur 5 ans"
+      "percentile_5a": 73,
+      "rang": "73e percentile sur 5 ans"
      }
     ],
     "courbe": {
