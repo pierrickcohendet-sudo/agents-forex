@@ -25,7 +25,7 @@ from core.secrets import masquer_secrets
 
 log = logging.getLogger(__name__)
 
-UA = {"User-Agent": "agents-forex/1.0 (rapport FX personnel ; une requête par jour)"}
+UA = {"User-Agent": "agents-forex/1.0 (rapport FX personnel; une requete par jour)"}
 URL_COT = "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
 URL_EIA = "https://api.eia.gov/v2/petroleum/stoc/wstk/data/"
 URL_FRED = "https://api.stlouisfed.org/fred/series/observations"

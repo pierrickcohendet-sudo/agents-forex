@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
+from unittest import mock
 
 from core import lecons, lecons_widgets as lw
 
@@ -77,11 +78,12 @@ def test_encadres_dates_sources_et_nd():
     latest = {"devises": [{"devise": "USD", "carry": {"taux_directeur": 3.88}}]}
     agenda = {"banques_centrales": [{"devise": "USD", "court": "Fed", "type_taux": "fourchette cible", "taux_secondaire": "taux effectif 3.88%",
                                      "date_taux": "2026-11-27", "source_taux": "FRED", "prochaine": "2026-12-09"}]}
-    d = lw.calculer(_series(), paires, dossiers, latest, agenda, M)["widgets"]
+    with mock.patch("core.sources_officielles.refus_connus", return_value={}):   # lot V17 : sans le cache du jour
+        d = lw.calculer(_series(), paires, dossiers, latest, agenda, M)["widgets"]
     us2 = d["taux"]["chiffres"]["us2"]
     assert us2["date"] == "2026-11-28" and us2["source"] == "test" and us2["variation_5"].endswith("pb sur 5 séances")
-    assert d["reel"]["chiffres"]["reel_site"]["alerte"].startswith("inflation utilisée du 01/09")      # plus de 45 jours
-    assert d["spread"]["chiffres"]["us_uk"] == {"valeur": None, "texte": "n/d", "raison": "n/d, pas de 2 ans gratuit", "pays": "Royaume-Uni"}
+    assert d["reel"]["chiffres"]["reel_site"]["alerte"].startswith("inflation publiée le 01/09")      # plus de 45 jours
+    assert {k: v for k, v in d["spread"]["chiffres"]["us_uk"].items() if k != "te"} == {"valeur": None, "texte": "n/d", "raison": "n/d, pas de 2 ans gratuit", "pays": "Royaume-Uni"}
     assert d["spread"]["chiffres"]["us_de"]["texte"].endswith(" pb") and d["spread"]["chiffres"]["us_de"]["date"] == "2026-11-28"
     assert d["courbe"]["chiffres"]["pente"]["forme"] == "normale" and d["courbe"]["chiffres"]["mouvement"]["mouvement"]
     assert d["vix"]["chiffres"]["vix"]["zone"] == "stress"

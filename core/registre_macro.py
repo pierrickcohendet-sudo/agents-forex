@@ -115,6 +115,8 @@ def integrer_evenements(registre: dict, evenements: list[dict], cfg_tm: dict,
                 case.update(statut="non_applicable", absent=mapping["absent"])
                 bilan["absents"] += 1
                 continue
+            if case.get("statut") == "non_applicable":   # lot V17 : la case a désormais une source (FRED, OCDE…)
+                case.update(statut="ok" if case.get("actuel") else "a_initialiser", absent=None)
             case["etiquette"] = mapping.get("etiquette")
             trouves = [e for e in evenements
                        if any(_correspond(e, devise, ent) for ent in mapping.get("ff", []))]
@@ -209,7 +211,10 @@ def _jj_mm(date_iso: str | None) -> str | None:
 
 
 def _periode_fr(periode: str | None) -> str | None:
-    return f"pér. {periode[5:7]}/{periode[2:4]}" if periode and len(periode) >= 7 else None
+    """« 2026-09 » -> « pér. 09/26 » ; « 2026-Q3 » -> « pér. T3/26 » (lot V17 : trimestres de l'OCDE)."""
+    if not periode or len(periode) < 7:
+        return None
+    return f"pér. {periode[5:7].replace('Q', 'T')}/{periode[2:4]}"
 
 
 def _etiquette(case: dict) -> str:
@@ -325,7 +330,8 @@ def integrer_fred(registre: dict, resultat_fred: dict) -> int:
         if v.get("usage") not in ("repli", "repli_et_controle"):
             continue
         a = case.get("actuel")
-        if a is None or a.get("origine") == "precedent_ff":
+        plus_recent = (a or {}).get("origine") == "fred" and str(v.get("periode") or "") > str((a or {}).get("periode") or "")
+        if a is None or a.get("origine") == "precedent_ff" or plus_recent:
             case["actuel"] = {"valeur": v["valeur"], "valeur_num": vers_nombre(v["valeur"]),
                               "date_pub": None, "dateline": None, "periode": v["periode"],
                               "consensus": None, "surprise": None,
@@ -352,7 +358,14 @@ def integrer_officielles(registre: dict, collecte: dict, tolerance: float = 0.05
     """Valeurs des instituts officiels (ONS, Statistique Canada, Eurostat) : CONFIRMENT la valeur ForexFactory de la
     même publication (statut « confirmé »), la REMPLACENT quand la case n'a pas de valeur publiée plus récente, et
     signalent un écart (contrôle croisé). Jamais de valeur inventée. -> {confirmees, comblees, ecarts}."""
-    bilan = {"confirmees": 0, "comblees": 0, "ecarts": []}
+    from core import sources_officielles as so
+    bilan = {"confirmees": 0, "comblees": 0, "ecarts": [], "refus": 0}
+    for cle_case, raison in (collecte or {}).get("refus", {}).items():   # lot V17 : série refusée ou arrêtée, datée
+        devise, indicateur = cle_case.split("|")
+        case = registre["cases"].get(cle(indicateur, devise))
+        if case is not None and not case.get("actuel") and case.get("statut") != "non_applicable":
+            case.update(statut="non_applicable", absent=raison)
+            bilan["refus"] += 1
     for cle_case, v in (collecte or {}).get("valeurs", {}).items():
         devise, indicateur = cle_case.split("|")
         case = registre["cases"].get(cle(indicateur, devise))
@@ -362,6 +375,19 @@ def integrer_officielles(registre: dict, collecte: dict, tolerance: float = 0.05
         case["officielle"] = {"valeur": texte, "valeur_num": v["valeur"], "periode": v.get("periode"),
                               "publie_le": v.get("publie_le"), "source": v["source"]}
         a = case.get("actuel") or {}
+        if v.get("origine") == "agregateur":   # lot V17 : OCDE ; jamais « confirmé », remplace seulement si plus récent
+            existant = {"valeur": a.get("valeur_num"), "origine": origine_priorite(a), "periode": a.get("periode"),
+                        "publie": a.get("date_pub")} if a.get("valeur_num") is not None else None
+            retenu = so.choisir([existant, {"valeur": float(v["valeur"]), "origine": "agregateur",
+                                            "periode": v.get("periode"), "publie": v.get("publie_le")}])
+            if retenu and retenu["origine"] == "agregateur":
+                case["actuel"] = {"valeur": texte, "valeur_num": float(v["valeur"]), "date_pub": v.get("publie_le"),
+                                  "dateline": None, "periode": v.get("periode"), "consensus": None, "surprise": None,
+                                  "source": v["source"], "origine": "agregateur", "choix": retenu["raison_choix"]}
+                if case.get("statut") in ("a_initialiser", None):
+                    case["statut"] = "ok"
+                bilan["comblees"] += 1
+            continue
         publie_ff = str(a.get("date_pub") or "")
         publie_off = str(v.get("publie_le") or "")
         if a.get("valeur_num") is not None and publie_ff and publie_off and _jours_entre(publie_off, publie_ff) > 3:
@@ -382,6 +408,18 @@ def integrer_officielles(registre: dict, collecte: dict, tolerance: float = 0.05
             case["statut"] = "ok"
         bilan["comblees"] += 1
     return bilan
+
+
+def origine_priorite(actuel: dict) -> str:
+    """Rang de priorité d'une valeur du registre (lot V17) : officielle, FRED, agrégateur ou ForexFactory."""
+    o = (actuel or {}).get("origine")
+    if o in ("officielle", "taux_config", "marche"):
+        return "officielle"
+    if o == "fred":
+        return "fred"
+    if o == "agregateur":
+        return "agregateur"
+    return "forexfactory"
 
 
 def integrer_projections(registre: dict, resultat_fred: dict) -> None:

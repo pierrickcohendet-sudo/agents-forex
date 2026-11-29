@@ -1,7 +1,7 @@
 /* Lot V8 / V8.2 — Paires (maquette #paire) : paires.json (sélecteur, fiche), paires/XXX-YYY.json (bougies, RSI, zones,
    lignes de tendance, divergences, niveaux, écart de taux : tout calculé en Python), seance.json, tableau_macro.json
    (face-à-face), agenda.json (publications), rapport_jour.json (scénarios du top 3), Journal (IndexedDB). */
-import { $, h, nf, sgn, esc, dfr, ddm, frTxt, nd, store, donnees, bloc, tempsRelatif, pointFraicheur, animerChiffres } from "./v7_commun.js";
+import { $, h, nf, sgn, esc, dfr, ddm, frTxt, nd, store, donnees, bloc, tempsRelatif, pointFraicheur, animerChiffres, lienTE } from "./v7_commun.js";
 import { graphiquePaire, graphiqueEcart } from "./paire_graphique.js";
 import { nomMoteur, moteurHtml, decompteMoteurs } from "./moteurs.js";
 
@@ -51,7 +51,7 @@ const SQUELETTE = `
   <div class="ec-kpi" id="ecKpi"></div>
   <p class="ec-phrase" id="ecPhrase"></p>
   <div class="ec-haut" id="ecHaut"></div><div class="ec-bas" id="ecBas"></div>
-  <div class="src" id="ecSrc"></div>
+  <div class="src" id="ecSrc"></div><div class="src lien-te-ligne" id="ecTe"></div>
 </div>
 <div class="cols2">
   <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
@@ -244,7 +244,7 @@ export async function ecranPaire(section, parametre) {
     q("#ecPer").querySelectorAll("button").forEach(b => b.onclick = () => { periode = b.dataset.p; dessinerEcart(f); });
     const x = M[maturite];
     if (!x) {
-      q("#ecKpi").innerHTML = ""; q("#ecHaut").innerHTML = `<div class="empty">${esc(e.raison || "Écart de taux indisponible pour cette paire.")}</div>`; q("#ecBas").innerHTML = ""; q("#ecPhrase").textContent = ""; q("#ecSrc").textContent = ""; return;
+      q("#ecKpi").innerHTML = ""; q("#ecHaut").innerHTML = `<div class="empty">${esc(e.raison || "Écart de taux indisponible pour cette paire.")}</div>`; q("#ecBas").innerHTML = ""; q("#ecPhrase").textContent = ""; q("#ecSrc").textContent = ""; q("#ecTe").innerHTML = ""; return;
     }
     const kp = [["Écart actuel", sgn(x.actuel_pb, 0, " pb"), `au ${ddm(x.date)}${x.mensuel ? " · mensuel" : ""}`],
                 ["Sur 1 mois", x.variation_1m_pb == null ? nd("historique insuffisant") : sgn(x.variation_1m_pb, 0, " pb"), x.variation_1s_pb == null ? (x.raison_1s ? "1 semaine : n/d (" + esc(x.raison_1s) + ")" : "") : `1 semaine : ${sgn(x.variation_1s_pb, 0, " pb")}`],
@@ -262,6 +262,7 @@ export async function ecranPaire(section, parametre) {
       if (jeton !== tourEcart) { g?.retirer(); return; }
       grEcart = g;
     });
+    q("#ecTe").innerHTML = [f.base, f.cotation].filter(d => e.te?.[`${d}_${maturite}`]).map(d => `<span>${esc(d)} ${maturite === "2a" ? "2 ans" : "10 ans"} : ${lienTE(e.te[`${d}_${maturite}`])}</span>`).join(" · ");
     q("#ecSrc").textContent = `Paire : ${e.source_paire || "série unique 5 ans"} · ${f.base} : ${x.sources?.[f.base] || "n/d"} · ${f.cotation} : ${x.sources?.[f.cotation] || "n/d"}` +
       (M["2a"] && !M["2a"].disponible && maturite !== "2a" ? ` · 2 ans : ${M["2a"].raison}` : "");
   }

@@ -1129,6 +1129,19 @@ def _series_principales(h5, technique) -> dict:
     return sortie
 
 
+def ajouter_liens_te(donnees: dict, config: dict) -> int:
+    """Lot V17 : champ « te » de chaque publication (lien Trading Economics à ouvrir à la main, aucune requête)."""
+    from core import liens_te
+    corr = ((config.get("tableau_macro") or {}).get("correspondances")) or {}
+    n = 0
+    for j in donnees.get("jours") or []:
+        for e in (j.get("evenements") or []) + (j.get("discrets") or []):
+            if isinstance(e, dict):
+                e["te"] = liens_te.lien_evenement(e.get("evenement_en") or e.get("evenement"), e.get("devise"), e.get("ff_ebase"), corr)
+                n += bool(e["te"])
+    return n
+
+
 def ecrire(racine: str | Path, registre: dict | None, config: dict, h5=None, technique: dict | None = None) -> dict | None:
     try:
         import os
@@ -1164,6 +1177,7 @@ def ecrire(racine: str | Path, registre: dict | None, config: dict, h5=None, tec
                            archive_surprises=ff_historique.fusionner_archives(_lire_json(cache / "publications_archive.json") or {},
                                                                               ff_historique.lire(cache)),
                            historique_ff=ff_historique.lire(cache))
+        ajouter_liens_te(donnees, config)
         (docs / "agenda.json").write_text(json.dumps(donnees, ensure_ascii=False, indent=1), encoding="utf-8")
         try:   # lot V14 (A1.5) : lectures ForexFactory de demain, 7 min après les publications fortes
             from core import ff_planning

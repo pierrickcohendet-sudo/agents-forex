@@ -14,6 +14,7 @@ import math
 import statistics
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from core import taux_reel
 
 log = logging.getLogger(__name__)
 
@@ -150,18 +151,26 @@ def calculer(series: dict, paires: dict, dossiers: dict, latest: dict, agenda: d
     tuile = next((t for e in (dossiers.get("engrenages") or {}).values() for t in e.get("tuiles") or []
                   if str(t.get("libelle") or "").startswith("Taux réel US")), None)
     if tuile and tuile.get("texte") not in (None, "n/d"):
-        d_inf = str(tuile.get("date") or "")[:10]
+        inf = tuile.get("inflation") or {}
+        # lot V17 : l'âge se compte depuis la PUBLICATION de l'inflation utilisée (sinon depuis la date de la tuile)
+        d_inf = str(inf.get("publie") or tuile.get("date") or "")[:10]
         age = (maintenant.date() - date.fromisoformat(d_inf)).days if d_inf else None
-        reel = chiffre(None, tuile["texte"], d_inf, tuile.get("source"), inflation_du=d_inf, age_jours=age,
-                       alerte=(f"inflation utilisée du {ddm(d_inf)} ({age} jours) : chiffre ancien" if age and age > INFLATION_VIEILLE_J else None))
+        pourquoi = f" ; {inf['raison_mois_plus_recent']}" if inf.get("raison_mois_plus_recent") else ""
+        reel = chiffre(None, tuile["texte"], str(tuile.get("date") or "")[:10], tuile.get("source"), inflation_du=d_inf,
+                       age_jours=age, periode_inflation=inf.get("periode"), note=tuile.get("note"),
+                       alerte=(f"inflation publiée le {ddm(d_inf)} ({age} jours){pourquoi}" if age and age > INFLATION_VIEILLE_J else None))
     else:
         reel = nd("taux réel absent des dossiers du jour")
     tips = dernier("USD_reel_10a", 2, " %")
     or_ = dernier("indice_or", 0)
     or_["variation_5"] = sgn(variation(pts("indice_or"), 5, relative=True), 2, " % sur 5 séances")
     w["reel"] = {"chiffres": {"reel_site": reel, "tips_10a": tips, "or": or_, "us10": t10},
-                 "phrase": ((f"Le taux réel du site ({reel['texte']}) utilise une inflation du {ddm(reel.get('inflation_du'))} : "
-                             f"la donnée a {reel.get('age_jours')} jours, elle est ancienne. " if reel.get("alerte") else "")
+                 "phrase": ((f"Le taux réel du site ({reel['texte']}) utilise l'inflation sous-jacente "
+                             + (f"de {taux_reel.mois_fr(reel['periode_inflation'])}, " if reel.get("periode_inflation") else "")
+                             + f"publiée le {ddm(reel.get('inflation_du'))} : la donnée a {reel.get('age_jours')} jours. "
+                             + (f"C'est pourtant la plus récente calculable : {(tuile.get('inflation') or {}).get('raison_mois_plus_recent')}. "
+                                if (tuile.get("inflation") or {}).get("raison_mois_plus_recent") else "")
+                             if reel.get("alerte") else "")
                             + (f"Le rendement réel à 10 ans des TIPS est à {tips['texte']} ({ddm(tips.get('date'))}) : quand il monte, "
                                "le dollar est soutenu et l'or souffre." if tips["valeur"] is not None else ""))}
 
@@ -170,7 +179,9 @@ def calculer(series: dict, paires: dict, dossiers: dict, latest: dict, agenda: d
     for code, (nom, pays) in PAYS_2A.items():
         p = pts(nom)
         if not p or not us2:
-            sp[code] = {**nd("n/d, pas de 2 ans gratuit" if not p else "2 ans américain absent"), "pays": pays}
+            from core.sources_officielles import refus_connus   # lot V17 : la raison datée du fichier officiel
+            raison = refus_connus().get(nom) or ("aucune source gratuite exploitable" if nom.startswith("CNY") else "pas de 2 ans gratuit")
+            sp[code] = {**nd(f"n/d, {raison}" if not p else "2 ans américain absent"), "pays": pays}
             continue
         du = dict(us2)
         communs = [(d_, du[d_] - v) for d_, v in p if d_ in du]
@@ -250,8 +261,26 @@ def calculer(series: dict, paires: dict, dossiers: dict, latest: dict, agenda: d
                 "phrase": (f"L'indice dollar large de la Fed est à {dx['texte']} ({ddm(dx.get('date'))}), {dx['variation_5']}. "
                            + (f"Avec un VIX en zone de {z}, une hausse du dollar correspond au côté « peur » du sourire du dollar." if z in ("stress", "panique")
                               else "")) if dx["valeur"] is not None else "Indice dollar indisponible."}
+    ajouter_liens_te(w)
     return {"genere_le": maintenant.isoformat(timespec="seconds"), "widgets": w,
             "note": "Chiffres calculés en Python à partir des données du site, chacun avec sa date et sa source ; phrases construites par gabarits, sans modèle."}
+
+
+# Lot V17 : lien « Voir sur Trading Economics ↗ » de chaque chiffre (table core/liens_te.py, aucune requête vers leur site)
+TE_CHIFFRES = {"us2": ("rendement_2a", "USD"), "us10": ("rendement_10a", "USD"), "reel_site": ("cpi_core", "USD"),
+               "us_de": ("rendement_2a", "EUR"), "us_jp": ("rendement_2a", "JPY"), "us_uk": ("rendement_2a", "GBP"),
+               "us_ca": ("rendement_2a", "CAD"), "us_au": ("rendement_2a", "AUD"), "us_nz": ("rendement_2a", "NZD")}
+TE_MARCHES = {"brent": "brent", "wti": "wti", "or": "or", "dollar_large": "dollar"}
+
+
+def ajouter_liens_te(w: dict) -> None:
+    from core import liens_te
+    for bloc in w.values():
+        for cle, c in (bloc.get("chiffres") or {}).items():
+            if isinstance(c, dict):
+                c["te"] = (liens_te.lien(*TE_CHIFFRES[cle]) if cle in TE_CHIFFRES else liens_te.MARCHES.get(TE_MARCHES.get(cle)))
+        for ligne in bloc.get("lignes") or []:
+            ligne["te"] = liens_te.lien("taux_directeur", ligne.get("devise"))
 
 
 def ecrire(racine: Path, maintenant: datetime | None = None) -> dict | None:

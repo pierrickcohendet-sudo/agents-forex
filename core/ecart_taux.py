@@ -39,7 +39,9 @@ def noms_series(config: dict) -> list[str]:
 
 def raisons_absence(config: dict) -> dict:
     sources = ((config.get("tableau_macro") or {}).get("taux_obligataires") or {}).get("sources") or {}
-    return {f"{d}_{m}": spec["absent"] for d, par in sources.items() for m, spec in (par or {}).items() if (spec or {}).get("absent")}
+    from core.sources_officielles import refus_connus   # lot V17 : raisons datées des fichiers officiels refusés
+    raisons = {f"{d}_{m}": spec["absent"] for d, par in sources.items() for m, spec in (par or {}).items() if (spec or {}).get("absent")}
+    return {**refus_connus(), **raisons}
 
 
 def fusionner(ancien: dict, historiques: dict, noms: list[str], aujourdhui: date) -> dict:
@@ -175,11 +177,13 @@ def calculer_paire(paire: str, cache: dict, paire_pts: list[tuple[str, float]], 
                    aujourdhui: date | None = None) -> dict:
     """Bloc « Écart de taux » d'une paire : pour chaque maturité, ce qui existe et la raison du reste."""
     base, cot = paire.split("/")
+    from core import liens_te
+    te = {f"{d}_{m}": liens_te.lien(f"rendement_{m}", d) for d in (base, cot) for m in ("2a", "10a")}   # lot V17
     series = (cache or {}).get("series") or {}
     debut = ((aujourdhui or date.today()) - timedelta(days=366)).isoformat()
     sortie = {"paire": paire, "maturites": {}, "defaut": None,
               "cloture_paire": [[d, round(v, 6)] for d, v in paire_pts if d >= debut],
-              "source_paire": "croisé des séries uniques 5 ans (Twelve Data raccordé à la Fed H.10)"}
+              "source_paire": "croisé des séries uniques 5 ans (Twelve Data raccordé à la Fed H.10)", "te": te}
     for m in MATURITES:
         sb, sc = series.get(f"{base}_{m}"), series.get(f"{cot}_{m}")
         manque = [(d, s) for d, s in ((base, sb), (cot, sc)) if not s or not s.get("points")]

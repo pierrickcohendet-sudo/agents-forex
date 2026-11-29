@@ -46,7 +46,7 @@ URL = "https://api.stlouisfed.org/fred/series/observations"
 # ----------------------------------------------------------------- collecte
 def _get(cle: str, **params) -> list[dict]:
     rep = requests.get(URL, params={"api_key": cle, "file_type": "json", "limit": 100000, **params}, timeout=120,
-                       headers={"User-Agent": "agents-forex/1.0 (rapport FX personnel ; une requête par série et par jour)"})
+                       headers={"User-Agent": "agents-forex/1.0 (rapport FX personnel; une requete par serie et par jour)"})
     rep.raise_for_status()
     return rep.json().get("observations", [])
 

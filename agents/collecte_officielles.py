@@ -70,19 +70,68 @@ def _eurostat(serie: dict, session) -> dict:
     return {"valeur": float(d["value"][str(i)]), "periode": temps[i], "publie_le": str(d.get("updated") or "")[:10] or None}
 
 
-SOURCES = {"ons": _ons, "statcan": _statcan, "eurostat": _eurostat}
+URL_OCDE = "https://sdmx.oecd.org/public/rest/data/{flux}/{cle}"
+
+
+def _ocde(serie: dict, session, memoire: dict | None = None) -> dict:
+    """Lot V17 : API SDMX de l'OCDE (CC BY 4.0, sans clé, robots.txt sans restriction). Une requête par jeu et par jour :
+    plusieurs séries du même jeu partagent la réponse (`memoire`). Période la plus récente ; pas de date de publication."""
+    from core import sources_officielles as so
+    url = URL_OCDE.format(flux=serie["flux"], cle=serie["requete"])
+    memoire = memoire if memoire is not None else {}
+    if url not in memoire:
+        ok, pourquoi = so.robots_autorise(url, session, memoire.setdefault("_robots", {}))
+        if not ok:
+            raise so.SourceRefusee(pourquoi)
+        rep = session.get(url, params={"lastNObservations": 2, "dimensionAtObservation": "AllDimensions"},
+                          headers={**so.UA_HONNETE, "Accept": "application/vnd.sdmx.data+csv; charset=utf-8"}, timeout=60)
+        if rep.status_code == 403:
+            raise so.SourceRefusee("OCDE : accès automatisé refusé (403), jamais contourné")
+        rep.raise_for_status()
+        memoire[url] = so.lire_ocde_csv(rep.content.decode("utf-8", "replace"))
+    points = memoire[url].get(tuple(serie["serie"]))
+    if not points:
+        raise so.SourceRefusee(f"OCDE : série {'.'.join(serie['serie'])} absente de la réponse")
+    so.verifier_fraicheur(points, date.today(), int(serie.get("fraicheur_max_jours", 200)), serie["libelle"])
+    periode, valeur = points[-1]
+    return {"valeur": round(float(valeur), 2), "periode": periode, "publie_le": None, "origine": "agregateur"}
+
+
+def _snb(serie: dict, session) -> dict:
+    """Lot V17 : portail de données de la BNS (cube CSV « Date;D0;Value »), robots.txt sans interdiction. Période la plus
+    récente ; la date de mise en ligne du cube est gardée à part (ce n'est pas la date de publication de l'OFS)."""
+    from core import sources_officielles as so
+    url = f"https://data.snb.ch/api/cube/{serie['cube']}/data/csv/en"
+    ok, pourquoi = so.robots_autorise(url, session, {})
+    if not ok:
+        raise so.SourceRefusee(pourquoi)
+    rep = session.get(url, headers=so.UA_HONNETE, timeout=60)
+    if rep.status_code == 403:
+        raise so.SourceRefusee("BNS : accès automatisé refusé (403), jamais contourné")
+    rep.raise_for_status()
+    points, en_ligne = so.lire_snb_mensuel(rep.content.decode("utf-8", "replace"), serie["code"])
+    so.verifier_fraicheur(points, date.today(), int(serie.get("fraicheur_max_jours", 75)), serie["libelle"])
+    periode, valeur = points[-1]
+    return {"valeur": round(float(valeur), 2), "periode": periode, "publie_le": None, "mis_en_ligne": en_ligne}
+
+
+SOURCES = {"ons": _ons, "statcan": _statcan, "eurostat": _eurostat, "ocde": _ocde, "snb": _snb}
 
 
 def collecter(config: dict, session=requests) -> dict:
     cfg = config.get("publications_officielles") or {}
-    sortie = {"valeurs": {}, "erreurs": [], "collecte_le": date.today().isoformat()}
+    from core.sources_officielles import SourceRefusee
+    sortie = {"valeurs": {}, "erreurs": [], "refus": {}, "collecte_le": date.today().isoformat()}
     if not cfg.get("actif", True):
         return sortie
+    memoire_ocde: dict = {}
     for s in cfg.get("series") or []:
         cle = f"{s['devise']}|{s['indicateur']}"
         try:
-            v = SOURCES[s["source"]](s, session)
+            v = _ocde(s, session, memoire_ocde) if s["source"] == "ocde" else SOURCES[s["source"]](s, session)
             sortie["valeurs"][cle] = {**v, "source": s["libelle"], "unite": s.get("unite", "%")}
+        except SourceRefusee as exc:   # lot V17 : refus ou série arrêtée, raison datée (pas une erreur : pas de nouvel essai)
+            sortie["refus"][cle] = str(exc)
         except Exception as exc:  # noqa: BLE001 — une série en échec n'affecte qu'elle
             sortie["erreurs"].append(f"{cle} ({s['source']}) : {masquer_secrets(str(exc))[:150]}")
     log.info("Publications officielles : %d valeur(s), %d erreur(s)", len(sortie["valeurs"]), len(sortie["erreurs"]))

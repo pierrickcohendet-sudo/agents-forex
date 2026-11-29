@@ -708,7 +708,10 @@ def ecart_2a_relatif(taux: dict, aujourd: date, jours: int = 30) -> dict[str, di
     sortie = {}
     for d in DEVISES:
         if d not in var:
-            sortie[d] = {"relatif_pb": None, "raison": "pas de rendement quotidien gratuit pour cette devise"}
+            from core.sources_officielles import refus_connus   # lot V17 : raison datée du fichier officiel refusé
+            r = refus_connus()
+            sortie[d] = {"relatif_pb": None, "raison": r.get(f"{d}_2a") or r.get(f"{d}_10a")
+                         or "pas de rendement quotidien gratuit pour cette devise"}
             continue
         autres = [v["pb"] for k, v in var.items() if k != d]
         moy = sum(autres) / len(autres) if autres else 0

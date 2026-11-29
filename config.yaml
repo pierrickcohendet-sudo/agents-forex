@@ -231,24 +231,27 @@ tableau_macro:
       EUR:   # Allemagne (benchmark de la zone euro) ; l'API de la BCE renvoyait des erreurs 500 le jour du test
         2a:  { type: bundesbank, code: "BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A", source: "Bundesbank (Allemagne 2 ans)" }
         10a: { type: bundesbank, code: "BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A", source: "Bundesbank (Allemagne 10 ans)" }
-      GBP:
-        2a:  { absent: "2 ans non publié en accès libre (BoE IADB : 5, 10 et 20 ans seulement ; vérifié le 24/10/2026)" }
-        10a: { type: boe, code: IUDMNPY, source: "Banque d'Angleterre (par yield 10 ans, IUDMNPY)" }
+      GBP:   # lot V17 : courbe nominale zéro-coupon de la BoE (fichiers statistiques, Open Government Licence) ; l'IADB
+             # (/boeapps/iadb), interdite par robots.txt, n'est plus lue
+        2a:  { type: officiel, source: "Banque d'Angleterre (courbe nominale zéro-coupon, 2 ans)" }
+        10a: { type: officiel, source: "Banque d'Angleterre (courbe nominale zéro-coupon, 10 ans)" }
       JPY:
         2a:  { type: mof, colonne: "2Y", source: "Ministère des Finances du Japon (JGB 2 ans)" }
         10a: { type: mof, colonne: "10Y", source: "Ministère des Finances du Japon (JGB 10 ans)" }
       CHF:
-        2a:  { absent: "SNB : rendements 2 ans indisponibles par le portail de données (série arrêtée 07/2025, portail en erreur le 24/10/2026)", verifier: "https://data.snb.ch/api/cube/rendoblim/data/csv/en" }
+        2a:  { type: officiel, source: "BNS (rendements de la Confédération, 2 ans, mensuel)" }   # lot V17 : refusé tant que la série est arrêtée
         10a: { type: fred_mensuel, serie: IRLTLT01CHM156N, source: "OCDE via FRED (IRLTLT01CHM156N)" }
       CAD:
         2a:  { type: boc, serie: BD.CDN.2YR.DQ.YLD, source: "Banque du Canada (Valet, 2 ans)" }
         10a: { type: boc, serie: BD.CDN.10YR.DQ.YLD, source: "Banque du Canada (Valet, 10 ans)" }
       AUD:
-        2a:  { absent: "RBA (tableau F2) : accès automatisé refusé (403), jamais contourné", verifier: "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv" }
-        10a: { type: fred_mensuel, serie: IRLTLT01AUM156N, source: "OCDE via FRED (IRLTLT01AUM156N)" }
+        2a:  { type: officiel, source: "RBA (tableau F2, obligations d'État 2 ans)" }   # lot V17 : le runner GitHub reçoit 200
+        10a: { type: officiel, source: "RBA (tableau F2, obligations d'État 10 ans)",
+               repli: { type: fred_mensuel, serie: IRLTLT01AUM156N, source: "OCDE via FRED (IRLTLT01AUM156N)" } }
       NZD:
-        2a:  { absent: "RBNZ (tableau B2) : accès automatisé refusé (403), jamais contourné", verifier: "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/statistics/series/b/b2/hb2-daily.xlsx" }
-        10a: { type: fred_mensuel, serie: IRLTLT01NZM156N, source: "OCDE via FRED (IRLTLT01NZM156N)" }
+        2a:  { type: officiel, source: "RBNZ (tableau B2, obligations d'État 2 ans)" }   # lot V17 : refusé (403) ou figé : n/d daté
+        10a: { type: officiel, source: "RBNZ (tableau B2, obligations d'État 10 ans)",
+               repli: { type: fred_mensuel, serie: IRLTLT01NZM156N, source: "OCDE via FRED (IRLTLT01NZM156N)" } }
       CNY:
         2a:  { absent: "aucune source gratuite exploitable" }
         10a: { absent: "aucune source gratuite exploitable" }
@@ -339,11 +342,11 @@ tableau_macro:
       EUR: { ff: [{ id: 593, nom: "Core CPI Flash Estimate y/y" }, { id: 167, nom: "Final Core CPI y/y" }] }
       GBP: { ff: [{ id: 83,  nom: "Core CPI y/y" }] }
       JPY: { ff: [{ id: 631, nom: "BOJ Core CPI y/y" }], etiquette: "BoJ hors alim./énergie" }   # spec ForexFactory : hors alimentation, énergie et facteurs institutionnels (mesure sous-jacente de la BoJ), publiée ~dernier vendredi du mois ; distincte du « National Core » (hors alimentation fraîche) affiché dans la ligne CPI
-      CHF: { absent: "non couvert par ForexFactory" }
+      CHF: { ff: [], etiquette: "sous-jacente 1 OFS" }   # lot V17 : BNS (publications_officielles) ; série arrêtée : n/d daté
       CAD: { ff: [{ id: 659, nom: "Median CPI y/y" }], etiquette: "médian" }
       AUD: { ff: [{ id: 99,  nom: "Trimmed Mean CPI m/m" }], etiquette: "moy. tronquée m/m" }
-      NZD: { absent: "non couvert par ForexFactory" }
-      CNY: { absent: "non couvert par ForexFactory" }
+      NZD: { ff: [], etiquette: "hors alim. et énergie, a/a trim., OCDE" }   # lot V17 : OCDE, trimestriel
+      CNY: { absent: "non couvert par ForexFactory ni par l'OCDE (aucune série chinoise hors alimentation et énergie, vérifié le 29/11/2026)" }
     pib:
       USD: { ff: [{ id: 2,   nom: "Advance GDP q/q" }, { id: 27, nom: "Prelim GDP q/q" }, { id: 28, nom: "Final GDP q/q" }] }
       EUR: { ff: [{ id: 638, nom: "Prelim Flash GDP q/q" }, { id: 42, nom: "Revised GDP q/q" }] }
@@ -362,17 +365,17 @@ tableau_macro:
       CHF: { ff: [{ id: 273, nom: "Manufacturing PMI" }] }
       CAD: { ff: [{ id: 629, nom: "Manufacturing PMI" }] }
       AUD: { ff: [{ id: 817, nom: "Flash Manufacturing PMI" }] }
-      NZD: { absent: "non couvert par ForexFactory" }
+      NZD: { absent: "PMI privé (BusinessNZ) : non couvert par ForexFactory, aucune diffusion officielle gratuite" }
       CNY: { ff: [{ id: 449, nom: "Manufacturing PMI" }], etiquette: "officiel NBS" }
     pmi_services:
       USD: { ff: [{ id: 253, nom: "ISM Services PMI" }] }
       EUR: { ff: [{ id: 244, nom: "Flash Services PMI" }, { id: 265, nom: "Final Services PMI" }] }
       GBP: { ff: [{ id: 836, nom: "Flash Services PMI" }, { id: 250, nom: "Final Services PMI" }] }
-      JPY: { absent: "non couvert par ForexFactory" }
-      CHF: { absent: "non couvert par ForexFactory" }
+      JPY: { absent: "PMI privé (S&P Global) : non couvert par ForexFactory, aucune diffusion officielle gratuite" }
+      CHF: { absent: "PMI privé (procure.ch) : non couvert par ForexFactory, aucune diffusion officielle gratuite" }
       CAD: { ff: [{ id: 254, nom: "Ivey PMI" }], etiquette: "équiv. Ivey" }   # Ivey PMI = indice mixte canadien, seul PMI suivi pour le CAD
       AUD: { ff: [{ id: 818, nom: "Flash Services PMI" }] }
-      NZD: { absent: "non couvert par ForexFactory" }
+      NZD: { absent: "PMI privé (BusinessNZ) : non couvert par ForexFactory, aucune diffusion officielle gratuite" }
       CNY: { ff: [{ id: 520, nom: "Non-Manufacturing PMI" }], etiquette: "NBS non manuf." }
     chomage:
       USD: { ff: [{ id: 56,  nom: "Unemployment Rate" }] }
@@ -389,11 +392,11 @@ tableau_macro:
       EUR: { ff: [{ id: 69,  nom: "Final Employment Change q/q" }], etiquette: "t/t", periodicite_jours: 92 }
       GBP: { ff: [{ id: 68,  nom: "Claimant Count Change" }], etiquette: "équiv. claimants" }   # variation du nombre de demandeurs d'emploi (pas d'« emploi » mensuel suivi par FF)
       JPY: { absent: "non publié dans ce pays" }
-      CHF: { absent: "non couvert par ForexFactory" }
+      CHF: { absent: "non couvert par ForexFactory ; statistique trimestrielle de l'OFS sans API simple" }
       CAD: { ff: [{ id: 67,  nom: "Employment Change" }] }
       AUD: { ff: [{ id: 73,  nom: "Employment Change" }] }
       NZD: { ff: [{ id: 74, nom: "Employment Change q/q" }], etiquette: "t/t", periodicite_jours: 92 }
-      CNY: { absent: "non couvert par ForexFactory" }
+      CNY: { absent: "non couvert par ForexFactory ; pas de série officielle gratuite de variation de l'emploi" }
     ventes_detail:
       USD: { ff: [{ id: 102, nom: "Retail Sales m/m" }] }
       EUR: { ff: [{ id: 106, nom: "Retail Sales m/m" }] }
@@ -433,6 +436,15 @@ publications_officielles:
     - { devise: EUR, indicateur: cpi, source: eurostat, jeu: prc_hicp_minr, filtres: { geo: EA, unit: RCH_A, coicop18: TOTAL }, libelle: "Eurostat (IPCH zone euro, taux annuel)" }
     - { devise: EUR, indicateur: chomage, source: eurostat, jeu: une_rt_m, filtres: { geo: EA21, s_adj: SA, age: TOTAL, sex: T, unit: PC_ACT }, libelle: "Eurostat (chômage zone euro)" }
     - { devise: EUR, indicateur: pib, source: eurostat, jeu: namq_10_gdp, filtres: { geo: EA21, unit: CLV_PCH_PRE, s_adj: SCA, na_item: B1GQ }, libelle: "Eurostat (PIB zone euro, T/T)" }
+    # Lot V17 : OCDE, API SDMX (licence CC BY 4.0, sans clé ; robots.txt absent = aucune restriction ; vérifié le 29/11/2026).
+    # DBnomics n'est PAS utilisé : son robots.txt (api.db.nomics.world) interdit tout accès automatisé (« Disallow: / »).
+    # Une requête pour les deux séries (même jeu) ; une série plus ancienne que `fraicheur_max_jours` est refusée, datée.
+    - { devise: NZD, indicateur: cpi_core, source: ocde, flux: "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0", requete: "NZL.Q.N.CPI.PA._TXCP01_NRG.N.GY",
+        serie: [NZL, Q, _TXCP01_NRG], fraicheur_max_jours: 200, libelle: "OCDE (IPC hors alimentation et énergie, Nouvelle-Zélande, sur un an, trimestriel)" }
+    # Lot V17 : BNS, portail de données (cube « plkoprinfla » : inflation sous-jacente 1 de l'OFS, sur un an) ; officiel, avant
+    # l'OCDE (dont la série suisse s'arrête en 12/2025). robots.txt sans interdiction, vérifié le 29/11/2026.
+    - { devise: CHF, indicateur: cpi_core, source: snb, cube: plkoprinfla, code: K1, fraicheur_max_jours: 75,
+        libelle: "BNS, portail de données (OFS, inflation sous-jacente 1, sur un an)" }
 
 # --- Contrôle qualité ---------------------------------------------------------
 controle_qualite:
@@ -1111,10 +1123,46 @@ sources:
       alimente: "Positionnement spéculatif (prix et positionnement)", mesure: { flux: cot }, motifs: ["CFTC", "COT"] }
   - { id: eia, nom: "EIA (département de l'Énergie)", statut: officielle, frequence: hebdomadaire, retard_jours: 5,
       alimente: "Stocks et production de brut (engrenage 8)", mesure: { historique: [eia_stocks] }, motifs: ["EIA"] }
-  - { id: banques_centrales, nom: "Bundesbank · BoE · BoJ · MoF Japon · Banque du Canada", statut: officielle, frequence: quotidienne, retard_jours: 2,
-      alimente: "Taux souverains 2 et 10 ans, taux effectifs (SONIA, call rate)",
-      mesure: { historique: [EUR_2a, GBP_10a, JPY_taux_effectif, CAD_2a] },
-      motifs: ["Bundesbank", "Banque d'Angleterre", "Banque du Japon", "Ministère des Finances du Japon", "Banque du Canada"] }
+  - { id: banques_centrales, nom: "Bundesbank · BoJ · MoF Japon · Banque du Canada", statut: officielle, frequence: quotidienne, retard_jours: 2,
+      alimente: "Taux souverains 2 et 10 ans (EUR, JPY, CAD), call rate japonais",
+      mesure: { historique: [EUR_2a, JPY_taux_effectif, CAD_2a] },
+      motifs: ["Bundesbank", "Banque du Japon", "Ministère des Finances du Japon", "Banque du Canada"],
+      robots: "Bundesbank et MoF : pas de robots.txt (404, aucune restriction) ; Banque du Canada : /valet autorisé (vérifié le 29/11/2026)",
+      conditions: "Données publiques des banques centrales, réutilisation avec mention de la source" }
+  # Lot V17 : sources officielles gratuites (conditions d'utilisation et robots.txt vérifiés le 29/11/2026)
+  - { id: boe_courbes, nom: "Banque d'Angleterre · courbes de taux (fichiers statistiques)", statut: officielle, frequence: quotidienne, retard_jours: 3,
+      alimente: "Rendements britanniques 2 et 10 ans (courbe nominale zéro-coupon), historique 5 ans", mesure: { cache: sources_officielles },
+      motifs: ["Banque d'Angleterre (courbe"],
+      robots: "/-/media/ autorisé ; /boeapps/iadb INTERDIT (l'IADB n'est plus lue ; le SONIA vient de FRED, IUDSOIA)",
+      conditions: "Base de données et statistiques de la BoE : UK Open Government Licence (réutilisation libre avec mention de la source), page « Legal » de la BoE" }
+  - { id: rba_f2, nom: "Banque de réserve d'Australie · tableau F2", statut: officielle, frequence: quotidienne, retard_jours: 2,
+      alimente: "Rendements australiens 2 et 10 ans", mesure: { cache: sources_officielles }, motifs: ["RBA (tableau F2"],
+      robots: "robots.txt lu à chaque collecte (200 depuis le pipeline le 29/11/2026) ; un 403 du pare-feu n'est jamais contourné",
+      conditions: "Licence CC BY 4.0 annoncée par la RBA (page de copyright refusée aux requêtes automatiques : à relire à la main)" }
+  - { id: rbnz_b2, nom: "Banque de réserve de Nouvelle-Zélande · tableau B2", statut: officielle, frequence: quotidienne, retard_jours: 2,
+      alimente: "Rendements néo-zélandais 2 et 10 ans (n/d tant que le fichier est refusé ou figé)", mesure: { cache: sources_officielles },
+      motifs: ["RBNZ (tableau B2"],
+      robots: "Allow: / (signaux de contenu : search=yes, ai-train=no, use=reference) ; fichier B2 refusé (403) le 29/11/2026, jamais contourné",
+      conditions: "Licence CC BY 4.0 annoncée par la RBNZ (page de copyright refusée aux requêtes automatiques : à relire à la main)" }
+  - { id: bns, nom: "Banque nationale suisse · portail de données", statut: officielle, frequence: mensuelle, retard_jours: 30,
+      alimente: "Inflation sous-jacente suisse (cube « plkoprinfla ») ; rendement 2 ans n/d (cube « rendoblim » arrêté en 07/2025)",
+      mesure: { cache: sources_officielles }, motifs: ["BNS (rendements", "BNS, portail"],
+      robots: "User-agent: * sans interdiction (vérifié le 29/11/2026)",
+      conditions: "Données publiques de la BNS, mention de la source" }
+  - { id: ocde, nom: "OCDE · API SDMX (prix)", statut: officielle, frequence: mensuelle, retard_jours: 45,
+      alimente: "Inflation sous-jacente NZD", mesure: { cache: officielles }, motifs: ["OCDE (IPC"],
+      robots: "pas de robots.txt (404, aucune restriction), vérifié le 29/11/2026",
+      conditions: "Licence CC BY 4.0 de l'OCDE (données depuis juillet 2024) ; page des conditions refusée aux requêtes automatiques : à relire à la main" }
+  - { id: dbnomics, nom: "DBnomics (agrégateur)", statut: api, frequence: quotidienne, retard_jours: 0, retiree: true, retiree_le: "29/11/2026",
+      alimente: "Rien : jamais interrogé", mesure: {}, motifs: [],
+      robots: "api.db.nomics.world/robots.txt : « User-agent: * / Disallow: / » (tout accès automatisé interdit), vérifié le 29/11/2026",
+      conditions: "Licences des fournisseurs d'origine",
+      remplacement: "Non utilisé : son robots.txt interdit l'API aux robots. Les mêmes séries sont prises à la source : OCDE (SDMX), instituts et banques centrales." }
+  - { id: tradingeconomics, nom: "Trading Economics", statut: extraction, frequence: collecte, retard_jours: 0, retiree: true, retiree_le: "29/11/2026",
+      alimente: "Rien : jamais lu ; seulement des liens « Voir sur Trading Economics ↗ » à ouvrir à la main", mesure: {}, motifs: [],
+      robots: "non consulté (aucune requête automatique)",
+      conditions: "Licence personnelle, sans republication ; API payante",
+      remplacement: "Jamais lu de façon automatique : les mêmes chiffres sont pris à leur source officielle." }
   - { id: calendriers_officiels, nom: "Calendriers officiels des 9 banques centrales", statut: officielle, frequence: annuelle, retard_jours: 0,
       alimente: "Agenda : dates des réunions (date de vérification)", mesure: { config_reunions: true }, motifs: ["calendrier officiel", "Calendrier FOMC"] }
   - { id: tresor, nom: "TreasuryDirect (Trésor US)", statut: officielle, frequence: collecte, retard_jours: 0,
@@ -1136,6 +1184,7 @@ sources:
   - { id: ff_flux, nom: "ForexFactory · flux public JSON de la semaine", statut: flux, frequence: collecte, retard_jours: 0,
       alimente: "Agenda : consensus et heures de la semaine en cours", mesure: { cache_scrape: forexfactory }, motifs: ["flux public JSON"] }
   - { id: officielles, nom: "Instituts officiels : ONS, Statistique Canada, Eurostat", statut: officielle, frequence: mensuelle, retard_jours: 30,
+      conditions: "ONS et Statistique Canada : licences ouvertes gouvernementales ; Eurostat : réutilisation libre avec mention de la source",
       alimente: "Valeur publiée (IPC, chômage, PIB) de GBP, CAD, EUR : confirme ou remplace ForexFactory",
       mesure: { cache: officielles }, motifs: ["ONS", "Statistique Canada", "Eurostat"] }
   - { id: ff_mois, nom: "ForexFactory · page « mois »", statut: extraction, frequence: collecte, retard_jours: 0,

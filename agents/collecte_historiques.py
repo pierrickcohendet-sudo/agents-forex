@@ -9,7 +9,10 @@ Sources (toutes gratuites, déjà utilisées ailleurs dans le pipeline) :
   S&P 500, inflation core US (CPILFESL), chômage US (UNRATE) ; OCDE via FRED : taux au jour le jour
   (IRSTCI01, proxy du taux directeur), chômage (LRHUTTTT), rendement 10 ans mensuel (IRLTLT01).
 - Rendements 2 / 10 ans non US : sources de config.yaml > tableau_macro.taux_obligataires
-  (Bundesbank, ministère des Finances japonais, Banque du Canada, Banque d'Angleterre).
+  (Bundesbank, ministère des Finances japonais, Banque du Canada ; lot V17 : Banque d'Angleterre, RBA, RBNZ et BNS par
+  leurs fichiers statistiques, lus une fois par jour dans core/sources_officielles.py, robots.txt respecté).
+- Lot V17 : l'IADB de la Banque d'Angleterre (/boeapps/iadb) est interdite par son robots.txt ; le SONIA vient de FRED
+  (IUDSOIA, reprise de la BoE) et les rendements britanniques de la courbe nominale de la BoE.
 """
 from __future__ import annotations
 
@@ -27,7 +30,7 @@ from core.secrets import masquer_secrets
 
 log = logging.getLogger(__name__)
 
-UA = {"User-Agent": "agents-forex/1.0 (rapport FX personnel ; une requête par série et par jour)", "Accept": "*/*"}
+UA = {"User-Agent": "agents-forex/1.0 (rapport FX personnel; une requete par serie et par jour)", "Accept": "*/*"}
 JOURS_QUOTIDIENS = 140
 ANNEES = 5
 PAYS_OCDE = {"USD": "US", "EUR": "EZ", "GBP": "GB", "JPY": "JP", "CHF": "CH", "CAD": "CA", "AUD": "AU", "NZD": "NZ", "CNY": "CN"}
@@ -159,16 +162,14 @@ def _boc(serie: str, debut: date) -> list[tuple[str, float]]:
                   if o.get(serie, {}).get("v") not in (None, ""))
 
 
-def _boe(code: str, debut: date) -> list[tuple[str, float]]:
-    rep = _get("https://www.bankofengland.co.uk/boeapps/iadb/fromshowcolumns.asp", **{
-        "csv.x": "yes", "SeriesCodes": code, "CSVF": "TN", "UsingCodes": "Y", "VPD": "Y", "VFD": "N",
-        "Datefrom": f"{debut.day:02d}/{list(MOIS_EN)[debut.month - 1]}/{debut.year}", "Dateto": "now"})
-    points = []
-    for ligne in rep.text.splitlines():
-        m = re.match(r"^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4}),(-?[\d.]+)", ligne.strip())
-        if m:
-            points.append((f"{int(m.group(3)):04d}-{MOIS_EN[m.group(2)]:02d}-{int(m.group(1)):02d}", float(m.group(4))))
-    return sorted(points)
+def _officiel(cle: str, debut: date, officiels: dict) -> list[tuple[str, float]]:
+    """Lot V17 : série 5 ans du cache du jour des fichiers officiels ; un refus (robots.txt, 403, série arrêtée) remonte
+    avec sa raison."""
+    from core import sources_officielles as so
+    s = (officiels.get("series") or {}).get(cle)
+    if s is None:
+        raise so.SourceRefusee((officiels.get("refus") or {}).get(cle) or "fichier officiel indisponible aujourd'hui")
+    return sorted((d, float(v)) for d, v in s["points"] if d >= debut.isoformat()[:len(d)])
 
 
 def _boj(code: str, debut: date) -> list[tuple[str, float]]:
@@ -274,7 +275,9 @@ def collecter(config: dict) -> dict:
     # Banque d'Angleterre (SONIA) — historique du taux directeur effectif, comme DFF pour l'USD.
     ajouter("JPY_taux_effectif", lambda: _boj("STRDCLUCON", debut),
             "Banque du Japon (STRDCLUCON, call rate non garanti au jour le jour)", "%", "quotidien")
-    ajouter("GBP_taux_effectif", lambda: _boe("IUDSOIA", debut), "Banque d'Angleterre (IUDSOIA, SONIA)", "%", "quotidien")
+    if cle:   # lot V17 : SONIA par FRED (IUDSOIA, reprise de la Banque d'Angleterre) ; l'IADB est interdite par robots.txt
+        ajouter("GBP_taux_effectif", lambda: _fred("IUDSOIA", cle, debut),
+                "Banque d'Angleterre (SONIA) via FRED (IUDSOIA)", "%", "quotidien")
     # Obligations d'État US à long terme (prix) : ETF TLT, Twelve Data (simulateur d'impact)
     cle_twelve = os.environ.get("TWELVE_DATA_API_KEY", "").strip()
     if cle_twelve:
@@ -298,8 +301,17 @@ def collecter(config: dict) -> dict:
     except Exception as exc:  # noqa: BLE001
         resultat["erreurs"].append(masquer_secrets(f"EIA : {exc}")[:200])
 
+    officiels: dict = {}
+
+    def _officiels() -> dict:
+        if not officiels:
+            from pathlib import Path
+            from core import sources_officielles as so
+            officiels.update(so.series_du_jour(Path(__file__).resolve().parent.parent / "data" / "cache"))
+        return officiels
+
     lecteurs = {"bundesbank": lambda s: _bundesbank(s["code"], debut), "mof": lambda s: _mof(s["colonne"], debut),
-                "boc": lambda s: _boc(s["serie"], debut), "boe": lambda s: _boe(s["code"], debut),
+                "boc": lambda s: _boc(s["serie"], debut),
                 "fred_mensuel": lambda s: _fred(s["serie"], cle, debut) if cle else []}
     sources = ((config.get("tableau_macro") or {}).get("taux_obligataires") or {}).get("sources") or {}
     for devise, par_maturite in sources.items():
@@ -307,7 +319,21 @@ def collecter(config: dict) -> dict:
             continue   # FRED ci-dessus
         for maturite, spec in (par_maturite or {}).items():
             lecteur = lecteurs.get(spec.get("type"))
-            if lecteur:
+            if spec.get("type") == "officiel":
+                # lot V17 : fichier officiel, puis le repli éventuel (OCDE mensuel via FRED) si le fichier est refusé
+                cle_s = f"{devise}|{maturite}"
+                serie = (_officiels().get("series") or {}).get(cle_s)
+                if serie is not None:
+                    ajouter(f"{devise}_{maturite}", lambda c=cle_s: _officiel(c, debut, _officiels()), spec["source"], "%",
+                            serie.get("frequence") or "quotidien")
+                elif spec.get("repli") and lecteurs.get(spec["repli"].get("type")):
+                    r = spec["repli"]
+                    ajouter(f"{devise}_{maturite}", lambda s=r: lecteurs[s["type"]](s), r.get("source"), "%",
+                            "mensuel" if r.get("type") == "fred_mensuel" else "quotidien")
+                else:
+                    resultat.setdefault("refus_sources", {})[f"{devise}_{maturite}"] = (
+                        (_officiels().get("refus") or {}).get(cle_s) or "fichier officiel indisponible aujourd'hui")
+            elif lecteur:
                 ajouter(f"{devise}_{maturite}", lambda s=spec, l=lecteur: l(s), spec.get("source", spec.get("type")),
                         "%", "mensuel" if spec.get("type") == "fred_mensuel" else "quotidien")
             elif spec.get("verifier"):

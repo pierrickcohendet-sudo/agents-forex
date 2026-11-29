@@ -9,12 +9,15 @@ tableau_macro.taux_obligataires), une requête par source et par jour :
   USD  FRED DGS2 / DGS10 (quotidien)
   EUR  Bundesbank, courbe des taux allemande 2 ans / 10 ans (quotidien) — l'API
        de la BCE renvoyait des 500 ce jour-là
-  GBP  Banque d'Angleterre IADB, par yield 10 ans IUDMNPY (quotidien) ; pas de 2 ans
+  GBP  Banque d'Angleterre, courbe nominale zéro-coupon 2 et 10 ans (lot V17 ; l'IADB, que robots.txt interdit, n'est
+       plus lue)
   JPY  Ministère des Finances (JGB 2 ans / 10 ans, quotidien, ~1 semaine de retard)
   CAD  Banque du Canada, API Valet (quotidien)
-  CHF, AUD, NZD  OCDE via FRED, 10 ans MENSUEL seulement (étiqueté « mensuel ») ;
-       SNB (série arrêtée en 07/2025), RBA et RBNZ (accès automatisé refusé, 403) : pas de 2 ans
+  AUD  RBA, tableau F2 (lot V17), repli OCDE via FRED pour le 10 ans mensuel
+  NZD  RBNZ, tableau B2 (lot V17 ; fichier figé ou refusé : n/d avec la raison), repli OCDE pour le 10 ans
+  CHF  BNS, cube « rendoblim » (série arrêtée : n/d avec la raison) ; 10 ans OCDE via FRED (mensuel)
   CNY  aucune source gratuite exploitable
+Les fichiers officiels du lot V17 sont lus UNE fois par jour (core/sources_officielles.py, cache partagé).
 Une source en échec n'efface jamais la dernière valeur connue du registre.
 """
 from __future__ import annotations
@@ -28,12 +31,13 @@ from datetime import date, datetime, timedelta, timezone
 import requests
 
 from core import registre_macro as rm
+from core import sources_officielles as so
 from core.secrets import masquer_secrets
 
 log = logging.getLogger(__name__)
 
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/126.0.0.0 Safari/537.36")
+UA = so.UA_HONNETE["User-Agent"]   # lot V17 : User-Agent honnête (plus de navigateur simulé)
+_ROBOTS: dict = {}
 MOIS_EN = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 INDICATEURS = ("rendement_2a", "rendement_10a", "spread_2a_usd")
@@ -41,6 +45,10 @@ INDICATEURS = ("rendement_2a", "rendement_10a", "spread_2a_usd")
 
 # ----------------------------------------------------------------- lecteurs
 def _get(url: str, **params) -> requests.Response:
+    if "api.stlouisfed.org" not in url:   # lot V17 : robots.txt respecté (une lecture par hôte et par run)
+        ok, pourquoi = so.robots_autorise(url, requests, _ROBOTS)
+        if not ok:
+            raise so.SourceRefusee(pourquoi)
     rep = requests.get(url, headers={"User-Agent": UA, "Accept": "*/*"}, params=params, timeout=40)
     rep.raise_for_status()
     return rep
@@ -63,18 +71,12 @@ def lire_bundesbank(code: str) -> list[tuple[str, float]]:
     return sorted(points, reverse=True)
 
 
-def lire_boe(code: str) -> list[tuple[str, float]]:
-    debut = date.today() - timedelta(days=25)
-    rep = _get("https://www.bankofengland.co.uk/boeapps/iadb/fromshowcolumns.asp", **{
-        "csv.x": "yes", "SeriesCodes": code, "CSVF": "TN", "UsingCodes": "Y", "VPD": "Y", "VFD": "N",
-        "Datefrom": f"{debut.day:02d}/{list(MOIS_EN)[debut.month - 1]}/{debut.year}", "Dateto": "now"})
-    points = []
-    for ligne in rep.text.splitlines():
-        m = re.match(r"^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4}),(-?[\d.]+)", ligne.strip())
-        if m:
-            points.append((f"{int(m.group(3)):04d}-{MOIS_EN[m.group(2)]:02d}-{int(m.group(1)):02d}",
-                           float(m.group(4))))
-    return sorted(points, reverse=True)
+def lire_officiel(cle: str, officiels: dict) -> tuple[list[tuple[str, float]], bool]:
+    """Lot V17 : série lue dans le cache du jour des fichiers officiels (BoE, RBA, RBNZ, BNS). Refus : SourceRefusee."""
+    s = (officiels.get("series") or {}).get(cle)
+    if s is None:
+        raise so.SourceRefusee((officiels.get("refus") or {}).get(cle) or "fichier officiel indisponible aujourd'hui")
+    return sorted(((d, float(v)) for d, v in s["points"]), reverse=True), s.get("frequence") == "mensuel"
 
 
 # Ministère des Finances du Japon : le fichier historique n'est mis à jour qu'une fois par mois ; le fichier du mois en
@@ -138,37 +140,49 @@ def collecter(cfg_tm: dict, cle_fred: str) -> dict:
     échec n'affecte que ses cases ; chaque source n'est appelée qu'une fois."""
     cfg = cfg_tm.get("taux_obligataires") or {}
     jours = int(cfg.get("jours_variation", 7))
-    resultat: dict = {"series": {}, "erreurs": []}
-    cache_mof: dict = {}
+    resultat: dict = {"series": {}, "erreurs": [], "refus": {}}
+    officiels: dict | None = None
+
+    def lire(spec: dict, cle_serie: str) -> tuple[list, bool]:
+        nonlocal officiels
+        t = spec["type"]
+        if t == "fred":
+            return lire_fred(spec["serie"], cle_fred), False
+        if t == "fred_mensuel":
+            return lire_fred(spec["serie"], cle_fred), True
+        if t == "bundesbank":
+            return lire_bundesbank(spec["code"]), False
+        if t == "boc":
+            return lire_boc(spec["serie"]), False
+        if t == "mof":
+            return lire_mof(spec["colonne"]), False
+        if t == "officiel":
+            if officiels is None:
+                from pathlib import Path
+                officiels = so.series_du_jour(Path(__file__).resolve().parent.parent / "data" / "cache")
+            return lire_officiel(cle_serie, officiels)
+        raise ValueError(f"type de source inconnu : {t}")
+
     for devise, par_maturite in (cfg.get("sources") or {}).items():
         for maturite, spec in par_maturite.items():
             if spec.get("absent"):
                 continue
-            try:
-                t = spec["type"]
-                if t == "fred":
-                    points, mensuel = lire_fred(spec["serie"], cle_fred), False
-                elif t == "fred_mensuel":
-                    points, mensuel = lire_fred(spec["serie"], cle_fred), True
-                elif t == "bundesbank":
-                    points, mensuel = lire_bundesbank(spec["code"]), False
-                elif t == "boe":
-                    points, mensuel = lire_boe(spec["code"]), False
-                elif t == "boc":
-                    points, mensuel = lire_boc(spec["serie"]), False
-                elif t == "mof":
-                    points, mensuel = lire_mof(spec["colonne"]), False
-                else:
-                    raise ValueError(f"type de source inconnu : {t}")
-                lecture = _mensuel(points) if mensuel else _derniere_et_precedente(points, jours)
-                if lecture is None:
-                    raise ValueError("aucune observation")
-                resultat["series"][f"{devise}|{maturite}"] = {
-                    **lecture, "frequence": "mensuel" if mensuel else "quotidien",
-                    "source": spec["source"]}
-            except Exception as exc:  # noqa: BLE001
-                resultat["erreurs"].append(f"{devise}|{maturite} ({spec.get('source')}) : "
-                                           f"{masquer_secrets(str(exc))[:120]}")
+            cle_serie = f"{devise}|{maturite}"
+            for essai in [spec] + ([spec["repli"]] if spec.get("repli") else []):
+                try:
+                    points, mensuel = lire(essai, cle_serie)
+                    lecture = _mensuel(points) if mensuel else _derniere_et_precedente(points, jours)
+                    if lecture is None:
+                        raise ValueError("aucune observation")
+                    resultat["series"][cle_serie] = {
+                        **lecture, "frequence": "mensuel" if mensuel else "quotidien", "source": essai["source"],
+                        **({"repli_de": resultat["refus"].get(cle_serie)} if essai is not spec else {})}
+                    break
+                except so.SourceRefusee as exc:   # refus daté (robots.txt, 403, série arrêtée) : raison affichée
+                    resultat["refus"][cle_serie] = str(exc)
+                except Exception as exc:  # noqa: BLE001
+                    resultat["erreurs"].append(f"{cle_serie} ({essai.get('source')}) : "
+                                               f"{masquer_secrets(str(exc))[:120]}")
     log.info("Taux obligataires : %d série(s), %d erreur(s)", len(resultat["series"]), len(resultat["erreurs"]))
     return resultat
 
@@ -207,6 +221,9 @@ def integrer(registre: dict, resultat: dict, cfg_tm: dict) -> dict:
             case["statut"] = "ok" if case.get("statut") != "non_applicable" else "ok"
             case["absent"] = None
             if lecture is None:  # source en échec : on garde la dernière valeur connue du registre
+                refus = (resultat.get("refus") or {}).get(f"{devise}|{maturite}")
+                if refus and not case.get("actuel"):   # lot V17 : jamais de valeur, la raison datée s'affiche
+                    case.update(statut="non_applicable", absent=refus)
                 couverture[devise][maturite] = "dernière valeur connue" if case.get("actuel") else "indisponible"
                 continue
             mensuel = lecture["frequence"] == "mensuel"

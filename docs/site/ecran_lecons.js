@@ -3,7 +3,7 @@
    à revoir et colonnes « Ma posture / Ma lecture » : sur l'appareil (IndexedDB « fxdesk-lecons »), jamais envoyés ailleurs.
    Seuls chiffres générés : l'encadré « Sur le site aujourd'hui » (docs/data/lecons_widgets.json, Python).
    Adresses : #lecons, #lecons/<id>, #lecons/recherche=<mot>. */
-import { h, esc, donnees } from "./v7_commun.js";
+import { h, esc, donnees, lienTE } from "./v7_commun.js";
 import * as L from "./lecons.js";
 import { editeur } from "./journal_editeur.js";
 import { nettoyerHtml } from "./journal_v4.js";
@@ -32,7 +32,7 @@ function tuile(cle, c) {
   if (cle === "mouvement") return `<div class="lc-tile"><span>${LIBELLES_TUILES[cle]}</span><b class="mv">${esc(c.texte || "n/d")}</b><small>${esc(c.lecture || c.raison || "")}</small></div>`;
   const sous = c.valeur === null && c.texte === "n/d" ? esc(c.raison || "donnée indisponible")
     : [c.date ? ddm(c.date) : "", c.variation_5, c.variation_20, c.zone, c.forme ? `courbe ${c.forme}` : "", c.alerte].filter(Boolean).map(esc).join(" · ");
-  return `<div class="lc-tile${c.alerte ? " alerte" : ""}" title="${esc(c.source || c.raison || "")}"><span>${esc(LIBELLES_TUILES[cle] || cle)}</span><b>${esc(c.texte || "n/d")}</b><small>${sous}</small>${sparkSvg(c.spark)}</div>`;
+  return `<div class="lc-tile${c.alerte ? " alerte" : ""}" title="${esc(c.source || c.raison || "")}"><span>${esc(LIBELLES_TUILES[cle] || cle)}</span><b>${esc(c.texte || "n/d")}</b><small>${sous}</small>${c.te ? `<small>${lienTE(c.te)}</small>` : ""}${sparkSvg(c.spark)}</div>`;
 }
 
 export async function ecranLecons(section, parametre) {
@@ -86,7 +86,7 @@ export async function ecranLecons(section, parametre) {
     if (!lignes.length) return '<p class="small">Tableau des banques centrales indisponible (lecons_widgets.json absent : prochain run).</p>';
     return `<div class="lc-tw lc-bt"><table><tr><th>Banque centrale</th><th>Taux (site)</th><th>Prochaine réunion</th><th>Ma posture</th><th>Ma lecture et indicateurs clés</th></tr>${lignes.map(b => {
       const m = bq[b.devise] || {};
-      return `<tr><td><b>${esc(b.banque)}</b> · ${esc(b.devise)}</td><td><b>${esc(b.texte)}</b><small>${esc(b.type)}${b.detail ? " · " + esc(b.detail) : ""} · ${ddm(b.date)}</small></td>
+      return `<tr><td><b>${esc(b.banque)}</b> · ${esc(b.devise)}${b.te ? `<small>${lienTE(b.te)}</small>` : ""}</td><td><b>${esc(b.texte)}</b><small>${esc(b.type)}${b.detail ? " · " + esc(b.detail) : ""} · ${ddm(b.date)}</small></td>
         <td>${b.prochaine ? ddm(b.prochaine) : "n/d"}</td><td><select class="lc-sel" data-bc="${esc(b.devise)}" aria-label="Ma posture pour ${esc(b.banque)}">${L.POSTURES.map(o => `<option ${m.p === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></td>
         <td contenteditable="true" data-bcl="${esc(b.devise)}" aria-label="Ma lecture pour ${esc(b.banque)}">${nettoyerHtml(m.l || "")}</td></tr>`; }).join("")}</table></div>
       <p class="small">Taux : ${esc(W.widgets.banques.lignes[0]?.source || "")}. « Ma posture » et « Ma lecture » sont à toi et restent sur cet appareil.</p>`;

@@ -3,7 +3,7 @@
    Adresses : #agenda (semaine en cours), #agenda/hier|jour|dem|sem|suiv (période), #agenda/USD (une devise),
    #agenda/e=<ff_id> (panneau d'une publication), #agenda/jour=AAAA-MM-JJ (ancienne adresse : le jour dans sa semaine).
    Filtres (impact, devises, publications passées) mémorisés dans le navigateur. */
-import { esc, frTxt, ddm, jourSem, donnees, blocDetaille } from "./v7_commun.js";
+import { esc, frTxt, ddm, jourSem, donnees, blocDetaille, lienTE } from "./v7_commun.js";
 import { nomMoteur } from "./moteurs.js";
 
 const DEVS = ["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY"];
@@ -72,6 +72,7 @@ function sources(e) {
     <span class="ag-src">Valeurs : ${esc([...new Set((e.sources || [e.source]).filter(Boolean).map(court))].join(" ; ") || "n/d")}.${rel ? ` Réel relevé ${rel.le ? "le " + ddm(rel.le) + " à " + String(rel.le).slice(11, 16) + " UTC" : ""} (${esc(court(rel.source) || "source n/d")}).` : ""} Heure : ${e.heure_connue === false ? "non communiquée" : esc(e.heure_paris) + " (Paris)"}.</span>
     ${e.precedent_texte ? `<span class="ag-src">${esc(e.precedent_texte)} (ForexFactory : « previous » = valeur publiée à l'origine, « revision » = valeur révisée).</span>` : ""}
     ${e.ff_url ? `<a href="${esc(e.ff_url)}" target="_blank" rel="noopener">Ouvrir sur ForexFactory ↗</a>` : `<span class="ag-src">${esc(e.ff_raison || "pas de lien ForexFactory")}</span>${e.lien_source ? `<a href="${esc(e.lien_source)}" target="_blank" rel="noopener">Ouvrir la source officielle ↗</a>` : ""}`}
+    ${lienTE(e.te)}
     ${e.engrenage ? `<a href="#engrenages/c${e.engrenage}">Voir dans le documentaire ›</a>` : ""}</div>`;
 }
 

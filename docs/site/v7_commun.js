@@ -22,6 +22,9 @@ export const store = {
 export const frTxt = s => s == null ? "" : String(s).replace(/(\d)\.(\d)/g, "$1,$2").replace(/(\d)%/g, "$1 %").replace(/^-(?=\d)/, "−");
 /* « n/d » : la raison au survol, jamais dans la cellule (règle DESIGN.md). */
 export const nd = raison => `<span class="nd" tabindex="0" title="${esc(raison || "donnée indisponible")}">n/d</span>`;
+/* Lot V17 : lien vers la page publique de Trading Economics (adresse construite en Python, core/liens_te.py). Le site ne lit
+   jamais leur site : licence personnelle, sans republication ; les chiffres affichés viennent de leur source officielle. */
+export const lienTE = u => u ? `<a class="lien-te" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Page publique de Trading Economics, à ouvrir soi-même ; le site ne la lit jamais">Voir sur Trading Economics ↗</a>` : "";
 export const UNI = { "%": " %", "% PIB": " % PIB", pb: " pb", pts: " pts", contrats: "" };
 export function fv(v, u) {
   if (v == null || typeof v !== "number") return v == null ? "n/d" : String(v);

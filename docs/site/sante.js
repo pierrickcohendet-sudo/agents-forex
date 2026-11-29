@@ -51,7 +51,11 @@ function registre(s) {
     if (x.a_remplacer) nom.appendChild(el("span", "sa-puce extraction", "à remplacer"));
     tr.appendChild(nom);
     tr.appendChild(el("td", "sa-alimente", x.alimente || "—"));
-    const statut = el("td"); statut.appendChild(el("span", `sa-puce ${x.statut}`, x.statut_libelle)); tr.appendChild(statut);
+    const statut = el("td"); statut.appendChild(el("span", `sa-puce ${x.statut}`, x.statut_libelle));
+    // lot V17 : conditions d'utilisation et robots.txt vérifiés
+    if (x.conditions) statut.appendChild(el("p", "note", `Conditions : ${x.conditions}`));
+    if (x.robots) statut.appendChild(el("p", "note", `robots.txt : ${x.robots}`));
+    tr.appendChild(statut);
     tr.appendChild(el("td", null, `${x.frequence}${x.retard_jours ? ` · délai ${x.retard_jours} j` : ""}`));
     tr.appendChild(el("td", "tabulaire", x.derniere_donnee ? dateCourte(x.derniere_donnee) : "n/d"));
     const f = el("td", `sa-frais ${x.fraicheur?.etat}`);
@@ -106,7 +110,8 @@ function extractions(s) {
   for (const x of (s.sources || []).filter(x => x.statut === "extraction")) {
     const li = el("li");
     li.append(el("span", `sa-puce ${x.retiree ? "retiree" : "extraction"}`, x.retiree ? "retirée" : "gardée · à remplacer"),
-              el("b", null, x.nom), el("p", null, `Apport : ${x.alimente}`), el("p", "note", x.remplacement || ""));
+              el("b", null, x.nom), el("p", null, `Apport : ${x.alimente}`), el("p", "note", x.remplacement || ""),
+              ...(x.robots ? [el("p", "note", `robots.txt : ${x.robots}`)] : []), ...(x.conditions ? [el("p", "note", `Conditions : ${x.conditions}`)] : []));
     ul.appendChild(li);
   }
   c.appendChild(ul);

@@ -55,6 +55,6 @@ def test_confirme_comble_ou_signale_un_ecart():
 def test_config_licite_et_interrupteur():
     assert CONFIG["tableau_macro"]["forexfactory"]["page_mois"] is True
     sources = {s["source"] for s in CONFIG["publications_officielles"]["series"]}
-    assert sources == {"ons", "statcan", "eurostat"}
+    assert sources == {"ons", "statcan", "eurostat", "ocde", "snb"}   # lot V17 : OCDE (CC BY 4.0) ; jamais DBnomics (robots.txt)
     ids = {s["id"] for s in CONFIG["sources"]}
     assert "officielles" in ids and "ff_mois" in ids

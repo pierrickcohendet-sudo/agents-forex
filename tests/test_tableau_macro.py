@@ -629,11 +629,10 @@ class RendementsObligataires(unittest.TestCase):
         self.assertEqual(pts[0], ("2026-10-08", 3.08))
         self.assertEqual(len(pts), 3)  # le « . » (jour sans cotation) est ignoré
 
-    def test_parseur_boe_dates_anglaises(self):
-        texte = "DATE,IUDMNPY\r\n05 Oct 2026,5.3634\r\n06 Oct 2026,5.3368\r\n"
-        with mock.patch.object(mt, "_get", return_value=mock.Mock(text=texte)):
-            pts = mt.lire_boe("IUDMNPY")
-        self.assertEqual(pts[0], ("2026-10-06", 5.3368))
+    def test_iadb_de_la_boe_plus_jamais_lue(self):
+        """Lot V17 : robots.txt de la BoE interdit /boeapps/iadb ; les rendements viennent de la courbe nominale."""
+        for f in ("core/marche_taux.py", "agents/collecte_historiques.py"):
+            self.assertNotIn("boeapps/iadb/fromshowcolumns", (Path(__file__).resolve().parents[1] / f).read_text(encoding="utf-8"))
 
     def test_parseur_mof_colonnes_et_jours_sans_cotation(self):
         csv_txt = ("Interest Rate,(Unit : %)\nDate,1Y,2Y,10Y\n2026/9/29,1.5,1.9,3.0\n2026/9/30,-,1.952,3.057\n")

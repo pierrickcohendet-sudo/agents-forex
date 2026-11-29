@@ -21,7 +21,7 @@ FLUX = {"USD": ("fed_communiques", r"issues FOMC statement"),
         "GBP": ("boe_actualites", r"Bank Rate (maintained|increased|reduced|cut|raised|held)"),
         "CAD": ("boc_communiques", r"Bank of Canada (raises|lowers|maintains|holds|cuts|increases) the policy rate")}
 SANS_FLUX = "pas de flux officiel configuré pour cette banque (BoJ, BNS, RBA, RBNZ, PBoC) : communiqué non archivé"
-UA = {"User-Agent": "agents-forex/1.0 (archive de communiqués officiels ; une requête par communiqué)"}
+UA = {"User-Agent": "agents-forex/1.0 (archive de communiques officiels; une requete par communique)"}
 TONS = ("plus restrictif", "inchangé", "plus accommodant")
 
 

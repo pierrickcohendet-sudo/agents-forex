@@ -214,3 +214,12 @@ horizontal. Comparer côte à côte avec `docs/design/reference/` et lister les 
   sourcés en police normale (écart à la maquette, qui les met en monospace).
 - Liens « 📘 Leçon » (classe `.lien-lecon`) : écart de taux et RSI sur la page Paire, VIX, courbe 2-10, 2 ans US et taux
   réel dans le documentaire. Export des leçons dans l'export global du Journal.
+
+## Lot V17 — sources officielles gratuites et liens Trading Economics
+
+- Lien « Voir sur Trading Economics ↗ » (classe `.lien-te`, `lienTE()` dans `v7_commun.js`) : panneau « Sources et
+  liens » de l'agenda (même style que « Ouvrir sur ForexFactory ↗ »), indicateurs du documentaire (ligne sous la source),
+  écart de taux de la page Paire (rendements des deux pays, maturité affichée), encadrés et tableau des banques des leçons.
+  Gris discret, accent au survol. L'adresse est construite en Python (`core/liens_te.py`) ; aucune page voisine mais
+  différente (ADP, Tokyo, BRC, Ivey, jauge MI…) : pas de lien plutôt qu'un lien trompeur. Le site ne lit jamais leur site.
+- Page Santé : conditions d'utilisation et robots.txt de chaque source sous son statut légal.

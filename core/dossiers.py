@@ -204,7 +204,8 @@ def engrenage_2(historiques: dict, registre: dict, config: dict) -> dict:
             sonde = (historiques.get("sondes_sources") or {}).get(f"{devise}_2a") or {}
             verif = (f" — vérification du {sonde['date'][8:10]}/{sonde['date'][5:7]} : "
                      f"{'HTTP ' + str(sonde['statut']) + ', ' if sonde.get('statut') else ''}{sonde.get('lecture')}") if sonde.get("date") else ""
-            c["taux_2a"] = absent((spec2.get("absent") or "pas de rendement 2 ans gratuit pour ce pays") + verif
+            refus = (historiques.get("refus_sources") or {}).get(f"{devise}_2a")   # lot V17 : raison datée du fichier officiel
+            c["taux_2a"] = absent((refus or spec2.get("absent") or "pas de rendement 2 ans gratuit pour ce pays") + verif
                                   + (" — valeur manuelle prévue dans config.yaml (valeurs_manuelles), non renseignée" if manuel else ""))
         # 2 ans − directeur (ce que le marché intègre de baisses / hausses)
         if s2 and directeur is not None:
@@ -226,10 +227,20 @@ def engrenage_2(historiques: dict, registre: dict, config: dict) -> dict:
         core, d_core = _registre_valeur(cases.get(f"{devise}|cpi_core"))
         reel_us = taux_reel_us(historiques) if devise == "USD" else []
         if reel_us:
-            c["taux_reel"] = stats([(d, v) for d, v in reel_us], "%",
-                                   "calcul : DFF (moyenne du mois) − CPI core a/a (FRED CPILFESL)", "mensuel")
-            c["taux_reel"].update({"serie_mensuelle": [[d, v] for d, v in reel_us[-13:]],
-                                   "note": f"mois de référence de l'inflation : {reel_us[-1][0][:7]}"})
+            # Lot V17 : valeur du jour = taux effectif du dernier jour − inflation sous-jacente la plus récente ; la série
+            # mensuelle (moyenne du mois − inflation du mois) sert au percentile 5 ans et à la mini-courbe.
+            from core import taux_reel
+            jour = taux_reel.taux_reel_actuel(historiques, registre)
+            if jour.get("valeur") is not None:
+                c["taux_reel"] = stats([(d, v) for d, v in reel_us], "%", jour["source"], "mensuel",
+                                       valeur=jour["valeur"], date_valeur=jour["date"])
+                c["taux_reel"].update({"serie_mensuelle": [[d, v] for d, v in reel_us[-13:]], "note": jour["note"],
+                                       "inflation": jour["inflation"]})
+            else:
+                c["taux_reel"] = stats([(d, v) for d, v in reel_us], "%",
+                                       "calcul : DFF (moyenne du mois) − CPI core a/a (FRED CPILFESL)", "mensuel")
+                c["taux_reel"].update({"serie_mensuelle": [[d, v] for d, v in reel_us[-13:]],
+                                       "note": f"mois de référence de l'inflation : {reel_us[-1][0][:7]}"})
         elif directeur is not None and core is not None:
             c["taux_reel"] = {**absent(None), "valeur": round(directeur - core, 2), "unite": "%", "date": d_core,
                               "source": "calcul : taux directeur − CPI core a/a (registre)",

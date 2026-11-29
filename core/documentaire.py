@@ -23,6 +23,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from core import liens_te
 from core import contexte as ctx_mod
 from core import dossiers_moteurs as dm
 from core import noms_moteurs as nm
@@ -389,7 +390,8 @@ def indicateurs_moteur(dos: dict, n: int, sem: dict) -> list[dict]:
                        "raison": t.get("raison"), "variation_4s": (t.get("variation") or {}).get("texte"), "variation_semaine": vs,
                        "percentile_5a": p5, "points": [v for _, v in pts][-60:], "ce_que_cest": definition(t.get("libelle")),
                        "lecture_niveau": (lambda t: (t[0].upper() + t[1:] + ".") if t else None)(rd.niveau_simple(p5)),
-                       "lecture_jour": t.get("lecture") or t.get("note"), "ampleur": round(_ampleur(pts, vs.get("valeur"), _mesure_tuile(t)), 2)})
+                       "lecture_jour": t.get("lecture") or t.get("note"), "ampleur": round(_ampleur(pts, vs.get("valeur"), _mesure_tuile(t)), 2),
+                       "te": liens_te.lien_tuile(t.get("id"))})   # lot V17 : lien à ouvrir à la main, aucune requête
     return sortie
 
 

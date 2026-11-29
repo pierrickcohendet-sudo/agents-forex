@@ -146,13 +146,15 @@ def registre(config: dict, ctx: dict, aujourdhui: date) -> list[dict]:
         derniere, recup = derniere_donnee(s.get("mesure") or {}, ctx)
         f = fraicheur(derniere, s.get("frequence", "quotidienne"), s.get("retard_jours", 0), aujourdhui)
         if s.get("retiree"):
-            f = {"etat": "retiree", "age_jours": None, "normal_jours": None, "texte": "retirée le 24/10/2026"}
+            f = {"etat": "retiree", "age_jours": None, "normal_jours": None, "texte": f"retirée le {s.get('retiree_le') or '24/10/2026'}"}
         sortie.append({"id": s["id"], "nom": s["nom"], "alimente": s.get("alimente"), "statut": s.get("statut"),
                        "statut_libelle": STATUTS.get(s.get("statut"), s.get("statut")),
                        "frequence": LIBELLES_FREQ.get(s.get("frequence"), s.get("frequence")), "retard_jours": s.get("retard_jours", 0),
                        "derniere_donnee": derniere, "recupere_le": recup, "fraicheur": f, "motifs": s.get("motifs") or [],
                        "a_remplacer": bool(s.get("a_remplacer")), "retiree": bool(s.get("retiree")),
-                       "remplacement": s.get("remplacement")})
+                       "remplacement": s.get("remplacement"),
+                       # lot V17 : conditions d'utilisation et robots.txt vérifiés (date dans le texte)
+                       "conditions": s.get("conditions"), "robots": s.get("robots")})
     return sortie
 
 

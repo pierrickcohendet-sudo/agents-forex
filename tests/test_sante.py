@@ -32,7 +32,8 @@ def test_registre_statuts_extractions_retirees_et_a_remplacer(tmp_path):
     par = {s["id"]: s for s in d["sources"]}
     assert par["cftc"]["derniere_donnee"] == "2026-10-20" and par["cftc"]["fraicheur"]["etat"] == "vert"
     assert par["ff_mois"]["a_remplacer"] and par["ff_mois"]["statut"] == "extraction" and par["ff_mois"]["remplacement"]
-    assert {s["id"] for s in d["retirees"]} == {"tradingview", "finviz", "financialjuice", "financialsource"}
+    assert {s["id"] for s in d["retirees"]} == {"tradingview", "finviz", "financialjuice", "financialsource",
+                                                "dbnomics", "tradingeconomics"}   # lot V17 : jamais interrogés
     assert d["comptes"]["extraction"] == 1 and d["a_remplacer"] == 1
     vix = d["certificats"]["vix"]
     assert vix["valeur"] == 17.52 and vix["controle"] == "✓" and vix["statut"] == "Officielle" and vix["fraicheur"]["etat"] == "vert"

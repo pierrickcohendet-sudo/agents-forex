@@ -134,9 +134,11 @@ def tuiles_2(e: dict, historiques: dict) -> list[dict]:
         tuile("fed", "Taux effectif Fed", usd.get("taux_directeur"), _fenetre(dff, 30)),
         tuile("us2a", "Rendement 2 ans US", usd.get("taux_2a"), _fenetre(us2, 30)),
         tuile("us2a_dir", "2 ans US − taux effectif", usd.get("ecart_2a_directeur"), _fenetre(_difference(us2, dff), 30)),
-        tuile("taux_reel_us", "Taux réel US (directeur − core)", _avec_variation_mensuelle(usd.get("taux_reel")),
-              (usd.get("taux_reel") or {}).get("serie_mensuelle"), "12 mois (mensuel)",
-              raison_courbe="série mensuelle indisponible"),
+        {**tuile("taux_reel_us", "Taux réel US (directeur − core)", _avec_variation_mensuelle(usd.get("taux_reel")),
+                 (usd.get("taux_reel") or {}).get("serie_mensuelle"), "12 mois (mensuel)",
+                 raison_courbe="série mensuelle indisponible"),
+         # lot V17 : mois et date de publication de l'inflation utilisée, raison si un mois plus récent n'est pas calculable
+         "inflation": (usd.get("taux_reel") or {}).get("inflation"), "note": (usd.get("taux_reel") or {}).get("note")},
         tuile("pente_us", "Courbe 2-10 ans US", usd.get("pente_2_10"), _fenetre(_difference(us10, us2), 30)),
         tuile("bce", "BCE, taux de dépôt" if "ECBDFR" in str((eur.get("taux_directeur") or {}).get("source"))
               else "BCE, taux de refinancement (registre)", eur.get("taux_directeur"), _fenetre(_points(historiques, "EUR_taux_depot"), 30),
