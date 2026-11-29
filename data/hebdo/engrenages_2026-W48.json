@@ -1,0 +1,1052 @@
+{
+ "semaine": "2026-W48",
+ "genere_le": "2026-11-29T07:18:29+00:00",
+ "donnees_du": "2026-11-29T07:17:48+00:00",
+ "engrenages": {
+  "1": {
+   "constat": "Le régime de risque global est actuellement qualifié de Risk Off, affichant une cohérence de 3 sur 7 engrenages évaluables. L'état du dollar ressort comme Soutenue, appuyé par des surprises macro à 30 jours de +1,2 et une force de +2,2 % sur 20 séances. Le score de confluence de l'USD s'établit ainsi à 88 au 28 novembre 2026, tandis que l'indice de surprise global moyen sur 9 devises s'inscrit à −0,08.",
+   "mecanisme": "Le thème macro synthétise les impulsions des sept autres engrenages pour définir le récit dominant sur le marché des changes. En configuration Risk Off avec un dollar haussier, les flux de capitaux se réorientent prioritairement vers la devise américaine au détriment des devises liées à la croissance globale.",
+   "ce_qui_pourrait_tout_changer": "Une détérioration du score de confluence de l'USD en dessous du plus bas de 61 observé début novembre invaliderait la force du dollar. De plus, une réorientation positive de la majorité des engrenages vers le Risk On basculerait le récit macro global.",
+   "precedent": "Précédents insuffisants : le thème est la synthèse des autres engrenages : pas d'indicateur unique à comparer.",
+   "comprendre": "Le thème macro fonctionne comme un engrenage directeur qui résume les forces en présence sans être une donnée brute isolée. Il permet de vérifier si une idée de trade s'inscrit dans le sens du courant dominant ou si elle va à l'encontre de la dynamique transversale des marchés.",
+   "desk": "Un desk surveille la cohérence des engrenages (actuellement 3 sur 7) et le score de confluence USD pour mesurer la solidité de la tendance et détecter d'éventuels signaux mixtes.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "Le dollar reste porté par sa dynamique de force relative de +2,2 % sur 20 séances et son rôle de refuge en régime Risk Off."
+    },
+    {
+     "devise": "EUR",
+     "texte": "La monnaie unique subit la pression du biais défavorable au risque et du manque de soutien des engrenages macroéconomiques."
+    },
+    {
+     "devise": "AUD",
+     "texte": "La devise cyclique reste exposée au repli du goût pour le risque et à un indice de surprise global sous la ligne de flottaison à −0,08."
+    }
+   ],
+   "precedent_impose": true,
+   "controles": [],
+   "precedents": [
+    {
+     "indicateur": null,
+     "suffisant": false,
+     "texte": "Précédents insuffisants : le thème est la synthèse des autres engrenages : pas d'indicateur unique à comparer."
+    }
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 1,
+   "nom": "Thème macro"
+  },
+  "2": {
+   "constat": "La Réserve fédérale affiche un taux effectif de 3,88 % avec un rendement à 2 ans de 4,69 %, matérialisant un écart de +81 pb. En zone euro, le taux directeur s'établit à 2,50 % et le 2 ans allemand à 3,08 %, maintenant un écart de −161 pb face aux Taux US. Au Japon, le taux directeur reste à 1,227 % pour un 2 ans à 1,747 % (écart de −286,3 pb vs US), tandis que le Canada enregistre un taux de 2,50 % et un 2 ans à 3,23 % (−138 pb vs US).",
+   "mecanisme": "Le rendement à 2 ans capture les anticipations de politique monétaire et détermine le différentiel de taux d'intérêt court terme entre deux pays. Une banque centrale dont le taux 2 ans offre un rendement nettement inférieur à celui du Trésor américain voit sa devise pénalisée par des arbitrages de capital et du carry trade défavorable.",
+   "ce_qui_pourrait_tout_changer": "De même, tout resserrement monétaire surprise de la Banque du Japon ou de la BCE inverserait la lecture sur les paires majeures.",
+   "precedent": "Depuis 2021, 47 épisodes où « Écart de taux 2 ans EUR − US (pb) » était entre −199,21 et −122,79 (aujourd'hui −161,00) : EUR médiane −0,10 % à 1 mois (47 cas), −0,34 % à 3 mois (45 cas), −0,05 % à 6 mois (42 cas). Tous épisodes confondus : −0,26 % à 1 mois.",
+   "comprendre": "Le taux 2 ans intègre la trajectoire future des taux directeurs anticipée par les marchés sur un horizon de deux ans. Lorsque l'écart entre le 2 ans et le taux directeur est positif, le marché intègre de futures hausses de taux de la banque centrale.",
+   "desk": "Le desk surveille en priorité le différentiel de taux 2 ans par rapport aux États-Unis (écart 2 ans vs US) car il dicte l'orientation des flux de couverture et du portage à court terme.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "Le billet vert s'appuie sur un rendement 2 ans à 4,69 % et un spread positif de +81 pb sur son taux directeur, maintenant un avantage de rendement."
+    },
+    {
+     "devise": "EUR",
+     "texte": "L'euro subit un différentiel de taux 2 ans défavorable de −161 pb par rapport au dollar, limitant son potentiel d'appréciation."
+    },
+    {
+     "devise": "JPY",
+     "texte": "Le yen reste plombé par un écart de taux 2 ans considérable de −286,3 pb face aux États-Unis, maintenant la pression du carry trade."
+    },
+    {
+     "devise": "CAD",
+     "texte": "Le dollar canadien pâtit d'un écart 2 ans vs US de −138 pb, malgré un rendement local de 3,23 %."
+    }
+   ],
+   "controles": [
+    "1 phrase retirée : chiffre absent des tableaux fournis"
+   ],
+   "precedents": [
+    {
+     "indicateur": "Écart de taux 2 ans EUR − US (pb)",
+     "devise": "EUR",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": -161.0,
+     "date": "2026-11-27",
+     "ecart_type": 38.21,
+     "fenetre": [
+      -199.21,
+      -122.79
+     ],
+     "cas": {
+      "1m": {
+       "n": 47,
+       "mediane_pct": -0.1,
+       "hausses": 23
+      },
+      "3m": {
+       "n": 45,
+       "mediane_pct": -0.34,
+       "hausses": 18
+      },
+      "6m": {
+       "n": 42,
+       "mediane_pct": -0.05,
+       "hausses": 20
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 65,
+       "mediane_pct": -0.26
+      },
+      "3m": {
+       "n": 64,
+       "mediane_pct": -0.31
+      },
+      "6m": {
+       "n": 61,
+       "mediane_pct": -0.06
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 47 épisodes où « Écart de taux 2 ans EUR − US (pb) » était entre -199,21 et -122,79 (aujourd'hui -161,00) : EUR médiane -0,10 % à 1 mois (47 cas), -0,34 % à 3 mois (45 cas), -0,05 % à 6 mois (42 cas). Tous épisodes confondus : -0,26 % à 1 mois."
+    },
+    {
+     "indicateur": "Écart de taux 2 ans JPY − US (pb)",
+     "devise": "JPY",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": -286.3,
+     "date": "2026-11-26",
+     "ecart_type": 111.54,
+     "fenetre": [
+      -397.84,
+      -174.76
+     ],
+     "cas": {
+      "1m": {
+       "n": 37,
+       "mediane_pct": -0.72,
+       "hausses": 14
+      },
+      "3m": {
+       "n": 36,
+       "mediane_pct": -1.74,
+       "hausses": 12
+      },
+      "6m": {
+       "n": 32,
+       "mediane_pct": -2.28,
+       "hausses": 11
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 66,
+       "mediane_pct": -0.69
+      },
+      "3m": {
+       "n": 64,
+       "mediane_pct": -2.38
+      },
+      "6m": {
+       "n": 61,
+       "mediane_pct": -4.04
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 37 épisodes où « Écart de taux 2 ans JPY − US (pb) » était entre -397,84 et -174,76 (aujourd'hui -286,30) : JPY médiane -0,72 % à 1 mois (37 cas), -1,74 % à 3 mois (36 cas), -2,28 % à 6 mois (32 cas). Tous épisodes confondus : -0,69 % à 1 mois."
+    },
+    {
+     "indicateur": "Écart de taux 2 ans CAD − US (pb)",
+     "devise": "CAD",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": -138.0,
+     "date": "2026-11-26",
+     "ecart_type": 54.12,
+     "fenetre": [
+      -192.12,
+      -83.88
+     ],
+     "cas": {
+      "1m": {
+       "n": 27,
+       "mediane_pct": 0.06,
+       "hausses": 14
+      },
+      "3m": {
+       "n": 26,
+       "mediane_pct": -0.19,
+       "hausses": 12
+      },
+      "6m": {
+       "n": 23,
+       "mediane_pct": -0.52,
+       "hausses": 9
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 65,
+       "mediane_pct": -0.13
+      },
+      "3m": {
+       "n": 64,
+       "mediane_pct": -0.85
+      },
+      "6m": {
+       "n": 61,
+       "mediane_pct": -1.11
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 27 épisodes où « Écart de taux 2 ans CAD − US (pb) » était entre -192,12 et -83,88 (aujourd'hui -138,00) : CAD médiane +0,06 % à 1 mois (27 cas), -0,19 % à 3 mois (26 cas), -0,52 % à 6 mois (23 cas). Tous épisodes confondus : -0,13 % à 1 mois."
+    }
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 2,
+   "nom": "Politique monétaire"
+  },
+  "3": {
+   "constat": "L'indice de surprise économique sur 30 jours pour l'USD atteint 1,19 écarts, tiré par un PIB trimestriel à 4,3% contre 3,5% attendus et des créations d'emplois à 165K contre 65K. À l'opposé, le NZD enregistre la plus forte déception avec un indice de surprise de −1,18 écarts, marqué par une variation de l'emploi de −0,1% contre +0,4% attendu. L'EUR reste en territoire légèrement négatif à −0,16 écarts, pénalisé par des ventes au détail ressorties à −0,7% face à un consensus de −0,1%.",
+   "mecanisme": "Les publications économiques supérieures aux attentes révisent à la hausse les perspectives de croissance et d'inflation d'un pays. Cela pousse le marché à anticiper une politique monétaire plus restrictive de la banque centrale, ce qui renforce la devise concernée par rapport à celles subissant des déceptions statistiques.",
+   "ce_qui_pourrait_tout_changer": "Un retournement brutal de l'indice de surprise américain sous la barre de zéro annulerait immédiatement le soutien au dollar. Réciproquement, un redressement inattendu des indicateurs de la zone euro ou de la Nouvelle-Zélande rééquilibrerait rapidement les flux de change.",
+   "precedent": "Depuis 2021, 30 épisodes où « Inflation core US sur un an (%) » était entre 1,23 et 3,91 (aujourd'hui 2,57) : USD médiane −0,11 % à 1 mois (30 cas), +0,50 % à 3 mois (30 cas), +0,07 % à 6 mois (28 cas). Tous épisodes confondus : −0,09 % à 1 mois.",
+   "comprendre": "L'indice de surprise mesure le décalage systématique entre la réalité des données économiques et les attentes publiées du consensus. Ce n'est pas le niveau absolu d'un chiffre qui fait bouger une devise, mais l'ampleur du choc par rapport à ce que le marché avait déjà intégré dans les prix.",
+   "desk": "L'indice de surprise 30 jours glissant pour identifier les divergences de dynamique macroéconomique entre deux zones et arbitrer la paire de devises correspondante.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "L'accumulation de surprises positives (indice à 1,19) renforce le biais haussier du dollar en repoussant les anticipations d'assouplissement monétaire."
+    },
+    {
+     "devise": "NZD",
+     "texte": "L'indice de surprise très dégradé (−1,18) pèse lourdement sur le dollar néo-zélandais après la contraction inattendue de l'emploi (−0,1%)."
+    },
+    {
+     "devise": "AUD",
+     "texte": "Soutenu par un indice de surprise positif (0,33) et un CPI annuel à 4,9% contre 4,7% attendus, l'AUD fait preuve de résilience."
+    },
+    {
+     "devise": "EUR",
+     "texte": "Le manque de catalyseur positif sur l'indice de surprise (−0,16) limite le potentiel de rebond de l'euro face aux devises plus dynamiques."
+    }
+   ],
+   "controles": [],
+   "precedents": [
+    {
+     "indicateur": "Inflation core US sur un an (%)",
+     "devise": "USD",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": 2.57,
+     "date": "2026-09-01",
+     "ecart_type": 1.34,
+     "fenetre": [
+      1.23,
+      3.91
+     ],
+     "cas": {
+      "1m": {
+       "n": 30,
+       "mediane_pct": -0.11,
+       "hausses": 14
+      },
+      "3m": {
+       "n": 30,
+       "mediane_pct": 0.5,
+       "hausses": 20
+      },
+      "6m": {
+       "n": 28,
+       "mediane_pct": 0.07,
+       "hausses": 15
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 58,
+       "mediane_pct": -0.09
+      },
+      "3m": {
+       "n": 58,
+       "mediane_pct": 0.34
+      },
+      "6m": {
+       "n": 56,
+       "mediane_pct": 0.14
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 30 épisodes où « Inflation core US sur un an (%) » était entre 1,23 et 3,91 (aujourd'hui 2,57) : USD médiane -0,11 % à 1 mois (30 cas), +0,50 % à 3 mois (30 cas), +0,07 % à 6 mois (28 cas). Tous épisodes confondus : -0,09 % à 1 mois."
+    }
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 3,
+   "nom": "Données économiques"
+  },
+  "4": {
+   "constat": "Aux États-Unis, la dette publique s'établit à 121,2 % du PIB avec un déficit de −5,8 % du PIB, tandis que le taux à 10 ans ressort à 4,94 % et la prime de terme à 0,8888 %. Au Royaume-Uni, la dette atteint 101,2 % du PIB pour un solde public de −5,7 % et un rendement 10 ans à 5,0986 %. En Allemagne (zone euro), le ratio dette/PIB s'élève à 63,9 % et le solde à −2,8 %, avec un taux 10 ans à 3,36 %. La Chine présente le déficit le plus prononcé du tableau à −7,3 % du PIB pour une dette de 88,3 %.",
+   "mecanisme": "Des déficits publics importants contraignent les États à émettre massivement de la dette, augmentant l'offre de obligations souveraines. Pour éponger ce papier, le marché exige une prime de terme accrue, ce qui tire les rendements obligataires vers le haut. Ces taux plus élevés soutiennent temporairement la devise par le rendement, jusqu'à ce que les craintes sur la soutenabilité budgétaire ne détériorent la confiance des investisseurs.",
+   "ce_qui_pourrait_tout_changer": "À l'inverse, l'annonce de cures d'austérité crédibles comprimerait les rendements obligataires longs et réduirait la prime de risque souveraine.",
+   "precedent": "Depuis 2021, 45 épisodes où « Rendement 10 ans US (%) » était entre 3,82 et 6,06 (aujourd'hui 4,94) : USD médiane −0,21 % à 1 mois (45 cas), +0,04 % à 3 mois (44 cas), +0,21 % à 6 mois (41 cas). Tous épisodes confondus : +0,23 % à 1 mois.",
+   "comprendre": "La politique fiscale reflète les choix de dépenses et d'imposition d'un gouvernement et détermine son niveau d'emprunt sur les marchés. Lorsque les émissions obligataires dépassent la demande naturelle, les investisseurs exigent un rendement supérieur (la prime de terme) pour détenir ces titres. Cette hausse de taux peut apprécier la devise si elle découle d'une économie forte, ou la déprécier si elle signale une dérive des finances publiques.",
+   "desk": "Un desk FX surveille l'évolution de la prime de terme 10 ans US et le calendrier des adjudications du Trésor pour anticiper les tensions d'offre sur la courbe des taux.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "La prime de terme à 0,8888 % et le taux 10 ans à 4,94 % traduisent des besoins d'émission élevés, maintenant une pression neutre sur le dollar à court terme."
+    },
+    {
+     "devise": "EUR",
+     "texte": "L'absence d'accord sur le budget européen de 1,7 mille milliards d'euros et un déficit allemand de −2,8 % du PIB pèsent sur l'euro malgré un taux 10 ans à 3,36 %."
+    },
+    {
+     "devise": "GBP",
+     "texte": "Un solde de −5,7 % du PIB et une dette de 101,2 % maintiennent le rendement 10 ans à 5,0986 %, intégrant une prime de risque fiscale significative."
+    },
+    {
+     "devise": "JPY",
+     "texte": "Malgré une dette publique très élevée à 240,0 % du PIB, le taux 10 ans reste contenu à 2,704 %, limitant l'attractivité des rendements nippons."
+    },
+    {
+     "devise": "CAD",
+     "texte": "Une dette de 110,8 % du PIB et un déficit de −2,1 % accompagnent un taux 10 ans à 3,64 %, stabilisant les flux sur la devise canadienne."
+    },
+    {
+     "devise": "AUD",
+     "texte": "Avec une dette maîtrisée à 49,8 % du PIB et un taux 10 ans à 5,265 %, le dollar australien bénéficie d'un portage souverain attrayant."
+    }
+   ],
+   "controles": [
+    "1 phrase retirée : chiffre absent des tableaux fournis"
+   ],
+   "precedents": [
+    {
+     "indicateur": "Rendement 10 ans US (%)",
+     "devise": "USD",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": 4.94,
+     "date": "2026-11-27",
+     "ecart_type": 1.12,
+     "fenetre": [
+      3.82,
+      6.06
+     ],
+     "cas": {
+      "1m": {
+       "n": 45,
+       "mediane_pct": -0.21,
+       "hausses": 17
+      },
+      "3m": {
+       "n": 44,
+       "mediane_pct": 0.04,
+       "hausses": 23
+      },
+      "6m": {
+       "n": 41,
+       "mediane_pct": 0.21,
+       "hausses": 21
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 74,
+       "mediane_pct": 0.23
+      },
+      "3m": {
+       "n": 73,
+       "mediane_pct": 0.32
+      },
+      "6m": {
+       "n": 69,
+       "mediane_pct": 0.57
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 45 épisodes où « Rendement 10 ans US (%) » était entre 3,82 et 6,06 (aujourd'hui 4,94) : USD médiane -0,21 % à 1 mois (45 cas), +0,04 % à 3 mois (44 cas), +0,21 % à 6 mois (41 cas). Tous épisodes confondus : +0,23 % à 1 mois."
+    }
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 4,
+   "nom": "Politique fiscale"
+  },
+  "5": {
+   "constat": "Le VIX s'établit à 26,8 pts (percentile 89) et s'envole de 55,81 % sur 4 semaines, signalant une vive remontée de la volatilité. Le S&P 500 recule de 7,25 % sur 4 semaines à 7 182,78 points, tandis que le rendement 10 ans US atteint 4,94 % (percentile 97). L'indice dollar large de la Fed s'apprécie à 123,5978 (+1,88 % sur 4 semaines) dans un contexte de baisse marquée du pétrole Brent (−25,43 % sur 4 semaines à 91,80 $/baril) et de l'indice or (proxy) à 2 205,67.",
+   "mecanisme": "La hausse de la volatilité actions combinée au repli du S&P 500 alimente un régime de Risk-Off bénéfique au dollar américain. Les corrélations se réalignent : la corrélation sur 30 séances entre le JPY et le VIX est retournée en territoire positif (passant de −0,31 à 0,40), réactivant le comportement refuge du yen face au stress actions. Inversement, l'AUD subit la poussée de volatilité du VIX avec une corrélation de −0,50 sur 30 séances.",
+   "ce_qui_pourrait_tout_changer": "Un repli continu du VIX sous les 20 points associé à une baisse des rendements obligataires américains détendrait le marché actions. Un basculement de la corrélation S&P 500 / rendement 10 ans US (actuellement à 0,34 contre −0,52 auparavant) invaliderait la pression baissière sur les devises à haut bêta.",
+   "precedent": "Depuis 2021, 26 épisodes où « VIX » était entre 21,61 et 31,99 (aujourd'hui 26,80) : JPY médiane −1,01 % à 1 mois (26 cas), −2,92 % à 3 mois (26 cas), −3,77 % à 6 mois (26 cas). Tous épisodes confondus : −0,52 % à 1 mois.",
+   "comprendre": "Les interconnexions de marchés étudient comment le stress sur une classe d'actifs (actions, obligations, matières premières) se répercute sur le marché des changes. En période de stress boursier élevé, le capital délaisse les devises cycliques pour se réfugier dans les devises de réserve et la liquidité en dollar.",
+   "desk": "Le desk surveille la corrélation 30 séances entre le S&P 500 et le rendement 10 ans US (passée de −0,52 à 0,34) pour déterminer si la hausse des taux demeure le principal facteur de blocage pour les actifs risqués.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "L'indice dollar large (123,5978) tire profit de son rôle de réserve ultime en période de hausse du VIX et d'un taux 2 ans US en hausse à 4,69 %."
+    },
+    {
+     "devise": "JPY",
+     "texte": "Le retournement de corrélation avec le VIX (à 0,40) redonne au yen un profil défensif lors des phases de baisse du S&P 500."
+    },
+    {
+     "devise": "AUD",
+     "texte": "Fortement corrélé négativement au VIX (−0,50) et positivement au S&P 500 (0,47), le dollar australien subit le repli de l'appétit pour le risque."
+    },
+    {
+     "devise": "EUR",
+     "texte": "Négativement corrélé à l'indice dollar large (−0,70), l'euro reste sous pression face à la fermeté du billet vert et à la baisse du Brent."
+    }
+   ],
+   "controles": [],
+   "precedents": [
+    {
+     "indicateur": "VIX",
+     "devise": "AUD",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": 26.8,
+     "date": "2026-11-26",
+     "ecart_type": 5.19,
+     "fenetre": [
+      21.61,
+      31.99
+     ],
+     "cas": {
+      "1m": {
+       "n": 26,
+       "mediane_pct": -0.15,
+       "hausses": 12
+      },
+      "3m": {
+       "n": 26,
+       "mediane_pct": 0.32,
+       "hausses": 14
+      },
+      "6m": {
+       "n": 26,
+       "mediane_pct": -1.19,
+       "hausses": 11
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 74,
+       "mediane_pct": -0.49
+      },
+      "3m": {
+       "n": 72,
+       "mediane_pct": 0.24
+      },
+      "6m": {
+       "n": 69,
+       "mediane_pct": -0.51
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 26 épisodes où « VIX » était entre 21,61 et 31,99 (aujourd'hui 26,80) : AUD médiane -0,15 % à 1 mois (26 cas), +0,32 % à 3 mois (26 cas), -1,19 % à 6 mois (26 cas). Tous épisodes confondus : -0,49 % à 1 mois."
+    },
+    {
+     "indicateur": "VIX",
+     "devise": "JPY",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": 26.8,
+     "date": "2026-11-26",
+     "ecart_type": 5.19,
+     "fenetre": [
+      21.61,
+      31.99
+     ],
+     "cas": {
+      "1m": {
+       "n": 26,
+       "mediane_pct": -1.01,
+       "hausses": 10
+      },
+      "3m": {
+       "n": 26,
+       "mediane_pct": -2.92,
+       "hausses": 7
+      },
+      "6m": {
+       "n": 26,
+       "mediane_pct": -3.77,
+       "hausses": 8
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 74,
+       "mediane_pct": -0.52
+      },
+      "3m": {
+       "n": 72,
+       "mediane_pct": -1.99
+      },
+      "6m": {
+       "n": 69,
+       "mediane_pct": -3.82
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 26 épisodes où « VIX » était entre 21,61 et 31,99 (aujourd'hui 26,80) : JPY médiane -1,01 % à 1 mois (26 cas), -2,92 % à 3 mois (26 cas), -3,77 % à 6 mois (26 cas). Tous épisodes confondus : -0,52 % à 1 mois."
+    }
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 5,
+   "nom": "Interconnexions de marchés"
+  },
+  "6": {
+   "constat": "Le cours du Brent marque une baisse de 33,48 % sur un mois pour s'établir à 91,80 au 24/11/2026, restant proche de son plus bas sur 30 jours fixé à 90,16 le 10/11/2026. L'indice rebasé Brent et indice or (proxy) reflète un reflux net par rapport à son sommet sur un an de 135,51 atteint le 02/10/2026. L'actualité géopolitique récente reste marquée par la prédominance des événements liés au canal refuge et à des tensions commerciales ciblées.",
+   "mecanisme": "Les chocs géopolitiques agissent sur le marché des changes par trois canaux principaux : la fuite vers la liquidité (USD, JPY, CHF), les variations des termes de l'échange liées à l'énergie, et la prime de risque sur les dettes souveraines. Une montée des tensions armées active la demande de valeurs refuges, tandis que la détente du pétrole réduit l'inflation importée pour les zones acheteuses de brut.",
+   "ce_qui_pourrait_tout_changer": "Une rupture d'approvisionnement majeur au Moyen-Orient repoussant le Brent au-delà de son sommet sur 30 jours à 128,12 raviverait les craintes stagflationnistes. À l'opposé, une désescalade diplomatique complète effacerait la prime de risque de refuge sur le dollar.",
+   "precedent": "Précédents insuffisants : pas de série chiffrée de la géopolitique.",
+   "comprendre": "En situation de crise internationale, les capitaux migrent vers les devises appuyées par les marchés financiers les plus profonds et liquides. Les perturbations géopolitiques modifient directement la balance commerciale des pays via le prix de l'énergie et des matières premières.",
+   "desk": "Le desk surveille la corrélation entre le volume de titres au canal refuge et les cours du Brent pour identifier la nature exacte de l'aversion au risque.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "Bénéficie d'un soutien haussier lié à l'activation continue du canal des valeurs refuges dans les flux mondiaux."
+    },
+    {
+     "devise": "EUR",
+     "texte": "Trouve un répit grâce à la baisse de 33,48 % du Brent sur un mois qui soulage les pressions inflationnistes au sein de la zone euro."
+    },
+    {
+     "devise": "JPY",
+     "texte": "Conserve son rôle de valeur refuge alternative lors des pics d'incertitude militaire au Moyen-Orient."
+    },
+    {
+     "devise": "CAD",
+     "texte": "Pâtit du reflux des cours énergétiques qui pèse temporairement sur les devises liées aux ressources naturelles."
+    }
+   ],
+   "precedent_impose": true,
+   "controles": [],
+   "precedents": [
+    {
+     "indicateur": null,
+     "suffisant": false,
+     "texte": "Précédents insuffisants : pas de série chiffrée de la géopolitique."
+    }
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 6,
+   "nom": "Géopolitique"
+  },
+  "7": {
+   "constat": "L'indice dollar large poursuit sa tendance haussière avec un RSI 14 à 64,7 et un écart à la moyenne mobile 200 jours de +2,77 %. À l'inverse, l'AUD affiche un RSI en zone de survente à 28,6 ainsi qu'un écart de −5,54 % par rapport à sa MM200, tandis que l'EUR reste baissier avec un écart à la MM200 de −4,81 %. Le positionnement COT fait ressortir des extrêmes shorts sur l'AUD (percentile 2), l'EUR (percentile 6, −142 710 contrats) et le NZD (percentile 6), opposés à des extrêmes longs sur le JPY (+116 317 contrats, percentile 96) et le CHF (percentile 100).",
+   "mecanisme": "La convergence de tendances baissières et d'écarts négatifs aux moyennes mobiles 100 et 200 jours entraîne l'exécution de flux suiveurs de tendance algorithmiques. Néanmoins, l'accumulation de positions nettes spéculatives sur des niveaux extrêmes selon la CFTC accroît le risque de rachats de positions courtes (short squeeze) au moindre signal de pause du dollar.",
+   "ce_qui_pourrait_tout_changer": "La cassure à la hausse des résistances clés (notamment 1,09751 sur l'EUR ou 0,6925 sur l'AUD) associée à une chute du RSI de l'USD sous 50 marquerait l'épuisement du momentum haussier. Une réduction rapide des positions spéculatives nettes au rapport COT précipiterait alors un débouclage de positions sur le dollar.",
+   "precedent": "Depuis 2021, 37 épisodes où « Variation sur 4 semaines de l'indice dollar large (%) » était entre 0,49 et 3,27 (aujourd'hui 1,88) : USD médiane +0,11 % à 1 mois (37 cas), +0,21 % à 3 mois (36 cas), +0,60 % à 6 mois (35 cas). Tous épisodes confondus : +0,22 % à 1 mois.",
+   "comprendre": "Le price action permet d'évaluer la santé technique d'un actif via l'éloignement de ses cours par rapport aux moyennes mobiles 100 et 200 jours et l'accélération du momentum mesurée par le RSI. Le rapport COT complète ce diagnostic en identifiant le positionnement net des acteurs non commerciaux sur les marchés futures. Un écart technique prononcé couplé à des positions ouvertes extrêmes signale souvent une vulnérabilité à des retournements de flux imprévus.",
+   "desk": "Le desk surveille l'alignement entre les cassures de résistances graphiques et la réduction des positions extrêmes COT afin de détecter des signaux de rachat de short et de réallocation de flux.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "La devise reste portée par une dynamique haussière globale, affichant des écarts positifs à la MM100 (+2,30 %) et à la MM200 (+2,77 %)."
+    },
+    {
+     "devise": "AUD",
+     "texte": "En zone de survente technique (RSI à 28,6) et avec des positions shorts spéculatives au 2e percentile sur 52 semaines, le potentiel de rebond technique par débouclage est élevé."
+    },
+    {
+     "devise": "EUR",
+     "texte": "Son orientation demeure baissière (−3,71 % de la MM100), mais le positionnement net non commercial extrême à −142 710 contrats limite la poursuite fluide de la baisse."
+    },
+    {
+     "devise": "JPY",
+     "texte": "La tendance générale reste baissière avec un RSI à 42,7, en dépit d'un positionnement net long spéculatif très élevé à 116 317 contrats."
+    }
+   ],
+   "controles": [],
+   "precedents": [
+    {
+     "indicateur": "Variation sur 4 semaines de l'indice dollar large (%)",
+     "devise": "USD",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": 1.88,
+     "date": "2026-11-20",
+     "ecart_type": 1.39,
+     "fenetre": [
+      0.49,
+      3.27
+     ],
+     "cas": {
+      "1m": {
+       "n": 37,
+       "mediane_pct": 0.11,
+       "hausses": 20
+      },
+      "3m": {
+       "n": 36,
+       "mediane_pct": 0.21,
+       "hausses": 21
+      },
+      "6m": {
+       "n": 35,
+       "mediane_pct": 0.6,
+       "hausses": 20
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 73,
+       "mediane_pct": 0.22
+      },
+      "3m": {
+       "n": 72,
+       "mediane_pct": 0.33
+      },
+      "6m": {
+       "n": 68,
+       "mediane_pct": 0.5
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 37 épisodes où « Variation sur 4 semaines de l'indice dollar large (%) » était entre 0,49 et 3,27 (aujourd'hui 1,88) : USD médiane +0,11 % à 1 mois (37 cas), +0,21 % à 3 mois (36 cas), +0,60 % à 6 mois (35 cas). Tous épisodes confondus : +0,22 % à 1 mois."
+    }
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 7,
+   "nom": "Price action et flux"
+  },
+  "8": {
+   "constat": "La production de brut US atteint un record à 14 065,0 milliers b/j (percentile 100), tandis que les stocks s'établissent à 418,9 M barils. Les cours de l'énergie accusent un net repli sur 4 semaines, le pétrole WTI reculant à 82,24 (−20,44 %) et le pétrole Brent à 91,8 (−25,43 %). Du côté des échanges, le déficit commercial des États-Unis s'affiche à −105,0B USD, contre des excédents de 5,4B CAD pour le Canada et 2,83B AUD pour l'Australie. L'indice or (proxy) ressort quant à lui à 2205,67 (percentile 1).",
+   "mecanisme": "Les flux commerciaux et la balance des paiements déterminent la demande structurelle d'une devise. Un excédent commercial élevé génère des achats mécaniques de monnaie nationale par les exportateurs pour rapatrier leurs gains, soutenant le taux de change. À l'inverse, le recul des prix des matières premières réduit les rentrées de devises pour les pays exportateurs nets, pesant sur leurs monnaies respectives.",
+   "ce_qui_pourrait_tout_changer": "Un rebond rapide des cours du pétrole Brent couplé à une baisse surprise des stocks pétroliers US inverserait le biais baissier sur les devises de matières premières. Une dégradation plus marquée du déficit commercial américain par rapport au consensus déstabiliserait également le dollar.",
+   "precedent": "Depuis 2021, 54 épisodes où « Pétrole WTI ($/baril) » était entre 68,42 et 96,06 (aujourd'hui 82,24) : CAD médiane −0,50 % à 1 mois (54 cas), −1,02 % à 3 mois (53 cas), −1,35 % à 6 mois (49 cas). Tous épisodes confondus : −0,35 % à 1 mois.",
+   "comprendre": "L'engrenage offre et demande observe les échanges réels de biens et d'énergie qui contraignent la trésorerie des entreprises. Quand un pays exporte plus qu'il n'importe, la conversion obligatoire des devises d'achat crée une demande sous-jacente continue pour sa monnaie. Ce mécanisme de balance commerciale influence les tendances de fond à moyen et long terme.",
+   "desk": "Un desk surveille l'écart des stocks pétroliers par rapport à leur moyenne quinquennale et les surprises sur les balances commerciales pour anticiper les ajustements de flux corporate réels.",
+   "implications": [
+    {
+     "devise": "CAD",
+     "texte": "Soutenu par un excédent commercial de 5,4B CAD supérieur aux prévisions, le dollar canadien subit toutefois la forte baisse sur 4 semaines du pétrole WTI à 82,24."
+    },
+    {
+     "devise": "AUD",
+     "texte": "L'excédent commercial de 2,83B AUD dépasse nettement le consensus de 0,94B, offrant un soutien structurel aux flux entrants."
+    },
+    {
+     "devise": "USD",
+     "texte": "Le déficit commercial de −105,0B USD ressort meilleur que les −107,9B attendus, mais la production record de brut US vient modérer les besoins d'importations énergétiques."
+    },
+    {
+     "devise": "EUR",
+     "texte": "La balance commerciale affiche un déficit de −8,7B EUR, plus creusé que la prévision de −4,5B, maintenant une pression défavorable sur la monnaie unique."
+    }
+   ],
+   "controles": [],
+   "precedents": [
+    {
+     "indicateur": "Pétrole WTI ($/baril)",
+     "devise": "CAD",
+     "minimum_cas": 5,
+     "source": "calcul Python : séries des dossiers (FRED, Bundesbank, MoF Japon, BoC) et taux de change Fed H.10 / indice dollar large",
+     "valeur_actuelle": 82.24,
+     "date": "2026-11-24",
+     "ecart_type": 13.82,
+     "fenetre": [
+      68.42,
+      96.06
+     ],
+     "cas": {
+      "1m": {
+       "n": 54,
+       "mediane_pct": -0.5,
+       "hausses": 19
+      },
+      "3m": {
+       "n": 53,
+       "mediane_pct": -1.02,
+       "hausses": 17
+      },
+      "6m": {
+       "n": 49,
+       "mediane_pct": -1.35,
+       "hausses": 15
+      }
+     },
+     "reference_tous_episodes": {
+      "1m": {
+       "n": 73,
+       "mediane_pct": -0.35
+      },
+      "3m": {
+       "n": 72,
+       "mediane_pct": -0.68
+      },
+      "6m": {
+       "n": 69,
+       "mediane_pct": -1.24
+      }
+     },
+     "suffisant": true,
+     "texte": "Depuis 2021, 54 épisodes où « Pétrole WTI ($/baril) » était entre 68,42 et 96,06 (aujourd'hui 82,24) : CAD médiane -0,50 % à 1 mois (54 cas), -1,02 % à 3 mois (53 cas), -1,35 % à 6 mois (49 cas). Tous épisodes confondus : -0,35 % à 1 mois."
+    }
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 8,
+   "nom": "Offre et demande"
+  }
+ },
+ "synthese": {
+  "theme_semaine": "Le marché évolue dans un régime de risque Risk Off marqué par la fermeté du dollar, dont le score de confluence s'établit à 88 au 28 novembre 2026. Ce soutien au billet vert s'appuie sur des surprises économiques américaines solides (indice à 1,19), illustrées par un PIB trimestriel à 4,3 % et 165K créations d'emplois. En parallèle, la hausse du VIX à 26,8 points et des rendements obligataires élevés (2 ans US à 4,69 %) alimentent la recherche de sécurité au détriment des devises cycliques et européennes.",
+  "chaines": [
+   {
+    "titre": "Transmissions macroéconomiques et taux vers la vigueur du dollar",
+    "maillons": [
+     {
+      "engrenage": 3,
+      "texte": "Des publications économiques américaines au-dessus des attentes (PIB à 4,3 %, 165K emplois) portent l'indice de surprise 30 jours à 1,19."
+     },
+     {
+      "engrenage": 2,
+      "texte": "La solidité des données maintient le rendement du 2 ans US à 4,69 %, matérialisant un écart positif de +81 pb sur le taux directeur et de −161 pb par rapport au 2 ans allemand."
+     },
+     {
+      "engrenage": 1,
+      "texte": "Ce différentiel de rendement consolide le statut haussier du dollar et maintient le régime global en Risk Off avec un score de confluence à 88."
+     }
+    ]
+   },
+   {
+    "titre": "Aversion au risque et liquidation sur les devises à haut bêta",
+    "maillons": [
+     {
+      "engrenage": 5,
+      "texte": "Le VIX s'envole de 55,81 % sur 4 semaines à 26,8 points tandis que le S&P 500 recule de 7,25 %."
+     },
+     {
+      "engrenage": 8,
+      "texte": "La chute du pétrole Brent (−25,43 % sur 4 semaines à 91,80 $/baril) pénalise les termes de l'échange des devises liées aux ressources."
+     },
+     {
+      "engrenage": 7,
+      "texte": "L'AUD s'enfonce en zone de survente avec un RSI à 28,6 et un positionnement spéculatif short extrême au 2e percentile."
+     }
+    ]
+   }
+  ],
+  "conflits": [
+   {
+    "engrenages": [
+     3,
+     7
+    ],
+    "texte": "La dynamique fondamentale favorable au dollar (indice de surprise à 1,19, engrenage 3) se heurte à des extrêmes de positionnement spéculatif short sur l'EUR (−142 710 contrats) et l'AUD (2e percentile, engrenage 7), ce qui accroît le risque d'un débouclage technique violent."
+   },
+   {
+    "engrenages": [
+     5,
+     6
+    ],
+    "texte": "La tension sur la volatilité actions avec un VIX à 26,8 points (engrenage 5) s'oppose à la décompression de la prime de risque géopolitique matérialisée par le net repli du Brent à 91,80 $/baril (engrenage 6)."
+   }
+  ],
+  "ce_qui_pourrait_tout_changer": "Une détérioration du score de confluence de l'USD sous son plus bas de 61 invaliderait la tendance haussière du dollar. De plus, un repli continu du VIX sous les 20 points couplé à un effondrement des rendements obligataires américains basculerait l'ensemble du marché vers le Risk On.",
+  "controles": [],
+  "redige_par": {
+   "modele": "gemini-3.5-flash",
+   "libelle": "Flash 3.5"
+  },
+  "statut": "ok"
+ },
+ "meta": {
+  "appels_llm": [
+   {
+    "heure": "07:18",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 1669,
+    "tokens_total": 1669,
+    "ok": true,
+    "etiquette": "consequences:hebdo"
+   },
+   {
+    "heure": "07:18",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 1990,
+    "tokens_total": 2877,
+    "ok": true,
+    "etiquette": "hebdo:1"
+   },
+   {
+    "heure": "07:19",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 5732,
+    "tokens_total": 6619,
+    "ok": true,
+    "etiquette": "hebdo:2"
+   },
+   {
+    "heure": "07:19",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 4424,
+    "tokens_total": 5311,
+    "ok": true,
+    "etiquette": "hebdo:3"
+   },
+   {
+    "heure": "07:19",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 4541,
+    "tokens_total": 5428,
+    "ok": true,
+    "etiquette": "hebdo:4"
+   },
+   {
+    "heure": "07:20",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 4778,
+    "tokens_total": 5665,
+    "ok": true,
+    "etiquette": "hebdo:5"
+   },
+   {
+    "heure": "07:20",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 2966,
+    "tokens_total": 3853,
+    "ok": true,
+    "etiquette": "hebdo:6"
+   },
+   {
+    "heure": "07:21",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 10106,
+    "tokens_total": 10993,
+    "ok": true,
+    "etiquette": "hebdo:7"
+   },
+   {
+    "heure": "07:21",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 2640,
+    "tokens_total": 3527,
+    "ok": true,
+    "etiquette": "hebdo:8"
+   },
+   {
+    "heure": "07:22",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 4872,
+    "tokens_total": 5759,
+    "ok": true,
+    "etiquette": "hebdo:synthese"
+   }
+  ],
+  "quota_llm": {
+   "date": "2026-11-28",
+   "ordre": [
+    "gemini-3.5-flash",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite"
+   ],
+   "appels_aujourdhui": 12,
+   "plafond_jour": 60,
+   "engrenages_faits": false,
+   "reserve_engrenages": 8,
+   "refus_reserve_ce_run": 0,
+   "refus_budget_ce_run": 0,
+   "budget": {
+    "plafond": 45,
+    "mode": "complet",
+    "lundi": false,
+    "max_appels_par_analyse": 2,
+    "prevu_analyses": {
+     "documentaire": 1,
+     "engrenages": 1,
+     "rapport": 8,
+     "devises": 3
+    },
+    "prevu_appels_max": {
+     "documentaire": 2,
+     "engrenages": 2,
+     "rapport": 16,
+     "devises": 6
+    },
+    "consomme_jour": {
+     "documentaire": 2,
+     "engrenages": 0,
+     "rapport": 0,
+     "devises": 0,
+     "reste": 10
+    },
+    "consomme_run": {
+     "documentaire": 0,
+     "engrenages": 0,
+     "rapport": 0,
+     "devises": 0,
+     "reste": 10
+    },
+    "total_jour": 12,
+    "plafond_run": 45,
+    "recues_run": 10,
+    "pannes_jour": 5,
+    "pannes_run": 1,
+    "plafond_pannes": 20,
+    "mode_panne": false,
+    "pannes_avant_correctif": 0,
+    "echecs_jour": {
+     "503": 5
+    },
+    "echecs_run": {
+     "503": 1
+    },
+    "abandonnees": [],
+    "analyses": {
+     "consequences:hebdo": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "documentaire:g1": {
+      "statut": "faite",
+      "echec": null,
+      "types": {
+       "503": 2
+      },
+      "appels": 1
+     },
+     "documentaire:g2": {
+      "statut": "faite",
+      "echec": null,
+      "types": {
+       "503": 2
+      },
+      "appels": 1
+     },
+     "hebdo:1": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "hebdo:2": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "hebdo:3": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "hebdo:4": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "hebdo:5": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "hebdo:6": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "hebdo:7": {
+      "statut": "faite",
+      "echec": null,
+      "types": {
+       "503": 1
+      },
+      "appels": 1
+     },
+     "hebdo:8": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "hebdo:synthese": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     }
+    }
+   },
+   "modeles": {
+    "gemini-3.5-flash": {
+     "appels_aujourdhui": 10,
+     "plafond_jour": 20,
+     "epuise_jusqu_a": "2026-11-28T07:59:59+00:00",
+     "appels_ce_run": 10,
+     "reussites_ce_run": 10,
+     "sauts_ce_run": 0
+    },
+    "gemini-3.8-flash": {
+     "appels_aujourdhui": 0,
+     "plafond_jour": 20,
+     "epuise_jusqu_a": "2026-11-28T07:59:59+00:00",
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "appels_aujourdhui": 2,
+     "plafond_jour": 20,
+     "epuise_jusqu_a": null,
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 0
+    }
+   }
+  }
+ }
+}
