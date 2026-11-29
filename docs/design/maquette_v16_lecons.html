@@ -1,0 +1,561 @@
+<title>Trading baby Leçons</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+
+/* Layout : en-tête collant (marque, sessions, onglets), puis un écran par onglet, cartes posées sur un fond légèrement teinté d'encre bleue. */
+:root{
+  --bg:#EEF1F5; --surface:#FFFFFF; --surface-2:#F6F8FB; --ink:#0D1626; --ink-2:#364153; --muted:#677286; --line:#DDE2EA; --line-2:#C9D0DB;
+  --accent:#2F55D4; --accent-soft:#E6ECFD; --up:#0E8A5A; --up-soft:#DDF3E9; --down:#C23B32; --down-soft:#FBE4E1; --warn:#A86A00; --warn-soft:#FBF0D9;
+  --c1:#3B5BDB; --c2:#1098AD; --c3:#E67700; --c4:#9C36B5;
+  --shadow:0 1px 2px rgba(13,22,38,.05),0 8px 24px -12px rgba(13,22,38,.12);
+  --f-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-body:"Instrument Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:14px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06080C; --surface:#0D1119; --surface-2:#121825; --ink:#E8ECF4; --ink-2:#BCC4D2; --muted:#848FA3; --line:#1C2330; --line-2:#2A3343;
+  --accent:#8AA4FF; --accent-soft:#18223F; --up:#43D39E; --up-soft:#0F2A20; --down:#FF7F73; --down-soft:#2D1513; --warn:#F2BE5C; --warn-soft:#2B2210;
+  --c1:#5C7CFA; --c2:#1CA3B8; --c3:#D17A0A; --c4:#B65BD6; --shadow:0 1px 0 rgba(255,255,255,.03),0 12px 32px -16px rgba(0,0,0,.8); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06080C; --surface:#0D1119; --surface-2:#121825; --ink:#E8ECF4; --ink-2:#BCC4D2; --muted:#848FA3; --line:#1C2330; --line-2:#2A3343;
+  --accent:#8AA4FF; --accent-soft:#18223F; --up:#43D39E; --up-soft:#0F2A20; --down:#FF7F73; --down-soft:#2D1513; --warn:#F2BE5C; --warn-soft:#2B2210;
+  --c1:#5C7CFA; --c2:#1CA3B8; --c3:#D17A0A; --c4:#B65BD6; --shadow:0 1px 0 rgba(255,255,255,.03),0 12px 32px -16px rgba(0,0,0,.8); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* En-tête */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
+.brand b{font-family:var(--f-display);font-weight:600;font-size:23px;letter-spacing:-.01em}
+.brand span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sessions{display:flex;flex-direction:column;gap:4px;min-width:230px;flex:0 1 300px}
+.sess-bar{position:relative;height:22px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.sess{position:absolute;top:3px;bottom:3px;border-radius:4px;font-size:10px;font-weight:600;display:flex;align-items:center;padding-left:6px;color:var(--ink-2);white-space:nowrap;overflow:hidden}
+.sess.on{color:var(--ink)}
+.sess-now{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.sess-cap{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.ctrls{display:flex;gap:8px;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)}
+.switch i{width:30px;height:18px;border-radius:999px;background:var(--line-2);position:relative;transition:background .2s}
+.switch i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.switch[aria-pressed="true"] i{background:var(--accent)}
+.switch[aria-pressed="true"] i::after{transform:translateX(12px)}
+.iconbtn{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.iconbtn svg{width:17px;height:17px}
+nav.tabs{display:flex;gap:2px;position:relative;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;border:0;background:none;padding:12px 14px 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab-ink{position:absolute;bottom:0;height:2px;background:var(--ink);border-radius:2px;transition:left .35s var(--ease),width .35s var(--ease)}
+
+/* Écrans */
+main{padding-block:28px 64px}
+.screen{display:none;flex-direction:column;gap:22px}
+.screen.on{display:flex;animation:in .38s var(--ease)}
+@keyframes in{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.tab-ink,.switch i::after{transition:none}}
+[data-vue="essentielle"] .full{display:none!important}
+.eyebrow{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:500;font-size:26px;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:600}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:20px}
+.grid{display:grid;gap:14px}
+.muted{color:var(--muted)}
+.src{font-size:11.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.chip.up{background:var(--up-soft);color:var(--up);border-color:transparent}
+.chip.dn{background:var(--down-soft);color:var(--down);border-color:transparent}
+.chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip.acc{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.pos{color:var(--up)} .neg{color:var(--down)}
+.note-ex{font-size:12px;color:var(--warn);font-weight:600}
+
+/* Synthèse */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;overflow:hidden}
+.hero-main{padding:30px 32px;display:flex;flex-direction:column;gap:14px}
+.hero-main h1{font-family:var(--f-display);font-weight:500;font-size:clamp(38px,5.2vw,60px);line-height:1.02;letter-spacing:-.02em}
+.hero-main p{margin:0;font-size:17px;color:var(--ink-2);max-width:62ch}
+.hero-side{background:var(--surface-2);border-left:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.ring{display:flex;align-items:center;gap:18px}
+.ring svg{width:116px;height:116px;flex:none}
+.ring b{font-family:var(--f-display);font-size:30px;font-weight:500}
+.meter{display:flex;gap:4px}.meter i{width:26px;height:6px;border-radius:3px;background:var(--line-2)}.meter i.on{background:var(--accent)}
+.ess{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.ess div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.ess span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ess p{margin:0;font-size:14.5px;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.scen{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-top:1px solid var(--line)}
+.scen:first-of-type{border-top:0}
+.scen-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.scen-top b{font-weight:600;font-size:15px}
+.scen-top span{font-family:var(--f-display);font-size:22px}
+.segs{display:flex;gap:3px}
+.segs i{flex:1;height:8px;border-radius:3px;background:var(--line)}
+.segs i.ok{background:var(--accent)}
+.segs i.nd{background:repeating-linear-gradient(135deg,var(--line-2) 0 2px,transparent 2px 5px)}
+.conds{display:none;margin:0;padding:0;list-style:none;font-size:13px;color:var(--ink-2);gap:4px;flex-direction:column}
+.scen.open .conds{display:flex}
+.conds li{display:flex;gap:8px}
+.conds em{font-style:normal;font-weight:700;width:14px;flex:none}
+.scen button.more{align-self:flex-start;border:0;background:none;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;padding:0}
+.wl-row{display:grid;grid-template-columns:28px 92px minmax(0,1fr) 54px;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
+.wl-row:hover{background:var(--surface-2)}
+.wl-row .rk{font-family:var(--f-display);font-size:20px;color:var(--muted)}
+.wl-row b{font-size:15px}
+.stack{display:flex;gap:2px;height:10px}
+.stack i{height:100%;border-radius:3px}
+.wl-detail{display:none;padding:0 18px 14px 58px;font-size:13.5px;color:var(--ink-2);gap:8px;flex-direction:column}
+.wl-detail.open{display:flex}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.meca{display:flex;flex-wrap:wrap;gap:8px}
+.conclu{font-family:var(--f-display);font-size:20px;line-height:1.45;margin:0;max-width:70ch}
+
+/* Tableau de bord */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tile{padding:16px 16px 10px;display:flex;flex-direction:column;gap:4px;transition:transform .2s var(--ease),border-color .2s}
+.tile:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.tile .lbl{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .val{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.tile .chg{display:flex;gap:10px;font-size:13px;font-weight:600}
+.tile .chg span:last-child{color:var(--muted);font-weight:500}
+.tile svg{width:100%;height:46px;display:block;margin-top:6px}
+.tile .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.grp{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px}
+.scroll{overflow-x:auto}
+table.mx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:14px}
+.mx th,.mx td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.mx thead th{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700;background:var(--surface);position:sticky;top:0}
+.mx th:first-child,.mx td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);font-weight:600;z-index:1}
+.mx tbody tr:hover td{background:var(--surface-2)}
+.mx td small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.mx .s{font-size:11px;margin-left:4px}
+.bcs{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.bc{padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.bc b{font-size:22px;font-weight:600}
+.bc .who{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--muted)}
+
+/* Devises */
+.dvs{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.dv{display:flex;flex-direction:column}
+.dv-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 6px;gap:10px}
+.dv-head .code{font-family:var(--f-display);font-size:30px;font-weight:500;line-height:1}
+.dv-head .nm{font-size:13px;color:var(--muted)}
+.dv-px{padding:0 20px;display:flex;gap:10px;align-items:baseline}
+.dv-px b{font-size:20px;font-weight:600}
+.chart{height:170px;margin:8px 8px 0;position:relative}
+.dv-body{padding:14px 20px 18px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);margin-top:8px;font-size:13.5px}
+.kv{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 12px}
+.kv span:nth-child(odd){color:var(--muted)}
+.corr{position:relative;height:6px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line);margin-top:6px}
+.corr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-2)}
+.corr i{position:absolute;top:0;bottom:0;border-radius:3px}
+.ancs{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Agenda */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.day{flex:0 0 auto;min-width:96px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s}
+.day:hover{border-color:var(--line-2)}
+.day[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.day .dn{font-size:12px;color:var(--muted);font-weight:600;text-transform:capitalize}
+.day .dd{font-family:var(--f-display);font-size:24px;line-height:1}
+.day .bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.day .bars i{width:4px;border-radius:1px;background:var(--line-2)}
+.day .bars i.f{background:var(--down)}
+.day.today .dn::after{content:" · aujourd'hui";color:var(--accent)}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+.ev{display:grid;grid-template-columns:52px 50px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .h{font-weight:600}
+.cur{display:inline-grid;place-items:center;height:24px;border-radius:6px;font-size:12px;font-weight:700;background:var(--surface-2);border:1px solid var(--line)}
+.ev .t{display:flex;flex-direction:column;min-width:0}
+.ev .t b{font-weight:600;font-size:14.5px}
+.ev .t small{color:var(--muted);font-size:12.5px}
+.imp{display:flex;gap:3px}.imp i{width:6px;height:14px;border-radius:2px;background:var(--line-2)}
+.imp.fort i{background:var(--down)}.imp.moyen i.on{background:var(--warn)}.imp.faible i.on{background:var(--muted)}
+.empty{padding:28px 18px;color:var(--muted);text-align:center}
+.filt{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Engrenages */
+.th-list{display:flex;flex-direction:column}
+.th{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:16px;align-items:center;padding:13px 20px;border-top:1px solid var(--line)}
+.th:first-child{border-top:0}
+.th .nm b{display:block;font-size:14.5px}
+.th .nm small{color:var(--muted);font-size:12px}
+.track{position:relative;height:30px}
+.track .rail{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:var(--surface-2);border:1px solid var(--line)}
+.track .zone{position:absolute;top:10px;height:10px;border-radius:5px;background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
+.track .mk{position:absolute;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow);transition:left .6s var(--ease)}
+.track .v{position:absolute;top:-6px;transform:translateX(-50%);font-size:11.5px;font-weight:700;white-space:nowrap}
+.th .st{justify-self:end}
+.fil{display:grid;gap:3px;min-width:640px}
+.fil .lab{font-size:12.5px;font-weight:600;color:var(--ink-2);padding-right:8px;white-space:nowrap;align-self:center}
+.fil i{height:22px;border-radius:4px;background:var(--surface-2)}
+.fil i.up{background:var(--up)} .fil i.dn{background:var(--down)} .fil i.nd{background:var(--line-2)}
+.fil i.x{background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 5px)}
+.fil .d{font-size:10.5px;color:var(--muted);text-align:center}
+.engs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.eng{padding:18px 18px 12px;display:flex;flex-direction:column;gap:10px}
+.eng-h{display:flex;gap:10px;align-items:baseline}
+.eng-h span{font-family:var(--f-display);font-size:26px;color:var(--muted);line-height:1}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
+.mini .l{font-size:12.5px;color:var(--muted);line-height:1.3}
+.mini .v{font-size:16px;font-weight:600}
+.mini .v small{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+.mini svg{width:84px;height:30px}
+
+/* Journal */
+.jr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .hd{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:4px 6px}
+.cell{min-height:86px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:8px;display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;transition:border-color .2s}
+.cell:hover{border-color:var(--line-2)}
+.cell.blank{background:transparent;border:0;cursor:default}
+.cell.w{background:var(--up-soft)} .cell.l{background:var(--down-soft)}
+.cell[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+.cell .n{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.cell .p{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .r{margin-top:auto;font-size:13px;font-weight:700}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.kpi{padding:14px 16px}
+.kpi span{font-size:12px;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:600}
+.steps{display:flex;flex-direction:column;gap:2px;counter-reset:s}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 0;align-items:start;cursor:pointer;border:0;background:none;text-align:left}
+.step i{counter-increment:s;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.step i::before{content:counter(s)}
+.step b{font-size:14px;font-weight:600;display:block}
+.step small{color:var(--muted);font-size:12.5px}
+.step[aria-current="step"] i{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.step.done i{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+
+/* Ajouts V7.2 : sections riches */
+.kicker{display:flex;align-items:center;gap:10px}
+.kicker .num{font-family:var(--f-display);font-size:15px;color:var(--muted)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.bcw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;overflow:hidden}
+.bcw-main{padding:24px;display:flex;flex-direction:column;gap:14px}
+.bcw-side{background:var(--surface-2);border-left:1px solid var(--line);padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.big-rate{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+.big-rate div{display:flex;flex-direction:column}
+.big-rate b{font-family:var(--f-display);font-size:42px;font-weight:500;line-height:1}
+.big-rate span{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.arrow{font-size:28px;color:var(--muted);padding-bottom:6px}
+.cible{position:relative;height:8px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+.cible i{position:absolute;top:-1px;bottom:-1px;border-radius:4px;background:var(--warn)}
+.cible em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.watch{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--ink-2)}
+.itp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.itp div{background:var(--surface);padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.itp b{font-size:13px}
+.itp span{color:var(--ink-2)}
+.mc{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.mc.on{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.mc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink-2)}
+.mc li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px}
+.tbl{border-collapse:collapse;width:100%;font-size:13.5px}
+.tbl th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
+.tbl tbody tr:hover td{background:var(--surface-2)}
+.zbar{position:relative;height:8px;width:120px;background:var(--surface-2);border-radius:4px;border:1px solid var(--line)}
+.zbar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-2)}
+.zbar i{position:absolute;top:-1px;bottom:-1px;border-radius:4px}
+.hbar{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:12px;align-items:center;padding:8px 0;font-size:13.5px}
+.hbar .tr{position:relative;height:14px}
+.hbar .tr::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line-2)}
+.hbar .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
+.hbar .tr em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.vars{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.var{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.var span{font-size:12px;color:var(--muted);font-weight:600;line-height:1.3}
+.var b{font-size:19px;font-weight:600}
+.var small{font-size:11px;color:var(--muted)}
+.plan{display:flex;flex-direction:column;gap:8px}
+.plan label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.plan input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.calj{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline;font-size:13.5px}
+.calj:first-child{border-top:0}
+.alerts{display:flex;flex-wrap:wrap;gap:8px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:12px;font-size:13px;max-width:520px}
+.alert.f{background:var(--accent-soft);color:var(--ink)}
+.alert.p{background:var(--warn-soft);color:var(--ink)}
+.alert b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.alert.f b{color:var(--accent)} .alert.p b{color:var(--warn)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface-2);gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.bigchart{height:320px}
+.heat td.h{text-align:center;font-weight:600;font-size:13px;border-radius:6px;padding:9px 6px}
+.heat{border-collapse:separate;border-spacing:3px;width:100%;min-width:520px}
+.heat th{font-size:11.5px;color:var(--muted);font-weight:700;padding:4px 6px;text-align:center}
+.heat th:first-child{text-align:left}
+.mi td.c{text-align:center;font-weight:700;border-radius:6px;padding:8px 4px;font-size:13px;cursor:help}
+.mi td.c.p1{background:var(--up-soft);color:var(--up)} .mi td.c.m1{background:var(--down-soft);color:var(--down)}
+.mi td.c.z{background:var(--surface-2);color:var(--muted)} .mi td.c.nd{background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 5px);color:var(--muted)}
+.pct{position:relative;height:4px;border-radius:2px;background:var(--surface-2);margin-top:6px}
+.pct i{position:absolute;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:-4px;border:2px solid var(--surface)}
+.engsel{display:flex;gap:6px;flex-wrap:wrap}
+.engsel button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;display:flex;gap:8px;align-items:center}
+.engsel button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.engsel .dot{width:8px;height:8px}
+.tu{padding:16px;display:flex;flex-direction:column;gap:4px}
+.tu .l{font-size:12.5px;color:var(--muted);font-weight:600}
+.tu .v{font-size:22px;font-weight:600}
+.tu .x{font-size:12.5px;color:var(--ink-2)}
+.tu svg{width:100%;height:44px;margin-top:4px}
+.tus{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.small{font-size:12px;color:var(--muted)}
+.news{display:flex;flex-direction:column}
+.news a{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.news a:first-child{border-top:0}
+.news a:hover b{color:var(--accent)}
+.news b{font-weight:600;font-size:14px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.calc label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:600}
+.calc input,.calc select{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:0 12px;font:inherit;font-size:15px}
+.calc .out{padding:10px 14px;border-radius:12px;background:var(--accent-soft)}
+.calc .out b{display:block;font-size:22px;color:var(--ink)}
+@media (max-width:960px){.cols3,.cols2,.bcw{grid-template-columns:minmax(0,1fr)}.bcw-side{border-left:0;border-top:1px solid var(--line)}.itp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.hbar{grid-template-columns:70px minmax(0,1fr) 56px}.calj{grid-template-columns:minmax(0,1fr)}.big-rate b{font-size:34px}}
+
+footer{padding-block:24px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:960px){.hero,.two,.ag,.jr{grid-template-columns:minmax(0,1fr)}.hero-side{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:640px){
+  .sessions{order:3;flex-basis:100%}
+  .hero-main{padding:22px 20px}.hero-side{padding:20px}
+  .dvs{grid-template-columns:minmax(0,1fr)}
+  .th{grid-template-columns:minmax(0,1fr);gap:6px}.th .st{justify-self:start}
+  .ev{grid-template-columns:46px 46px minmax(0,1fr)}.ev .imp{display:none}
+  .wl-row{grid-template-columns:22px 78px minmax(0,1fr) 44px;padding:12px 14px}
+  .cell{min-height:64px;padding:5px}.cell .p{display:none}
+  .switch .lab-long{display:none}
+}
+
+[hidden]{display:none!important}
+.pos{color:var(--up)} .neg{color:var(--down)}
+.lc{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;align-items:start}
+.lc-side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}
+.lc-search{font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.lc-prog{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted)}
+.lc-prog .bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.lc-prog .bar i{display:block;height:100%;background:var(--up)}
+.lc-cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:8px 0 2px 8px}
+.lc-item{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;align-items:start;padding:8px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500;line-height:1.35;cursor:pointer;border:0;background:none;text-align:left;font-family:inherit}
+.lc-item:hover{background:var(--surface)}
+.lc-item.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+.lc-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--line-2);margin-top:4px}
+.lc-dot.lu{background:var(--up);border-color:var(--up)} .lc-dot.revoir{background:var(--warn);border-color:var(--warn)}
+.lc-new{font:inherit;font-size:13.5px;font-weight:600;padding:10px;border-radius:10px;border:1px dashed var(--line-2);background:transparent;color:var(--accent);cursor:pointer}
+.lc-pick{display:none}
+.lc-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.lc-top{display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.lc-top h1{font-family:var(--f-display);font-weight:500;font-size:clamp(32px,4.2vw,50px);line-height:1.02;letter-spacing:-.02em;outline:none}
+.lc-top .res{font-family:var(--f-display);font-size:19px;color:var(--ink-2);max-width:62ch;margin:0;line-height:1.45;outline:none}
+.lc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lc-btn{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.lc-btn[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.lc-btn.ok[aria-pressed=true]{background:var(--up);border-color:var(--up);color:#fff}
+.lc-btn.wa[aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+.lc-pill{display:inline-flex;height:24px;align-items:center;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.lc-edithint{font-size:12.5px;color:var(--warn);background:var(--warn-soft);padding:8px 12px;border-radius:9px}
+.lc-live{border-radius:14px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;border-left:4px solid var(--accent)}
+.lc-live .hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.lc-live .hd b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.lc-tile{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:10px;background:var(--surface-2);min-width:0}
+.lc-tile span{font-size:12px;color:var(--muted);font-weight:600}
+.lc-tile b{font-size:22px;font-weight:600;font-family:var(--f-mono)}
+.lc-tile small{font-size:11.5px;color:var(--muted)}
+.lc-tile svg{width:100%;height:30px;margin-top:4px}
+.lc-live p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+article.lc-doc{font-size:16.5px;line-height:1.7;color:var(--ink-2);max-width:76ch;display:flex;flex-direction:column;gap:12px;outline:none}
+article.lc-doc[contenteditable=true]{box-shadow:0 0 0 2px var(--warn-soft);border-radius:10px;padding:8px 12px}
+.lc-doc h2{font-family:var(--f-display);font-weight:500;font-size:28px;color:var(--ink);margin-top:18px;letter-spacing:-.01em}
+.lc-doc h3{font-size:16.5px;font-weight:700;color:var(--ink);margin-top:8px}
+.lc-doc p{margin:0}
+.lc-doc b,.lc-doc strong{color:var(--ink);font-weight:600}
+.lc-doc ul,.lc-doc ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.lc-doc a{color:var(--accent)}
+.lc-doc blockquote{margin:4px 0;padding:12px 16px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:15.5px;border-left:3px solid var(--accent)}
+.lc-doc blockquote p+p{margin-top:4px}
+.lc-tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.lc-doc table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+.lc-doc th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.lc-doc td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.lc-doc tr:first-child td{border-top:0}
+.lc-img{border:2px dashed var(--line-2);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;text-align:center;cursor:pointer;background:var(--surface)}
+.lc-img:hover{border-color:var(--accent);color:var(--accent)}
+.lc-img img{max-width:100%;border-radius:8px}
+.lc-img input{display:none}
+.lc-fig{display:flex;flex-direction:column;gap:6px;margin:0}
+.lc-fig img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.lc-fig figcaption{font-size:13px;color:var(--muted);outline:none}
+.lc-notes{border-radius:12px;background:var(--surface);border:1px solid var(--line);padding:14px 16px;min-height:90px;font-size:15.5px;line-height:1.6;outline:none}
+.lc-notes:empty::before{content:attr(data-ph);color:var(--muted)}
+.lc-sel{font:inherit;font-size:13px;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.lc-bt td[contenteditable]{outline:none;min-width:120px}
+.lc-bt td[contenteditable]:empty::before{content:"ma lecture…";color:var(--muted)}
+.lc-foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:980px){.lc{grid-template-columns:minmax(0,1fr)}.lc-side{display:none}.lc-pick{display:flex;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}.lc-pick select{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}}
+</style>
+
+<main class="wrap" style="padding-block:28px 80px">
+  <div class="lc-pick"><select id="pick" aria-label="Choisir une leçon"></select><button class="lc-btn" id="new2">+ Leçon</button></div>
+  <div class="lc">
+    <aside class="lc-side">
+      <div><span class="eyebrow">Mon carnet</span><h2 style="font-family:var(--f-display);font-weight:500;font-size:30px;line-height:1">Leçons</h2></div>
+      <input class="lc-search" id="q" type="search" placeholder="Chercher (spread, RSI, VIX…)">
+      <div class="lc-prog" id="prog"></div>
+      <nav id="list"></nav>
+      <button class="lc-new" id="new">+ Nouvelle leçon</button>
+    </aside>
+    <section class="lc-main" id="main"></section>
+  </div>
+</main>
+
+<script>
+const MD = "===lecon id=routine cat=Méthode titre=\"Ma routine d'analyse\" resume=\"Les 9 étapes, de la statistique du jour à ma décision, et où trouver chaque étape sur le site.\" widget=aucun\n## L'idée\n\nUne analyse forex part du **fondamental** (pourquoi une devise devrait monter ou baisser), puis le **technique** sert à choisir le moment. On ne fait jamais l'inverse : un beau graphique contre le fondamental, c'est nager à contre-courant.\n\n## Les 9 étapes\n\n| Étape | La question | Où je regarde sur le site |\n| --- | --- | --- |\n| 1. Données économiques | Qu'est-ce qui a été publié ? | Agenda |\n| 2. Surprise vs prévision | Le chiffre est-il meilleur ou pire que prévu ? | Agenda (réel en vert ou rouge) |\n| 3. Impact sur la banque centrale | Cette surprise rend-elle la banque centrale plus dure ou plus douce ? | 8 engrenages › Banques centrales et taux |\n| 4. Yield spread | L'écart de taux entre les deux pays s'élargit-il ou se resserre-t-il ? | Page Paire › écart de taux |\n| 5. Matières premières et VIX | Le marché a-t-il peur ? Le pétrole bouge-t-il ? | 8 engrenages › Thème dominant, Liens entre marchés |\n| 6. Biais par devise | Chaque devise est-elle plutôt forte ou faible ? | Briefing › Force des devises |\n| 7. Comparaison de deux devises | Quelle est la plus forte des deux ? | Page Paire |\n| 8. Biais de la paire | La paire a-t-elle une direction fondamentale claire ? | Synthèse, Page Paire |\n| 9. Analyse technique | Structure, Volume Profile, RSI : le moment est-il bon ? | Page Paire › graphique |\n\nEnsuite vient **ma décision**. Le site m'aide à décider, il ne décide pas à ma place.\n\n> **À retenir :** une paire intéressante, c'est une devise forte contre une devise faible. Deux devises fortes l'une contre l'autre donnent un marché sans direction.\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=sites cat=Méthode titre=\"Mes sites de référence\" resume=\"Les outils externes que j'utilise, et ce que chacun m'apporte.\" widget=aucun\n## Macro et fondamental\n\n- **Value Investors Club** : [valueinvestorsclub.com](https://www.valueinvestorsclub.com/). Des idées d'investissement de grande qualité, très sélectives. Plutôt pour les actions.\n- **Courbe des taux (GuruFocus)** : [gurufocus.com/yield_curve.php](https://www.gurufocus.com/yield_curve.php). Pour voir la forme de la courbe américaine et la comparer à son historique.\n- **Saisonnalités (Seasonax)** : [seasonax.com](https://www.seasonax.com/). Comment un actif s'est comporté en moyenne à la même période les années passées.\n- **Corrélations (Mataf)** : [mataf.net/fr/forex/tools/correlation](https://www.mataf.net/fr/forex/tools/correlation). Le coefficient de corrélation entre paires, sur plusieurs durées.\n- **Taux américains (Trésor US)** : *Interest Rate Statistics*, avec les courbes nominales et réelles (TIPS) publiées chaque jour.\n- **Taux de la zone euro (BCE)** : *Euro Area Yield Curves*.\n- **TradingView** : pour mettre côte à côte un taux à 2 ans, un écart de taux et une paire (par exemple US 2Y − DE 2Y avec EUR/USD).\n\n## Vidéos\n\n- Les trendlines : [YouTube](https://youtu.be/9pM8WJw5pDU)\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=obligations cat=Fondamental titre=\"Le marché obligataire\" resume=\"Prix et rendement vont en sens inverse ; le 2 ans dit ce qu'on attend de la banque centrale, le 10 ans résume croissance et inflation.\" widget=taux\n## Ce qu'est une obligation\n\nUne obligation, c'est un **prêt** à un État (ou à une entreprise). L'État emprunte 100, promet de payer des intérêts chaque année et de rembourser 100 à la fin. Ce prêt s'achète et se revend sur un marché, donc son **prix** change tous les jours.\n\n## La relation fondamentale\n\n**Prix de l'obligation ↑ → rendement ↓**\n**Prix de l'obligation ↓ → rendement ↑**\n\nPourquoi ? Les intérêts versés sont fixes. Si j'achète l'obligation plus cher, ces mêmes intérêts me rapportent proportionnellement moins : mon rendement baisse.\n\n> Quand on dit « le US 10Y monte », on parle du **rendement** de l'obligation américaine à 10 ans, pas de son prix. Le rendement monte quand les investisseurs **vendent** ces obligations.\n\n## Ce qui fait bouger les rendements\n\n- la **croissance** : une économie forte fait monter les taux ;\n- l'**inflation** : les prêteurs veulent être compensés de la perte de pouvoir d'achat ;\n- les **taux directeurs** et le discours des banques centrales ;\n- le **risque** : en période de peur, on achète des obligations d'État sûres, ce qui fait baisser leur rendement ;\n- la **politique budgétaire** : plus l'État emprunte, plus il doit offrir un rendement élevé ;\n- la **demande de capitaux** du monde entier.\n\n## Ce que dit chaque maturité\n\n| Maturité | Ce qu'elle renseigne | Importance |\n| --- | --- | --- |\n| 3 mois | La politique monétaire à très court terme | ⭐⭐⭐⭐ |\n| 2 ans | Ce que le marché attend de la banque centrale | ⭐⭐⭐⭐⭐ |\n| 5 ans | Les attentes à moyen terme | ⭐⭐⭐⭐ |\n| 10 ans | Croissance + inflation + prime de risque | ⭐⭐⭐⭐⭐ |\n| 30 ans | Inflation à très long terme, finances publiques | ⭐⭐⭐ |\n\n## Pourquoi le 10 ans américain est le taux le plus surveillé du monde\n\nIl sert de référence pour presque tout : les crédits immobiliers, les crédits aux entreprises, la valorisation des actions (un taux sans risque plus haut rend les actions moins attractives), et les devises (un rendement américain plus élevé attire les capitaux vers le dollar).\n\n## Pour le forex\n\n- **2 ans ↑** : le marché attend une banque centrale plus dure → devise soutenue.\n- **10 ans ↑ avec actions ↓** : la hausse des taux devient un problème pour l'économie → prudence sur les devises liées au risque (AUD, NZD).\n- **10 ans ↑ avec devise ↓** : signal d'alarme sur les finances publiques (Royaume-Uni, septembre 2022).\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=reel cat=Fondamental titre=\"Le rendement réel\" resume=\"Le rendement après inflation : quand il monte, le dollar est soutenu et l'or souffre.\" widget=reel\n## Définition\n\n**Rendement nominal ≈ rendement réel + inflation anticipée**\n\nLe rendement réel, c'est ce que rapporte vraiment une obligation **une fois l'inflation déduite**. Une obligation à 4 % avec une inflation de 3 % ne rapporte que 1 % de pouvoir d'achat en plus.\n\nAux États-Unis, on le lit directement sur les **TIPS**, des obligations dont le capital est indexé sur l'inflation. Le Trésor américain publie chaque jour leur courbe de rendements.\n\n## Pourquoi c'est important\n\nC'est le vrai « prix de l'argent ». Les débutants regardent les taux nominaux ; les professionnels regardent les taux réels.\n\n### Rendement réel ↑\n- détenir des dollars ou des obligations américaines rapporte vraiment plus → **dollar soutenu** ;\n- l'or, qui ne rapporte rien, devient moins intéressant → **or sous pression** ;\n- les conditions financières se durcissent → les actions de croissance souffrent.\n\n### Rendement réel ↓\n- l'environnement devient **favorable à l'or** ;\n- le dollar perd un avantage.\n\n> **À retenir :** or et rendement réel américain évoluent très souvent en sens inverse. Si l'or monte alors que le rendement réel monte aussi, c'est qu'autre chose domine (peur, achats des banques centrales).\n\n## Sur le site\n\nLe site calcule un taux réel simplifié : **taux directeur − inflation sous-jacente**. Au-dessus de 1 %, la politique monétaire freine vraiment l'économie.\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=spread cat=Fondamental titre=\"Le yield spread (écart de taux)\" resume=\"L'écart de rendement entre deux pays, et surtout sa variation, guide la paire.\" widget=spread\n## Définition\n\nUn **yield spread** est la différence entre deux rendements obligataires.\n\n**Spread = rendement A − rendement B**\n\nExemple : US 2 ans = 4,50 %, Allemagne 2 ans = 2,50 %. Spread = **+2,00 %**, soit **+200 points de base** (1 point de base = 0,01 %).\n\nEn plaçant à 2 ans aux États-Unis plutôt qu'en Allemagne, on gagne 200 pb de plus par an. C'est cette différence de rémunération qui attire les capitaux vers une devise.\n\n## Le plus important : la variation\n\nLe niveau dit qui rémunère le mieux ; **la variation dit dans quel sens les capitaux se déplacent**.\n\n**Le spread s'élargit** : US 2Y passe de 4,50 % à 4,60 %, DE 2Y reste à 2,50 %. Le spread passe de +200 à +210 pb. → **Avantage au dollar.**\n\n**Le spread se resserre** : US 2Y reste à 4,50 %, DE 2Y passe de 2,50 % à 2,80 %. Le spread passe de +200 à +170 pb. → **L'avantage du dollar diminue**, l'euro est favorisé.\n\n> **Spread ↑** → la devise qui rémunère le plus est généralement favorisée.\n> **Spread ↓** → son avantage se réduit.\n\n## Quel spread pour quelle paire\n\n| Spread | Paire | Si le spread ↑ |\n| --- | --- | --- |\n| US 2Y − DE 2Y | EUR/USD | USD favorisé → EUR/USD ↓ |\n| US 2Y − UK 2Y | GBP/USD | USD favorisé → GBP/USD ↓ |\n| US 2Y − JP 2Y | USD/JPY | USD favorisé → USD/JPY ↑ |\n| US 2Y − CA 2Y | USD/CAD | USD favorisé → USD/CAD ↑ |\n| US 2Y − AU 2Y | AUD/USD | USD favorisé → AUD/USD ↓ |\n| US 2Y − NZ 2Y | NZD/USD | USD favorisé → NZD/USD ↓ |\n\nAttention au sens de la paire : quand le dollar est **à droite** (EUR/USD), un dollar fort fait **baisser** la paire.\n\n## Ce qui fait bouger le spread\n\n| Événement (côté américain) | 2 ans US | Spread |\n| --- | --- | --- |\n| Inflation (CPI) au-dessus des attentes | ↑ | ↑ |\n| Inflation en dessous des attentes | ↓ | ↓ |\n| Emploi (NFP) très fort | ↑ | ↑ |\n| Chômage en forte hausse | ↓ | ↓ |\n| PMI fort | ↑ | ↑ |\n| PIB fort | ↑ | ↑ |\n| Discours dur (*hawkish*) de la Fed | ↑ | ↑ |\n| Discours doux (*dovish*) de la Fed | ↓ | ↓ |\n\nEt l'inverse quand c'est l'autre pays qui publie : une inflation allemande forte fait monter le 2 ans allemand et **resserre** le spread.\n\n## Ce que je surveille, par priorité\n\n| Priorité | Indicateur | Pourquoi |\n| --- | --- | --- |\n| ⭐⭐⭐⭐⭐ | US 2Y | Attentes sur la Fed |\n| ⭐⭐⭐⭐⭐ | US 2Y − Allemagne 2Y | EUR/USD |\n| ⭐⭐⭐⭐⭐ | US 2Y − Japon 2Y | USD/JPY |\n| ⭐⭐⭐⭐⭐ | Contrats à terme sur les Fed Funds | Probabilité de chaque décision de la Fed |\n| ⭐⭐⭐⭐⭐ | US 10Y | Référence mondiale des taux |\n| ⭐⭐⭐⭐ | US 10Y − Bund 10Y | Écart à long terme |\n| ⭐⭐⭐⭐ | 10Y − 2Y | Cycle économique (courbe des taux) |\n| ⭐⭐⭐⭐ | Rendement réel US | Or, conditions financières |\n| ⭐⭐⭐⭐ | Spread *high yield* | Stress sur le crédit des entreprises |\n| ⭐⭐⭐ | MOVE | Peur sur le marché obligataire (le « VIX des taux ») |\n| ⭐⭐⭐ | 30Y − 10Y | Prime de terme, finances publiques |\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=courbe cat=Fondamental titre=\"La courbe des taux\" resume=\"La forme de la courbe et la façon dont elle se déforme racontent le cycle économique.\" widget=courbe\n## Définition\n\nLa courbe des taux relie les rendements des obligations d'un État selon leur durée : 3 mois, 2 ans, 5 ans, 10 ans, 30 ans. On la résume souvent par un seul chiffre :\n\n**Pente = rendement 10 ans − rendement 2 ans**\n\n## Les trois formes\n\n### 🟢 Courbe normale (pentue) : 10Y > 2Y\nPrêter longtemps rapporte plus que prêter court, ce qui est logique. Lecture : croissance attendue, inflation future, économie normale ou en expansion.\n\nExemple : 2Y = 3,8 %, 10Y = 4,3 %, 30Y = 4,7 %.\n\n### 🟡 Courbe plate : 10Y ≈ 2Y\nLe marché hésite : transition entre deux phases du cycle.\n\n### 🔴 Courbe inversée : 10Y < 2Y\nLes taux courts dépassent les taux longs. Le marché pense que la banque centrale devra **baisser** ses taux plus tard, parce que l'économie va ralentir. Historiquement, les inversions de la courbe américaine ont souvent précédé des récessions, avec un délai de 6 à 24 mois.\n\nExemple : 2Y = 4,6 %, 10Y = 4,0 %.\n\n## Les quatre façons dont la courbe bouge\n\nC'est souvent plus utile que la forme elle-même. *Bull* = les taux baissent (les prix des obligations montent) ; *bear* = les taux montent.\n\n| Mouvement | Ce qui se passe | Lecture |\n| --- | --- | --- |\n| 🔵 **Bull steepening** | Le 2Y baisse plus vite que le 10Y (2Y 4,5 % → 3,5 % ; 10Y 4,0 % → 3,8 %) | Le marché anticipe des **baisses de taux** : souvent défavorable à la devise |\n| 🟡 **Bear steepening** | Le 10Y monte plus vite que le 2Y (10Y 4,0 % → 4,5 % ; 2Y 4,5 % → 4,6 %) | Inflation, croissance ou **prime de risque** budgétaire en hausse |\n| 🟣 **Bear flattening** | Le 2Y monte plus vite que le 10Y | La banque centrale **durcit** : souvent favorable à la devise |\n| 🟤 **Bull flattening** | Le 10Y baisse plus vite que le 2Y | Peur sur la croissance, recherche de sécurité |\n\n## Tableau de lecture rapide\n\n| Situation | Lecture |\n| --- | --- |\n| 2Y ↑ + DXY ↑ | Politique monétaire plus dure → dollar favorisé |\n| 2Y ↓ + DXY ↓ | Anticipations de baisses de taux → dollar défavorisé |\n| 10Y ↑ + actions ↓ | La hausse des taux pèse sur l'économie |\n| 10Y ↓ + actions ↑ | Conditions financières favorables |\n| 10Y < 2Y | Courbe inversée → risque de ralentissement |\n| Courbe qui se pentifie par baisse du 2Y | Le marché anticipe un assouplissement |\n| VIX ↑ + DXY ↑ + JPY ↑ | Peur marquée (*risk-off*) |\n| VIX ↓ + actions ↑ + DXY ↓ | Confiance (*risk-on*) |\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=banques cat=Fondamental titre=\"Taux directeurs et banques centrales\" resume=\"Hawkish, dovish, dépendante des données : les trois postures et le tableau des 9 banques centrales, à jour.\" widget=banques\n## Le taux directeur\n\nC'est le **prix auquel les banques commerciales empruntent à la banque centrale**. Il se répercute sur tous les crédits de l'économie.\n\n| Hausse des taux | Baisse des taux |\n| --- | --- |\n| Crédit ↓ | Crédit ↑ |\n| Consommation ↓ | Consommation ↑ |\n| Inflation ↓ | Inflation ↑ |\n| Croissance ↓ | Croissance ↑ |\n\n## Les trois postures\n\n### 🟥 Hawkish (restrictive)\n- But : combattre l'inflation.\n- Outils : hausse des taux, réduction du bilan (QT, on retire des liquidités).\n- Effet : **devise ↑**, actions ↓.\n\n### 🟩 Dovish (accommodante)\n- But : soutenir la croissance.\n- Outils : baisse des taux, rachats d'obligations (QE, on injecte des liquidités).\n- Effet : **devise ↓**, actions ↑.\n\n### 🟨 Dépendante des données (*data dependent*)\nLa banque centrale ne s'engage pas à l'avance et réagit aux chiffres (inflation, emploi). C'est la posture la plus courante aujourd'hui, et c'est pour cela que l'agenda économique compte autant.\n\n> **Le piège :** une décision déjà attendue ne fait pas bouger la devise. Ce qui compte, c'est la **surprise** par rapport à ce que le marché anticipait, et le **ton** du communiqué.\n\n## Le tableau des 9 banques centrales\n\nLes taux ci-dessous sont repris automatiquement des données du site. La posture et la lecture sont les miennes : je les mets à jour après chaque réunion.\n\n[[tableau-banques]]\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=macro cat=Fondamental titre=\"Inflation, PIB et PMI\" resume=\"Les trois familles de chiffres qui font bouger les banques centrales, et comment les lire.\" widget=aucun\n## L'inflation (CPI, IPC en français)\n\nLe CPI mesure l'évolution des prix d'un panier de biens et services achetés par les ménages. C'est l'indicateur principal de l'**inflation**.\n\nL'**inflation sous-jacente** (*core*) enlève l'énergie et l'alimentation, trop volatiles. C'est elle que regardent les banques centrales.\n\n**Chaîne de transmission :** inflation ↑ → perte de pouvoir d'achat → banque centrale plus dure → hausse des taux → devise ↑ (et actions ↓, car des taux plus hauts réduisent leur valorisation).\n\n- CPI **au-dessus** des attentes → la devise **monte**, souvent fortement.\n- CPI **en dessous** des attentes → la devise **baisse**.\n\n**Ce qui compte, c'est la trajectoire, pas le niveau.**\n- Une inflation qui baisse mais reste élevée peut rassurer le marché.\n- Une inflation basse qui recommence à monter inquiète, parce qu'elle change de direction.\n\n## Le PIB (GDP)\n\n**PIB = consommation + investissement + dépenses publiques + exportations nettes**\n\n- PIB fort → la devise monte (le marché anticipe des taux plus hauts).\n- PIB faible → la devise baisse.\n- Pour les actions, un bon PIB est positif, **sauf** s'il est trop fort : il fait craindre l'inflation et des hausses de taux.\n\nAux États-Unis, le PIB est publié en **rythme annualisé** : 4,3 % en T/T veut dire « si le trimestre se répétait toute l'année ».\n\n## Le PMI\n\nEnquête mensuelle auprès des directeurs d'achat des entreprises, sur 5 composantes : nouvelles commandes, production, emploi, délais de livraison, stocks.\n\n| Niveau | Lecture |\n| --- | --- |\n| 55 et plus | Forte expansion |\n| 50 à 55 | Croissance modérée |\n| Sous 50 | Contraction |\n| Sous 45 | Récession probable |\n\n- Le PMI sort tôt dans le mois : c'est le premier signal sur l'activité. Une surprise fait réagir la devise immédiatement, ce qui en fait un indicateur très suivi en *intraday*.\n- Les **nouvelles commandes** annoncent la production des mois suivants : c'est la composante la plus utile.\n\n## Comment je lis une publication\n\n1. Le **réel contre la prévision** (la surprise).\n2. La **révision** du mois précédent.\n3. La **tendance** sur 3 à 6 mois (l'agenda du site affiche l'historique).\n4. Ce que ça change pour la **banque centrale**.\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=petrole cat=Marchés titre=\"Le cours du pétrole\" resume=\"Thermomètre de l'économie mondiale et de l'inflation ; il fait bouger le CAD, le NOK, le JPY et l'EUR.\" widget=petrole\n## Pourquoi le pétrole compte\n\nLe pétrole est partout : transports, industrie, logistique, aviation, pétrochimie. Son prix est donc l'un des meilleurs **indicateurs avancés** de l'activité mondiale, et un moteur direct de l'**inflation**.\n\nDeux références : le **Brent** (mer du Nord, prix mondial) et le **WTI** (États-Unis).\n\n## Toujours se demander : demande ou offre ?\n\n### 📈 Pétrole en hausse\n- **Scénario 1, économie forte** : la demande augmente, les entreprises produisent davantage. Plutôt positif pour les actions cycliques.\n- **Scénario 2, choc d'offre** : guerre, tensions géopolitiques, baisse de production de l'OPEP+. La hausse est alors **négative** pour l'économie : elle coûte plus cher sans plus d'activité.\n\n### 📉 Pétrole en baisse\n- **Scénario 1, ralentissement** : moins de transport et d'industrie, la demande recule. Signal de prudence.\n- **Scénario 2, offre abondante** : production en hausse. Pas forcément négatif pour l'économie, plutôt bon pour les importateurs.\n\n## Les liens avec les autres marchés\n\n**Inflation :** pétrole ↑ → coûts de transport ↑ → inflation ↑. Les banques centrales le surveillent de près.\n\n**Banques centrales :** une forte hausse du pétrole fait craindre plus d'inflation. Les banques centrales peuvent garder des taux élevés ou retarder leurs baisses. Conséquence : dollar souvent soutenu, actions de croissance sous pression.\n\n**Taux :** si le pétrole alimente l'inflation, les rendements obligataires montent.\n\n**Actions :**\n- favorisées quand il monte : secteur de l'énergie (TotalEnergies, ExxonMobil, Chevron) ;\n- pénalisées : compagnies aériennes, transport routier, logistique.\n\n## Pour le forex\n\n| Devise | Lien avec le pétrole | Pourquoi |\n| --- | --- | --- |\n| CAD | Pétrole ↑ → CAD ↑ | Le Canada est un grand exportateur |\n| NOK | Pétrole ↑ → NOK ↑ | Économie très exposée aux hydrocarbures |\n| JPY | Pétrole ↑ → JPY ↓ | Le Japon importe presque toute son énergie |\n| EUR | Pétrole ↑ → EUR ↓ (souvent) | L'Europe importe son énergie |\n\n**USD/CAD évolue souvent en sens inverse du pétrole :** pétrole ↑ → USD/CAD ↓ ; pétrole ↓ → USD/CAD ↑.\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=vix cat=Marchés titre=\"Le VIX, indice de la peur\" resume=\"Le meilleur thermomètre du risk-on / risk-off, et ses effets devise par devise.\" widget=vix\n## Ce que c'est\n\nLe VIX mesure la **volatilité attendue** sur la Bourse américaine (S&P 500) pour les 30 prochains jours. Il est calculé à partir du prix des options : quand les investisseurs paient cher pour se protéger, le VIX monte. On l'appelle l'« indice de la peur ».\n\n## Les niveaux\n\n| VIX | Ambiance |\n| --- | --- |\n| Sous 15 | Calme, confiance |\n| 15 à 20 | Normal |\n| 20 à 25 | Nervosité |\n| 25 à 35 | Stress |\n| Au-dessus de 35 | Panique |\n\n## Risk-on et risk-off\n\n### Risk-on (prise de risque) : le VIX baisse\n- les investisseurs sont confiants ;\n- ils achètent des actions, des cryptomonnaies, cherchent du rendement ;\n- les devises « à risque » (AUD, NZD, CAD) sont favorisées.\n\n### Risk-off (aversion au risque) : le VIX monte fortement\n- ventes d'actions ;\n- fuite vers les **valeurs refuges** ;\n- demande pour les monnaies jugées sûres.\n\n## Ce qui se passe quand le VIX monte\n\n| Actif | Réaction habituelle |\n| --- | --- |\n| AUD, NZD | ↓ |\n| CAD | ↓ (sauf si le pétrole le soutient) |\n| CHF | ↑ (refuge) |\n| JPY | ↑ (refuge) |\n| DXY (dollar) | ↑ |\n| USD/JPY | ↓ (le yen monte plus que le dollar) |\n| EUR/JPY, GBP/JPY, AUD/JPY | ↓ |\n\n> **AUD/JPY** est souvent appelé le « baromètre du risque » : une devise à risque contre une devise refuge. Quand il chute, la peur gagne.\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=dxy cat=Marchés titre=\"L'indice dollar (DXY)\" resume=\"La force du dollar face aux autres devises, et ce qu'elle dit du sentiment de marché.\" widget=dxy\n## Ce que c'est\n\nLe **DXY** mesure la force du dollar américain face à un panier de 6 devises : euro (environ 58 % du panier), yen, livre, dollar canadien, couronne suédoise et franc suisse. C'est donc surtout un indicateur **dollar contre euro**.\n\nLe site utilise aussi l'**indice dollar large** de la Fed, qui inclut beaucoup plus de pays (Chine, Mexique…) et reflète mieux le commerce réel des États-Unis.\n\n## Ce qu'il dit du sentiment\n\nQuand les investisseurs ont peur (récession, guerre, crise financière), ils :\n- vendent les actifs risqués (actions, cryptomonnaies, certaines matières premières) ;\n- achètent des dollars et des obligations américaines.\n\n➡️ **Le DXY monte souvent en mode risk-off.**\n\nQuand ils sont confiants, ils prennent plus de risques et investissent ailleurs.\n\n➡️ **Le DXY baisse souvent en mode risk-on.**\n\n## Le « sourire du dollar »\n\nLe dollar a tendance à monter dans deux situations opposées :\n1. **quand le monde a peur** (le dollar est un refuge) ;\n2. **quand l'économie américaine surperforme** (les taux américains attirent les capitaux).\n\nIl baisse entre les deux : quand l'économie mondiale va bien et que les États-Unis ne font pas mieux que les autres.\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=correlations cat=Marchés titre=\"Corrélations et matières premières\" resume=\"Comment deux paires bougent ensemble, et quelle matière première guide quelle devise.\" widget=aucun\n## La corrélation entre paires\n\nLa corrélation mesure à quel point deux paires bougent ensemble, sur une échelle de −100 à +100 :\n- **proche de +100** : elles évoluent dans le même sens (EUR/USD et GBP/USD, souvent) ;\n- **proche de −100** : elles évoluent en sens inverse (EUR/USD et USD/CHF, souvent) ;\n- **proche de 0** : pas de lien.\n\n**Pourquoi c'est utile :** prendre deux positions sur deux paires très corrélées, c'est prendre deux fois **le même risque**. Outil : [Mataf](https://www.mataf.net/fr/forex/tools/correlation).\n\n> Les corrélations changent avec le temps. Je les vérifie sur plusieurs durées (1 mois, 3 mois, 1 an) avant de m'y fier.\n\n## Devises et matières premières\n\n🟢 lien positif fort · 🟡 lien modéré · ⚪ pas de lien net · 🔴 lien négatif\n\n| Matière première | CAD | AUD | NZD | NOK | JPY | USD | EUR |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 🛢️ Pétrole | 🟢🟢🟢 | 🟢 | ⚪ | 🟢🟢🟢 | 🔴🔴 | 🟡 | 🔴 |\n| 🪨 Minerai de fer | 🟡 | 🟢🟢🟢 | 🟡 | ⚪ | ⚪ | ⚪ | ⚪ |\n| 🟠 Cuivre | 🟢 | 🟢🟢 | 🟡 | ⚪ | ⚪ | 🟡 | ⚪ |\n| 🥇 Or | 🟡 | 🟢 | 🟡 | ⚪ | 🟡 | 🔴 | 🟢 |\n| 🥛 Produits laitiers | ⚪ | ⚪ | 🟢🟢🟢 | ⚪ | ⚪ | ⚪ | ⚪ |\n| 🔥 Gaz naturel | 🟡 | 🟡 | ⚪ | 🟢🟢🟢 | 🔴 | 🟡 | 🔴 |\n\n## Les devises « matières premières »\n\n| Devise | Matière principale | Force du lien | Pourquoi |\n| --- | --- | --- | --- |\n| CAD | Pétrole | ⭐⭐⭐⭐⭐ | Grand producteur et exportateur |\n| NOK | Pétrole et gaz | ⭐⭐⭐⭐⭐ | Économie très exposée aux hydrocarbures |\n| AUD | Fer et cuivre | ⭐⭐⭐⭐ | Exportations minières, forte dépendance à la Chine |\n| NZD | Produits laitiers | ⭐⭐⭐ | Agriculture et lait (enchères Global Dairy Trade) |\n| BRL | Soja, fer, pétrole | ⭐⭐⭐⭐ | Grand exportateur de matières premières |\n| JPY | Pétrole (importé) | ⭐⭐⭐⭐ | Pétrole ↑ → JPY ↓ |\n| EUR | Énergie (importée) | ⭐⭐⭐ | Pétrole ↑ → EUR ↓ potentiellement |\n| CNY | Pétrole et métaux | ⭐⭐⭐ | Gros importateur de matières premières mais aussi exportateur : lien variable |\n| USD | Pétrole | ⭐⭐ | Producteur et consommateur : lien peu fiable |\n\nLe riyal saoudien (SAR) et le dirham émirati (AED) sont **arrimés au dollar** : le pétrole ne fait pas bouger leur cours.\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=retournement cat=Technique titre=\"Figures de retournement et Head & Shoulders\" resume=\"Les figures qui annoncent un possible changement de tendance, à confirmer avant toute décision.\" widget=aucun\n## Les figures de retournement\n\nCe sont des formes que le prix dessine quand une tendance s'essouffle : double sommet, double creux, tête-épaules…\n\n> ⚠️ **Ce sont des figures théoriques.** Je ne prends jamais de décision sur une figure seule. Elle doit être confirmée par la cassure d'un niveau clé, le contexte fondamental et, si possible, le volume ou le RSI.\n\n[[image : mes exemples de figures de retournement]]\n\n## Head & Shoulders (tête-épaules)\n\nFigure de **retournement**, baissière dans sa forme classique. Elle raconte le rapport de force entre acheteurs et vendeurs :\n1. **Épaule gauche** : les acheteurs font un nouveau sommet, puis le prix recule.\n2. **Tête** : ils poussent encore plus haut, puis le prix recule jusqu'au même niveau.\n3. **Épaule droite** : ils n'arrivent plus à dépasser la tête. Les acheteurs s'épuisent.\n4. **Ligne de cou** (*neckline*) : la ligne qui relie les deux creux. Sa cassure confirme la figure.\n\n[[image : mes captures de Head & Shoulders]]\n\n## Classique ou inversée\n\n| | Head & Shoulders | Head & Shoulders inversée |\n| --- | --- | --- |\n| Tendance précédente | 📈 Haussière | 📉 Baissière |\n| Structure | 3 sommets | 3 creux |\n| Élément central | La tête est le plus haut | La tête est le plus bas |\n| Ligne de cou | Support | Résistance |\n| Cassure | ↓ | ↑ |\n| Signal potentiel | Baissier | Haussier |\n| Confirmation typique | Clôture sous la ligne de cou, souvent suivie d'un retour la tester | Clôture au-dessus de la ligne de cou, souvent suivie d'un retest |\n| Projection théorique | Hauteur tête → ligne de cou, reportée vers le bas depuis la cassure | Même hauteur, reportée vers le haut |\n\n## Les erreurs fréquentes\n\n- Voir une tête-épaules partout : sans tendance précédente nette, ce n'est pas une figure de retournement.\n- Anticiper avant la cassure de la ligne de cou.\n- Oublier le contexte : une tête-épaules baissière sur une devise soutenue par ses taux a moins de chances d'aboutir.\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=rsi cat=Technique titre=\"Le RSI\" resume=\"La vitesse du prix : surachat, survente, le niveau 50, les trendlines sur le RSI et la moyenne mobile 200.\" widget=aucun\n## Ce que c'est\n\nLe **RSI** (*Relative Strength Index*) mesure la **vitesse et la force** des mouvements récents du prix, sur une échelle de 0 à 100 (en général sur 14 périodes). Il dit si le marché accélère ou ralentit. Un ralentissement peut annoncer un changement de tendance quand une cassure arrive.\n\n[[image : mon RSI annoté]]\n\n## Les niveaux\n\n- **RSI au-dessus de 70** → zone de **surachat** : la hausse a été très rapide.\n- **RSI en dessous de 30** → zone de **survente** : la baisse a été très rapide.\n\nSurachat ne veut pas dire « ça va baisser » : en tendance forte, le RSI peut rester au-dessus de 70 longtemps.\n\n## Le niveau 50, souvent négligé\n\n- **Au-dessus de 50** → le momentum est plutôt haussier.\n- **En dessous de 50** → le momentum est plutôt baissier.\n\nEn tendance haussière, le RSI rebondit souvent vers 40-50 sans descendre à 30. En tendance baissière, il bute souvent vers 50-60.\n\n## Tracer une trendline sur le RSI\n\nOn peut tracer une trendline **directement sur le RSI**. Parfois, le RSI casse sa trendline **avant** que le prix casse la sienne : c'est un signal précoce de changement de momentum.\n\n[[image : trendline cassée sur le RSI avant le prix]]\n\n## Les divergences\n\n- **Divergence baissière** : le prix fait un plus haut plus haut, le RSI un plus haut plus bas. La hausse perd de la force.\n- **Divergence haussière** : le prix fait un plus bas plus bas, le RSI un plus bas plus haut. La baisse s'essouffle.\n\n## Coupler avec la moyenne mobile 200\n\nLe signal est plus solide quand deux outils vont dans le même sens :\n- prix **au-dessus de la moyenne mobile 200** (tendance de fond haussière) ;\n- **et** RSI qui repasse au-dessus de 50 (le momentum redevient haussier).\n\n→ Les deux disent la même chose.\n\n[[image : prix au-dessus de la MM200 et RSI au-dessus de 50]]\n\n## Mes notes\n\n*(à compléter)*\n\n===lecon id=trendlines cat=Technique titre=\"Les trendlines\" resume=\"Tracer la direction du marché : 3 touches, support en tendance haussière, résistance en tendance baissière.\" widget=aucun\n## Ce que c'est\n\nUne **trendline** est une ligne tracée sur le graphique qui montre la **direction générale du marché** : hausse, baisse ou stagnation.\n\n- En **tendance haussière**, on relie les **creux** de plus en plus hauts : la trendline sert de **support**.\n- En **tendance baissière**, on relie les **sommets** de plus en plus bas : la trendline sert de **résistance**.\n\nVidéo : [les trendlines sur YouTube](https://youtu.be/9pM8WJw5pDU)\n\n[[image : mes trendlines]]\n\n## Mes règles\n\n- **3 touches au minimum** : deux points font une ligne, le troisième la confirme.\n- En tendance haussière, je l'utilise comme **confirmation** sur le support.\n- En tendance baissière, je l'utilise comme **confirmation** sur la résistance.\n- **Plus la trendline est verticale, moins elle est saine** : une pente trop forte ne peut pas durer et casse souvent brutalement.\n- Une cassure se confirme par une **clôture** de l'autre côté, pas par une simple mèche.\n- Après une cassure, l'ancien support devient souvent une résistance, et inversement.\n\n## Sur le site\n\nLa page Paire trace automatiquement des trendlines et des supports et résistances. Je les compare aux miennes : si on ne voit pas la même chose, je regarde pourquoi.\n\n## Mes notes\n\n*(à compléter)*\n";
+const DATA = {"USD_2a": [["2026-07-20", 4.21], ["2026-07-21", 4.26], ["2026-07-22", 4.31], ["2026-07-23", 4.37], ["2026-07-24", 4.33], ["2026-07-27", 4.31], ["2026-07-28", 4.26], ["2026-07-29", 4.22], ["2026-07-30", 4.23], ["2026-07-31", 4.28], ["2026-08-03", 4.25], ["2026-08-04", 4.2], ["2026-08-05", 4.18], ["2026-08-06", 4.25], ["2026-08-07", 4.19], ["2026-08-10", 4.25], ["2026-08-11", 4.22], ["2026-08-12", 4.2], ["2026-08-13", 4.15], ["2026-08-14", 4.17], ["2026-08-17", 4.19], ["2026-08-18", 4.19], ["2026-08-19", 4.19], ["2026-08-20", 4.19], ["2026-08-21", 4.24], ["2026-08-24", 4.24], ["2026-08-25", 4.17], ["2026-08-26", 4.19], ["2026-08-27", 4.2], ["2026-08-28", 4.34], ["2026-08-31", 4.34], ["2026-09-01", 4.39], ["2026-09-02", 4.39], ["2026-09-03", 4.34], ["2026-09-04", 4.37], ["2026-09-08", 4.39], ["2026-09-09", 4.43], ["2026-09-10", 4.56], ["2026-09-11", 4.63], ["2026-09-14", 4.65], ["2026-09-15", 4.67], ["2026-09-16", 4.74], ["2026-09-17", 4.67], ["2026-09-18", 4.76], ["2026-09-21", 4.76], ["2026-09-22", 4.71], ["2026-09-23", 4.85], ["2026-09-24", 4.87], ["2026-09-25", 4.81], ["2026-09-28", 4.92], ["2026-09-29", 4.89], ["2026-09-30", 4.88], ["2026-10-01", 4.78], ["2026-10-02", 4.83], ["2026-10-05", 4.84], ["2026-10-06", 4.79], ["2026-10-07", 4.77], ["2026-10-08", 4.75], ["2026-10-09", 4.8], ["2026-10-13", 4.79], ["2026-10-14", 4.82], ["2026-10-15", 4.77], ["2026-10-16", 4.74], ["2026-10-19", 4.77], ["2026-10-20", 4.79], ["2026-10-21", 4.81], ["2026-10-22", 4.65], ["2026-10-23", 4.69], ["2026-10-26", 4.68], ["2026-10-27", 4.7], ["2026-10-28", 4.67], ["2026-10-29", 4.61], ["2026-10-30", 4.56], ["2026-11-02", 4.59], ["2026-11-03", 4.61], ["2026-11-04", 4.58], ["2026-11-05", 4.46], ["2026-11-06", 4.51], ["2026-11-09", 4.56], ["2026-11-10", 4.73], ["2026-11-12", 4.86], ["2026-11-13", 4.88], ["2026-11-16", 4.83], ["2026-11-17", 4.8], ["2026-11-18", 4.8], ["2026-11-19", 4.76], ["2026-11-20", 4.63], ["2026-11-23", 4.63], ["2026-11-24", 4.63], ["2026-11-25", 4.61]], "USD_10a": [["2026-07-20", 4.6], ["2026-07-21", 4.63], ["2026-07-22", 4.67], ["2026-07-23", 4.71], ["2026-07-24", 4.69], ["2026-07-27", 4.65], ["2026-07-28", 4.61], ["2026-07-29", 4.67], ["2026-07-30", 4.68], ["2026-07-31", 4.75], ["2026-08-03", 4.7], ["2026-08-04", 4.63], ["2026-08-05", 4.63], ["2026-08-06", 4.69], ["2026-08-07", 4.65], ["2026-08-10", 4.72], ["2026-08-11", 4.7], ["2026-08-12", 4.68], ["2026-08-13", 4.63], ["2026-08-14", 4.68], ["2026-08-17", 4.72], ["2026-08-18", 4.71], ["2026-08-19", 4.65], ["2026-08-20", 4.69], ["2026-08-21", 4.74], ["2026-08-24", 4.7], ["2026-08-25", 4.64], ["2026-08-26", 4.66], ["2026-08-27", 4.67], ["2026-08-28", 4.73], ["2026-08-31", 4.75], ["2026-09-01", 4.79], ["2026-09-02", 4.79], ["2026-09-03", 4.77], ["2026-09-04", 4.78], ["2026-09-08", 4.8], ["2026-09-09", 4.83], ["2026-09-10", 4.95], ["2026-09-11", 4.96], ["2026-09-14", 4.97], ["2026-09-15", 5.0], ["2026-09-16", 5.01], ["2026-09-17", 4.94], ["2026-09-18", 5.01], ["2026-09-21", 4.96], ["2026-09-22", 4.96], ["2026-09-23", 5.11], ["2026-09-24", 5.18], ["2026-09-25", 5.17], ["2026-09-28", 5.24], ["2026-09-29", 5.26], ["2026-09-30", 5.29], ["2026-10-01", 5.24], ["2026-10-02", 5.28], ["2026-10-05", 5.31], ["2026-10-06", 5.27], ["2026-10-07", 5.28], ["2026-10-08", 5.22], ["2026-10-09", 5.24], ["2026-10-13", 5.21], ["2026-10-14", 5.19], ["2026-10-15", 5.1], ["2026-10-16", 5.09], ["2026-10-19", 5.15], ["2026-10-20", 5.12], ["2026-10-21", 5.13], ["2026-10-22", 4.96], ["2026-10-23", 5.0], ["2026-10-26", 5.0], ["2026-10-27", 4.99], ["2026-10-28", 5.05], ["2026-10-29", 4.98], ["2026-10-30", 4.94], ["2026-11-02", 4.91], ["2026-11-03", 4.95], ["2026-11-04", 4.9], ["2026-11-05", 4.84], ["2026-11-06", 4.86], ["2026-11-09", 4.88], ["2026-11-10", 4.98], ["2026-11-12", 5.1], ["2026-11-13", 5.15], ["2026-11-16", 5.12], ["2026-11-17", 5.1], ["2026-11-18", 5.07], ["2026-11-19", 5.04], ["2026-11-20", 4.92], ["2026-11-23", 4.92], ["2026-11-24", 4.91], ["2026-11-25", 4.85]], "vix": [["2026-07-22", 16.64], ["2026-07-23", 18.7], ["2026-07-24", 18.58], ["2026-07-27", 18.67], ["2026-07-28", 18.21], ["2026-07-29", 20.66], ["2026-07-30", 17.09], ["2026-07-31", 15.99], ["2026-08-03", 15.86], ["2026-08-04", 16.5], ["2026-08-05", 15.81], ["2026-08-06", 15.15], ["2026-08-07", 14.9], ["2026-08-10", 15.46], ["2026-08-11", 15.28], ["2026-08-12", 14.55], ["2026-08-13", 14.63], ["2026-08-14", 14.25], ["2026-08-17", 15.19], ["2026-08-18", 15.84], ["2026-08-19", 14.89], ["2026-08-20", 16.01], ["2026-08-21", 15.13], ["2026-08-24", 15.85], ["2026-08-25", 15.45], ["2026-08-26", 15.21], ["2026-08-27", 14.51], ["2026-08-28", 14.43], ["2026-08-31", 14.92], ["2026-09-01", 16.34], ["2026-09-02", 15.2], ["2026-09-03", 14.32], ["2026-09-04", 14.53], ["2026-09-07", 15.3], ["2026-09-08", 15.72], ["2026-09-09", 16.46], ["2026-09-10", 17.84], ["2026-09-11", 15.84], ["2026-09-14", 17.1], ["2026-09-15", 17.2], ["2026-09-16", 17.71], ["2026-09-17", 15.44], ["2026-09-18", 14.81], ["2026-09-21", 14.87], ["2026-09-22", 14.21], ["2026-09-23", 15.18], ["2026-09-24", 15.67], ["2026-09-25", 14.87], ["2026-09-28", 16.07], ["2026-09-29", 16.04], ["2026-09-30", 16.34], ["2026-10-01", 16.39], ["2026-10-02", 15.31], ["2026-10-05", 15.52], ["2026-10-06", 15.01], ["2026-10-07", 15.08], ["2026-10-08", 15.41], ["2026-10-09", 14.84], ["2026-10-12", 15.21], ["2026-10-13", 15.27], ["2026-10-14", 16.87], ["2026-10-15", 16.46], ["2026-10-16", 19.99], ["2026-10-19", 18.44], ["2026-10-20", 17.31], ["2026-10-21", 16.68], ["2026-10-22", 19.03], ["2026-10-23", 19.45], ["2026-10-26", 18.39], ["2026-10-27", 17.52], ["2026-10-28", 16.91], ["2026-10-29", 17.2], ["2026-10-30", 19.42], ["2026-11-02", 21.15], ["2026-11-03", 20.83], ["2026-11-04", 16.61], ["2026-11-05", 28.18], ["2026-11-06", 25.64], ["2026-11-09", 19.92], ["2026-11-10", 19.46], ["2026-11-11", 17.49], ["2026-11-12", 18.7], ["2026-11-13", 19.3], ["2026-11-16", 22.91], ["2026-11-17", 25.46], ["2026-11-18", 24.56], ["2026-11-19", 28.44], ["2026-11-20", 35.89], ["2026-11-23", 26.62], ["2026-11-24", 26.36]], "brent": [["2026-07-21", 93.85], ["2026-07-22", 94.12], ["2026-07-23", 105.32], ["2026-07-24", 100.31], ["2026-07-27", 91.82], ["2026-07-28", 85.51], ["2026-07-29", 91.95], ["2026-07-30", 91.91], ["2026-07-31", 96.95], ["2026-08-03", 88.9], ["2026-08-04", 86.47], ["2026-08-05", 86.65], ["2026-08-06", 89.65], ["2026-08-07", 87.62], ["2026-08-10", 92.74], ["2026-08-11", 93.26], ["2026-08-12", 92.52], ["2026-08-13", 92.03], ["2026-08-14", 92.02], ["2026-08-17", 92.43], ["2026-08-18", 95.29], ["2026-08-19", 92.37], ["2026-08-20", 94.0], ["2026-08-21", 96.92], ["2026-08-24", 92.71], ["2026-08-25", 88.24], ["2026-08-26", 87.77], ["2026-08-27", 90.18], ["2026-08-28", 89.75], ["2026-09-01", 96.02], ["2026-09-02", 97.59], ["2026-09-03", 100.52], ["2026-09-04", 102.24], ["2026-09-07", 104.47], ["2026-09-08", 106.12], ["2026-09-09", 109.51], ["2026-09-10", 120.98], ["2026-09-11", 118.06], ["2026-09-14", 121.25], ["2026-09-15", 130.8], ["2026-09-16", 127.84], ["2026-09-17", 121.18], ["2026-09-18", 119.66], ["2026-09-21", 116.15], ["2026-09-22", 114.89], ["2026-09-23", 117.45], ["2026-09-24", 120.92], ["2026-09-25", 116.01], ["2026-09-28", 119.97], ["2026-09-29", 113.96], ["2026-09-30", 115.91], ["2026-10-01", 114.82], ["2026-10-02", 135.51], ["2026-10-05", 125.51], ["2026-10-06", 125.44], ["2026-10-07", 126.0], ["2026-10-08", 130.18], ["2026-10-09", 130.03], ["2026-10-12", 129.95], ["2026-10-13", 125.78], ["2026-10-14", 126.55], ["2026-10-15", 126.35], ["2026-10-16", 119.33], ["2026-10-19", 118.82], ["2026-10-20", 115.22], ["2026-10-21", 117.37], ["2026-10-22", 125.39], ["2026-10-23", 128.3], ["2026-10-26", 128.12], ["2026-10-27", 123.1], ["2026-10-28", 119.2], ["2026-10-29", 115.28], ["2026-10-30", 120.15], ["2026-11-02", 107.39], ["2026-11-03", 107.03], ["2026-11-04", 91.84], ["2026-11-05", 97.96], ["2026-11-06", 97.83], ["2026-11-09", 91.03], ["2026-11-10", 90.16], ["2026-11-11", 92.14], ["2026-11-12", 95.42], ["2026-11-13", 95.17], ["2026-11-16", 92.9], ["2026-11-17", 92.94], ["2026-11-18", 92.88], ["2026-11-19", 95.17], ["2026-11-20", 92.76], ["2026-11-23", 91.2], ["2026-11-24", 91.8]], "wti": [["2026-07-21", 86.04], ["2026-07-22", 87.66], ["2026-07-23", 93.08], ["2026-07-24", 91.74], ["2026-07-27", 84.25], ["2026-07-28", 80.91], ["2026-07-29", 86.08], ["2026-07-30", 85.15], ["2026-07-31", 86.16], ["2026-08-03", 81.96], ["2026-08-04", 77.33], ["2026-08-05", 76.78], ["2026-08-06", 78.88], ["2026-08-07", 79.77], ["2026-08-10", 83.76], ["2026-08-11", 84.77], ["2026-08-12", 84.97], ["2026-08-13", 82.77], ["2026-08-14", 83.99], ["2026-08-17", 86.04], ["2026-08-18", 86.48], ["2026-08-19", 87.28], ["2026-08-20", 89.75], ["2026-08-21", 87.21], ["2026-08-24", 86.34], ["2026-08-25", 83.9], ["2026-08-26", 83.46], ["2026-08-27", 84.81], ["2026-08-28", 84.57], ["2026-08-31", 87.03], ["2026-09-01", 91.48], ["2026-09-02", 92.15], ["2026-09-03", 92.55], ["2026-09-04", 92.69], ["2026-09-08", 94.21], ["2026-09-09", 97.26], ["2026-09-10", 103.57], ["2026-09-11", 101.27], ["2026-09-14", 102.42], ["2026-09-15", 107.02], ["2026-09-16", 103.62], ["2026-09-17", 103.21], ["2026-09-18", 101.44], ["2026-09-21", 96.97], ["2026-09-22", 96.41], ["2026-09-23", 93.38], ["2026-09-24", 95.88], ["2026-09-25", 85.23], ["2026-09-28", 99.37], ["2026-09-29", 96.16], ["2026-09-30", 97.18], ["2026-10-01", 99.77], ["2026-10-02", 97.89], ["2026-10-05", 96.13], ["2026-10-06", 96.24], ["2026-10-07", 95.02], ["2026-10-08", 98.26], ["2026-10-09", 98.73], ["2026-10-12", 94.99], ["2026-10-13", 95.39], ["2026-10-14", 96.34], ["2026-10-15", 104.71], ["2026-10-16", 108.21], ["2026-10-19", 110.01], ["2026-10-20", 107.89], ["2026-10-21", 103.95], ["2026-10-22", 104.27], ["2026-10-23", 109.72], ["2026-10-26", 105.25], ["2026-10-27", 103.37], ["2026-10-28", 106.25], ["2026-10-29", 105.51], ["2026-10-30", 107.56], ["2026-11-02", 100.06], ["2026-11-03", 99.64], ["2026-11-04", 91.73], ["2026-11-05", 94.05], ["2026-11-06", 94.37], ["2026-11-09", 90.4], ["2026-11-10", 89.62], ["2026-11-11", 89.62], ["2026-11-12", 92.3], ["2026-11-13", 91.96], ["2026-11-16", 89.24], ["2026-11-17", 89.53], ["2026-11-18", 86.81], ["2026-11-19", 86.78], ["2026-11-20", 87.59], ["2026-11-23", 81.42], ["2026-11-24", 82.24]], "dollar_large": [["2026-07-15", 120.3088], ["2026-07-16", 120.331], ["2026-07-17", 120.5315], ["2026-07-20", 120.5401], ["2026-07-21", 120.5779], ["2026-07-22", 120.5736], ["2026-07-23", 120.9075], ["2026-07-24", 120.7105], ["2026-07-27", 120.7739], ["2026-07-28", 120.6247], ["2026-07-29", 120.7892], ["2026-07-30", 119.6753], ["2026-07-31", 119.7034], ["2026-08-03", 119.6951], ["2026-08-04", 119.5977], ["2026-08-05", 119.3881], ["2026-08-06", 119.5113], ["2026-08-07", 119.0649], ["2026-08-10", 119.1187], ["2026-08-11", 119.179], ["2026-08-12", 119.1179], ["2026-08-13", 119.1848], ["2026-08-14", 118.9028], ["2026-08-17", 118.814], ["2026-08-18", 118.9831], ["2026-08-19", 118.3328], ["2026-08-20", 118.2548], ["2026-08-21", 118.0628], ["2026-08-24", 118.3195], ["2026-08-25", 118.2283], ["2026-08-26", 118.4461], ["2026-08-27", 118.3583], ["2026-08-28", 118.7479], ["2026-08-31", 118.5679], ["2026-09-01", 118.6568], ["2026-09-02", 118.5296], ["2026-09-03", 118.127], ["2026-09-04", 118.0732], ["2026-09-08", 117.9127], ["2026-09-09", 117.8834], ["2026-09-10", 118.0787], ["2026-09-11", 118.2126], ["2026-09-14", 118.6923], ["2026-09-15", 118.8822], ["2026-09-16", 118.9206], ["2026-09-17", 119.3489], ["2026-09-18", 119.5133], ["2026-09-21", 119.4014], ["2026-09-22", 119.5933], ["2026-09-23", 120.1169], ["2026-09-24", 120.5521], ["2026-09-25", 120.33], ["2026-09-28", 120.6958], ["2026-09-29", 121.0296], ["2026-09-30", 120.9693], ["2026-10-01", 121.7882], ["2026-10-02", 121.3848], ["2026-10-05", 121.2708], ["2026-10-06", 120.8976], ["2026-10-07", 121.2558], ["2026-10-08", 121.4469], ["2026-10-09", 121.6023], ["2026-10-13", 121.4433], ["2026-10-14", 122.0037], ["2026-10-15", 121.5693], ["2026-10-16", 121.4048], ["2026-10-19", 121.3248], ["2026-10-20", 121.116], ["2026-10-21", 121.3422], ["2026-10-22", 121.3531], ["2026-10-23", 121.3202], ["2026-10-26", 121.6042], ["2026-10-27", 121.6622], ["2026-10-28", 121.8491], ["2026-10-29", 121.7361], ["2026-10-30", 121.6656], ["2026-11-02", 121.3702], ["2026-11-03", 121.8084], ["2026-11-04", 121.3983], ["2026-11-05", 121.5061], ["2026-11-06", 121.8803], ["2026-11-09", 121.6623], ["2026-11-10", 122.1143], ["2026-11-12", 122.5433], ["2026-11-13", 122.6503], ["2026-11-16", 122.8617], ["2026-11-17", 122.6097], ["2026-11-18", 123.1376], ["2026-11-19", 123.5253], ["2026-11-20", 123.5978]], "indice_or": [["2026-07-21", 2555.84], ["2026-07-22", 2577.8], ["2026-07-23", 2538.57], ["2026-07-24", 2542.24], ["2026-07-27", 2560.19], ["2026-07-28", 2529.72], ["2026-07-29", 2539.35], ["2026-07-30", 2573.79], ["2026-07-31", 2545.53], ["2026-08-03", 2548.38], ["2026-08-04", 2562.36], ["2026-08-05", 2635.95], ["2026-08-06", 2641.25], ["2026-08-07", 2671.27], ["2026-08-10", 2678.71], ["2026-08-11", 2681.37], ["2026-08-12", 2695.49], ["2026-08-13", 2680.98], ["2026-08-14", 2692.28], ["2026-08-17", 2673.11], ["2026-08-18", 2646.75], ["2026-08-19", 2701.18], ["2026-08-20", 2705.44], ["2026-08-21", 2727.89], ["2026-08-24", 2737.83], ["2026-08-25", 2743.97], ["2026-08-26", 2732.25], ["2026-08-27", 2739.22], ["2026-08-28", 2702.33], ["2026-08-31", 2706.33], ["2026-09-01", 2649.3], ["2026-09-02", 2678.82], ["2026-09-03", 2710.95], ["2026-09-04", 2700.71], ["2026-09-08", 2667.82], ["2026-09-09", 2685.25], ["2026-09-10", 2650.76], ["2026-09-11", 2670.31], ["2026-09-14", 2593.49], ["2026-09-15", 2601.28], ["2026-09-16", 2591.62], ["2026-09-17", 2629.28], ["2026-09-18", 2648.08], ["2026-09-21", 2637.23], ["2026-09-22", 2646.01], ["2026-09-23", 2609.13], ["2026-09-24", 2603.22], ["2026-09-25", 2614.49], ["2026-09-28", 2517.44], ["2026-09-29", 2549.94], ["2026-09-30", 2537.42], ["2026-10-01", 2550.24], ["2026-10-02", 2533.51], ["2026-10-05", 2529.93], ["2026-10-06", 2547.26], ["2026-10-07", 2508.06], ["2026-10-08", 2524.7], ["2026-10-09", 2554.51], ["2026-10-12", 2510.16], ["2026-10-13", 2510.79], ["2026-10-14", 2486.77], ["2026-10-15", 2516.8], ["2026-10-16", 2514.83], ["2026-10-19", 2509.28], ["2026-10-20", 2501.29], ["2026-10-21", 2509.34], ["2026-10-22", 2456.88], ["2026-10-23", 2444.37], ["2026-10-26", 2453.37], ["2026-10-27", 2479.45], ["2026-10-28", 2486.58], ["2026-10-29", 2460.63], ["2026-10-30", 2381.82], ["2026-11-02", 2419.14], ["2026-11-03", 2404.59], ["2026-11-04", 2485.56], ["2026-11-05", 2501.59], ["2026-11-06", 2485.82], ["2026-11-09", 2527.05], ["2026-11-10", 2471.14], ["2026-11-11", 2445.86], ["2026-11-12", 2381.34], ["2026-11-13", 2385.34], ["2026-11-16", 2321.63], ["2026-11-17", 2318.54], ["2026-11-18", 2248.37], ["2026-11-19", 2209.94], ["2026-11-20", 2130.44], ["2026-11-23", 2196.28], ["2026-11-24", 2147.41]], "FX_CAD": [["2026-07-15", 1.4047], ["2026-07-16", 1.4033], ["2026-07-17", 1.4014], ["2026-07-20", 1.4059], ["2026-07-21", 1.4097], ["2026-07-22", 1.4084], ["2026-07-23", 1.4087], ["2026-07-24", 1.4078], ["2026-07-27", 1.411], ["2026-07-28", 1.4091], ["2026-07-29", 1.4086], ["2026-07-30", 1.4003], ["2026-07-31", 1.4028], ["2026-08-03", 1.4039], ["2026-08-04", 1.4071], ["2026-08-05", 1.4018], ["2026-08-06", 1.4029], ["2026-08-07", 1.3933], ["2026-08-10", 1.3927], ["2026-08-11", 1.3923], ["2026-08-12", 1.3919], ["2026-08-13", 1.3934], ["2026-08-14", 1.3872], ["2026-08-17", 1.3867], ["2026-08-18", 1.3889], ["2026-08-19", 1.3821], ["2026-08-20", 1.378], ["2026-08-21", 1.3765], ["2026-08-24", 1.384], ["2026-08-25", 1.3833], ["2026-08-26", 1.3876], ["2026-08-27", 1.3854], ["2026-08-28", 1.3895], ["2026-08-31", 1.3862], ["2026-09-01", 1.3902], ["2026-09-02", 1.385], ["2026-09-03", 1.3782], ["2026-09-04", 1.3834], ["2026-09-08", 1.3779], ["2026-09-09", 1.3805], ["2026-09-10", 1.3806], ["2026-09-11", 1.3864], ["2026-09-14", 1.3911], ["2026-09-15", 1.3916], ["2026-09-16", 1.3934], ["2026-09-17", 1.3991], ["2026-09-18", 1.4008], ["2026-09-21", 1.4023], ["2026-09-22", 1.407], ["2026-09-23", 1.4098], ["2026-09-24", 1.414], ["2026-09-25", 1.414], ["2026-09-28", 1.4169], ["2026-09-29", 1.4189], ["2026-09-30", 1.421], ["2026-10-01", 1.4253], ["2026-10-02", 1.4253], ["2026-10-05", 1.4244], ["2026-10-06", 1.4219], ["2026-10-07", 1.4255], ["2026-10-08", 1.4246], ["2026-10-09", 1.4269], ["2026-10-13", 1.4214], ["2026-10-14", 1.4273], ["2026-10-15", 1.4197], ["2026-10-16", 1.4157], ["2026-10-19", 1.4093], ["2026-10-20", 1.4047], ["2026-10-21", 1.4063], ["2026-10-22", 1.402], ["2026-10-23", 1.3993], ["2026-10-26", 1.4027], ["2026-10-27", 1.4037], ["2026-10-28", 1.4036], ["2026-10-29", 1.3975], ["2026-10-30", 1.3957], ["2026-11-02", 1.3974], ["2026-11-03", 1.3998], ["2026-11-04", 1.3973], ["2026-11-05", 1.398], ["2026-11-06", 1.4106], ["2026-11-09", 1.413], ["2026-11-10", 1.4197], ["2026-11-12", 1.4253], ["2026-11-13", 1.4256], ["2026-11-16", 1.4305], ["2026-11-17", 1.4284], ["2026-11-18", 1.4334], ["2026-11-19", 1.4312], ["2026-11-20", 1.4323]], "FX_JPY": [["2026-07-15", 162.13], ["2026-07-16", 162.42], ["2026-07-17", 162.43], ["2026-07-20", 162.59], ["2026-07-21", 163.01], ["2026-07-22", 163.08], ["2026-07-23", 163.8], ["2026-07-24", 163.71], ["2026-07-27", 163.71], ["2026-07-28", 163.65], ["2026-07-29", 163.86], ["2026-07-30", 159.47], ["2026-07-31", 159.16], ["2026-08-03", 156.96], ["2026-08-04", 157.44], ["2026-08-05", 157.63], ["2026-08-06", 158.45], ["2026-08-07", 157.54], ["2026-08-10", 158.9], ["2026-08-11", 159.25], ["2026-08-12", 159.23], ["2026-08-13", 159.35], ["2026-08-14", 159.21], ["2026-08-17", 159.34], ["2026-08-18", 159.58], ["2026-08-19", 158.45], ["2026-08-20", 158.85], ["2026-08-21", 158.91], ["2026-08-24", 159.17], ["2026-08-25", 159.21], ["2026-08-26", 159.36], ["2026-08-27", 159.26], ["2026-08-28", 159.97], ["2026-08-31", 159.74], ["2026-09-01", 160.03], ["2026-09-02", 158.79], ["2026-09-03", 155.39], ["2026-09-04", 156.11], ["2026-09-08", 154.24], ["2026-09-09", 153.5], ["2026-09-10", 154.06], ["2026-09-11", 153.71], ["2026-09-14", 154.42], ["2026-09-15", 155.11], ["2026-09-16", 155.08], ["2026-09-17", 155.85], ["2026-09-18", 156.87], ["2026-09-21", 157.46], ["2026-09-22", 157.55], ["2026-09-23", 158.3], ["2026-09-24", 158.92], ["2026-09-25", 157.18], ["2026-09-28", 157.44], ["2026-09-29", 157.5], ["2026-09-30", 157.25], ["2026-10-01", 157.63], ["2026-10-02", 157.81], ["2026-10-05", 157.97], ["2026-10-06", 158.12], ["2026-10-07", 158.11], ["2026-10-08", 158.33], ["2026-10-09", 158.34], ["2026-10-13", 158.36], ["2026-10-14", 158.84], ["2026-10-15", 158.18], ["2026-10-16", 158.0], ["2026-10-19", 158.49], ["2026-10-20", 158.2], ["2026-10-21", 158.13], ["2026-10-22", 157.11], ["2026-10-23", 156.87], ["2026-10-26", 157.58], ["2026-10-27", 157.86], ["2026-10-28", 158.24], ["2026-10-29", 157.83], ["2026-10-30", 157.47], ["2026-11-02", 157.81], ["2026-11-03", 158.5], ["2026-11-04", 158.44], ["2026-11-05", 157.76], ["2026-11-06", 158.23], ["2026-11-09", 157.99], ["2026-11-10", 158.76], ["2026-11-12", 159.6], ["2026-11-13", 159.93], ["2026-11-16", 159.65], ["2026-11-17", 159.27], ["2026-11-18", 159.25], ["2026-11-19", 159.76], ["2026-11-20", 158.76]], "bc": [["USD", "Fed", 3.88, "taux effectif"], ["EUR", "BCE", 2.5, "taux de d\u00e9p\u00f4t"], ["GBP", "BoE", 4.0, ""], ["JPY", "BoJ", 1.227, "jour le jour"], ["CHF", "BNS", 0.0, ""], ["CAD", "BoC", 2.5, ""], ["AUD", "RBA", 4.85, ""], ["NZD", "RBNZ", 2.75, ""], ["CNY", "PBoC", 3.0, "LPR 1 an"]], "y2": {"US": [4.61, "2026-11-25"], "DE": [3.03, "2026-11-25"], "JP": [1.73, "2026-11-25"]}, "reel": [1.18, "2026-09-01"]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fr = (v, d = 2) => v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ddm = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const store = { get(k, d) { try { const v = localStorage.getItem('lecons:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('lecons:' + k, JSON.stringify(v)); } catch (e) {} } };
+
+/* ---------- lecture du fichier de leçons ---------- */
+const LECONS = MD.split(/^===lecon /m).filter(Boolean).map(b => {
+  const [head, ...rest] = b.split('\n');
+  const at = {}; head.replace(/(\w+)=("([^"]*)"|\S+)/g, (_, k, v, q) => at[k] = q ?? v);
+  return { ...at, md: rest.join('\n').trim() };
+});
+const CATS = ['Méthode', 'Fondamental', 'Marchés', 'Technique', 'Mes leçons'];
+
+/* ---------- mini Markdown ---------- */
+function inline(s) {
+  return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>')
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function md(src) {
+  const L = src.split('\n'); let o = '', i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{2,3}) (.*)/))) { o += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; i++; continue; }
+    if ((m = l.match(/^\[\[image : (.*)\]\]$/))) { o += `<label class="lc-img" contenteditable="false"><span style="font-size:22px">＋</span><b>${esc(m[1])}</b><span>Glisse, colle ou choisis une capture (elle reste sur ton appareil)</span><input type="file" accept="image/*"></label>`; i++; continue; }
+    if (l.trim() === '[[tableau-banques]]') { o += banques(); i++; continue; }
+    if (l.startsWith('|')) { const rows = []; while (i < L.length && L[i].startsWith('|')) { rows.push(L[i]); i++; } const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim()); const h = cells(rows[0]); o += `<div class="lc-tw"><table><tr>${h.map(c => `<th>${inline(c)}</th>`).join('')}</tr>${rows.slice(2).map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</table></div>`; continue; }
+    if (l.startsWith('>')) { const q = []; while (i < L.length && L[i].startsWith('>')) { q.push(L[i].replace(/^>\s?/, '')); i++; } o += `<blockquote>${q.filter(Boolean).map(x => `<p>${inline(x)}</p>`).join('')}</blockquote>`; continue; }
+    if (/^- /.test(l)) { o += '<ul>'; while (i < L.length && /^- /.test(L[i])) { o += `<li>${inline(L[i].slice(2))}</li>`; i++; } o += '</ul>'; continue; }
+    if (/^\d+\. /.test(l)) { o += '<ol>'; while (i < L.length && /^\d+\. /.test(L[i])) { o += `<li>${inline(L[i].replace(/^\d+\. /, ''))}</li>`; i++; } o += '</ol>'; continue; }
+    const p = []; while (i < L.length && L[i].trim() && !/^(#|\||>|- |\d+\. |\[\[)/.test(L[i])) { p.push(L[i]); i++; }
+    o += `<p>${p.map(inline).join('<br>')}</p>`;
+  }
+  return o;
+}
+
+/* ---------- données du site ---------- */
+const S = DATA, last = k => S[k][S[k].length - 1];
+const delta = (k, n) => { const s = S[k]; return s[s.length - 1][1] - s[Math.max(0, s.length - 1 - n)][1]; };
+function spark(k, col) {
+  const v = S[k].slice(-60).map(p => p[1]), mn = Math.min(...v), mx = Math.max(...v), w = 160, h = 30;
+  const pts = v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - (y - mn) / (mx - mn || 1) * (h - 4)).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${col || css('--accent')}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const tile = (lab, val, sub, k) => `<div class="lc-tile"><span>${lab}</span><b>${val}</b><small>${sub}</small>${k ? spark(k) : ''}</div>`;
+const wk = (k, d, u, mult = 1) => { const x = delta(k, 5) * mult; return `${x > 0 ? '+' : x < 0 ? '−' : ''}${fr(Math.abs(x), d)}${u} sur 5 séances`; };
+function vixLevel(v) { return v < 15 ? 'calme' : v < 20 ? 'normal' : v < 25 ? 'nervosité' : v < 35 ? 'stress' : 'panique'; }
+const WIDGETS = {
+  taux: () => { const a = last('USD_2a'), b = last('USD_10a'); return [tile('US 2 ans', fr(a[1]) + ' %', `${ddm(a[0])} · ${wk('USD_2a', 0, ' pb', 100)}`, 'USD_2a') + tile('US 10 ans', fr(b[1]) + ' %', `${ddm(b[0])} · ${wk('USD_10a', 0, ' pb', 100)}`, 'USD_10a'), `Le 2 ans est à ${fr(a[1])} % : c'est ce que le marché attend de la Fed. Il a ${delta('USD_2a', 5) < 0 ? 'baissé' : 'monté'} cette semaine, donc le marché anticipe une Fed ${delta('USD_2a', 5) < 0 ? 'un peu moins' : 'un peu plus'} sévère.`]; },
+  reel: () => { const o = last('indice_or'), b = last('USD_10a'); return [tile('Taux réel US (site)', fr(S.reel[0]) + ' %', `directeur − inflation sous-jacente · ${ddm(S.reel[1])}`) + tile('Or (indice)', fr(o[1], 0), `${ddm(o[0])} · ${wk('indice_or', 0, '')}`, 'indice_or') + tile('US 10 ans', fr(b[1]) + ' %', ddm(b[0]), 'USD_10a'), `Le taux réel du site date du ${ddm(S.reel[1])} : la donnée d'inflation est ancienne. Au-dessus de 1 %, la Fed freine vraiment l'économie, ce qui est plutôt défavorable à l'or.`]; },
+  spread: () => { const u = S.y2.US[0], de = S.y2.DE[0], jp = S.y2.JP[0]; return [tile('US 2Y − Allemagne 2Y', '+' + fr((u - de) * 100, 0) + ' pb', `${fr(u)} % − ${fr(de)} % · ${ddm(S.y2.US[1])}`) + tile('US 2Y − Japon 2Y', '+' + fr((u - jp) * 100, 0) + ' pb', `${fr(u)} % − ${fr(jp)} % · ${ddm(S.y2.US[1])}`) + tile('USD/JPY', fr(last('FX_JPY')[1]), ddm(last('FX_JPY')[0]), 'FX_JPY'), `Placer à 2 ans aux États-Unis rapporte ${fr((u - de) * 100, 0)} pb de plus qu'en Allemagne et ${fr((u - jp) * 100, 0)} pb de plus qu'au Japon. Ce sont les écarts qui soutiennent le dollar ; la page Paire montre leur variation.`]; },
+  courbe: () => { const a = last('USD_2a')[1], b = last('USD_10a')[1], p = Math.round((b - a) * 100); return [tile('US 2 ans', fr(a) + ' %', ddm(last('USD_2a')[0]), 'USD_2a') + tile('US 10 ans', fr(b) + ' %', ddm(last('USD_10a')[0]), 'USD_10a') + tile('Pente 10Y − 2Y', (p > 0 ? '+' : '') + p + ' pb', p > 50 ? 'courbe pentue' : p > 0 ? 'courbe normale, peu pentue' : 'courbe inversée'), `Aujourd'hui le 10 ans est au-dessus du 2 ans de ${p} pb : la courbe est ${p > 0 ? 'normale' : 'inversée'}. Cette semaine, les deux taux ont baissé ensemble.`]; },
+  banques: () => ['', 'Les taux du tableau ci-dessous viennent des données du site. Les colonnes « Ma lecture » sont à toi.'],
+  petrole: () => { const b = last('brent'), w = last('wti'), c = last('FX_CAD'); return [tile('Brent', fr(b[1]) + ' $', `${ddm(b[0])} · ${wk('brent', 1, ' %', 1).replace(' %', ' $')}`, 'brent') + tile('WTI', fr(w[1]) + ' $', ddm(w[0]), 'wti') + tile('USD/CAD', fr(c[1], 4), ddm(c[0]), 'FX_CAD'), `Le Brent est à ${fr(b[1])} $. Compare la courbe du Brent et celle de USD/CAD : elles vont souvent en sens inverse.`]; },
+  vix: () => { const v = last('vix'); return [tile('VIX', fr(v[1]), `${ddm(v[0])} · ${vixLevel(v[1])}`, 'vix') + tile('USD/JPY', fr(last('FX_JPY')[1]), ddm(last('FX_JPY')[0]), 'FX_JPY'), `VIX à ${fr(v[1])} : ambiance de ${vixLevel(v[1])}. Dans cette zone, le yen, le franc suisse et le dollar sont généralement recherchés.`]; },
+  dxy: () => { const d = last('dollar_large'); return [tile('Indice dollar large (Fed)', fr(d[1]), `${ddm(d[0])} · ${wk('dollar_large', 2, '')}`, 'dollar_large') + tile('VIX', fr(last('vix')[1]), ddm(last('vix')[0]), 'vix'), `Le dollar large est à ${fr(d[1])}. Avec un VIX en zone de stress, la hausse du dollar correspond au côté « peur » du sourire du dollar.`]; },
+};
+function banques() {
+  const memo = store.get('banques', {});
+  const opts = ['', 'Hawkish', 'Légèrement hawkish', 'Neutre', 'Légèrement dovish', 'Dovish'];
+  return `<div class="lc-tw lc-bt" contenteditable="false"><table><tr><th>Banque centrale</th><th>Taux (site)</th><th>Ma posture</th><th>Ma lecture et indicateurs clés</th></tr>${S.bc.map(([dev, bc, t, n]) => `<tr><td><b>${bc}</b> · ${dev}</td><td style="font-family:var(--f-mono)">${fr(t)} %${n ? `<br><small style="color:var(--muted)">${n}</small>` : ''}</td><td><select class="lc-sel" data-bc="${bc}">${opts.map(o => `<option ${(memo[bc] || {}).p === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td><td contenteditable="true" data-bcl="${bc}">${esc((memo[bc] || {}).l || '')}</td></tr>`).join('')}</table></div>`;
+}
+
+/* ---------- état ---------- */
+const etat = store.get('etat', {});
+const edits = store.get('edits', {});
+const mine = store.get('mine', []);
+const all = () => [...LECONS, ...mine];
+let cur = location.hash.slice(1) || store.get('cur', 'routine');
+if (!all().find(l => l.id === cur)) cur = 'routine';
+
+function nav() {
+  const q = $('#q').value.toLowerCase().trim();
+  const L = all().filter(l => !q || (l.titre + ' ' + l.resume + ' ' + (edits[l.id]?.html || l.md)).toLowerCase().includes(q));
+  $('#list').innerHTML = CATS.map(c => { const it = L.filter(l => l.cat === c); return it.length ? `<div class="lc-cat">${c}</div>` + it.map(l => `<button class="lc-item ${l.id === cur ? 'on' : ''}" data-id="${l.id}"><span class="lc-dot ${etat[l.id] || ''}"></span><span>${esc(l.titre)}</span></button>`).join('') : ''; }).join('') || '<span class="small">Aucune leçon ne contient ce mot.</span>';
+  const n = all().length, lu = all().filter(l => etat[l.id] === 'lu').length, rv = all().filter(l => etat[l.id] === 'revoir').length;
+  $('#prog').innerHTML = `<span>${lu} sur ${n} leçons lues${rv ? ` · ${rv} à revoir` : ''}</span><div class="bar"><i style="width:${lu / n * 100}%"></i></div>`;
+  $('#pick').innerHTML = CATS.map(c => { const it = all().filter(l => l.cat === c); return it.length ? `<optgroup label="${c}">${it.map(l => `<option value="${l.id}" ${l.id === cur ? 'selected' : ''}>${etat[l.id] === 'lu' ? '✓ ' : etat[l.id] === 'revoir' ? '↻ ' : ''}${esc(l.titre)}</option>`).join('')}</optgroup>` : ''; }).join('');
+}
+let editing = false;
+function show() {
+  const l = all().find(x => x.id === cur); store.set('cur', cur);
+  const w = WIDGETS[l.widget];
+  const body = edits[l.id]?.html ?? md(l.md.replace(/## Mes notes[\s\S]*$/, ''));
+  const wd = w ? w() : null;
+  $('#main').innerHTML = `<header class="lc-top"><div class="lc-tools"><span class="lc-pill">${esc(l.cat)}</span>${edits[l.id] ? '<span class="small">modifiée par moi</span>' : ''}</div>
+    <h1 id="t" ${editing ? 'contenteditable="true"' : ''}>${esc(edits[l.id]?.titre || l.titre)}</h1><p class="res" ${editing ? 'contenteditable="true"' : ''}>${esc(l.resume)}</p>
+    <div class="lc-tools"><button class="lc-btn" id="ed" aria-pressed="${editing}">${editing ? '✓ Terminer' : '✎ Modifier la leçon'}</button><button class="lc-btn ok" id="lu" aria-pressed="${etat[l.id] === 'lu'}">✓ Lue</button><button class="lc-btn wa" id="rv" aria-pressed="${etat[l.id] === 'revoir'}">↻ À revoir</button>${edits[l.id] && LECONS.includes(l) ? '<button class="lc-btn" id="reset">Revenir à la version d\'origine</button>' : ''}</div>
+    ${editing ? '<div class="lc-edithint">Mode édition : écris directement dans la leçon. Colle une capture (Ctrl+V) là où se trouve le curseur, ou utilise les cadres « ＋ ». Les modifications restent sur cet appareil ; « Exporter » les sauvegarde.</div>' : ''}</header>
+    ${wd ? `<div class="lc-live"><div class="hd"><b>Sur le site aujourd'hui</b><span class="small">données du pipeline, date sous chaque chiffre</span></div>${wd[0] ? `<div class="lc-tiles">${wd[0]}</div>` : ''}<p>${wd[1]}</p></div>` : ''}
+    <article class="lc-doc" id="doc" ${editing ? 'contenteditable="true"' : ''}>${body}</article>
+    <div style="display:flex;flex-direction:column;gap:8px"><h2 style="font-family:var(--f-display);font-weight:500;font-size:26px">Mes notes</h2><div class="lc-notes" id="notes" contenteditable="true" data-ph="Écris ici ce que tu retiens, tes exemples de trades, tes questions…">${store.get('notes:' + l.id, '')}</div></div>
+    <div class="lc-foot">Leçon tirée de mon carnet Notion, remaniée et développée. Les chiffres de l'encadré « Sur le site aujourd'hui » sont mis à jour à chaque run. Maquette V16.</div>`;
+  $('#ed').onclick = () => { if (editing) save(); editing = !editing; show(); };
+  $('#lu').onclick = () => { etat[l.id] = etat[l.id] === 'lu' ? '' : 'lu'; store.set('etat', etat); nav(); show(); };
+  $('#rv').onclick = () => { etat[l.id] = etat[l.id] === 'revoir' ? '' : 'revoir'; store.set('etat', etat); nav(); show(); };
+  if ($('#reset')) $('#reset').onclick = () => { delete edits[l.id]; store.set('edits', edits); show(); nav(); };
+  $('#notes').oninput = e => store.set('notes:' + l.id, e.target.innerHTML);
+  document.querySelectorAll('.lc-sel').forEach(s => s.onchange = () => { const m = store.get('banques', {}); (m[s.dataset.bc] = m[s.dataset.bc] || {}).p = s.value; store.set('banques', m); });
+  document.querySelectorAll('[data-bcl]').forEach(s => s.oninput = () => { const m = store.get('banques', {}); (m[s.dataset.bcl] = m[s.dataset.bcl] || {}).l = s.textContent; store.set('banques', m); });
+  document.querySelectorAll('.lc-img input').forEach(inp => inp.onchange = () => { const f = inp.files[0]; if (f) put(inp.closest('.lc-img'), f); });
+  document.querySelectorAll('.lc-img').forEach(z => { z.ondragover = e => e.preventDefault(); z.ondrop = e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) put(z, f); }; });
+}
+function put(zone, f) {
+  const r = new FileReader(); r.onload = () => { const fig = document.createElement('figure'); fig.className = 'lc-fig'; fig.innerHTML = `<img src="${r.result}" alt=""><figcaption contenteditable="true">${esc(zone.querySelector('b').textContent)}</figcaption>`; zone.replaceWith(fig); save(); }; r.readAsDataURL(f);
+}
+function save() {
+  const l = all().find(x => x.id === cur); const d = $('#doc'); if (!d) return;
+  edits[l.id] = { html: d.innerHTML, titre: $('#t').textContent }; store.set('edits', edits); nav();
+}
+document.addEventListener('paste', e => { if (!editing) return; const it = [...(e.clipboardData?.items || [])].find(x => x.type.startsWith('image/')); if (!it) return; e.preventDefault(); const z = document.createElement('label'); z.className = 'lc-img'; z.innerHTML = '<b>Capture collée</b>'; const sel = getSelection(); if (sel.rangeCount && $('#doc').contains(sel.anchorNode)) sel.getRangeAt(0).insertNode(z); else $('#doc').append(z); put(z, it.getAsFile()); });
+function go(id) { if (editing) { save(); editing = false; } cur = id; nav(); show(); scrollTo(0, 0); }
+$('#list').onclick = e => { const b = e.target.closest('[data-id]'); if (b) go(b.dataset.id); };
+$('#pick').onchange = e => go(e.target.value);
+$('#q').oninput = nav;
+const nouv = () => { const id = 'perso-' + Date.now(); mine.push({ id, cat: 'Mes leçons', titre: 'Nouvelle leçon', resume: 'Une phrase pour résumer la leçon.', widget: 'aucun', md: '## L\'idée\n\nÉcris ici…\n\n[[image : ma capture]]' }); store.set('mine', mine); editing = true; go(id); editing = true; show(); };
+$('#new').onclick = nouv; $('#new2').onclick = nouv;
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (all().find(l => l.id === id) && id !== cur) go(id); });
+nav(); show();
+</script>

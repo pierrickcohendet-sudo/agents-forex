@@ -46,7 +46,7 @@ const SQUELETTE = `
   <div class="src" id="ccSrc"></div>
 </div>
 <div class="card pad pp-ecart" id="ecart">
-  <div class="sec-head"><div><h3>Écart de taux</h3><span class="small" id="ecSous"></span></div>
+  <div class="sec-head"><div><h3>Écart de taux <a class="lien-lecon" href="#lecons/spread" title="Leçon : le yield spread">📘 Leçon</a></h3><span class="small" id="ecSous"></span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="ecMat" role="group" aria-label="Maturité"></div><div class="seg" id="ecPer" role="group" aria-label="Période"></div></div></div>
   <div class="ec-kpi" id="ecKpi"></div>
   <p class="ec-phrase" id="ecPhrase"></p>
@@ -218,7 +218,7 @@ export async function ecranPaire(section, parametre) {
     if (L.tendance[0]) for (const [l, nom, raison] of [[lt.support, "Support haussier", lt.raison_support], [lt.resistance, "Résistance baissière", lt.raison_resistance]])
       if (unite !== "30min") leg.push(l ? `<span><b class="${l.sens === "support" ? "pos" : "neg"}">${nom}</b> : ${esc(l.texte)}, ${sgn(l.pente_pips_jour, 1, " pips/jour")}${l.visible ? "" : " (masquée : cassée depuis plus de 5 bougies)"}</span>` : `<span class="muted" title="${esc(raison || "")}">${nom} : aucune</span>`);
     if (L.rsi[0]) {
-      leg.push(`<span>RSI 14 : <b>${an.rsi_actuel == null ? "n/d" : nf(an.rsi_actuel, 1)}</b></span>`);
+      leg.push(`<span>RSI 14 : <b>${an.rsi_actuel == null ? "n/d" : nf(an.rsi_actuel, 1)}</b> <a class="lien-lecon" href="#lecons/rsi" title="Leçon : le RSI">📘 Leçon</a></span>`);
       for (const d of an.divergences || []) leg.push(`<span class="${d.sens === "baissière" ? "neg" : "pos"}" title="${esc(d.texte)}">${esc(d.texte)}</span>`);
       if (!(an.divergences || []).length) leg.push('<span class="muted">aucune divergence confirmée</span>');
     }

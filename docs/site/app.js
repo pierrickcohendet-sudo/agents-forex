@@ -12,6 +12,7 @@ const ONGLETS = {
   agenda: { titre: "Agenda", module: "./ecran_agenda.js", fonction: "ecranAgenda" },
   engrenages: { titre: "8 engrenages", module: "./ecran_engrenages.js", fonction: "ecranEngrenages" },
   journal: { titre: "Journal", module: "./ecran_journal.js", fonction: "ecranJournal" },
+  lecons: { titre: "Leçons", module: "./ecran_lecons.js", fonction: "ecranLecons" },   // lot V16 : mon cours
   // Menu « Plus » : anciens modules, restylés par les tokens V7
   scenarios: { titre: "Scénarios et simulateur", ancien: "./scenarios.js", fonction: "pageScenarios" },
   sante: { titre: "Santé des données", ancien: "./sante.js", fonction: "pageSante" },

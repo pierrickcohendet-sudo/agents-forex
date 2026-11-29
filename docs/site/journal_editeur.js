@@ -12,17 +12,24 @@ const SUITE = { puce: "puce", numero: "numero", case: "case" };   // Entrée dan
 const UNITES = ["M30", "H1", "H4", "D1"];
 const TEXTE = t => !["separateur", "image"].includes(t);
 
-/* options : { blocs, captures, enregistrer(blocs, captures), compresser(fichier), modele() / enregistrerModele(blocs) } */
+/* options : { blocs, captures, enregistrer(blocs, captures), compresser(fichier), modele() / enregistrerModele(blocs),
+   lot V16 (onglet Leçons) : extra = { type: { libelle, nouveau(), rendre(bloc, sauver) -> élément, lire(élément, bloc) } } pour des
+   blocs supplémentaires (tableau, tableau des banques centrales), sansModele (pas de boutons « modèle »), libelle (nom de la page),
+   unites (false : pas de choix M30 à D1 sous les images) } */
 export function editeur(options) {
+  const EXTRA = options.extra || {};
+  const libelles = { ...LIBELLES, ...Object.fromEntries(Object.entries(EXTRA).filter(([, x]) => x.libelle).map(([k, x]) => [k, x.libelle])) };
+  const texte = t => TEXTE(t) && !EXTRA[t];
+  const ser = options.serialiser || serialiser;   // lot V16 : les leçons gardent leurs blocs « tableau »
   let blocs = (options.blocs || []).map(b => ({ ...b }));
   if (!blocs.length) blocs = [bloc("paragraphe")];   // page vierge : on peut écrire tout de suite
   let captures = [...(options.captures || [])];
   const urls = new Map();
   const racine = h("div", "ed");
   racine.innerHTML = `<div class="ed-barre"><span class="small" id="edEtat" aria-live="polite"></span>
-    <span class="ed-actions"><button type="button" class="btn" data-a="modele">Utiliser mon modèle</button><button type="button" class="btn" data-a="defaut">Enregistrer comme modèle</button>
+    <span class="ed-actions">${options.sansModele ? "" : `<button type="button" class="btn" data-a="modele">Utiliser mon modèle</button><button type="button" class="btn" data-a="defaut">Enregistrer comme modèle</button>`}
     <button type="button" class="btn" data-a="image">+ Image</button></span></div>
-    <div class="ed-page" role="textbox" aria-multiline="true" aria-label="Mon analyse"></div>
+    <div class="ed-page" role="textbox" aria-multiline="true" aria-label="${esc(options.libelle || "Mon analyse")}"></div>
     <p class="small ed-aide">Tape « / » pour choisir un bloc · Entrée : nouveau bloc · Ctrl+B gras · Ctrl+I italique · Ctrl+K lien · colle ou glisse une image.</p>
     <input type="file" accept="image/*" multiple hidden>`;
   const page = racine.querySelector(".ed-page"), etat = racine.querySelector("#edEtat"), fichier = racine.querySelector("input[type=file]");
@@ -38,6 +45,7 @@ export function editeur(options) {
     for (const ligne of page.querySelectorAll(".ed-bloc")) {
       const b = blocs.find(x => x.id === ligne.dataset.id);
       if (!b) continue;
+      if (EXTRA[b.type]) { EXTRA[b.type].lire?.(ligne, b); continue; }
       const t = ligne.querySelector(".ed-texte");
       if (t) b.texte = nettoyerHtml(t.innerHTML);
       const c = ligne.querySelector("input[type=checkbox]");
@@ -53,7 +61,7 @@ export function editeur(options) {
     minuterie = setTimeout(async () => {
       lireDom();
       // toutes les captures restent : celles de l'onglet Photos ne sont pas forcément dans l'analyse
-      try { await options.enregistrer(serialiser(blocs), captures); etat.textContent = "Enregistré"; }
+      try { await options.enregistrer(ser(blocs), captures); etat.textContent = "Enregistré"; }
       catch (e) { etat.textContent = `Non enregistré : ${e.message || e}`; }
     }, 500);
   }
@@ -65,7 +73,8 @@ export function editeur(options) {
     const l = h("div", `ed-bloc ed-${b.type}`); l.dataset.id = b.id; l.dataset.type = b.type;
     const poignee = h("span", "ed-poignee", "⋮⋮"); poignee.draggable = true; poignee.title = "Glisser pour déplacer"; poignee.setAttribute("aria-hidden", "true");
     l.appendChild(poignee);
-    if (b.type === "separateur") { l.appendChild(h("hr")); l.tabIndex = 0; }
+    if (EXTRA[b.type]) { l.appendChild(EXTRA[b.type].rendre(b, sauver)); l.tabIndex = 0; }
+    else if (b.type === "separateur") { l.appendChild(h("hr")); l.tabIndex = 0; }
     else if (b.type === "image") {
       const f = h("figure", "ed-figure"), src = urlDe(b.capture);
       f.innerHTML = src ? `<img alt="${esc(b.legende || "capture")}" src="${src}">` : `<div class="empty">Image introuvable sur cet appareil</div>`;
@@ -74,7 +83,7 @@ export function editeur(options) {
       u.innerHTML = UNITES.map(x => `<button type="button" aria-pressed="${b.unite === x}">${x}</button>`).join("");
       u.querySelectorAll("button").forEach(bt => bt.onclick = () => { b.unite = b.unite === bt.textContent ? null : bt.textContent; u.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", b.unite === x.textContent)); sauver(); });
       f.querySelector("img")?.addEventListener("click", () => zoom(src, b.legende));
-      f.append(leg, u); l.appendChild(f); l.tabIndex = 0;
+      f.append(leg); if (options.unites !== false) f.append(u); l.appendChild(f); l.tabIndex = 0;
     } else {
       if (b.type === "case") { const c = h("input"); c.type = "checkbox"; c.checked = !!b.coche; c.onchange = sauver; c.setAttribute("aria-label", "Fait"); l.appendChild(c); }
       if (b.type === "puce") l.appendChild(h("span", "ed-puce", "•"));
@@ -107,14 +116,15 @@ export function editeur(options) {
     lireDom();
     const b = blocs.find(x => x.id === id); if (!b) return;
     if (type === "image") { cibleImage = id; fichier.click(); return; }
-    b.type = type; if (!TEXTE(type)) delete b.texte;
+    if (EXTRA[type]) { const i = blocs.findIndex(x => x.id === id); blocs.splice(i, 1, { ...EXTRA[type].nouveau(), id }); rendre(id); sauver(); return; }
+    b.type = type; if (!texte(type)) delete b.texte;
     rendre(id); sauver();
     if (type === "separateur") inserer(id, bloc("paragraphe"));
   }
 
   // ---- menu « / »
   const menu = h("div", "ed-menu card"); menu.hidden = true; menu.setAttribute("role", "listbox");
-  menu.innerHTML = Object.entries(LIBELLES).map(([k, v]) => `<button type="button" role="option" data-t="${k}">${v}</button>`).join("");
+  menu.innerHTML = Object.entries(libelles).map(([k, v]) => `<button type="button" role="option" data-t="${k}">${v}</button>`).join("");
   racine.appendChild(menu);
   let menuPour = null;
   function ouvrirMenu(ligne) {
@@ -184,7 +194,10 @@ export function editeur(options) {
     e.preventDefault();
     if (glisse) { glisse.classList.remove("ed-glisse"); glisse = null; lireDom(); numeroter(); sauver(); return; }
     const imgs = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith("image/"));
-    if (imgs.length) await ajouterImages(imgs, e.target.closest(".ed-bloc")?.dataset.id);
+    if (imgs.length) {
+      if (e.target.closest("[data-image-ici]")) cibleImage = e.target.closest(".ed-bloc").dataset.id;   // dépôt sur un cadre vide
+      await ajouterImages(imgs, e.target.closest(".ed-bloc")?.dataset.id);
+    }
   });
   page.addEventListener("dragend", () => { if (glisse) { glisse.classList.remove("ed-glisse"); glisse = null; lireDom(); numeroter(); sauver(); } });
   page.addEventListener("paste", async e => {
@@ -197,9 +210,10 @@ export function editeur(options) {
   async function ajouterImages(fichiers, apresId) {
     etat.textContent = "Compression de l'image…";
     lireDom();
-    let ref = apresId;
-    if (cibleImage) {   // « / » puis Image : le bloc vide devient l'image
-      const i = blocs.findIndex(b => b.id === cibleImage); if (i >= 0 && !blocs[i].texte) { blocs.splice(i, 1); ref = blocs[i - 1]?.id || null; }
+    let ref = apresId, legende = "";
+    if (cibleImage) {   // « / » puis Image, ou cadre d'image vide d'une leçon : le bloc devient l'image (légende gardée)
+      const i = blocs.findIndex(b => b.id === cibleImage);
+      if (i >= 0 && !blocs[i].texte) { legende = blocs[i].legende || ""; blocs.splice(i, 1); ref = blocs[i - 1]?.id || null; }
       cibleImage = null;
     }
     for (const f of fichiers) {
@@ -207,7 +221,7 @@ export function editeur(options) {
         const c = await options.compresser(f);
         const cap = { id: crypto.randomUUID(), unites: [], ...c };
         captures.push(cap);
-        const b = { ...bloc("image"), capture: cap.id, legende: "", unite: null };
+        const b = { ...bloc("image"), capture: cap.id, legende, unite: null }; legende = "";
         const i = ref ? blocs.findIndex(x => x.id === ref) : blocs.length - 1;
         blocs.splice(i + 1, 0, b); ref = b.id;
       } catch (err) { etat.textContent = `Image illisible (${err.message || err})`; }
@@ -244,12 +258,16 @@ export function editeur(options) {
       await options.enregistrerModele?.(m); etat.textContent = "Modèle enregistré : il servira par défaut";
     }
   });
-  page.addEventListener("click", e => { if (e.target === page && blocs.length === 0) inserer(null, bloc("paragraphe")); });
+  page.addEventListener("click", e => {
+    const ici = e.target.closest("[data-image-ici]");   // cadre « ＋ » d'une leçon : choisir une capture
+    if (ici) { lireDom(); cibleImage = ici.closest(".ed-bloc").dataset.id; fichier.click(); return; }
+    if (e.target === page && blocs.length === 0) inserer(null, bloc("paragraphe"));
+  });
   page.addEventListener("focusin", () => { menu.hidden = true; });
 
   rendre();
   racine.detruire = () => { for (const u of urls.values()) URL.revokeObjectURL(u); urls.clear(); clearTimeout(minuterie); };
-  racine.enCours = () => { lireDom(); return serialiser(blocs); };
+  racine.enCours = () => { lireDom(); return ser(blocs); };
   racine.ajouterImages = ajouterImages;
   return racine;
 }

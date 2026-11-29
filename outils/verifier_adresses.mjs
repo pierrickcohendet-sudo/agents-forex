@@ -46,7 +46,7 @@ const sansSlash = base.replace(/#.*$/, "");
 const donnees = await (await fetch(new URL("data/paires.json", sansSlash))).json();
 const PAIRES = donnees.paires || [];
 const DEVISES = ["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY"];
-const ONGLETS = ["briefing", "synthese", "tableau", "paire", "devises", "agenda", "engrenages", "journal", "scenarios", "sante", "archives"];
+const ONGLETS = ["briefing", "synthese", "tableau", "paire", "devises", "agenda", "engrenages", "journal", "lecons", "scenarios", "sante", "archives"];
 const adresses = [
   ...ONGLETS.map(o => [o, `typeof document.querySelector("#s-${o}") === "object" && !!document.querySelector("#s-${o}.on")`]),
   ...DEVISES.map(d => [`devises/${d}`, `!!document.querySelector('#s-devises.on .dv.cible[data-devise="${d}"]') && !!document.querySelector("#fiche-${d}")?.open && Math.abs(document.querySelector("#fiche-${d}").getBoundingClientRect().top) < innerHeight`]),
@@ -57,6 +57,10 @@ const adresses = [
   ["engrenages/USD-2", `!!document.querySelector('#s-engrenages.on td.c.on[data-d="USD"][data-n="2"]') && document.querySelector("#s-engrenages.on #mxSide")?.textContent.includes("USD")`],
   ["engrenages/JPY-2", `!!document.querySelector('#s-engrenages.on td.c.on[data-d="JPY"][data-n="2"]') && document.querySelector("#s-engrenages.on #mxSide")?.textContent.includes("160")`],
   ["engrenages/hebdo", `!!document.querySelector("#s-engrenages.on details.detaille[open]")`],
+  // Lot V16 : leçons (une leçon, la recherche)
+  ["lecons/spread", `document.querySelector("#s-lecons.on #lcT")?.textContent === "Le yield spread (écart de taux)" && document.querySelectorAll("#s-lecons.on .lc-tile").length > 3`],
+  ["lecons/banques", `document.querySelectorAll("#s-lecons.on .lc-bt tr").length === 10`],
+  ["lecons/recherche=VIX", `document.querySelector("#s-lecons.on #lcQ")?.value === "VIX" && document.querySelectorAll("#s-lecons.on .lc-item").length > 0 && document.querySelectorAll("#s-lecons.on .lc-item").length < 15`],
   // Lot V14 : agenda façon ForexFactory (période, devise, panneau d'une publication par son identifiant ForexFactory)
   ["agenda/jour", `document.querySelector('#s-agenda.on #agPer [data-p="jour"]')?.getAttribute("aria-pressed") === "true"`],
   ["agenda/suiv", `document.querySelector('#s-agenda.on #agPer [data-p="suiv"]')?.getAttribute("aria-pressed") === "true" && document.querySelectorAll("#s-agenda.on tr.ag-ev").length > 0`],

@@ -199,7 +199,8 @@ function graphiques(c) {
 function indicateurs(c) {
   const l = c.indicateurs || [];
   if (!l.length) return `<div class="sub"><h3>Les indicateurs à jour, expliqués</h3><p class="small">${nd("aucun chiffre clé publié pour ce moteur")} aucun chiffre clé publié pour ce moteur.</p></div>`;
-  return `<div class="sub"><h3>Les indicateurs à jour, expliqués</h3><div class="card pad ind">${l.map(x => `<div><div class="nm"><b>${esc(x.libelle)}</b><small>${esc(x.source || "")}</small></div>
+  const lecon = lib => /^VIX/.test(lib) ? "vix" : /Courbe 2-10/.test(lib) ? "courbe" : /Rendement 2 ans US/.test(lib) ? "obligations" : /Taux réel/.test(lib) ? "reel" : null;   // lot V16
+  return `<div class="sub"><h3>Les indicateurs à jour, expliqués</h3><div class="card pad ind">${l.map(x => `<div><div class="nm"><b>${esc(x.libelle)}</b>${lecon(x.libelle) ? ` <a class="lien-lecon" href="#lecons/${lecon(x.libelle)}" title="Leçon correspondante">📘 Leçon</a>` : ""}<small>${esc(x.source || "")}</small></div>
     <div class="val"><b>${x.texte && x.texte !== "n/d" ? esc(x.texte) : nd(x.raison)}</b><small>${esc(x.variation_semaine?.texte || x.variation_semaine?.raison || "")}</small><small>${esc(x.variation_4s || "")}</small><small>${x.date ? esc(ddm(String(x.date).slice(0, 10))) : ""}</small>
       ${x.percentile_5a != null ? `<div class="pc" title="position sur 5 ans : du plus bas (à gauche) au plus haut (à droite)"><i style="left:${x.percentile_5a}%"></i></div>` : ""}</div>
     ${(x.points || []).length > 2 ? spark(x.points, 120, 34, "var(--accent)", true) : "<span></span>"}

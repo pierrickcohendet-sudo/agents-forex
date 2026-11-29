@@ -293,6 +293,7 @@ def main() -> int:
                 etape("documentaire hebdomadaire (documentaire.json)", _documentaire, config, None, defaut=None)
                 etape("briefing du jour (briefing.json)", briefing.ecrire, RACINE, config, defaut=None)
                 etape("alertes sur le téléphone (ntfy)", _alertes_telephone, RACINE, config, defaut=None)
+                etape("leçons : index et encadrés (lecons_widgets.json)", _lecons, defaut=None)
                 etape("fraîcheur des blocs (fraicheur.json)", fraicheur_blocs.ecrire, RACINE, config, defaut=None)
                 etape("alertes de fin de run", _alertes_fin_run, RACINE, config, rapport_existant)
                 etape("résumé du run : agenda et fraîcheur des données", _ecrire_resume_donnees, RACINE, config)
@@ -544,6 +545,7 @@ def main() -> int:
     # Lot V8 : Briefing (page d'accueil), alertes sur le téléphone, fraîcheur des blocs — chacun isolé
     etape("briefing du jour (briefing.json)", briefing.ecrire, RACINE, config, defaut=None)
     etape("alertes sur le téléphone (ntfy)", _alertes_telephone, RACINE, config, defaut=None)
+    etape("leçons : index et encadrés (lecons_widgets.json)", _lecons, defaut=None)
     etape("fraîcheur des blocs (fraicheur.json)", fraicheur_blocs.ecrire, RACINE, config, defaut=None)
     if rapport_jour_donnees and not arguments.completer and not arguments.sans_notion:
         # Lot V6.1 : une copie Notion en échec ne rend pas le run rouge ; l'erreur exacte va dans le récapitulatif.
@@ -837,6 +839,15 @@ def _historique_5ans():
         return None
 
 
+def _lecons() -> dict:
+    """Lot V16 : index des leçons (docs/lecons/index.json, depuis les fichiers .md modifiables sur GitHub) et encadrés « Sur le
+    site aujourd'hui » (docs/data/lecons_widgets.json). Le contenu des leçons n'est jamais réécrit."""
+    from core import lecons, lecons_widgets
+    idx = lecons.ecrire_index(RACINE)
+    w = lecons_widgets.ecrire(RACINE)
+    return {"lecons": len(idx["lecons"]), "erreurs": idx["erreurs"], "encadres": len((w or {}).get("widgets") or {})}
+
+
 def _lecture_ff(config: dict) -> bool:
     """Lecture ForexFactory si une lecture planifiée est due (et reprise de l'historique), puis agenda, thermomètres et
     séance recalculés. -> True si la page a été lue."""
@@ -850,6 +861,7 @@ def _lecture_ff(config: dict) -> bool:
         return False
     etape("mises à jour en séance", seance.rafraichir, RACINE, config, _charger_rapport_existant(RACINE / config["chemins"]["donnees"] / "rapports"),
           defaut={})
+    etape("leçons : index et encadrés (lecons_widgets.json)", _lecons, defaut=None)
     return True
 
 

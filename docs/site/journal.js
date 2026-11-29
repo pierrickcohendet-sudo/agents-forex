@@ -833,6 +833,8 @@ export async function pageJournal() {
       const versDonnees = async im => ({ ...im, blob: undefined, donnees: await versDataURL(im.blob), type: im.blob.type });
       for (const n of notes) sortie.notes.push({ ...n, captures: await Promise.all((n.captures || []).map(versDonnees)),
                                                  images: await Promise.all((n.images || []).map(versDonnees)) });
+      try { sortie.lecons = await (await import("./lecons.js")).exporterTout(); }   // lot V16 : leçons modifiées, notes, captures
+      catch (e) { sortie.lecons = null; }
       const blob = new Blob([JSON.stringify(sortie)], { type: "application/json" });
       const a = el("a"); a.href = URL.createObjectURL(blob); a.download = `journal-fxdesk-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a); a.click(); a.remove();
@@ -854,8 +856,10 @@ export async function pageJournal() {
                                   ...(n.captures ? { captures: await Promise.all(n.captures.filter(x => x.donnees).map(versBlob)) } : {}) }));
         ajoutees++;
       }
+      let lecons = "";
+      if (doc.lecons) { try { const r = await (await import("./lecons.js")).importerTout(doc.lecons); lecons = ` ; leçons : ${(await import("./lecons.js")).resumeLecons(r)}`; } catch (e) { lecons = ` ; leçons non importées (${e.message})`; } }
       await rendreListe();
-      etat.textContent = `Import : ${pluriel(ajoutees, "entrée ajoutée", "entrées ajoutées")}, ${pluriel(doublons, "doublon ignoré", "doublons ignorés")}.`;
+      etat.textContent = `Import : ${pluriel(ajoutees, "entrée ajoutée", "entrées ajoutées")}, ${pluriel(doublons, "doublon ignoré", "doublons ignorés")}${lecons}.`;
     } catch (err) { afficherErreur(`import impossible : ${messageErreur(err)}`); }
     fImport.value = "";
   });

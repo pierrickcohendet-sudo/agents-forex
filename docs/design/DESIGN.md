@@ -198,3 +198,19 @@ horizontal. Comparer côte à côte avec `docs/design/reference/` et lister les 
 - Cartes des devises : « Pourquoi » en phrase ; la règle brute dans un détail repliable « Règle de calcul ».
 - Glossaire repliable en bas de l'onglet ; les mots du glossaire sont soulignés en pointillé (classe `.gl`, focalisable),
   bulle au survol ou au toucher. Jamais le mot « percentile » à l'écran.
+
+## Lot V16 — onglet « Leçons » selon `maquette_v16_lecons.html`
+
+- Le contenu appartient à l'utilisateur : `docs/lecons/<id>.md` (front matter YAML + Markdown), modifiables sur GitHub ;
+  index `docs/lecons/index.json` régénéré à chaque run (`core/lecons.py`) ; service worker en « réseau d'abord » pour
+  `lecons/*.md`. Jamais réécrit par un modèle. Source d'origine du carnet : `docs/design/sources/lecons_carnet.md`.
+- Écran `ecran_lecons.js` (`lecons.js` : fonctions pures et stockage IndexedDB « fxdesk-lecons »), styles `v16.css`
+  préfixés `.lc16`. À gauche : recherche (titres, résumés, texte, notes), progression, liste par catégorie (pastille verte
+  lue, orange à revoir), « + Nouvelle leçon » ; sous 980 px, menu déroulant collant et « + Leçon ».
+- Édition : l'éditeur par blocs du Journal (`journal_editeur.js`, options `extra`, `serialiser`, `sansModele`) avec les
+  blocs « tableau », « cadre d'image » et « tableau des banques ». Modifications au-dessus de la version de base ;
+  « Revenir à la version d'origine » ; « La version de base a changé » avec « Voir les différences » et « Garder la mienne ».
+- Encadré « Sur le site aujourd'hui » : `docs/data/lecons_widgets.json` (`core/lecons_widgets.py`), chiffres datés et
+  sourcés en police normale (écart à la maquette, qui les met en monospace).
+- Liens « 📘 Leçon » (classe `.lien-lecon`) : écart de taux et RSI sur la page Paire, VIX, courbe 2-10, 2 ans US et taux
+  réel dans le documentaire. Export des leçons dans l'export global du Journal.
