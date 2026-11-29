@@ -16,6 +16,7 @@ import { execSync } from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
+const pause = ms => new Promise(r => setTimeout(r, ms));
 const enLigne = process.argv.includes("--en-ligne");
 const EN_LIGNE = "https://pierrickcohendet-sudo.github.io/agents-forex/";
 const base = process.argv.slice(2).find(a => !a.startsWith("--")) || (enLigne ? EN_LIGNE : "http://localhost:4173/");
@@ -23,13 +24,16 @@ const mobile = process.argv.includes("--mobile");
 let echecsFichiers = 0;
 if (enLigne) {
   // Passe HTTP sur les fichiers publiés : code de chaque adresse (sans cache), sans navigateur
-  const code = async chemin => { try { return (await fetch(new URL(chemin, base), { cache: "no-store", redirect: "follow" })).status; } catch (e) { return `réseau (${e.message})`; } };
+  // Erreur RÉSEAU (« fetch failed ») : deux nouveaux essais espacés ; un code HTTP (404…) est noté tel quel, sans nouvel essai
+  const lire = async (chemin, essais = 3) => { for (let i = 1; ; i++) { try { return await fetch(new URL(chemin, base), { cache: "no-store", redirect: "follow" }); }
+    catch (e) { if (i >= essais) throw e; await pause(1500 * i); } } };
+  const code = async chemin => { try { return (await lire(chemin)).status; } catch (e) { return `réseau (${e.message})`; } };
   const chemins = new Set(["lecons/index.json", "data/latest.json", "manifest.webmanifest", "sw.js"]);
   try {
-    const idx = await (await fetch(new URL("lecons/index.json", base), { cache: "no-store" })).json();
+    const idx = await (await lire("lecons/index.json")).json();
     for (const l of idx.lecons || []) chemins.add(`lecons/${l.fichier || l.id + ".md"}`);
   } catch (e) { console.log(`ÉCHEC lecons/index.json illisible en ligne (${e.message})`); echecsFichiers++; }
-  const html = await (await fetch(base, { cache: "no-store" })).text();
+  const html = await (await lire("")).text();
   for (const m of html.matchAll(/(?:src|href)="([^"#:]+?)(?:\?[^"]*)?"/g)) if (!m[1].startsWith("/") && !m[1].startsWith("data:")) chemins.add(m[1]);
   const parType = {};
   for (const f of execSync("git ls-files docs", { encoding: "utf8" }).split(/\r?\n/).filter(Boolean)) {
@@ -53,7 +57,6 @@ const EDGE = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C
 const PORT = 9800 + Math.floor(Math.random() * 150);
 const profil = join(tmpdir(), "verif-adresses-" + PORT);
 const edge = spawn(EDGE, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profil}`, "--no-first-run", "about:blank"], { stdio: "ignore" });
-const pause = ms => new Promise(r => setTimeout(r, ms));
 
 let cible;
 for (let i = 0; i < 40 && !cible; i++) {
@@ -119,6 +122,9 @@ const verdict = cond => `(() => { const s = document.querySelector(".screen.on")
            bandeau: document.querySelector("#erreurGlobale:not([hidden])")?.textContent || null, cible: (() => { try { return ${cond}; } catch (e) { return false; } })(),
            debord: document.documentElement.scrollWidth > innerWidth + 1, sw: !!navigator.serviceWorker?.controller }; })()`;
 
+const cibleAtteinte = cond => `(async () => { for (let i = 0; i < 40; i++) { try { if (${cond}) return 1; } catch (e) { /* écran en cours */ }
+  await new Promise(r => setTimeout(r, 200)); } return 0; })()`;
+
 let echecs = 0;
 function noter(mode, adr, v) {
   const pb = [];
@@ -140,7 +146,7 @@ for (const [adr, cond] of adresses) {
   erreurs = [];
   await cdp("Page.navigate", { url: `${sansSlash}#${adr}` });
   await pause(600);
-  await evaluer(pret);
+  await evaluer(pret); await evaluer(cibleAtteinte(cond));
   noter("chargement", adr, await evaluer(verdict(cond)));
 }
 // Passe 2 : même page, changement d'adresse (écrans déjà construits)
@@ -149,7 +155,7 @@ for (const [adr, cond] of adresses) {
   erreurs = [];
   await evaluer(`document.querySelector("#erreurGlobale")?.setAttribute("hidden", ""); location.hash = ${JSON.stringify("#" + adr)}`);
   await pause(300);
-  await evaluer(pret);
+  await evaluer(pret); await evaluer(cibleAtteinte(cond));
   noter("navigation", adr, await evaluer(verdict(cond)));
 }
 console.log(`${adresses.length * 2} vérifications, ${echecs} échec(s) — ${base}${mobile ? " (téléphone 390 px)" : " (PC 1280 px)"}`);
