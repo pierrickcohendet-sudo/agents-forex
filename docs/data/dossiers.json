@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-11-30T15:19:01+00:00",
+ "genere_le": "2026-11-30T16:19:03+00:00",
  "debut_historique": "2021-09-29",
  "erreurs_collecte": [],
  "engrenages": {
@@ -14578,7 +14578,7 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-11-30T15:19+00:00",
+   "actualites_maj": "2026-11-30T16:19+00:00",
    "actualites_nb_titres_lus": 51,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
@@ -15739,16 +15739,16 @@
      "libelle": "S&P 500",
      "unite_affichage": "indice",
      "cellule": {
-      "valeur": 7182.78,
+      "valeur": 7297.49,
       "unite": "niveau",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "source": "FRED (SP500)",
       "frequence": "quotidien",
       "raison": null,
-      "var_1s": -1.92,
-      "var_4s": -7.25,
+      "var_1s": 5.6,
+      "var_4s": -3.73,
       "percentile_5a": 89,
-      "n_5a": 262,
+      "n_5a": 261,
       "raison_percentile": null
      }
     },
@@ -18542,6 +18542,10 @@
         [
          "2026-11-25",
          7182.78
+        ],
+        [
+         "2026-11-27",
+         7297.49
         ]
        ]
       }
@@ -19157,34 +19161,26 @@
     {
      "id": "sp500",
      "libelle": "S&P 500",
-     "valeur": 7182.78,
-     "texte": "7 183",
+     "valeur": 7297.49,
+     "texte": "7 297",
      "unite": "niveau",
-     "date": "2026-11-25",
+     "date": "2026-11-27",
      "frequence": "quotidien",
-     "age_jours": 5,
+     "age_jours": 3,
      "source": "FRED (SP500)",
      "raison": null,
      "variation": {
-      "valeur": -7.25,
+      "valeur": -3.73,
       "unite": "%",
       "periode": "4 semaines",
-      "texte": "−7,25 % sur 4 semaines"
+      "texte": "−3,73 % sur 4 semaines"
      },
      "percentile_5a": 89,
-     "n_5a": 262,
+     "n_5a": 261,
      "percentile_autre": null,
      "raison_percentile": null,
      "courbe": {
       "points": [
-       [
-        "2026-10-26",
-        7676.77
-       ],
-       [
-        "2026-10-27",
-        7722.6
-       ],
        [
         "2026-10-28",
         7743.98
@@ -19268,6 +19264,10 @@
        [
         "2026-11-25",
         7182.78
+       ],
+       [
+        "2026-11-27",
+        7297.49
        ]
       ],
       "periode": "30 jours",
@@ -45478,20 +45478,12 @@
      },
      {
       "engrenage": 5,
-      "valeur": 1,
-      "libelle": "Soutien",
-      "regles": [
-       {
-        "regle": "S&P 500, variation sur 4 semaines ≤ −4,00 % → +1 pour JPY",
-        "chiffre": "−7,25 %",
-        "source": "FRED (SP500)",
-        "date": "2026-11-25",
-        "points": 1
-       }
-      ],
-      "raison": null,
+      "valeur": 0,
+      "libelle": "Neutre",
+      "regles": [],
+      "raison": "niveau du VIX : 23,81 pts, aucun effet sur JPY; S&P 500, variation sur 4 semaines : −3,73 %, aucun effet sur JPY",
       "bornee": false,
-      "etat": "active"
+      "etat": "neutre"
      },
      {
       "engrenage": 6,
@@ -45545,7 +45537,7 @@
       "etat": "active"
      }
     ],
-    "bilan": 2,
+    "bilan": 1,
     "lecture": "neutre",
     "incompletes": 0
    },
@@ -45821,20 +45813,12 @@
      },
      {
       "engrenage": 5,
-      "valeur": -1,
-      "libelle": "Pression",
-      "regles": [
-       {
-        "regle": "S&P 500, variation sur 4 semaines ≤ −4,00 % → −1 pour AUD",
-        "chiffre": "−7,25 %",
-        "source": "FRED (SP500)",
-        "date": "2026-11-25",
-        "points": -1
-       }
-      ],
-      "raison": null,
+      "valeur": 0,
+      "libelle": "Neutre",
+      "regles": [],
+      "raison": "niveau du VIX : 23,81 pts, aucun effet sur AUD; S&P 500, variation sur 4 semaines : −3,73 %, aucun effet sur AUD",
       "bornee": false,
-      "etat": "active"
+      "etat": "neutre"
      },
      {
       "engrenage": 6,
@@ -45879,7 +45863,7 @@
       "etat": "sans_regle"
      }
     ],
-    "bilan": -4,
+    "bilan": -3,
     "lecture": "sous pression",
     "incompletes": 0
    },
@@ -45940,20 +45924,12 @@
      },
      {
       "engrenage": 5,
-      "valeur": -1,
-      "libelle": "Pression",
-      "regles": [
-       {
-        "regle": "S&P 500, variation sur 4 semaines ≤ −4,00 % → −1 pour NZD",
-        "chiffre": "−7,25 %",
-        "source": "FRED (SP500)",
-        "date": "2026-11-25",
-        "points": -1
-       }
-      ],
-      "raison": null,
+      "valeur": 0,
+      "libelle": "Neutre",
+      "regles": [],
+      "raison": "niveau du VIX : 23,81 pts, aucun effet sur NZD; S&P 500, variation sur 4 semaines : −3,73 %, aucun effet sur NZD",
       "bornee": false,
-      "etat": "active"
+      "etat": "neutre"
      },
      {
       "engrenage": 6,
@@ -45998,7 +45974,7 @@
       "etat": "sans_regle"
      }
     ],
-    "bilan": -4,
+    "bilan": -3,
     "lecture": "sous pression",
     "incompletes": 1
    },
@@ -46084,15 +46060,15 @@
    }
   ],
   "comptes": {
-   "active": 28,
+   "active": 25,
    "neutralise": 0,
-   "neutre": 19,
+   "neutre": 22,
    "nd": 3,
    "sans_regle": 22
   },
-  "cases_actives": 28,
+  "cases_actives": 25,
   "cases_total": 72,
-  "compte_libelle": "28 actives, 3 n/d, 22 sans règle",
+  "compte_libelle": "25 actives, 3 n/d, 22 sans règle",
   "seuils_bilan": {
    "soutenue": 3,
    "pression": -3
@@ -46458,17 +46434,17 @@
       "haut": 4,
       "bas": -4
      },
-     "valeur": -7.2469,
-     "date": "2026-11-25",
+     "valeur": -3.7279,
+     "date": "2026-11-27",
      "source": "FRED (SP500)",
      "percentiles": {
-      "15": -3.669,
+      "15": -3.6982,
       "85": 4.0403
      },
      "seuil_haut": 4,
-     "seuil_bas": -3.669,
+     "seuil_bas": -3.6982,
      "direction": "bas",
-     "declencheur": "seuil fixe",
+     "declencheur": "15e percentile sur 5 ans",
      "neutralise": false,
      "serie_heurtee": null,
      "n_5a": 342,
@@ -47046,9 +47022,9 @@
     null
    ],
    "sp500_var_4s": [
-    -7.25,
+    -3.73,
     "FRED (SP500)",
-    "2026-11-25"
+    "2026-11-27"
    ],
    "titres_refuge": [
     3,
@@ -47178,9 +47154,9 @@
     "classe": "dn"
    },
    "conviction": "eleve",
-   "cases_actives": 28,
+   "cases_actives": 25,
    "cases_total": 72,
-   "compte_matrice": "28 actives, 3 n/d, 22 sans règle",
+   "compte_matrice": "25 actives, 3 n/d, 22 sans règle",
    "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risk off) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
    "texte": "Les signaux macroéconomiques du jour sont mixtes, sans qu'aucun thème fort, dominant ou net ne se dégage clairement de l'ensemble des engrenages.",
    "texte_source": "modèle",
@@ -47899,14 +47875,14 @@
     "libelle": "S&P 500, variation sur 4 semaines",
     "effet_haut": "devises confirmées : aucune",
     "effet_bas": null,
-    "valeur": -7.2469,
-    "texte_valeur": "−7,25 %",
+    "valeur": -3.7279,
+    "texte_valeur": "−3,73 %",
     "unite": "%",
-    "date": "2026-11-25",
+    "date": "2026-11-27",
     "source": "FRED (SP500)",
-    "seuil_bas": -3.669,
+    "seuil_bas": -3.6982,
     "seuil_haut": 4,
-    "declencheur": "seuil fixe",
+    "declencheur": "15e percentile sur 5 ans",
     "neutralise": null,
     "etat": "franchi",
     "distance": 0.0,
@@ -48910,21 +48886,21 @@
     "libelle": "S&P 500, variation sur 4 semaines",
     "effet_haut": "devises confirmées : aucune",
     "effet_bas": null,
-    "valeur": -7.2469,
-    "texte_valeur": "−7,25 %",
+    "valeur": -3.7279,
+    "texte_valeur": "−3,73 %",
     "unite": "%",
-    "date": "2026-11-25",
+    "date": "2026-11-27",
     "source": "FRED (SP500)",
-    "seuil_bas": -3.669,
+    "seuil_bas": -3.6982,
     "seuil_haut": 4,
-    "declencheur": "seuil fixe",
+    "declencheur": "15e percentile sur 5 ans",
     "neutralise": null,
     "etat": "franchi",
     "distance": 0.0,
     "distance_pct": 0.0,
     "cote": "bas",
     "distance_texte": "franchi",
-    "phrase": "S&P 500, variation sur 4 semaines : −7,25 %, seuil bas franchi"
+    "phrase": "S&P 500, variation sur 4 semaines : −3,73 %, seuil bas franchi"
    },
    {
     "id": "couverture-dollar_large",
@@ -50594,8 +50570,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50615,15 +50591,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50676,8 +50652,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50697,15 +50673,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50758,8 +50734,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50779,15 +50755,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50840,8 +50816,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50861,15 +50837,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -51997,8 +51973,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52018,15 +51994,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52079,8 +52055,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52100,15 +52076,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52154,8 +52130,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52175,15 +52151,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52236,8 +52212,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52257,15 +52233,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52311,8 +52287,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52332,15 +52308,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52505,11 +52481,11 @@
      },
      {
       "libelle": "S&P 500",
-      "texte": "7 183",
-      "date": "2026-11-25",
+      "texte": "7 297",
+      "date": "2026-11-27",
       "source": "FRED (SP500)",
       "raison": null,
-      "variation": "−7,25 % sur 4 semaines",
+      "variation": "−3,73 % sur 4 semaines",
       "percentile_5a": 89,
       "rang": "89e percentile sur 5 ans"
      },
@@ -53184,8 +53160,8 @@
       "libelle": "S&P 500, variation sur 4 semaines",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "−7,25 %",
-      "date": "2026-11-25",
+      "valeur": "−3,73 %",
+      "date": "2026-11-27",
       "source": "FRED (SP500)",
       "neutralise": null
      },
@@ -53240,7 +53216,7 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
+        "avant": 1,
         "apres": 3,
         "lecture_avant": "neutre",
         "lecture_apres": "soutenue"
@@ -53261,14 +53237,14 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
+        "avant": -3,
         "apres": -5,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
+        "avant": -3,
         "apres": -5,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
@@ -53291,7 +53267,7 @@
        {
         "devise": "JPY",
         "engrenage": 5,
-        "avant": 1,
+        "avant": 0,
         "apres": 2
        },
        {
@@ -53309,17 +53285,17 @@
        {
         "devise": "AUD",
         "engrenage": 5,
-        "avant": -1,
+        "avant": 0,
         "apres": -2
        },
        {
         "devise": "NZD",
         "engrenage": 5,
-        "avant": -1,
+        "avant": 0,
         "apres": -2
        }
       ],
-      "effets": "USD +1, JPY +1, CHF +2, CAD −1, AUD −1, NZD −1"
+      "effets": "USD +1, JPY +2, CHF +2, CAD −1, AUD −2, NZD −2"
      },
      {
       "id": "vix->=25",
@@ -53352,10 +53328,10 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 3,
+        "avant": 1,
+        "apres": 2,
         "lecture_avant": "neutre",
-        "lecture_apres": "soutenue"
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
@@ -53373,15 +53349,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -5,
+        "avant": -3,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -5,
+        "avant": -3,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53403,8 +53379,8 @@
        {
         "devise": "JPY",
         "engrenage": 5,
-        "avant": 1,
-        "apres": 2
+        "avant": 0,
+        "apres": 1
        },
        {
         "devise": "CHF",
@@ -53421,14 +53397,14 @@
        {
         "devise": "AUD",
         "engrenage": 5,
-        "avant": -1,
-        "apres": -2
+        "avant": 0,
+        "apres": -1
        },
        {
         "devise": "NZD",
         "engrenage": 5,
-        "avant": -1,
-        "apres": -2
+        "avant": 0,
+        "apres": -1
        }
       ],
       "effets": "USD +1, JPY +1, CHF +1, CAD −1, AUD −1, NZD −1"
@@ -53464,8 +53440,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 1,
+        "avant": 1,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53485,17 +53461,17 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -3,
+        "avant": -3,
+        "apres": -2,
         "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
+        "lecture_apres": "neutre"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -3,
+        "avant": -3,
+        "apres": -2,
         "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CNY",
@@ -53509,8 +53485,8 @@
        {
         "devise": "JPY",
         "engrenage": 5,
-        "avant": 1,
-        "apres": 0
+        "avant": 0,
+        "apres": -1
        },
        {
         "devise": "CHF",
@@ -53521,14 +53497,14 @@
        {
         "devise": "AUD",
         "engrenage": 5,
-        "avant": -1,
-        "apres": 0
+        "avant": 0,
+        "apres": 1
        },
        {
         "devise": "NZD",
         "engrenage": 5,
-        "avant": -1,
-        "apres": 0
+        "avant": 0,
+        "apres": 1
        }
       ],
       "effets": "JPY −1, CHF −1, AUD +1, NZD +1"
@@ -53538,7 +53514,7 @@
       "engrenage": 5,
       "libelle": "S&P 500, variation sur 4 semaines ≥ 4,00 %",
       "description": "Liens entre marchés : AUD +1, NZD +1",
-      "valeur_actuelle": -7.25,
+      "valeur_actuelle": -3.73,
       "unite": "%",
       "bilans": [
        {
@@ -53564,7 +53540,7 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
+        "avant": 1,
         "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
@@ -53585,14 +53561,14 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
+        "avant": -3,
         "apres": -2,
         "lecture_avant": "sous pression",
         "lecture_apres": "neutre"
        },
        {
         "devise": "NZD",
-        "avant": -4,
+        "avant": -3,
         "apres": -2,
         "lecture_avant": "sous pression",
         "lecture_apres": "neutre"
@@ -53607,32 +53583,26 @@
       ],
       "cases_changees": [
        {
-        "devise": "JPY",
-        "engrenage": 5,
-        "avant": 1,
-        "apres": 0
-       },
-       {
         "devise": "AUD",
         "engrenage": 5,
-        "avant": -1,
+        "avant": 0,
         "apres": 1
        },
        {
         "devise": "NZD",
         "engrenage": 5,
-        "avant": -1,
+        "avant": 0,
         "apres": 1
        }
       ],
-      "effets": "JPY −1, AUD +2, NZD +2"
+      "effets": "AUD +1, NZD +1"
      },
      {
       "id": "sp500_var_4s-<=-4",
       "engrenage": 5,
       "libelle": "S&P 500, variation sur 4 semaines ≤ −4,00 %",
       "description": "Liens entre marchés : AUD −1, NZD −1, JPY +1",
-      "valeur_actuelle": -7.25,
+      "valeur_actuelle": -3.73,
       "unite": "%",
       "bilans": [
        {
@@ -53658,7 +53628,7 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
+        "avant": 1,
         "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
@@ -53679,14 +53649,14 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
+        "avant": -3,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
+        "avant": -3,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
@@ -53699,8 +53669,27 @@
         "lecture_apres": "neutre"
        }
       ],
-      "cases_changees": [],
-      "effets": "aucun effet (règle déjà déclenchée ou neutralisée)"
+      "cases_changees": [
+       {
+        "devise": "JPY",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": 1
+       },
+       {
+        "devise": "AUD",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": -1
+       },
+       {
+        "devise": "NZD",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": -1
+       }
+      ],
+      "effets": "JPY +1, AUD −1, NZD −1"
      },
      {
       "id": "couverture-vix-haut",
@@ -53733,8 +53722,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53754,15 +53743,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53808,8 +53797,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53829,15 +53818,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53857,7 +53846,7 @@
       "engrenage": 5,
       "libelle": "S&P 500, variation sur 4 semaines ≥ +4,00 %",
       "description": "Liens entre marchés, règle par devise confirmée sur 5 ans pour : aucune devise",
-      "valeur_actuelle": -7.2469,
+      "valeur_actuelle": -3.7279,
       "unite": "%",
       "bilans": [
        {
@@ -53883,8 +53872,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53904,15 +53893,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53930,9 +53919,9 @@
      {
       "id": "couverture-sp500-bas",
       "engrenage": 5,
-      "libelle": "S&P 500, variation sur 4 semaines ≤ −3,67 %",
+      "libelle": "S&P 500, variation sur 4 semaines ≤ −3,70 %",
       "description": "Liens entre marchés, règle par devise confirmée sur 5 ans pour : aucune devise",
-      "valeur_actuelle": -7.2469,
+      "valeur_actuelle": -3.7279,
       "unite": "%",
       "bilans": [
        {
@@ -53958,8 +53947,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53979,15 +53968,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54033,8 +54022,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54054,15 +54043,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54108,8 +54097,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54129,15 +54118,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54388,8 +54377,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54409,15 +54398,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54463,8 +54452,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 1,
+        "avant": 1,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54484,15 +54473,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54557,8 +54546,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54578,15 +54567,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54632,8 +54621,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54653,15 +54642,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56474,8 +56463,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 0,
+        "avant": 1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56495,15 +56484,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56568,8 +56557,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56589,15 +56578,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56643,8 +56632,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56664,15 +56653,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56725,8 +56714,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56746,15 +56735,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56807,8 +56796,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56828,15 +56817,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56882,8 +56871,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 2,
-        "apres": 2,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56903,15 +56892,15 @@
        },
        {
         "devise": "AUD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
