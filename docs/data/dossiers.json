@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-11-30T14:19:22+00:00",
+ "genere_le": "2026-11-30T15:19:01+00:00",
  "debut_historique": "2021-09-29",
  "erreurs_collecte": [],
  "engrenages": {
@@ -1519,30 +1519,26 @@
     {
      "id": "vix",
      "libelle": "VIX",
-     "valeur": 26.8,
-     "texte": "26,80",
+     "valeur": 23.81,
+     "texte": "23,81",
      "unite": "niveau",
-     "date": "2026-11-26",
+     "date": "2026-11-27",
      "frequence": "quotidien",
-     "age_jours": 4,
+     "age_jours": 3,
      "source": "FRED (VIXCLS)",
      "raison": null,
      "variation": {
-      "valeur": 55.81,
+      "valeur": 22.61,
       "unite": "%",
       "periode": "4 semaines",
-      "texte": "+55,81 % sur 4 semaines"
+      "texte": "+22,61 % sur 4 semaines"
      },
-     "percentile_5a": 89,
-     "n_5a": 262,
+     "percentile_5a": 83,
+     "n_5a": 261,
      "percentile_autre": null,
      "raison_percentile": null,
      "courbe": {
       "points": [
-       [
-        "2026-10-27",
-        17.52
-       ],
        [
         "2026-10-28",
         16.91
@@ -1630,6 +1626,10 @@
        [
         "2026-11-26",
         26.8
+       ],
+       [
+        "2026-11-27",
+        23.81
        ]
       ],
       "periode": "30 jours",
@@ -14578,7 +14578,7 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-11-30T14:19+00:00",
+   "actualites_maj": "2026-11-30T15:19+00:00",
    "actualites_nb_titres_lus": 51,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
@@ -15649,16 +15649,16 @@
      "libelle": "VIX",
      "unite_affichage": "pts",
      "cellule": {
-      "valeur": 26.8,
+      "valeur": 23.81,
       "unite": "niveau",
-      "date": "2026-11-26",
+      "date": "2026-11-27",
       "source": "FRED (VIXCLS)",
       "frequence": "quotidien",
       "raison": null,
-      "var_1s": -5.77,
-      "var_4s": 55.81,
-      "percentile_5a": 89,
-      "n_5a": 262,
+      "var_1s": -33.66,
+      "var_4s": 22.61,
+      "percentile_5a": 83,
+      "n_5a": 261,
       "raison_percentile": null
      }
     },
@@ -19036,30 +19036,26 @@
     {
      "id": "vix",
      "libelle": "VIX",
-     "valeur": 26.8,
-     "texte": "26,80",
+     "valeur": 23.81,
+     "texte": "23,81",
      "unite": "niveau",
-     "date": "2026-11-26",
+     "date": "2026-11-27",
      "frequence": "quotidien",
-     "age_jours": 4,
+     "age_jours": 3,
      "source": "FRED (VIXCLS)",
      "raison": null,
      "variation": {
-      "valeur": 55.81,
+      "valeur": 22.61,
       "unite": "%",
       "periode": "4 semaines",
-      "texte": "+55,81 % sur 4 semaines"
+      "texte": "+22,61 % sur 4 semaines"
      },
-     "percentile_5a": 89,
-     "n_5a": 262,
+     "percentile_5a": 83,
+     "n_5a": 261,
      "percentile_autre": null,
      "raison_percentile": null,
      "courbe": {
       "points": [
-       [
-        "2026-10-27",
-        17.52
-       ],
        [
         "2026-10-28",
         16.91
@@ -19147,6 +19143,10 @@
        [
         "2026-11-26",
         26.8
+       ],
+       [
+        "2026-11-27",
+        23.81
        ]
       ],
       "periode": "30 jours",
@@ -44394,7 +44394,7 @@
      "raison": null,
      "indicateur": "dollar_large"
     },
-    "ligne": "Indice dollar +0,77 % sur 7 jours, VIX à 26,8.",
+    "ligne": "Indice dollar +0,77 % sur 7 jours, VIX à 23,8.",
     "courbe": {
      "points": [
       [
@@ -44969,7 +44969,7 @@
       "raison": null,
       "indicateur": "dollar_large"
      },
-     "ligne": "Indice dollar +0,77 % sur 7 jours, VIX à 26,8.",
+     "ligne": "Indice dollar +0,77 % sur 7 jours, VIX à 23,8.",
      "verdict": {
       "libelle": "Dollar haussier · Risk off",
       "classe": "dn",
@@ -45166,20 +45166,12 @@
      },
      {
       "engrenage": 5,
-      "valeur": 1,
-      "libelle": "Soutien",
-      "regles": [
-       {
-        "regle": "niveau du VIX ≥ 25 pts → +1 pour USD",
-        "chiffre": "26,8 pts",
-        "source": "FRED (VIXCLS)",
-        "date": "2026-11-26",
-        "points": 1
-       }
-      ],
-      "raison": null,
+      "valeur": 0,
+      "libelle": "Neutre",
+      "regles": [],
+      "raison": "niveau du VIX : 23,81 pts, aucun effet sur USD",
       "bornee": false,
-      "etat": "active"
+      "etat": "neutre"
      },
      {
       "engrenage": 6,
@@ -45225,7 +45217,7 @@
       "etat": "sans_regle"
      }
     ],
-    "bilan": 7,
+    "bilan": 6,
     "lecture": "soutenue",
     "incompletes": 0
    },
@@ -45486,16 +45478,9 @@
      },
      {
       "engrenage": 5,
-      "valeur": 2,
-      "libelle": "Soutien fort",
+      "valeur": 1,
+      "libelle": "Soutien",
       "regles": [
-       {
-        "regle": "niveau du VIX ≥ 25 pts → +1 pour JPY",
-        "chiffre": "26,8 pts",
-        "source": "FRED (VIXCLS)",
-        "date": "2026-11-26",
-        "points": 1
-       },
        {
         "regle": "S&P 500, variation sur 4 semaines ≤ −4,00 % → +1 pour JPY",
         "chiffre": "−7,25 %",
@@ -45560,8 +45545,8 @@
       "etat": "active"
      }
     ],
-    "bilan": 3,
-    "lecture": "soutenue",
+    "bilan": 2,
+    "lecture": "neutre",
     "incompletes": 0
    },
    {
@@ -45613,20 +45598,12 @@
      },
      {
       "engrenage": 5,
-      "valeur": 1,
-      "libelle": "Soutien",
-      "regles": [
-       {
-        "regle": "niveau du VIX ≥ 25 pts → +1 pour CHF",
-        "chiffre": "26,8 pts",
-        "source": "FRED (VIXCLS)",
-        "date": "2026-11-26",
-        "points": 1
-       }
-      ],
-      "raison": null,
+      "valeur": 0,
+      "libelle": "Neutre",
+      "regles": [],
+      "raison": "niveau du VIX : 23,81 pts, aucun effet sur CHF; indice dollar large (Fed), variation sur 4 semaines : +1,88 %, seuil haut franchi mais sens non confirmé (indice faible · 32 cas (borne de Wilson 48,0 % ≤ 50 %))",
       "bornee": false,
-      "etat": "active"
+      "etat": "neutre"
      },
      {
       "engrenage": 6,
@@ -45679,7 +45656,7 @@
       "etat": "sans_regle"
      }
     ],
-    "bilan": 1,
+    "bilan": 0,
     "lecture": "neutre",
     "incompletes": 1
    },
@@ -45732,20 +45709,12 @@
      },
      {
       "engrenage": 5,
-      "valeur": -1,
-      "libelle": "Pression",
-      "regles": [
-       {
-        "regle": "niveau du VIX ≥ 25 pts → −1 pour CAD",
-        "chiffre": "26,8 pts",
-        "source": "FRED (VIXCLS)",
-        "date": "2026-11-26",
-        "points": -1
-       }
-      ],
-      "raison": null,
+      "valeur": 0,
+      "libelle": "Neutre",
+      "regles": [],
+      "raison": "niveau du VIX : 23,81 pts, aucun effet sur CAD",
       "bornee": false,
-      "etat": "active"
+      "etat": "neutre"
      },
      {
       "engrenage": 6,
@@ -45791,7 +45760,7 @@
       "etat": "active"
      }
     ],
-    "bilan": -4,
+    "bilan": -3,
     "lecture": "sous pression",
     "incompletes": 0
    },
@@ -45852,16 +45821,9 @@
      },
      {
       "engrenage": 5,
-      "valeur": -2,
-      "libelle": "Pression forte",
+      "valeur": -1,
+      "libelle": "Pression",
       "regles": [
-       {
-        "regle": "niveau du VIX ≥ 25 pts → −1 pour AUD",
-        "chiffre": "26,8 pts",
-        "source": "FRED (VIXCLS)",
-        "date": "2026-11-26",
-        "points": -1
-       },
        {
         "regle": "S&P 500, variation sur 4 semaines ≤ −4,00 % → −1 pour AUD",
         "chiffre": "−7,25 %",
@@ -45917,7 +45879,7 @@
       "etat": "sans_regle"
      }
     ],
-    "bilan": -5,
+    "bilan": -4,
     "lecture": "sous pression",
     "incompletes": 0
    },
@@ -45978,16 +45940,9 @@
      },
      {
       "engrenage": 5,
-      "valeur": -2,
-      "libelle": "Pression forte",
+      "valeur": -1,
+      "libelle": "Pression",
       "regles": [
-       {
-        "regle": "niveau du VIX ≥ 25 pts → −1 pour NZD",
-        "chiffre": "26,8 pts",
-        "source": "FRED (VIXCLS)",
-        "date": "2026-11-26",
-        "points": -1
-       },
        {
         "regle": "S&P 500, variation sur 4 semaines ≤ −4,00 % → −1 pour NZD",
         "chiffre": "−7,25 %",
@@ -46043,7 +45998,7 @@
       "etat": "sans_regle"
      }
     ],
-    "bilan": -5,
+    "bilan": -4,
     "lecture": "sous pression",
     "incompletes": 1
    },
@@ -46129,15 +46084,15 @@
    }
   ],
   "comptes": {
-   "active": 31,
+   "active": 28,
    "neutralise": 0,
-   "neutre": 16,
+   "neutre": 19,
    "nd": 3,
    "sans_regle": 22
   },
-  "cases_actives": 31,
+  "cases_actives": 28,
   "cases_total": 72,
-  "compte_libelle": "31 actives, 3 n/d, 22 sans règle",
+  "compte_libelle": "28 actives, 3 n/d, 22 sans règle",
   "seuils_bilan": {
    "soutenue": 3,
    "pression": -3
@@ -46339,17 +46294,17 @@
       "haut": 25,
       "bas": 14
      },
-     "valeur": 26.8,
-     "date": "2026-11-26",
+     "valeur": 23.81,
+     "date": "2026-11-27",
      "source": "FRED (VIXCLS)",
      "percentiles": {
       "15": 14.51,
-      "85": 24.122
+      "85": 23.87
      },
-     "seuil_haut": 24.122,
+     "seuil_haut": 23.87,
      "seuil_bas": 14.51,
-     "direction": "haut",
-     "declencheur": "seuil fixe",
+     "direction": null,
+     "declencheur": null,
      "neutralise": false,
      "serie_heurtee": null,
      "n_5a": 343,
@@ -47085,9 +47040,9 @@
     "2026-10-01"
    ],
    "vix": [
-    26.8,
+    23.81,
     "FRED (VIXCLS)",
-    "2026-11-26",
+    "2026-11-27",
     null
    ],
    "sp500_var_4s": [
@@ -47223,9 +47178,9 @@
     "classe": "dn"
    },
    "conviction": "eleve",
-   "cases_actives": 31,
+   "cases_actives": 28,
    "cases_total": 72,
-   "compte_matrice": "31 actives, 3 n/d, 22 sans règle",
+   "compte_matrice": "28 actives, 3 n/d, 22 sans règle",
    "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risk off) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
    "texte": "Les signaux macroéconomiques du jour sont mixtes, sans qu'aucun thème fort, dominant ou net ne se dégage clairement de l'ensemble des engrenages.",
    "texte_source": "modèle",
@@ -47390,7 +47345,7 @@
      "classe": "dn"
     },
     "neutralise": null,
-    "note": "seuils bas 14,00 / haut 25,00. Indice dollar +0,77 % sur 7 jours, VIX à 26,8.",
+    "note": "seuils bas 14,00 / haut 25,00. Indice dollar +0,77 % sur 7 jours, VIX à 23,8.",
     "indicateur": "vix"
    },
    {
@@ -47938,28 +47893,6 @@
     "distance_texte": "franchi"
    },
    {
-    "id": "couverture-vix",
-    "engrenage": 5,
-    "devise": null,
-    "libelle": "niveau du VIX",
-    "effet_haut": "devises confirmées : CAD, NZD",
-    "effet_bas": null,
-    "valeur": 26.8,
-    "texte_valeur": "26,80",
-    "unite": "pts",
-    "date": "2026-11-26",
-    "source": "FRED (VIXCLS)",
-    "seuil_bas": 14.51,
-    "seuil_haut": 24.122,
-    "declencheur": "seuil fixe",
-    "neutralise": null,
-    "etat": "franchi",
-    "distance": 0.0,
-    "distance_pct": 0.0,
-    "cote": "haut",
-    "distance_texte": "franchi"
-   },
-   {
     "id": "couverture-sp500",
     "engrenage": 5,
     "devise": null,
@@ -48046,6 +47979,28 @@
     "distance_pct": 0.0,
     "cote": "bas",
     "distance_texte": "franchi"
+   },
+   {
+    "id": "couverture-vix",
+    "engrenage": 5,
+    "devise": null,
+    "libelle": "niveau du VIX",
+    "effet_haut": "devises confirmées : CAD, NZD",
+    "effet_bas": null,
+    "valeur": 23.81,
+    "texte_valeur": "23,81",
+    "unite": "pts",
+    "date": "2026-11-27",
+    "source": "FRED (VIXCLS)",
+    "seuil_bas": 14.51,
+    "seuil_haut": 23.87,
+    "declencheur": null,
+    "neutralise": null,
+    "etat": "proche",
+    "distance": 0.06,
+    "distance_pct": 0.6,
+    "cote": "haut",
+    "distance_texte": "0,06"
    },
    {
     "id": "surprise_30j-CAD",
@@ -48414,6 +48369,29 @@
   ],
   "au_bord": [
    {
+    "id": "couverture-vix",
+    "engrenage": 5,
+    "devise": null,
+    "libelle": "niveau du VIX",
+    "effet_haut": "devises confirmées : CAD, NZD",
+    "effet_bas": null,
+    "valeur": 23.81,
+    "texte_valeur": "23,81",
+    "unite": "pts",
+    "date": "2026-11-27",
+    "source": "FRED (VIXCLS)",
+    "seuil_bas": 14.51,
+    "seuil_haut": 23.87,
+    "declencheur": null,
+    "neutralise": null,
+    "etat": "proche",
+    "distance": 0.06,
+    "distance_pct": 0.6,
+    "cote": "haut",
+    "distance_texte": "0,06",
+    "phrase": "niveau du VIX à 23,81 : 0,06 du seuil haut (23,87), soit 0,6 % du couloir neutre"
+   },
+   {
     "id": "surprise_30j-CAD",
     "engrenage": 3,
     "devise": "CAD",
@@ -48454,27 +48432,6 @@
     "cote": "haut",
     "distance_texte": "2 pts",
     "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — GBP à 88e pct : 2 points du seuil haut (90e pct), soit 2,5 % du couloir neutre"
-   },
-   {
-    "id": "ecart_2a_us_var_4s-CAD",
-    "engrenage": 2,
-    "devise": "CAD",
-    "libelle": "écart de taux 2 ans face aux États-Unis, variation sur 4 semaines — CAD",
-    "effet_haut": "CAD +1 (règle 2)",
-    "effet_bas": "CAD −1 (règle 2)",
-    "valeur": -13.0,
-    "texte_valeur": "−13 pb",
-    "unite": "pb",
-    "date": "2026-11-26",
-    "source": "calcul : 2 ans local − 2 ans US (DGS2)",
-    "seuil_bas": -15,
-    "seuil_haut": 15,
-    "etat": "proche",
-    "distance": 2.0,
-    "distance_pct": 6.7,
-    "cote": "bas",
-    "distance_texte": "2 pb",
-    "phrase": "écart de taux 2 ans face aux États-Unis, variation sur 4 semaines — CAD à −13 pb : 2 pb du seuil bas (−15 pb), soit 6,7 % du couloir neutre"
    }
   ],
   "franchis": [
@@ -48945,29 +48902,6 @@
     "cote": "bas",
     "distance_texte": "franchi",
     "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — NZD : 6e pct, seuil bas franchi"
-   },
-   {
-    "id": "couverture-vix",
-    "engrenage": 5,
-    "devise": null,
-    "libelle": "niveau du VIX",
-    "effet_haut": "devises confirmées : CAD, NZD",
-    "effet_bas": null,
-    "valeur": 26.8,
-    "texte_valeur": "26,80",
-    "unite": "pts",
-    "date": "2026-11-26",
-    "source": "FRED (VIXCLS)",
-    "seuil_bas": 14.51,
-    "seuil_haut": 24.122,
-    "declencheur": "seuil fixe",
-    "neutralise": null,
-    "etat": "franchi",
-    "distance": 0.0,
-    "distance_pct": 0.0,
-    "cote": "haut",
-    "distance_texte": "franchi",
-    "phrase": "niveau du VIX : 26,80, seuil haut franchi"
    },
    {
     "id": "couverture-sp500",
@@ -50639,8 +50573,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 9,
+        "avant": 6,
+        "apres": 8,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -50660,36 +50594,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50721,8 +50655,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 8,
+        "avant": 6,
+        "apres": 7,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -50742,36 +50676,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50803,8 +50737,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 5,
+        "avant": 6,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -50824,36 +50758,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50885,8 +50819,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 6,
+        "avant": 6,
+        "apres": 5,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -50906,36 +50840,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52042,8 +51976,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 6,
+        "avant": 6,
+        "apres": 5,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52063,36 +51997,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52124,8 +52058,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52145,36 +52079,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52199,8 +52133,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52220,36 +52154,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52281,8 +52215,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52302,36 +52236,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52356,8 +52290,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52377,36 +52311,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52545,7 +52479,7 @@
       "classe": "dn"
      },
      "neutralise": null,
-     "note": "seuils bas 14,00 / haut 25,00. Indice dollar +0,77 % sur 7 jours, VIX à 26,8.",
+     "note": "seuils bas 14,00 / haut 25,00. Indice dollar +0,77 % sur 7 jours, VIX à 23,8.",
      "indicateur": "vix"
     },
     "chiffres": [
@@ -52561,13 +52495,13 @@
      },
      {
       "libelle": "VIX",
-      "texte": "26,80",
-      "date": "2026-11-26",
+      "texte": "23,81",
+      "date": "2026-11-27",
       "source": "FRED (VIXCLS)",
       "raison": null,
-      "variation": "+55,81 % sur 4 semaines",
-      "percentile_5a": 89,
-      "rang": "89e percentile sur 5 ans"
+      "variation": "+22,61 % sur 4 semaines",
+      "percentile_5a": 83,
+      "rang": "83e percentile sur 5 ans"
      },
      {
       "libelle": "S&P 500",
@@ -53247,15 +53181,6 @@
       "neutralise": null
      },
      {
-      "libelle": "niveau du VIX",
-      "etat": "déclenchée",
-      "distance": "franchi",
-      "valeur": "26,80",
-      "date": "2026-11-26",
-      "source": "FRED (VIXCLS)",
-      "neutralise": null
-     },
-     {
       "libelle": "S&P 500, variation sur 4 semaines",
       "etat": "déclenchée",
       "distance": "franchi",
@@ -53272,6 +53197,15 @@
       "date": "2026-11-20",
       "source": "FRED (DTWEXBGS, indice dollar large de la Fed)",
       "neutralise": null
+     },
+     {
+      "libelle": "niveau du VIX",
+      "etat": "proche",
+      "distance": "0,06",
+      "valeur": "23,81",
+      "date": "2026-11-27",
+      "source": "FRED (VIXCLS)",
+      "neutralise": null
      }
     ],
     "scenarios": [
@@ -53280,12 +53214,12 @@
       "engrenage": 5,
       "libelle": "niveau du VIX ≥ 30 pts",
       "description": "Liens entre marchés : USD +1, JPY +2, CHF +2, AUD −2, NZD −2, CAD −1",
-      "valeur_actuelle": 26.8,
+      "valeur_actuelle": 23.81,
       "unite": "pts",
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
+        "avant": 6,
         "apres": 7,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
@@ -53306,35 +53240,35 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
+        "avant": 2,
         "apres": 3,
-        "lecture_avant": "soutenue",
+        "lecture_avant": "neutre",
         "lecture_apres": "soutenue"
        },
        {
         "devise": "CHF",
-        "avant": 1,
+        "avant": 0,
         "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
-        "avant": -4,
+        "avant": -3,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "AUD",
-        "avant": -5,
+        "avant": -4,
         "apres": -5,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -5,
+        "avant": -4,
         "apres": -5,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
@@ -53349,25 +53283,55 @@
       ],
       "cases_changees": [
        {
-        "devise": "CHF",
+        "devise": "USD",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": 1
+       },
+       {
+        "devise": "JPY",
         "engrenage": 5,
         "avant": 1,
         "apres": 2
+       },
+       {
+        "devise": "CHF",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": 2
+       },
+       {
+        "devise": "CAD",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": -1
+       },
+       {
+        "devise": "AUD",
+        "engrenage": 5,
+        "avant": -1,
+        "apres": -2
+       },
+       {
+        "devise": "NZD",
+        "engrenage": 5,
+        "avant": -1,
+        "apres": -2
        }
       ],
-      "effets": "CHF +1"
+      "effets": "USD +1, JPY +1, CHF +2, CAD −1, AUD −1, NZD −1"
      },
      {
       "id": "vix->=25",
       "engrenage": 5,
       "libelle": "niveau du VIX ≥ 25 pts",
       "description": "Liens entre marchés : USD +1, JPY +1, CHF +1, AUD −1, NZD −1, CAD −1",
-      "valeur_actuelle": 26.8,
+      "valeur_actuelle": 23.81,
       "unite": "pts",
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
+        "avant": 6,
         "apres": 7,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
@@ -53388,35 +53352,35 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
+        "avant": 2,
         "apres": 3,
-        "lecture_avant": "soutenue",
+        "lecture_avant": "neutre",
         "lecture_apres": "soutenue"
        },
        {
         "devise": "CHF",
-        "avant": 1,
+        "avant": 0,
         "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
-        "avant": -4,
+        "avant": -3,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "AUD",
-        "avant": -5,
+        "avant": -4,
         "apres": -5,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -5,
+        "avant": -4,
         "apres": -5,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
@@ -53429,20 +53393,57 @@
         "lecture_apres": "neutre"
        }
       ],
-      "cases_changees": [],
-      "effets": "aucun effet (règle déjà déclenchée ou neutralisée)"
+      "cases_changees": [
+       {
+        "devise": "USD",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": 1
+       },
+       {
+        "devise": "JPY",
+        "engrenage": 5,
+        "avant": 1,
+        "apres": 2
+       },
+       {
+        "devise": "CHF",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": 1
+       },
+       {
+        "devise": "CAD",
+        "engrenage": 5,
+        "avant": 0,
+        "apres": -1
+       },
+       {
+        "devise": "AUD",
+        "engrenage": 5,
+        "avant": -1,
+        "apres": -2
+       },
+       {
+        "devise": "NZD",
+        "engrenage": 5,
+        "avant": -1,
+        "apres": -2
+       }
+      ],
+      "effets": "USD +1, JPY +1, CHF +1, CAD −1, AUD −1, NZD −1"
      },
      {
       "id": "vix-<=14",
       "engrenage": 5,
       "libelle": "niveau du VIX ≤ 14 pts",
       "description": "Liens entre marchés : JPY −1, CHF −1, AUD +1, NZD +1",
-      "valeur_actuelle": 26.8,
+      "valeur_actuelle": 23.81,
       "unite": "pts",
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
+        "avant": 6,
         "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
@@ -53463,35 +53464,35 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
+        "avant": 2,
         "apres": 1,
-        "lecture_avant": "soutenue",
+        "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
+        "avant": 0,
         "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
-        "avant": -4,
+        "avant": -3,
         "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "AUD",
-        "avant": -5,
+        "avant": -4,
         "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -5,
+        "avant": -4,
         "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
@@ -53506,43 +53507,31 @@
       ],
       "cases_changees": [
        {
-        "devise": "USD",
-        "engrenage": 5,
-        "avant": 1,
-        "apres": 0
-       },
-       {
         "devise": "JPY",
         "engrenage": 5,
-        "avant": 2,
+        "avant": 1,
         "apres": 0
        },
        {
         "devise": "CHF",
         "engrenage": 5,
-        "avant": 1,
+        "avant": 0,
         "apres": -1
        },
        {
-        "devise": "CAD",
+        "devise": "AUD",
         "engrenage": 5,
         "avant": -1,
         "apres": 0
        },
        {
-        "devise": "AUD",
-        "engrenage": 5,
-        "avant": -2,
-        "apres": 0
-       },
-       {
         "devise": "NZD",
         "engrenage": 5,
-        "avant": -2,
+        "avant": -1,
         "apres": 0
        }
       ],
-      "effets": "USD −1, JPY −2, CHF −2, CAD +1, AUD +2, NZD +2"
+      "effets": "JPY −1, CHF −1, AUD +1, NZD +1"
      },
      {
       "id": "sp500_var_4s->=4",
@@ -53554,8 +53543,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53575,38 +53564,38 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 2,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "neutre"
-       },
-       {
-        "devise": "CHF",
-        "avant": 1,
+        "avant": 2,
         "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
+        "devise": "CHF",
+        "avant": 0,
+        "apres": 0,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
+       },
+       {
         "devise": "CAD",
-        "avant": -4,
-        "apres": -4,
+        "avant": -3,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "AUD",
-        "avant": -5,
-        "apres": -3,
+        "avant": -4,
+        "apres": -2,
         "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
+        "lecture_apres": "neutre"
        },
        {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -3,
+        "avant": -4,
+        "apres": -2,
         "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CNY",
@@ -53620,20 +53609,20 @@
        {
         "devise": "JPY",
         "engrenage": 5,
-        "avant": 2,
-        "apres": 1
+        "avant": 1,
+        "apres": 0
        },
        {
         "devise": "AUD",
         "engrenage": 5,
-        "avant": -2,
-        "apres": 0
+        "avant": -1,
+        "apres": 1
        },
        {
         "devise": "NZD",
         "engrenage": 5,
-        "avant": -2,
-        "apres": 0
+        "avant": -1,
+        "apres": 1
        }
       ],
       "effets": "JPY −1, AUD +2, NZD +2"
@@ -53648,8 +53637,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53669,36 +53658,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53716,15 +53705,15 @@
      {
       "id": "couverture-vix-haut",
       "engrenage": 5,
-      "libelle": "niveau du VIX ≥ 24,12",
+      "libelle": "niveau du VIX ≥ 23,87",
       "description": "Liens entre marchés, règle par devise confirmée sur 5 ans pour : CAD, NZD",
-      "valeur_actuelle": 26.8,
+      "valeur_actuelle": 23.81,
       "unite": "pts",
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53744,36 +53733,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53793,13 +53782,13 @@
       "engrenage": 5,
       "libelle": "niveau du VIX ≤ 14,51",
       "description": "Liens entre marchés, règle par devise confirmée sur 5 ans pour : aucune devise",
-      "valeur_actuelle": 26.8,
+      "valeur_actuelle": 23.81,
       "unite": "pts",
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53819,36 +53808,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53873,8 +53862,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53894,36 +53883,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53948,8 +53937,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53969,36 +53958,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54023,8 +54012,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -54044,36 +54033,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54098,8 +54087,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -54119,36 +54108,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
-       },
-       {
-        "devise": "CHF",
-        "avant": 1,
+        "avant": 2,
         "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
+        "devise": "CHF",
+        "avant": 0,
+        "apres": 1,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
+       },
+       {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54170,8 +54159,8 @@
        {
         "devise": "CHF",
         "engrenage": 5,
-        "avant": 1,
-        "apres": 2
+        "avant": 0,
+        "apres": 1
        }
       ],
       "effets": "EUR +1, CHF +1"
@@ -54261,7 +54250,7 @@
     "lecture": {
      "texte": "L'indice VIX recule à 26,8 le 2026-11-26 (−5,8 % sur 7 j) tandis que l'indice dollar large de la Fed progresse de 0,77 % sur la même période à 123,5978.",
      "source": "modèle",
-     "phrase_python": "Dollar haussier · Risk off. seuils bas 14,00 / haut 25,00. Indice dollar +0,77 % sur 7 jours, VIX à 26,8.",
+     "phrase_python": "Dollar haussier · Risk off. seuils bas 14,00 / haut 25,00. Indice dollar +0,77 % sur 7 jours, VIX à 23,8.",
      "texte_indisponible": null,
      "redige_par": "Flash-Lite 3.5",
      "redige_le": "2026-11-30T11:33:36+00:00",
@@ -54378,8 +54367,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -54399,36 +54388,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54453,8 +54442,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -54474,36 +54463,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 2,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "neutre"
-       },
-       {
-        "devise": "CHF",
-        "avant": 1,
+        "avant": 2,
         "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
+        "devise": "CHF",
+        "avant": 0,
+        "apres": 0,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
+       },
+       {
         "devise": "CAD",
-        "avant": -4,
-        "apres": -3,
+        "avant": -3,
+        "apres": -2,
         "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
+        "lecture_apres": "neutre"
        },
        {
         "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54547,8 +54536,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -54568,36 +54557,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54622,8 +54611,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -54643,36 +54632,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56464,8 +56453,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56485,36 +56474,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 1,
-        "lecture_avant": "soutenue",
+        "avant": 2,
+        "apres": 0,
+        "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
-        "avant": -4,
-        "apres": -2,
+        "avant": -3,
+        "apres": -1,
         "lecture_avant": "sous pression",
         "lecture_apres": "neutre"
        },
        {
         "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56558,8 +56547,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56579,36 +56568,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56633,8 +56622,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56654,36 +56643,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
-        "avant": -4,
-        "apres": -3,
+        "avant": -3,
+        "apres": -2,
         "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
+        "lecture_apres": "neutre"
        },
        {
         "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56715,8 +56704,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56736,36 +56725,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
-        "avant": -4,
-        "apres": -5,
+        "avant": -3,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56797,8 +56786,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56818,36 +56807,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56872,8 +56861,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 7,
-        "apres": 7,
+        "avant": 6,
+        "apres": 6,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56893,36 +56882,36 @@
        },
        {
         "devise": "JPY",
-        "avant": 3,
-        "apres": 3,
-        "lecture_avant": "soutenue",
-        "lecture_apres": "soutenue"
+        "avant": 2,
+        "apres": 2,
+        "lecture_avant": "neutre",
+        "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": 1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CAD",
+        "avant": -3,
+        "apres": -3,
+        "lecture_avant": "sous pression",
+        "lecture_apres": "sous pression"
+       },
+       {
+        "devise": "AUD",
         "avant": -4,
         "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
        {
-        "devise": "AUD",
-        "avant": -5,
-        "apres": -5,
-        "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
-       },
-       {
         "devise": "NZD",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
