@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-01T09:43:07+00:00",
+ "genere_le": "2026-12-01T10:22:15+00:00",
  "debut_historique": "2021-09-30",
  "erreurs_collecte": [],
  "engrenages": {
@@ -23,7 +23,7 @@
     },
     {
      "libelle": "Indice de surprise global (moyenne 9 devises)",
-     "texte": "-0,02",
+     "texte": "-0,04",
      "detail": "9 devises avec un indice",
      "source": "calcul Python (registre macro, 30 j)"
     },
@@ -1144,8 +1144,8 @@
     {
      "id": "surprise_globale",
      "libelle": "Surprise globale (moyenne 9 devises)",
-     "valeur": -0.02,
-     "texte": "−0,02",
+     "valeur": -0.04,
+     "texte": "−0,04",
      "unite": "écarts",
      "date": "2026-12-01",
      "frequence": null,
@@ -1337,7 +1337,7 @@
        ],
        [
         "2026-12-01",
-        -0.02
+        -0.04
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
@@ -1791,14 +1791,14 @@
        "lecture": "le marché intègre des hausses"
       },
       "taux_reel": {
-       "valeur": -0.1,
+       "valeur": 0.1,
        "raison": null,
        "source": "calcul : taux directeur − CPI core a/a (registre)",
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
        "unite": "%",
-       "date": "2026-11-18",
+       "date": "2026-12-01",
        "raison_percentile": "historique de l'inflation core trop court dans le registre"
       },
       "pente_2_10": {
@@ -9403,7 +9403,7 @@
      "devise": "EUR",
      "cellules": {
       "indice_surprise": {
-       "valeur": -0.14,
+       "valeur": -0.39,
        "raison": null,
        "source": "calcul Python (registre macro, 30 j)",
        "percentile_5a": null,
@@ -9411,24 +9411,31 @@
        "var_4s": null,
        "unite": "écarts",
        "date": "2026-12-01",
-       "tendance": "hausse",
-       "n": 11,
+       "tendance": "stable",
+       "n": 13,
        "raison_percentile": "indice calculé depuis 2026 seulement (pas 5 ans d'historique)"
       },
       "dispersion": {
-       "valeur": 0.79,
+       "valeur": 0.88,
        "raison": null,
        "source": "calcul Python (écart-type des surprises 30 j)",
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
        "unite": "écarts",
-       "n": 11,
+       "n": 13,
        "raison_percentile": "historique trop court"
       },
       "publications": {
        "valeur": null,
        "liste": [
+        {
+         "indicateur": "CPI core annuel",
+         "date": "2026-12-01",
+         "surprise": -2.0,
+         "reel": "2.4%",
+         "consensus": "2.6%"
+        },
         {
          "indicateur": "Ventes au détail",
          "date": "2026-11-06",
@@ -9442,28 +9449,21 @@
          "surprise": -1.4,
          "reel": "-8.7B",
          "consensus": "-4.5B"
-        },
-        {
-         "indicateur": "CPI core annuel",
-         "date": "2026-11-18",
-         "surprise": 1.0,
-         "reel": "2.6%",
-         "consensus": "2.5%"
         }
        ],
        "source": "registre macro (ForexFactory)",
        "raison": null
       },
       "inflation_core": {
-       "valeur": 2.6,
+       "valeur": 2.4,
        "raison": null,
        "source": "registre macro (ForexFactory)",
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
        "unite": "%",
-       "date": "2026-11-18",
-       "tendance_3m": 0.2,
+       "date": "2026-12-01",
+       "tendance_3m": -0.1,
        "raison_tendance": null,
        "raison_percentile": "pas de série gratuite à jour sur 5 ans pour ce pays (séries OCDE arrêtées)"
       },
@@ -9486,7 +9486,7 @@
      "devise": "GBP",
      "cellules": {
       "indice_surprise": {
-       "valeur": 0.1,
+       "valeur": 0.12,
        "raison": null,
        "source": "calcul Python (registre macro, 30 j)",
        "percentile_5a": null,
@@ -9495,18 +9495,18 @@
        "unite": "écarts",
        "date": "2026-12-01",
        "tendance": "baisse",
-       "n": 12,
+       "n": 13,
        "raison_percentile": "indice calculé depuis 2026 seulement (pas 5 ans d'historique)"
       },
       "dispersion": {
-       "valeur": 0.85,
+       "valeur": 0.82,
        "raison": null,
        "source": "calcul Python (écart-type des surprises 30 j)",
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
        "unite": "écarts",
-       "n": 12,
+       "n": 13,
        "raison_percentile": "historique trop court"
       },
       "publications": {
@@ -10442,11 +10442,11 @@
       },
       {
        "nom": "EUR",
-       "valeur": -0.14
+       "valeur": -0.39
       },
       {
        "nom": "GBP",
-       "valeur": 0.1
+       "valeur": 0.12
       },
       {
        "nom": "JPY",
@@ -10576,8 +10576,8 @@
     {
      "id": "surprise_gbp",
      "libelle": "Surprise GBP (30 j)",
-     "valeur": 0.1,
-     "texte": "+0,10",
+     "valeur": 0.12,
+     "texte": "+0,12",
      "unite": "écarts",
      "date": "2026-12-01",
      "frequence": null,
@@ -10585,10 +10585,10 @@
      "source": "calcul Python (registre macro, 30 j)",
      "raison": null,
      "variation": {
-      "valeur": -0.52,
+      "valeur": -0.5,
       "unite": "écarts",
       "periode": "4 semaines",
-      "texte": "−0,52 sur 4 semaines"
+      "texte": "−0,50 sur 4 semaines"
      },
      "percentile_5a": null,
      "n_5a": null,
@@ -10642,7 +10642,7 @@
        ],
        [
         "2026-12-01",
-        0.1
+        0.12
        ]
       ],
       "periode": "90 jours (hebdomadaire)",
@@ -11058,7 +11058,7 @@
      "date": "2026-12-01",
      "frequence": null,
      "age_jours": 0,
-     "source": "calcul Python (registre macro, 71 publications avec consensus sur 30 jours)",
+     "source": "calcul Python (registre macro, 74 publications avec consensus sur 30 jours)",
      "raison": null,
      "variation": null,
      "percentile_5a": null,
@@ -14390,7 +14390,7 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-01T09:43+00:00",
+   "actualites_maj": "2026-12-01T10:22+00:00",
    "actualites_nb_titres_lus": 90,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
@@ -44222,7 +44222,7 @@
      "conviction": 2,
      "conviction_niveau": "moyen",
      "regle": "dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier)",
-     "raison_couleur": "Vert (Dollar haussier) : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier). Chiffre du jour : USD taux directeur 3.88% le 2026-11-26 (baisse, précédent 4.00%)"
+     "raison_couleur": "Vert (Dollar haussier) : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier). Chiffre du jour : USD taux directeur 3.88% le 2026-11-27 (baisse, précédent 4.00%)"
     }
    },
    {
@@ -44274,7 +44274,7 @@
      "conviction": 1,
      "conviction_niveau": "faible",
      "regle": "dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier)",
-     "raison_couleur": "Vert (Dollar haussier) : dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier). Chiffre du jour : Indice de surprise 30 j : USD +1.19, EUR -0.14, GBP +0.10, JPY +0.01, CHF +0.53, CAD -0.48, AUD +0.25, NZD -1.18, CNY -0.43"
+     "raison_couleur": "Vert (Dollar haussier) : dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier). Chiffre du jour : Indice de surprise 30 j : USD +1.19, EUR -0.39, GBP +0.12, JPY +0.01, CHF +0.53, CAD -0.48, AUD +0.25, NZD -1.18, CNY -0.43"
     }
    },
    {
@@ -44915,7 +44915,7 @@
      "a_retenir": "Dollar haussier. Règle Python : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier).",
      "a_retenir_source": "calcul Python",
      "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
-     "raison_couleur": "Vert (Dollar haussier) : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier). Chiffre du jour : USD taux directeur 3.88% le 2026-11-26 (baisse, précédent 4.00%)"
+     "raison_couleur": "Vert (Dollar haussier) : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier). Chiffre du jour : USD taux directeur 3.88% le 2026-11-27 (baisse, précédent 4.00%)"
     },
     {
      "numero": 3,
@@ -44940,7 +44940,7 @@
      "a_retenir": "Dollar haussier. Règle Python : dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier).",
      "a_retenir_source": "calcul Python",
      "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
-     "raison_couleur": "Vert (Dollar haussier) : dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier). Chiffre du jour : Indice de surprise 30 j : USD +1.19, EUR -0.14, GBP +0.10, JPY +0.01, CHF +0.53, CAD -0.48, AUD +0.25, NZD -1.18, CNY -0.43"
+     "raison_couleur": "Vert (Dollar haussier) : dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier). Chiffre du jour : Indice de surprise 30 j : USD +1.19, EUR -0.39, GBP +0.12, JPY +0.01, CHF +0.53, CAD -0.48, AUD +0.25, NZD -1.18, CNY -0.43"
     },
     {
      "numero": 4,
@@ -45239,7 +45239,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "indice de surprise macro 30 jours : −0,14, sous les seuils",
+      "raison": "indice de surprise macro 30 jours : −0,39, sous les seuils",
       "bornee": false,
       "etat": "neutre"
      },
@@ -45344,7 +45344,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "indice de surprise macro 30 jours : +0,10, sous les seuils",
+      "raison": "indice de surprise macro 30 jours : +0,12, sous les seuils",
       "bornee": false,
       "etat": "neutre"
      },
@@ -46918,12 +46918,12 @@
      "2026-12-01"
     ],
     "EUR": [
-     -0.14,
+     -0.39,
      "calcul Python (registre macro, 30 j)",
      "2026-12-01"
     ],
     "GBP": [
-     0.1,
+     0.12,
      "calcul Python (registre macro, 30 j)",
      "2026-12-01"
     ],
@@ -48071,6 +48071,26 @@
     "distance_texte": "1,19"
    },
    {
+    "id": "surprise_30j-EUR",
+    "engrenage": 3,
+    "devise": "EUR",
+    "libelle": "indice de surprise macro 30 jours — EUR",
+    "effet_haut": "EUR +1 (règle 3)",
+    "effet_bas": "EUR −1 (règle 3)",
+    "valeur": -0.39,
+    "texte_valeur": "−0,39",
+    "unite": "écarts",
+    "date": "2026-12-01",
+    "source": "calcul Python (registre macro, 30 j)",
+    "seuil_bas": -0.5,
+    "seuil_haut": 0.5,
+    "etat": "proche",
+    "distance": 0.11,
+    "distance_pct": 11.0,
+    "cote": "bas",
+    "distance_texte": "0,11"
+   },
+   {
     "id": "ecart_2a_us_var_4s-EUR",
     "engrenage": 2,
     "devise": "EUR",
@@ -48173,24 +48193,24 @@
     "distance_texte": "21 pts"
    },
    {
-    "id": "surprise_30j-EUR",
+    "id": "surprise_30j-GBP",
     "engrenage": 3,
-    "devise": "EUR",
-    "libelle": "indice de surprise macro 30 jours — EUR",
-    "effet_haut": "EUR +1 (règle 3)",
-    "effet_bas": "EUR −1 (règle 3)",
-    "valeur": -0.14,
-    "texte_valeur": "−0,14",
+    "devise": "GBP",
+    "libelle": "indice de surprise macro 30 jours — GBP",
+    "effet_haut": "GBP +1 (règle 3)",
+    "effet_bas": "GBP −1 (règle 3)",
+    "valeur": 0.12,
+    "texte_valeur": "+0,12",
     "unite": "écarts",
     "date": "2026-12-01",
     "source": "calcul Python (registre macro, 30 j)",
     "seuil_bas": -0.5,
     "seuil_haut": 0.5,
     "etat": "non",
-    "distance": 0.36,
-    "distance_pct": 36.0,
-    "cote": "bas",
-    "distance_texte": "0,36"
+    "distance": 0.38,
+    "distance_pct": 38.0,
+    "cote": "haut",
+    "distance_texte": "0,38"
    },
    {
     "id": "ecart_mm200-JPY",
@@ -48211,26 +48231,6 @@
     "distance_pct": 39.0,
     "cote": "bas",
     "distance_texte": "1,56 %"
-   },
-   {
-    "id": "surprise_30j-GBP",
-    "engrenage": 3,
-    "devise": "GBP",
-    "libelle": "indice de surprise macro 30 jours — GBP",
-    "effet_haut": "GBP +1 (règle 3)",
-    "effet_bas": "GBP −1 (règle 3)",
-    "valeur": 0.1,
-    "texte_valeur": "+0,10",
-    "unite": "écarts",
-    "date": "2026-12-01",
-    "source": "calcul Python (registre macro, 30 j)",
-    "seuil_bas": -0.5,
-    "seuil_haut": 0.5,
-    "etat": "non",
-    "distance": 0.4,
-    "distance_pct": 40.0,
-    "cote": "haut",
-    "distance_texte": "0,40"
    },
    {
     "id": "surprise_30j-JPY",
@@ -48905,7 +48905,7 @@
     "precedent": "ForexFactory, page « mois » (extraction de page, déjà lue pour le tableau macro)",
     "consensus": "ForexFactory, page « mois » (extraction de page, déjà lue pour le tableau macro)"
    },
-   "verifie_le": "2026-12-01T09:15:55+00:00",
+   "verifie_le": "2026-12-01T10:16:06+00:00",
    "engrenage": 3,
    "simulateur": null,
    "ff_id": 148165,
@@ -49033,8 +49033,8 @@
       },
       {
        "date": "2026-12-01",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "up",
+       "libelle": "Dollar haussier · Risque neutre"
       }
      ]
     },
@@ -49114,8 +49114,8 @@
       },
       {
        "date": "2026-12-01",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "up",
+       "libelle": "Dollar haussier"
       }
      ]
     },
@@ -49195,8 +49195,8 @@
       },
       {
        "date": "2026-12-01",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "up",
+       "libelle": "Dollar haussier"
       }
      ]
     },
@@ -49276,8 +49276,8 @@
       },
       {
        "date": "2026-12-01",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     },
@@ -49357,8 +49357,8 @@
       },
       {
        "date": "2026-12-01",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre · Risque neutre"
       }
      ]
     },
@@ -49438,8 +49438,8 @@
       },
       {
        "date": "2026-12-01",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "dn",
+       "libelle": "Dollar haussier · Risk off"
       }
      ]
     },
@@ -49519,8 +49519,8 @@
       },
       {
        "date": "2026-12-01",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "up",
+       "libelle": "Dollar neutre · Risk on"
       }
      ]
     },
@@ -49600,8 +49600,8 @@
       },
       {
        "date": "2026-12-01",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     }
@@ -50929,11 +50929,11 @@
      },
      {
       "libelle": "Surprise GBP (30 j)",
-      "texte": "+0,10",
+      "texte": "+0,12",
       "date": "2026-12-01",
       "source": "calcul Python (registre macro, 30 j)",
       "raison": null,
-      "variation": "−0,52 sur 4 semaines",
+      "variation": "−0,50 sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : indice calculé depuis 2026 seulement (pas 5 ans d'historique)"
      },
@@ -51016,6 +51016,15 @@
       "neutralise": null
      },
      {
+      "libelle": "indice de surprise macro 30 jours — EUR",
+      "etat": "proche",
+      "distance": "0,11",
+      "valeur": "−0,39",
+      "date": "2026-12-01",
+      "source": "calcul Python (registre macro, 30 j)",
+      "neutralise": null
+     },
+     {
       "libelle": "indice de surprise macro 30 jours — AUD",
       "etat": "non",
       "distance": "0,25",
@@ -51025,19 +51034,10 @@
       "neutralise": null
      },
      {
-      "libelle": "indice de surprise macro 30 jours — EUR",
-      "etat": "non",
-      "distance": "0,36",
-      "valeur": "−0,14",
-      "date": "2026-12-01",
-      "source": "calcul Python (registre macro, 30 j)",
-      "neutralise": null
-     },
-     {
       "libelle": "indice de surprise macro 30 jours — GBP",
       "etat": "non",
-      "distance": "0,40",
-      "valeur": "+0,10",
+      "distance": "0,38",
+      "valeur": "+0,12",
       "date": "2026-12-01",
       "source": "calcul Python (registre macro, 30 j)",
       "neutralise": null
