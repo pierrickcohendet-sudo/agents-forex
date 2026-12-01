@@ -4,7 +4,7 @@
   "type_rapport": "mensuel",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-01T20:19:51+00:00",
+  "genere_le": "2026-12-01T21:19:44+00:00",
   "appels_llm": [
    {
     "heure": "09:33",
@@ -431,40 +431,6 @@
   },
   "disjoncteur": [
    {
-    "heure": "09:55",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": true,
-    "appels_total": 29,
-    "replis_json_modele_suivant": 2,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 29
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": true,
-      "cause": "3 échecs consécutifs — 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:",
-      "ouvert_a_l_appel": 3,
-      "echecs_consecutifs": 5,
-      "ignores": 15
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
-   {
     "heure": "10:27",
     "actif": true,
     "seuil_echecs": 3,
@@ -837,6 +803,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "21:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 4
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-01-mensuel-42965bc6466181968e3dd46c36182256"
@@ -925,7 +925,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-01T20:19:11+00:00",
+   "genere_le": "2026-12-01T21:19:04+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1548,7 +1548,7 @@
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-01T20:19:51+00:00"
+   "rafraichi_le": "2026-12-01T21:19:44+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -4239,6 +4239,13 @@
    "detail": "vix (VIXCLS)",
    "date": "2026-11-30",
    "url": "https://fred.stlouisfed.org/series/VIXCLS"
+  },
+  {
+   "id": "src_173",
+   "source": "FRED",
+   "detail": "taux_fed (DFF)",
+   "date": "2026-11-30",
+   "url": "https://fred.stlouisfed.org/series/DFF"
   }
  ],
  "donnees_non_rafraichies": [],
