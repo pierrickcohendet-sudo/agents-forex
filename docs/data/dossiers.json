@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-02T09:32:12+00:00",
+ "genere_le": "2026-12-02T10:23:59+00:00",
  "debut_historique": "2021-10-01",
  "erreurs_collecte": [
   "Trésor américain (courbe quotidienne) : 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2 — FRED seul"
@@ -12,7 +12,7 @@
    "indicateurs": [
     {
      "libelle": "Régime de risque (biais calculé)",
-     "texte": "Neutre",
+     "texte": "Risk Off",
      "detail": "régime de risque global (engrenage 5), sans attribution devise par devise",
      "source": "calcul Python"
     },
@@ -63,9 +63,9 @@
     },
     {
      "date": "2026-12-02",
-     "biais": "neutre",
-     "score_usd": null,
-     "ecart": null
+     "biais": "risk_off",
+     "score_usd": 82,
+     "ecart": -55
     }
    ],
    "graphiques": [
@@ -261,6 +261,10 @@
         [
          "2026-11-30",
          78
+        ],
+        [
+         "2026-12-02",
+         54
         ]
        ]
       },
@@ -358,6 +362,10 @@
         [
          "2026-11-30",
          28
+        ],
+        [
+         "2026-12-02",
+         22
         ]
        ]
       },
@@ -610,12 +618,24 @@
      "unite": "0-100",
      "barres": [
       {
+       "nom": "USD",
+       "valeur": 82
+      },
+      {
        "nom": "CNY",
        "valeur": 54
       },
       {
+       "nom": "GBP",
+       "valeur": 46
+      },
+      {
        "nom": "AUD",
        "valeur": 32
+      },
+      {
+       "nom": "EUR",
+       "valeur": 30
       },
       {
        "nom": "NZD",
@@ -625,9 +645,6 @@
      "source": "calcul Python (scores de confluence)",
      "note": null,
      "absentes": [
-      "USD",
-      "EUR",
-      "GBP",
       "JPY",
       "CHF",
       "CAD"
@@ -650,14 +667,14 @@
     {
      "id": "score_usd",
      "libelle": "Score USD",
-     "valeur": null,
-     "texte": null,
+     "valeur": 82,
+     "texte": "82",
      "unite": "score",
      "date": "2026-12-02",
      "frequence": null,
      "age_jours": 0,
      "source": "calcul Python (score de confluence 0-100)",
-     "raison": "donnée indisponible",
+     "raison": null,
      "variation": {
       "valeur": 12,
       "unite": "pts",
@@ -889,10 +906,10 @@
      "source": "calcul Python (score de confluence 0-100)",
      "raison": null,
      "variation": {
-      "valeur": -15,
+      "valeur": -12,
       "unite": "pts",
       "periode": "4 semaines",
-      "texte": "−15 pts sur 4 semaines"
+      "texte": "−12 pts sur 4 semaines"
      },
      "percentile_5a": null,
      "n_5a": null,
@@ -991,6 +1008,10 @@
        [
         "2026-11-30",
         38
+       ],
+       [
+        "2026-12-02",
+        32
        ]
       ],
       "periode": "30 jours (rapports archivés)",
@@ -1001,19 +1022,19 @@
     {
      "id": "ecart_max",
      "libelle": "Écart meilleur − moins bon score",
-     "valeur": 32,
-     "texte": "32",
+     "valeur": 60,
+     "texte": "60",
      "unite": "score",
      "date": "2026-12-02",
      "frequence": null,
      "age_jours": 0,
-     "source": "calcul Python (CNY − NZD)",
+     "source": "calcul Python (USD − NZD)",
      "raison": null,
      "variation": {
-      "valeur": 30,
+      "valeur": -37,
       "unite": "pts",
       "periode": "4 semaines",
-      "texte": "+30 pts sur 4 semaines"
+      "texte": "−37 pts sur 4 semaines"
      },
      "percentile_5a": null,
      "n_5a": null,
@@ -1116,6 +1137,10 @@
        [
         "2026-11-30",
         88
+       ],
+       [
+        "2026-12-02",
+        32
        ]
       ],
       "periode": "30 jours (rapports archivés)",
@@ -1538,14 +1563,14 @@
     {
      "id": "duree_theme",
      "libelle": "Régime actuel depuis",
-     "valeur": 0,
-     "texte": "< 1 sem.",
+     "valeur": null,
+     "texte": null,
      "unite": "semaines",
      "date": "2026-12-02",
      "frequence": null,
      "age_jours": 0,
      "source": "rapports archivés (biais calculé)",
-     "raison": null,
+     "raison": "biais du jour indisponible",
      "variation": null,
      "percentile_5a": null,
      "n_5a": null,
@@ -1556,7 +1581,7 @@
       "periode": "30 jours",
       "raison": "non applicable"
      },
-     "lecture": "régime neutre sans interruption depuis le rapport du 2026-12-01"
+     "lecture": null
     },
     {
      "id": "vix",
@@ -14606,7 +14631,7 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-02T09:32+00:00",
+   "actualites_maj": "2026-12-02T10:23+00:00",
    "actualites_nb_titres_lus": 92,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
@@ -44280,7 +44305,7 @@
     "conviction": 3,
     "conviction_niveau": "eleve",
     "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord)",
-    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord). Chiffre du jour : Biais global neutre ; classement : CNY 54, AUD 32, NZD 22"
+    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 82, CNY 54, GBP 46, AUD 32, EUR 30, NZD 22"
    },
    "coherence": {
     "alignes": 4,
@@ -44382,7 +44407,7 @@
      "conviction": 3,
      "conviction_niveau": "eleve",
      "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord)",
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord). Chiffre du jour : Biais global neutre ; classement : CNY 54, AUD 32, NZD 22"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 82, CNY 54, GBP 46, AUD 32, EUR 30, NZD 22"
     }
    },
    {
@@ -45129,7 +45154,7 @@
      "a_retenir": "Un thème haussier net et dominant s'impose sur le dollar américain, porté par la convergence de 4 engrenages.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord). Chiffre du jour : Biais global neutre ; classement : CNY 54, AUD 32, NZD 22"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 82, CNY 54, GBP 46, AUD 32, EUR 30, NZD 22"
     },
     {
      "numero": 1,
@@ -45154,7 +45179,7 @@
      "a_retenir": "Un thème haussier net et dominant s'impose sur le dollar américain, porté par la convergence de 4 engrenages.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord). Chiffre du jour : Biais global neutre ; classement : CNY 54, AUD 32, NZD 22"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 82, CNY 54, GBP 46, AUD 32, EUR 30, NZD 22"
     },
     {
      "numero": 2,
@@ -49974,10 +49999,10 @@
     "chiffres": [
      {
       "libelle": "Score USD",
-      "texte": "n/d",
+      "texte": "82",
       "date": "2026-12-02",
       "source": "calcul Python (score de confluence 0-100)",
-      "raison": "donnée indisponible",
+      "raison": null,
       "variation": "+12 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
@@ -49998,17 +50023,17 @@
       "date": "2026-12-02",
       "source": "calcul Python (score de confluence 0-100)",
       "raison": null,
-      "variation": "−15 pts sur 4 semaines",
+      "variation": "−12 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      },
      {
       "libelle": "Écart meilleur − moins bon score",
-      "texte": "32",
+      "texte": "60",
       "date": "2026-12-02",
-      "source": "calcul Python (CNY − NZD)",
+      "source": "calcul Python (USD − NZD)",
       "raison": null,
-      "variation": "+30 pts sur 4 semaines",
+      "variation": "−37 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      }
