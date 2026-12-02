@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-02T20:19:34+00:00",
+  "genere_le": "2026-12-02T21:19:18+00:00",
   "appels_llm": [
    {
     "heure": "09:23",
@@ -414,40 +414,6 @@
   },
   "disjoncteur": [
    {
-    "heure": "07:00",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": false,
-    "appels_total": 4,
-    "replis_json_modele_suivant": 0,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 4
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
-   {
     "heure": "09:39",
     "actif": true,
     "seuil_echecs": 3,
@@ -820,6 +786,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "21:19",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 10,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 10
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 10
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-02-quotidien-42a65bc646618137b228f244fc79497d"
@@ -904,7 +904,7 @@
      "comprendre": "Le taux à 2 ans reflète les anticipations du marché sur les taux futurs de la banque centrale. Lorsqu'il monte rapidement, il attire les capitaux étrangers à la recherche de rendement obligataire à court terme.",
      "desk": "Variation hebdomadaire du 2 ans US (+11 pb) car le seuil de +10 pb déclenche un signal haussier.",
      "conviction": {
-      "niveau": "moyen",
+      "niveau": "eleve",
       "origine": "calcul Python",
       "justification": "La hausse du 2 ans US dépasse le seuil de +10 pb mais la Fed a récemment réduit ses taux."
      },
@@ -950,18 +950,18 @@
        "source_id": "src_141"
       },
       {
-       "texte": "Rendement US 2 ans 4,74 % le 30/11 contre 4,63 % le 23/11 (+11 pb sur 7 jours)",
-       "source_id": "src_142"
+       "texte": "Rendement US 2 ans 4,84 % le 01/12 contre 4,63 % le 24/11 (+21 pb sur 7 jours)",
+       "source_id": "src_252"
       }
      ],
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "2 ans US sur 7 j",
-      "valeur": 11.0,
+      "valeur": 21.0,
       "unite": "pb",
       "seuil_bas": -10,
       "seuil_haut": 10,
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "source": "FRED (DGS2), série quotidienne du cache 5 ans",
       "si_haut": "Dollar haussier",
       "si_bas": "Dollar baissier",
@@ -1060,8 +1060,8 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "USD : 10 ans 4.93 % (+2 pb sur 4 semaines), prime de terme 10 ans 0.87 %, dette / PIB 121.2 % (2026-04)",
-       "source_id": "src_144"
+       "texte": "USD : 10 ans 5.06 % (+11 pb sur 4 semaines), prime de terme 10 ans 0.87 %, dette / PIB 121.2 % (2026-04)",
+       "source_id": "src_253"
       },
       {
        "texte": "EUR : 10 ans 3.41 % (+3 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
@@ -1511,7 +1511,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-02T20:19:34+00:00"
+   "rafraichi_le": "2026-12-02T21:19:18+00:00"
   },
   "classement_devises": [
    {
@@ -1791,7 +1791,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 1,
-    "genere_le": "2026-12-02T20:19:34+00:00"
+    "genere_le": "2026-12-02T21:19:18+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.12,
@@ -2037,7 +2037,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 1,
-    "genere_le": "2026-12-02T20:19:34+00:00"
+    "genere_le": "2026-12-02T21:19:18+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.44,
@@ -2283,7 +2283,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 1,
-    "genere_le": "2026-12-02T20:19:34+00:00"
+    "genere_le": "2026-12-02T21:19:18+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.12,
@@ -2529,7 +2529,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-02T20:19:34+00:00"
+    "genere_le": "2026-12-02T21:19:18+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.01,
@@ -2769,7 +2769,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-02T20:19:34+00:00"
+    "genere_le": "2026-12-02T21:19:18+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.48,
@@ -3026,7 +3026,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-02T20:19:34+00:00"
+    "genere_le": "2026-12-02T21:19:18+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.48,
@@ -3277,7 +3277,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 1,
-    "genere_le": "2026-12-02T20:19:34+00:00"
+    "genere_le": "2026-12-02T21:19:18+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.15,
@@ -3975,7 +3975,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 1,
-    "genere_le": "2026-12-02T20:19:34+00:00"
+    "genere_le": "2026-12-02T21:19:18+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.43,
@@ -5739,6 +5739,41 @@
    "detail": "petrole_brent (DCOILBRENTEU)",
    "date": "2026-12-01",
    "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+  },
+  {
+   "id": "src_249",
+   "source": "FRED",
+   "detail": "taux_fed (DFF)",
+   "date": "2026-12-01",
+   "url": "https://fred.stlouisfed.org/series/DFF"
+  },
+  {
+   "id": "src_250",
+   "source": "FRED",
+   "detail": "rendement_10y (DGS10)",
+   "date": "2026-12-01",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "src_251",
+   "source": "FRED",
+   "detail": "rendement_2y (DGS2)",
+   "date": "2026-12-01",
+   "url": "https://fred.stlouisfed.org/series/DGS2"
+  },
+  {
+   "id": "src_252",
+   "source": "FRED (DGS2), série quotidienne du cache 5 ans",
+   "detail": "USD — rendement 2 ans",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_253",
+   "source": "FRED (DGS10)",
+   "detail": "USD — politique fiscale",
+   "date": "2026-12-01",
+   "url": null
   }
  ],
  "donnees_non_rafraichies": [],
@@ -8624,13 +8659,13 @@
    "etat": "Sans direction",
    "raison": "Signaux défavorables : force −1,4 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
    "moteur": "Rendement US 2 ans (écart de taux 2 ans, côté US)",
-   "r60": -0.49
+   "r60": -0.53
   },
   "CHF": {
    "etat": "Sans direction",
    "raison": "Signaux partagés : surprises macro 30 j +0,5 ; force −3,5 % sur 20 séances. Total 0 : il faut 2 signaux concordants.",
    "moteur": "Rendement US 10 ans",
-   "r60": -0.6
+   "r60": -0.63
   },
   "CAD": {
    "etat": "Sous pression",
