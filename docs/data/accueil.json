@@ -1,6 +1,6 @@
 {
- "genere_le": "2026-12-02T21:19:42+00:00",
- "date_rapport": "2026-12-02",
+ "genere_le": "2026-12-03T08:50:55+00:00",
+ "date_rapport": "2026-12-03",
  "theme": {
   "titre": "Pas de régime de risque net, dollar soutenu",
   "titre_impose": false,
@@ -11,24 +11,12 @@
   "conviction": "eleve",
   "alignes": 4,
   "evaluables": 7,
-  "compte_matrice": "20 actives, 3 n/d, 22 sans règle",
+  "compte_matrice": "21 actives, 3 n/d, 22 sans règle",
   "explication": "Moteurs orientés : Banques centrales et taux (Dollar haussier) ; Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risk on). Les autres restent dans leur couloir neutre.",
-  "texte": "Un thème haussier net et dominant s'impose sur le dollar américain, porté par la convergence de 4 moteurs. Les signaux de taux et de surprises économiques soutiennent fermement cette dynamique.",
-  "texte_source": "modèle"
+  "texte": null,
+  "texte_source": "calcul Python"
  },
  "au_bord": [
-  {
-   "id": "surprise_30j-CHF",
-   "engrenage": 3,
-   "devise": "CHF",
-   "libelle": "indice de surprise macro 30 jours — CHF",
-   "texte_valeur": "+0,48",
-   "distance_texte": "0,02",
-   "phrase": "indice de surprise macro 30 jours — CHF à +0,48 : 0,02 du seuil haut (+0,50), soit 2,0 % du couloir neutre",
-   "etat": "proche",
-   "date": "2026-12-02",
-   "source": "calcul Python (registre macro, 30 j)"
-  },
   {
    "id": "surprise_30j-CAD",
    "engrenage": 3,
@@ -38,7 +26,7 @@
    "distance_texte": "0,02",
    "phrase": "indice de surprise macro 30 jours — CAD à −0,48 : 0,02 du seuil bas (−0,50), soit 2,0 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "source": "calcul Python (registre macro, 30 j)"
   },
   {
@@ -52,9 +40,21 @@
    "etat": "proche",
    "date": "2026-11-24",
    "source": "CFTC (COT legacy, positions nettes non commerciales)"
+  },
+  {
+   "id": "surprise_30j-EUR",
+   "engrenage": 3,
+   "devise": "EUR",
+   "libelle": "indice de surprise macro 30 jours — EUR",
+   "texte_valeur": "−0,44",
+   "distance_texte": "0,06",
+   "phrase": "indice de surprise macro 30 jours — EUR à −0,44 : 0,06 du seuil bas (−0,50), soit 6,0 % du couloir neutre",
+   "etat": "proche",
+   "date": "2026-12-03",
+   "source": "calcul Python (registre macro, 30 j)"
   }
  ],
- "franchis": 23,
+ "franchis": 25,
  "evenements": [
   {
    "iso_utc": "2026-12-03T09:00+00:00",
@@ -347,9 +347,15 @@
  ],
  "fraicheur": {
   "sources": 22,
-  "vertes": 22,
-  "alertes": [],
-  "calcule_le": "2026-12-02T21:19:42+00:00"
+  "vertes": 21,
+  "alertes": [
+   {
+    "id": "eia",
+    "nom": "EIA (département de l'Énergie)",
+    "texte": "aucune date de donnée"
+   }
+  ],
+  "calcule_le": "2026-12-03T08:50:55+00:00"
  },
  "note": "Tableau de bord du jour : faits datés et lectures historiques, jamais un ordre d'achat ou de vente."
 }
