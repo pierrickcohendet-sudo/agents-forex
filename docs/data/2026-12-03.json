@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-03T11:22:20+00:00",
+  "genere_le": "2026-12-03T12:31:41+00:00",
   "appels_llm": [
    {
     "heure": "08:32",
@@ -155,7 +155,7 @@
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 20,
+   "refus_budget_ce_run": 19,
    "budget": {
     "plafond": 60,
     "mode": "complément",
@@ -451,6 +451,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "12:34",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 3,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-03-quotidien-42b65bc64661814aacb1f623cc4b6259"
@@ -464,7 +498,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-03T11:21:20+00:00",
+   "genere_le": "2026-12-03T12:30:41+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -700,7 +734,7 @@
      },
      "source_ids": [
       "src_144",
-      "src_145",
+      "src_204",
       "src_146",
       "src_147"
      ],
@@ -710,8 +744,8 @@
        "source_id": "src_144"
       },
       {
-       "texte": "EUR : 10 ans 3.41 % (+3 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
-       "source_id": "src_145"
+       "texte": "EUR : 10 ans 3.35 % (+2 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
+       "source_id": "src_204"
       },
       {
        "texte": "GBP : 10 ans 5.24 % (+1 pb sur 4 semaines), dette / PIB 101.2 % (2024)",
@@ -1098,7 +1132,7 @@
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-03T11:21:40+00:00"
+   "rafraichi_le": "2026-12-03T12:31:01+00:00"
   },
   "classement_devises": [
    {
@@ -1828,10 +1862,10 @@
     ]
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:JPY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-03T11:21:40+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-03T12:31:01+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.01,
@@ -2071,10 +2105,10 @@
     "evenements": []
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-03T11:22:00+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-03T12:31:21+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.03,
@@ -2325,10 +2359,10 @@
     "evenements": []
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-03T11:22:20+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-03T12:31:41+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.48,
@@ -4273,6 +4307,13 @@
    "source": "ForexFactory (registre macro)",
    "detail": "CAD — Ventes au détail",
    "date": "2026-11-20",
+   "url": null
+  },
+  {
+   "id": "src_204",
+   "source": "Bundesbank (Allemagne 10 ans)",
+   "detail": "EUR — politique fiscale",
+   "date": "2026-12-03",
    "url": null
   }
  ],
@@ -7202,9 +7243,9 @@
    "AUD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "NZD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "CNY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "JPY : synthèse approfondie indisponible (synthese:JPY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "CHF : synthèse approfondie indisponible (synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "CAD : synthèse approfondie indisponible (synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "JPY : synthèse approfondie abandonnee (synthese:JPY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CHF : synthèse approfondie abandonnee (synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CAD : synthèse approfondie abandonnee (synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "8 moteurs du marché : indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
    "état du monde absent de la synthèse globale",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
