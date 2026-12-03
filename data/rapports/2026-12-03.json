@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-03T19:20:26+00:00",
+  "genere_le": "2026-12-03T21:21:50+00:00",
   "appels_llm": [
    {
     "heure": "08:32",
@@ -316,40 +316,6 @@
    }
   },
   "disjoncteur": [
-   {
-    "heure": "08:50",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": false,
-    "appels_total": 18,
-    "replis_json_modele_suivant": 2,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 2,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
    {
     "heure": "09:27",
     "actif": true,
@@ -723,6 +689,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "21:22",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 3,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -735,7 +735,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-03T19:20:06+00:00",
+   "genere_le": "2026-12-03T21:21:30+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -864,18 +864,18 @@
        "source_id": "src_141"
       },
       {
-       "texte": "Rendement US 2 ans 4,84 % le 01/12 contre 4,63 % le 24/11 (+21 pb sur 7 jours)",
-       "source_id": "src_142"
+       "texte": "Rendement US 2 ans 4,86 % le 02/12 contre 4,61 % le 25/11 (+25 pb sur 7 jours)",
+       "source_id": "src_211"
       }
      ],
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "2 ans US sur 7 j",
-      "valeur": 21.0,
+      "valeur": 25.0,
       "unite": "pb",
       "seuil_bas": -10,
       "seuil_haut": 10,
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "source": "FRED (DGS2), série quotidienne du cache 5 ans",
       "si_haut": "Dollar haussier",
       "si_bas": "Dollar baissier",
@@ -970,15 +970,15 @@
       "justification": ""
      },
      "source_ids": [
-      "src_144",
+      "src_212",
       "src_204",
       "src_146",
       "src_147"
      ],
      "donnees_calculees": [
       {
-       "texte": "USD : 10 ans 5.06 % (+11 pb sur 4 semaines), prime de terme 10 ans 0.87 %, dette / PIB 121.2 % (2026-04)",
-       "source_id": "src_144"
+       "texte": "USD : 10 ans 5.07 % (+17 pb sur 4 semaines), prime de terme 10 ans 0.87 %, dette / PIB 121.2 % (2026-04)",
+       "source_id": "src_212"
       },
       {
        "texte": "EUR : 10 ans 3.35 % (+2 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
@@ -1369,7 +1369,7 @@
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-03T19:20:26+00:00"
+   "rafraichi_le": "2026-12-03T21:21:50+00:00"
   },
   "classement_devises": [
    {
@@ -4573,6 +4573,41 @@
    "detail": "CAD — politique fiscale",
    "date": "2024",
    "url": null
+  },
+  {
+   "id": "src_208",
+   "source": "FRED",
+   "detail": "taux_fed (DFF)",
+   "date": "2026-12-02",
+   "url": "https://fred.stlouisfed.org/series/DFF"
+  },
+  {
+   "id": "src_209",
+   "source": "FRED",
+   "detail": "rendement_10y (DGS10)",
+   "date": "2026-12-02",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "src_210",
+   "source": "FRED",
+   "detail": "rendement_2y (DGS2)",
+   "date": "2026-12-02",
+   "url": "https://fred.stlouisfed.org/series/DGS2"
+  },
+  {
+   "id": "src_211",
+   "source": "FRED (DGS2), série quotidienne du cache 5 ans",
+   "detail": "USD — rendement 2 ans",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_212",
+   "source": "FRED (DGS10)",
+   "detail": "USD — politique fiscale",
+   "date": "2026-12-02",
+   "url": null
   }
  ],
  "donnees_non_rafraichies": [],
@@ -7440,7 +7475,7 @@
    "etat": "Soutenue",
    "raison": "Signaux favorables : surprises macro 30 j +1,1 ; force +3,0 % sur 20 séances.",
    "moteur": "Rendement US 10 ans",
-   "r60": 0.44
+   "r60": 0.45
   },
   "EUR": {
    "etat": "Sous pression",
@@ -7457,8 +7492,8 @@
   "JPY": {
    "etat": "Sans direction",
    "raison": "Signaux défavorables : force −1,9 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
-   "moteur": "Rendement US 2 ans (écart de taux 2 ans, côté US)",
-   "r60": -0.53
+   "moteur": "Rendement US 10 ans",
+   "r60": -0.56
   },
   "CHF": {
    "etat": "Sans direction",
@@ -7470,7 +7505,7 @@
    "etat": "Sous pression",
    "raison": "Signaux défavorables : surprises macro 30 j −0,5 ; force −2,0 % sur 20 séances.",
    "moteur": "Rendement US 2 ans (écart de taux 2 ans, côté US)",
-   "r60": -0.38
+   "r60": -0.36
   },
   "AUD": {
    "etat": "Sans direction",
