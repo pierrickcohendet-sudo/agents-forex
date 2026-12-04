@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-04T09:05:23+00:00",
+  "genere_le": "2026-12-04T09:24:28+00:00",
   "appels_llm": [
    {
     "heure": "08:52",
@@ -129,6 +129,24 @@
     "tokens_total": 2764,
     "ok": true,
     "etiquette": "rapport:redaction"
+   },
+   {
+    "heure": "09:21",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 768,
+    "tokens_message": 6790,
+    "tokens_total": 7558,
+    "ok": true,
+    "etiquette": "engrenages"
+   },
+   {
+    "heure": "09:21",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 5038,
+    "tokens_message": 20563,
+    "tokens_total": 25601,
+    "ok": true,
+    "etiquette": "analyses:USD-EUR-GBP"
    }
   ],
   "quota_llm": {
@@ -138,17 +156,17 @@
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite"
    ],
-   "appels_aujourdhui": 6,
+   "appels_aujourdhui": 8,
    "plafond_jour": 60,
-   "engrenages_faits": false,
+   "engrenages_faits": true,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 14,
+   "refus_budget_ce_run": 27,
    "budget": {
-    "plafond": 45,
-    "mode": "complet",
+    "plafond": 60,
+    "mode": "complément",
     "lundi": false,
-    "max_appels_par_analyse": 2,
+    "max_appels_par_analyse": 1,
     "prevu_analyses": {
      "documentaire": 1,
      "engrenages": 1,
@@ -156,43 +174,39 @@
      "devises": 3
     },
     "prevu_appels_max": {
-     "documentaire": 2,
-     "engrenages": 2,
-     "rapport": 16,
-     "devises": 6
+     "documentaire": 1,
+     "engrenages": 1,
+     "rapport": 8,
+     "devises": 3
     },
     "consomme_jour": {
      "documentaire": 2,
-     "engrenages": 0,
+     "engrenages": 1,
      "rapport": 1,
-     "devises": 2,
+     "devises": 3,
      "reste": 1
     },
     "consomme_run": {
      "documentaire": 0,
-     "engrenages": 0,
-     "rapport": 1,
-     "devises": 2,
-     "reste": 1
+     "engrenages": 1,
+     "rapport": 0,
+     "devises": 1,
+     "reste": 0
     },
-    "total_jour": 6,
+    "total_jour": 8,
     "plafond_run": 45,
-    "recues_run": 4,
+    "recues_run": 2,
     "pannes_jour": 15,
-    "pannes_run": 11,
+    "pannes_run": 0,
     "plafond_pannes": 20,
-    "mode_panne": false,
+    "mode_panne": true,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "429": 2,
      "503": 12,
      "delai": 1
     },
-    "echecs_run": {
-     "503": 9,
-     "delai": 1,
-     "429": 1
-    },
+    "echecs_run": {},
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
@@ -210,13 +224,13 @@
       "appels": 1
      },
      "analyses:USD-EUR-GBP": {
-      "statut": "à rejouer",
-      "echec": "503",
+      "statut": "faite",
+      "echec": null,
       "types": {
        "delai": 1,
        "503": 1
       },
-      "appels": 0
+      "appels": 1
      },
      "documentaire:g1": {
       "statut": "faite",
@@ -242,12 +256,12 @@
       "appels": 1
      },
      "engrenages": {
-      "statut": "à rejouer",
-      "echec": "503",
+      "statut": "faite",
+      "echec": null,
       "types": {
        "503": 2
       },
-      "appels": 0
+      "appels": 1
      },
      "etat_du_monde": {
       "statut": "faite",
@@ -294,34 +308,34 @@
      "epuise_jusqu_a": "2026-12-05T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 27
+     "sauts_ce_run": 2
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 1,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-05T07:59:59+00:00",
-     "appels_ce_run": 4,
-     "reussites_ce_run": 1,
-     "sauts_ce_run": 23
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 2
     },
     "gemini-3.5-flash-lite": {
-     "appels_aujourdhui": 4,
+     "appels_aujourdhui": 6,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 15,
-     "reussites_ce_run": 3,
-     "sauts_ce_run": 10
+     "appels_ce_run": 2,
+     "reussites_ce_run": 2,
+     "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 6/60, engrenages : en attente — Budget (run complet, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 19 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 1, devises 2, reste 1 (jour : 6/45) ; échecs ce run : 429 × 1, 503 × 9, delai × 1 ; tentatives en panne (hors budget) : 11 ce run, 15/20 aujourd'hui ; réponses reçues ce run : 4/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP à rejouer (503), documentaire:g1 faite, documentaire:g1:correction à rejouer (503), documentaire:g2 faite, engrenages à rejouer (503), etat_du_monde faite, rapport:redaction faite, synthese:CAD à rejouer (503), synthese:CHF à rejouer (503), synthese:JPY à rejouer (503)",
+  "resume_quota": "Gemini : 8/60, engrenages : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); engrenages 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, engrenages 1, rapport du jour 0, devises 1, reste 0 (jour : 8/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 15/20 aujourd'hui ; réponses reçues ce run : 2/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, documentaire:g1 faite, documentaire:g1:correction à rejouer (503), documentaire:g2 faite, engrenages faite, etat_du_monde faite, rapport:redaction faite, synthese:CAD à rejouer (503), synthese:CHF à rejouer (503), synthese:JPY à rejouer (503)",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 2,
     "echecs": 1
    },
    "gemini-3.5-flash-lite": {
-    "appels": 8,
+    "appels": 10,
     "echecs": 4
    },
    "gemini-3.8-flash": {
@@ -363,12 +377,46 @@
       "ignores": 10
      }
     ]
+   },
+   {
+    "heure": "09:28",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 2,
+    "replis_json_modele_suivant": 20,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
  "synthese_globale": {
-  "biais_macro_global": "risk_on",
-  "commentaire": "Régime de risque global : appétit pour le risque (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
+  "biais_macro_global": "risk_off",
+  "commentaire": "Régime de risque global : aversion au risque (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
   "etat_du_monde": {
    "situation_economique": {
     "texte": "L'activité globale conserve une orientation favorable portée par la solidité de la demande américaine, illustrée par la progression de 1,0 % des commandes de biens en octobre et un PMI des services ISM à 55,8. Le marché des actions navigue toutefois dans un climat de nervosité à l'approche des publications majeures d'emploi, tandis que l'inflation sous-jacente reste surveillée de près par les opérateurs.",
@@ -436,16 +484,12 @@
    }
   },
   "engrenages": {
-   "statut": "indisponible",
-   "raison": "engrenages : 2 appels déjà faits pendant ce run (repli Python)",
-   "tentatives": 0,
-   "genere_le": "2026-12-04T08:54:55+00:00",
    "engrenages": [
     {
      "numero": 1,
      "cle": "theme",
      "nom": "Thème macro",
-     "diagnostic": "",
+     "diagnostic": "Les signaux de marché sont mixtes, avec des forces divergentes entre la politique monétaire, la géopolitique et les flux de capitaux. Le biais global reste orienté risk_on tandis que les scores de confluence affichent CNY à 80 et JPY à 11.",
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
@@ -459,22 +503,28 @@
        "dollar": "calcul Python",
        "risque": "calcul Python"
       },
-      "devises_concernees": [],
-      "texte": ""
+      "devises_concernees": [
+       "CNY",
+       "AUD",
+       "CHF",
+       "JPY"
+      ],
+      "texte": "Le dollar bénéficie d'un soutien général tandis que le risque global oscille entre des signaux contrastés."
      },
-     "comprendre": "",
-     "desk": "",
+     "comprendre": "Le thème macro résume la direction globale dictée par l'ensemble des marchés interconnectés. Il permet d'identifier le récit dominant du moment pour orienter les stratégies de change.",
+     "desk": "L'indice de surprise macro et le positionnement global pour valider la cohésion du narratif.",
      "conviction": {
       "niveau": "eleve",
       "origine": "calcul Python",
-      "justification": ""
+      "justification": "Soutenu par l'accord convergent de plusieurs engrenages clés du modèle."
      },
      "source_ids": [
+      "src_132",
       "src_170"
      ],
      "donnees_calculees": [
       {
-       "texte": "Biais global risk_on ; classement : CNY 80, AUD 32, CAD 31, NZD 22, CHF 22, JPY 11",
+       "texte": "Biais global risk_off ; classement : USD 88, CNY 80, GBP 40, AUD 32, CAD 31, NZD 22, CHF 22, EUR 12, JPY 11",
        "source_id": "src_132"
       },
       {
@@ -484,13 +534,13 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "non_source": false
     },
     {
      "numero": 2,
      "cle": "politique_monetaire",
      "nom": "Politique monétaire",
-     "diagnostic": "",
+     "diagnostic": "Le rendement US à 2 ans progresse de 25 pb sur 7 jours pour s'établir à 4,86 % le 03/12. Le taux directeur USD s'établit à 3,89 % le 2026-12-02 après une baisse par rapport au précédent 4,00 %.",
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
@@ -510,25 +560,23 @@
        "CAD",
        "AUD"
       ],
-      "texte": ""
+      "texte": "La hausse du rendement à 2 ans renforce directement le attrait du dollar."
      },
-     "comprendre": "",
-     "desk": "",
+     "comprendre": "Les anticipations de politique monétaire se mesurent principalement sur la partie courte de la courbe des taux. Une hausse rapide du taux à 2 ans reflète un resserrement des anticipations ou un différentiel de taux favorable.",
+     "desk": "Le taux à 2 ans américain et les écarts de rendement souverain.",
      "conviction": {
       "niveau": "eleve",
       "origine": "calcul Python",
-      "justification": ""
+      "justification": "La variation hebdomadaire du 2 ans US dépasse le seuil de +10 pb."
      },
      "source_ids": [
-      "src_133",
-      "src_134",
-      "src_135",
-      "src_136"
+      "src_142",
+      "src_236"
      ],
      "donnees_calculees": [
       {
-       "texte": "USD taux directeur 3.89% le 2026-12-01 (baisse, précédent 4.00%)",
-       "source_id": "src_133"
+       "texte": "USD taux directeur 3.89% le 2026-12-02 (baisse, précédent 4.00%)",
+       "source_id": "src_236"
       },
       {
        "texte": "EUR taux directeur 2.65% le 2026-10-29 (statu quo, précédent 2.65%)",
@@ -580,13 +628,13 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "non_source": false
     },
     {
      "numero": 3,
      "cle": "donnees",
      "nom": "Données économiques",
-     "diagnostic": "",
+     "diagnostic": "L'indice de surprise macro à 30 jours atteint +1,34 pour l'USD et +1,65 pour le NZD. À l'inverse, l'EUR enregistre −0,58 et le CNY −0,43 sur la même période.",
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
@@ -605,14 +653,14 @@
        "USD",
        "EUR"
       ],
-      "texte": ""
+      "texte": "Les surprises économiques américaines supérieures au consensus renforcent le billet vert."
      },
-     "comprendre": "",
-     "desk": "",
+     "comprendre": "L'indice de surprise économique mesure si les publications macroéconomiques dépassent ou déçoivent les attentes du consensus. Un indice positif soutient la devise concernée en validant la solidité de l'économie.",
+     "desk": "L'indice de surprise à 30 jours et les écarts par rapport aux prévisions du consensus.",
      "conviction": {
       "niveau": "faible",
       "origine": "calcul Python",
-      "justification": ""
+      "justification": "Basé uniquement sur l'indice de surprise de l'USD supérieur au seuil de +0,3."
      },
      "source_ids": [
       "src_143"
@@ -636,13 +684,13 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "non_source": false
     },
     {
      "numero": 4,
      "cle": "fiscale",
      "nom": "Politique fiscale",
-     "diagnostic": "",
+     "diagnostic": "Le rendement du 10 ans US s'établit à 5,08 % avec une hausse de 24 pb sur 4 semaines et une prime de terme de 0,87 %. La dette publique atteint 121,2 % du PIB en avril 2026.",
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "neutre",
@@ -659,20 +707,17 @@
       "devises_concernees": [
        "EUR"
       ],
-      "texte": ""
+      "texte": "La prime de terme budgétaire américaine n'exerce pas d'impact directionnel net sur le dollar aujourd'hui."
      },
-     "comprendre": "",
-     "desk": "",
+     "comprendre": "La politique fiscale évalue la soutenabilité de la dette et l'impact des émissions obligataires sur les primes de risque. Une hausse de la prime de terme peut peser sur la monnaie ou alourdir les coûts de financement.",
+     "desk": "La prime de terme à 10 ans et le ratio dette sur PIB.",
      "conviction": {
       "niveau": "faible",
       "origine": "calcul Python",
-      "justification": ""
+      "justification": "La variation de la prime de terme sur 4 semaines est de −4 pb, ce qui maintient un impact neutre."
      },
      "source_ids": [
-      "src_144",
-      "src_145",
-      "src_146",
-      "src_147"
+      "src_144"
      ],
      "donnees_calculees": [
       {
@@ -714,13 +759,13 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "non_source": false
     },
     {
      "numero": 5,
      "cle": "interconnexions",
      "nom": "Interconnexions de marchés",
-     "diagnostic": "",
+     "diagnostic": "Le VIX recule à 18,38 le 2026-12-02, en baisse de 35,0 % sur 7 jours. L'indice dollar large de la Fed progresse de 0,32 % sur la même période à 123,9881.",
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "neutre",
@@ -735,20 +780,18 @@
        "risque": "calcul Python"
       },
       "devises_concernees": [],
-      "texte": ""
+      "texte": "La baisse de la volatilité et la stabilité des grands indices interbancaires maintiennent un profil neutre."
      },
-     "comprendre": "",
-     "desk": "",
+     "comprendre": "Cet engrenage analyse les corrélations croisées entre actions, obligations, volatilité et matières premières. Il permet de repérer si les mouvements de marché sont corrélés ou dictés par des chocs sectoriels.",
+     "desk": "Le niveau du VIX et la pente de la courbe des taux US 10 ans - 2 ans.",
      "conviction": {
       "niveau": "moyen",
       "origine": "calcul Python",
-      "justification": ""
+      "justification": "Le VIX se situe dans une zone intermédiaire sans signal extrême de tension."
      },
      "source_ids": [
       "src_010",
-      "src_153",
-      "src_013",
-      "src_154"
+      "src_153"
      ],
      "donnees_calculees": [
       {
@@ -794,13 +837,13 @@
       "si_bas": "Risk on",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "non_source": false
     },
     {
      "numero": 6,
      "cle": "geopolitique",
      "nom": "Géopolitique",
-     "diagnostic": "",
+     "diagnostic": "Le fil d'actualité enregistre 8 titres classés dans le canal refuge (conflits) sur un total de 10 titres analysés. Des tensions géopolitiques persistantes alimentent la demande pour les actifs de protection.",
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
@@ -819,24 +862,24 @@
        "JPY",
        "CHF"
       ],
-      "texte": ""
+      "texte": "L'accumulation de nouvelles géopolitiques dans le canal refuge renforce le dollar et les monnaies défensives."
      },
-     "comprendre": "",
-     "desk": "",
+     "comprendre": "La géopolitique n'impacte les marchés que si un mécanisme économique clair est identifié, comme la rupture d'approvisionnement énergétique ou la fuite vers les actifs refuges. L'afflux de nouvelles dans ce canal pousse les investisseurs à déboucler le risque.",
+     "desk": "Le nombre de titres quotidiens recensés dans le canal refuge (conflits).",
      "conviction": {
       "niveau": "moyen",
       "origine": "calcul Python",
-      "justification": ""
+      "justification": "Le nombre de titres dans le canal refuge atteint le seuil de déclenchement de la matrice."
      },
      "source_ids": [
       "src_155",
       "src_156",
       "src_157",
-      "src_158"
+      "src_237"
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Refuge (conflits) 9, Politique intérieure 1",
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Refuge (conflits) 8, Politique intérieure 1",
        "source_id": "src_155"
       },
       {
@@ -848,19 +891,19 @@
        "source_id": "src_157"
       },
       {
-       "texte": "Trump says he received phone call from Warsh ahead of Fed meeting — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_158"
+       "texte": "Trump says he spoke with Fed Chair Warsh, renews criticism over inflation “yips” — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_237"
       }
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "non_source": false
     },
     {
      "numero": 7,
      "cle": "price_action",
      "nom": "Price action et flux",
-     "diagnostic": "",
+     "diagnostic": "L'indice USD synthétique progresse de 1,01 % sur 5 jours avec un RSI à 74,3 et une tendance haussière marquée. Le positionnement net des spéculateurs montre des extrêmes sur le JPY et le CHF (longs extrêmes) ainsi que sur le NZD et l'AUD (shorts extrêmes).",
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
@@ -880,19 +923,18 @@
        "JPY",
        "CHF"
       ],
-      "texte": ""
+      "texte": "Le momentum du dollar reste vigoureux tandis que l'écart de performance entre actifs risqués et refuges s'établit à +0,49 pt."
      },
-     "comprendre": "",
-     "desk": "",
+     "comprendre": "L'analyse du price action et des flux de la CFTC permet de détecter la force des tendances et les déséquilibres de positionnement. Des percentiles de positionnement extrêmes signalent un risque accru de retournement brutal en cas de contre-pied.",
+     "desk": "L'indice USD synthétique, le RSI et les percentiles COT à 52 semaines.",
      "conviction": {
       "niveau": "eleve",
       "origine": "calcul Python",
-      "justification": ""
+      "justification": "L'indice USD synthétique progresse de plus de 0,3 % sur la période."
      },
      "source_ids": [
       "src_026",
       "src_023",
-      "src_159",
       "src_159"
      ],
      "donnees_calculees": [
@@ -926,13 +968,13 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "non_source": false
     },
     {
      "numero": 8,
      "cle": "offre_demande",
      "nom": "Offre et demande",
-     "diagnostic": "",
+     "diagnostic": "Le pétrole WTI progresse de 5,5 % sur 7 jours à 86,72 $ le 2026-12-01, tandis que le Brent s'établit à 98,28 $ (+7,1 %). Les stocks de brut US augmentent de 3,3 millions de barils sur la semaine à 422,2 millions de barils.",
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "neutre",
@@ -951,20 +993,19 @@
        "NZD",
        "AUD"
       ],
-      "texte": ""
+      "texte": "La hausse des cours pétroliers ne déclenche pas de règle directionnelle spécifique sur le dollar."
      },
-     "comprendre": "",
-     "desk": "",
+     "comprendre": "L'offre et la demande relient les flux de matières premières et les balances commerciales aux monnaies des pays exportateurs ou importateurs nets. Une variation marquée de l'énergie influence directement les termes de l'échange.",
+     "desk": "Les stocks hebdomadaires de brut de l'EIA et les contrats de référence WTI et Brent.",
      "conviction": {
       "niveau": "moyen",
       "origine": "calcul Python",
-      "justification": ""
+      "justification": "Absence de règle quantitative directe liant cet engrenage au dollar."
      },
      "source_ids": [
       "src_011",
       "src_012",
-      "src_160",
-      "src_161"
+      "src_160"
      ],
      "donnees_calculees": [
       {
@@ -1026,10 +1067,34 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "non_source": false
     }
    ],
-   "chaines": [],
+   "chaines": [
+    {
+     "titre": "Transmission des taux courts vers le dollar et les flux",
+     "maillons": [
+      {
+       "engrenage": 2,
+       "texte": "Le rendement US à 2 ans progresse de 25 pb sur 7 jours pour atteindre 4,86 %.",
+       "source_id": "src_142",
+       "non_sourcee": false
+      },
+      {
+       "engrenage": 3,
+       "texte": "L'indice de surprise macroéconomique de l'USD s'établit à +1,34, confirmant la surperformance des données.",
+       "source_id": "src_143",
+       "non_sourcee": false
+      },
+      {
+       "engrenage": 7,
+       "texte": "L'indice USD synthétique progresse de 1,01 % sur 5 jours, soutenu par la dynamique de taux.",
+       "source_id": "src_026",
+       "non_sourcee": false
+      }
+     ]
+    }
+   ],
    "conflits": [
     {
      "engrenages": [
@@ -1037,11 +1102,27 @@
       7
      ],
      "texte": "Géopolitique (risk_off) contre Price action et flux (risk_on) sur le risque global",
-     "source_ids": [],
-     "origine": "calcul Python"
+     "source_ids": [
+      "src_155",
+      "src_026"
+     ],
+     "origine": "modèle"
     }
    ],
-   "concept": null,
+   "concept": {
+    "id": "carry_trade",
+    "titre": "Carry trade",
+    "definition": "Emprunter dans une devise à taux bas pour placer dans une devise à taux élevé et encaisser l'écart. Ces positions se débouclent brutalement quand la volatilité monte.",
+    "explication": "Le carry trade consiste à emprunter dans une devise à taux d'intérêt bas pour placer les capitaux dans une devise à rendement élevé afin de capturer le différentiel de taux. Ces positions spéculatives ont tendance à se déboucler brutalement lorsque la volatilité ou l'aversion au risque augmente.",
+    "exemple": "Le JPY affiche un taux directeur inférieur à 1,25 % et un positionnement net long spéculatif extrême (percentile 100), tandis que l'AUD offre un taux de 4,85 %, illustrant les dynamiques classiques de portage.",
+    "source_ids": [
+     "src_136",
+     "src_139",
+     "src_159"
+    ],
+    "cycle": null,
+    "pertinence": null
+   },
    "controles": [],
    "coherence": {
     "alignes": 4,
@@ -1067,72 +1148,175 @@
     "libelle": "4 sur 7 évaluables",
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
-   "repli_python": true,
-   "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
-   "rafraichi_le": "2026-12-04T09:01:57+00:00"
+   "statut": "ok",
+   "tentatives": 1,
+   "genere_le": "2026-12-04T09:21:28+00:00",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "version": "quotidienne",
+   "rafraichi_le": "2026-12-04T09:21:48+00:00"
   },
   "classement_devises": [
    {
     "rang": 1,
+    "devise": "USD",
+    "score_confluence": 88,
+    "risk_on_off": "off"
+   },
+   {
+    "rang": 2,
     "devise": "CNY",
     "score_confluence": 80,
     "risk_on_off": "neutre"
    },
    {
-    "rang": 2,
+    "rang": 3,
+    "devise": "GBP",
+    "score_confluence": 40,
+    "risk_on_off": "neutre"
+   },
+   {
+    "rang": 4,
     "devise": "AUD",
     "score_confluence": 32,
     "risk_on_off": "on"
    },
    {
-    "rang": 3,
+    "rang": 5,
     "devise": "CAD",
     "score_confluence": 31,
     "risk_on_off": "on"
    },
    {
-    "rang": 4,
+    "rang": 6,
     "devise": "CHF",
     "score_confluence": 22,
     "risk_on_off": "off"
    },
    {
-    "rang": 5,
+    "rang": 7,
     "devise": "NZD",
     "score_confluence": 22,
     "risk_on_off": "on"
    },
    {
-    "rang": 6,
+    "rang": 8,
+    "devise": "EUR",
+    "score_confluence": 12,
+    "risk_on_off": "neutre"
+   },
+   {
+    "rang": 9,
     "devise": "JPY",
     "score_confluence": 11,
     "risk_on_off": "off"
    }
   ],
-  "devises_indisponibles": [
-   "USD",
-   "EUR",
-   "GBP"
-  ]
+  "devises_indisponibles": []
  },
  "devises": [
   {
    "devise": "USD",
    "risk_on_off": "off",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint",
-   "biais_banque_centrale": "data_dependent",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 88,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 20,
+     "justification": "Taux directeur à 3,89% nettement au-dessus de la médiane G8 de 2,75%, soutenant le dollar.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Pas de surprise CPI fraîche majeure publiée aujourd'hui dans les séries journalières.",
+     "source_id": "src_001"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 1,
+     "poids": 12,
+     "justification": "Spread 10Y-2Y à 0,21 en régime d'aplatissement, confirmant la vigueur du cycle obligataire US.",
+     "source_id": "src_015"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 1,
+     "poids": 10,
+     "justification": "VIX à 18,38 en baisse de 4,57%, traduisant un profil global favorable au billet vert en période de tension.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": 1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 105,0155 en hausse de 1,01% sur 5 séances, confirmant la dynamique acheteuse.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 1,
+     "poids": 10,
+     "justification": "ISM services à 55,8 vs 54,5 attendu, marquant une surprise positive pour l'activité américaine.",
+     "source_id": "src_125"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 1,
+     "poids": 8,
+     "justification": "Carry positif de +1,14 face à la médiane G8, attirant structurellement des flux vers l'USD.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": 0,
+     "poids": 8,
+     "justification": "RSI à 74,3 en zone de surachat, appelant à la prudence malgré la force du momentum.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": 1,
+     "poids": 7,
+     "justification": "Cours solidement ancré au-dessus de la moyenne mobile 200, validant la structure haussière.",
+     "source_id": "src_026"
+    }
+   ],
+   "biais_banque_centrale": "hawkish",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint)",
-    "source_id": null
+    "sens": "haussier",
+    "commentaire": "Dow : hauts et bas successivement plus hauts sur l'indice synthétique.",
+    "source_id": "src_026"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "USD : RSI 14 à 74,3 (surachat, percentile 5 ans 98) ; cours au-dessus de sa moyenne mobile 200 jours (+3,66 %) ; positions nettes des spéculateurs (COT) +13 151 contrats, percentile 52 semaines 69 ; taux directeur 3,89 % (+1,14 pt face à la médiane G8). Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 3.89,
+    "differentiel_vs_mediane_g8": 1.14,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Zone de support à 104,15 sur l'indice USD synthétique (3 impacts) sous surveillance pour un rebond potentiel dans le sens de la tendance weekly haussière.",
+     "source_id": "src_026",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "RSI en zone de surachat à 74,3 signalant un risque de correction technique à court terme avant la publication des chiffres de l'emploi.",
+     "source_id": "src_026",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le dollar américain conserve un biais haussier solide, porté par des indicateurs d'activité vigoureux et des taux avantageux malgré un surachat technique.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -1236,21 +1420,22 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La Fed maintient une posture restrictive face à des pressions inflationnistes persistantes et une économie résiliente, tout en restant prudente à l'approche des décisions de taux.",
+     "source_id": "src_122"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Publication imminente du rapport NFP et des gains horaires moyens aux États-Unis.",
+      "source_id": "src_117",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-04",
-    "COT : CFTC, au 2026-11-24",
-    "taux : FRED (DFF, taux effectif), au 2026-12-02"
-   ],
-   "carry": {
-    "taux_directeur": 3.89,
-    "differentiel_vs_mediane_g8": 1.14,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-04T09:21:48+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.34,
@@ -1270,26 +1455,113 @@
     {
      "date": "2026-12-02",
      "score": 82
+    },
+    {
+     "date": "2026-12-04",
+     "score": 88
     }
    ]
   },
   {
    "devise": "EUR",
    "risk_on_off": "neutre",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 12,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": -1,
+     "poids": 20,
+     "justification": "Taux de dépôt de la BCE à 2,50%, en dessous de la médiane G8, pesant sur la devise.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "CPI flash estimé à 3,8% en ligne avec les attentes de ralentissement de l'inflation.",
+     "source_id": "src_080"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Écart de taux 2 ans face aux États-Unis à −176 pb, pénalisant l'attractivité des rendements européens.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 10,
+     "justification": "VIX orienté à la baisse pénalisant la demande pour l'euro en tant que contrepartie du dollar.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice dollar fort à 105,01 pesant directement sur la valorisation de la monnaie unique.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "PMI services finaux en zone euro conformes aux attentes globales sans surprise majeure.",
+     "source_id": "src_045"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Différentiel de carry négatif de −0,25 face à la médiane G8, incitant aux sorties de capitaux.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI à 24,9 en zone de survente marquée, confirmant la forte pression vendeuse à court terme.",
+     "source_id": "src_018"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Cours de l'EUR/USD en dessous de sa moyenne mobile 200, validant la tendance baissière de fond.",
+     "source_id": "src_018"
+    }
+   ],
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint)",
-    "source_id": null
+    "sens": "baissier",
+    "commentaire": "Dow : hauts et bas successivement plus bas sur la paire EUR/USD.",
+    "source_id": "src_018"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "EUR : RSI 14 à 24,9 (survente, percentile 5 ans 1) ; cours en dessous de sa moyenne mobile 200 jours (−5,61 %) ; positions nettes des spéculateurs (COT) -122 904 contrats, percentile 52 semaines 13 ; taux directeur 2,50 % (−0,25 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −176 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 2.5,
+    "differentiel_vs_mediane_g8": -0.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Zone de résistance à 1,0919 (2 impacts) sous surveillance en cas de rebond technique correctif de court terme.",
+     "source_id": "src_018",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Survente prononcée avec un RSI à 24,9 exposant l'euro à des couvertures de positions vendeuses brutales.",
+     "source_id": "src_018",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "L'euro demeure sous forte pression baissière, pénalisé par des indicateurs d'activité atones et un différentiel de taux défavorable face au dollar.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -1393,21 +1665,22 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La BCE adopte une approche prudente et dépendante des données, évaluant la trajectoire de l'inflation tout en surveillant la faiblesse de la croissance.",
+     "source_id": "src_117"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Interventions et discours répétés des responsables de la BCE concernant les perspectives de politique monétaire.",
+      "source_id": "src_044",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-04",
-    "COT : CFTC, au 2026-11-24",
-    "taux : FRED (ECBDFR, taux de la facilité de dépôt de la BCE), au 2026-12-03"
-   ],
-   "carry": {
-    "taux_directeur": 2.5,
-    "differentiel_vs_mediane_g8": -0.25,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-04T09:22:08+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.58,
@@ -1427,26 +1700,113 @@
     {
      "date": "2026-12-02",
      "score": 30
+    },
+    {
+     "date": "2026-12-04",
+     "score": 12
     }
    ]
   },
   {
    "devise": "GBP",
    "risk_on_off": "neutre",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 40,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 20,
+     "justification": "Taux directeur de la BoE à 4,00% supérieur à la médiane G8, offrant un soutien de portage.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Données d'inflation sans publication surprise majeure notable ce jour.",
+     "source_id": "src_019"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Écart de taux 2 ans face aux États-Unis à −14 pb, réduisant l'avantage comparatif du gilt.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indicateur de volatilité VIX pesant sur les actifs risqués dont la livre sterling.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Vigueur de l'indice dollar pesant sur la parité GBP/USD.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "PMI construction et services conformes aux anticipations du marché.",
+     "source_id": "src_029"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 1,
+     "poids": 8,
+     "justification": "Différentiel de carry attractif de +1,25 face à la médiane G8, soutenant structurellement la devise.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI à 28,0 en zone de survente, traduisant un momentum vendeur prononcé.",
+     "source_id": "src_019"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Cours sous la moyenne mobile 200, confirmant la tendance baissière de fond sur la livre.",
+     "source_id": "src_019"
+    }
+   ],
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint)",
-    "source_id": null
+    "sens": "baissier",
+    "commentaire": "Dow : hauts et bas successivement plus bas sur la paire GBP/USD.",
+    "source_id": "src_019"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "GBP : RSI 14 à 28,0 (survente, percentile 5 ans 3) ; cours en dessous de sa moyenne mobile 200 jours (−3,17 %) ; positions nettes des spéculateurs (COT) -36 613 contrats, percentile 52 semaines 85 ; taux directeur 4,00 % (+1,25 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −14 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 4.0,
+    "differentiel_vs_mediane_g8": 1.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Résistance technique majeure à 1,3113 (2 impacts) sous observation en cas de reprise technique de la livre.",
+     "source_id": "src_019",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Survente technique avec un RSI à 28,0 et une configuration de prix sous la MM200 exposant la devise à la force du dollar.",
+     "source_id": "src_019",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "La livre sterling bénéficie d'un portage de taux attractif mais reste pénalisée par une configuration technique baissière face à un dollar fort.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -1550,21 +1910,22 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La BoE maintient une posture prudente, attentive aux indicateurs d'inflation salariale et de services avant d'ajuster sa trajectoire de taux.",
+     "source_id": "src_061"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Interventions des membres de la MPC commentant l'orientation de la politique monétaire britannique.",
+      "source_id": "src_061",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-04",
-    "COT : CFTC, au 2026-11-24",
-    "taux : registre macro (ForexFactory, publication officielle), au 2026-11-05"
-   ],
-   "carry": {
-    "taux_directeur": 4.0,
-    "differentiel_vs_mediane_g8": 1.25,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-04T09:22:28+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.15,
@@ -1584,6 +1945,10 @@
     {
      "date": "2026-12-02",
      "score": 46
+    },
+    {
+     "date": "2026-12-04",
+     "score": 40
     }
    ]
   },
@@ -1813,9 +2178,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:JPY : 2 appels déjà faits pendant ce run (repli Python)",
-    "tentatives": 0,
-    "genere_le": "2026-12-04T09:02:34+00:00"
+    "raison": "synthese:JPY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-04T09:22:48+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.01,
@@ -2066,9 +2431,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:CHF : 2 appels déjà faits pendant ce run (repli Python)",
-    "tentatives": 0,
-    "genere_le": "2026-12-04T09:03:27+00:00"
+    "raison": "synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-04T09:23:08+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.03,
@@ -2330,9 +2695,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:CAD : 2 appels déjà faits pendant ce run (repli Python)",
-    "tentatives": 0,
-    "genere_le": "2026-12-04T09:04:23+00:00"
+    "raison": "synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-04T09:23:28+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.53,
@@ -2579,9 +2944,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "tous les modèles de la chaîne en échec : réponse précédente inexploitable : gemini-3.5-flash-lite passé en dernier | gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : ignoré (disjoncteur) ",
-    "tentatives": 1,
-    "genere_le": "2026-12-04T09:04:43+00:00"
+    "raison": "synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 2,
+    "genere_le": "2026-12-04T09:23:48+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.06,
@@ -2824,9 +3189,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "tous les modèles de la chaîne en échec : réponse précédente inexploitable : gemini-3.5-flash-lite passé en dernier | gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : ignoré (disjoncteur) ",
-    "tentatives": 1,
-    "genere_le": "2026-12-04T09:05:03+00:00"
+    "raison": "synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 2,
+    "genere_le": "2026-12-04T09:24:08+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.65,
@@ -3087,9 +3452,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "tous les modèles de la chaîne en échec : réponse précédente inexploitable : gemini-3.5-flash-lite passé en dernier | gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : ignoré (disjoncteur) ",
-    "tentatives": 1,
-    "genere_le": "2026-12-04T09:05:23+00:00"
+    "raison": "synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 2,
+    "genere_le": "2026-12-04T09:24:28+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.43,
@@ -4747,6 +5112,300 @@
    "source": "ForexFactory (registre macro)",
    "detail": "CNY — Ventes au détail",
    "date": "2026-11-16",
+   "url": null
+  },
+  {
+   "id": "src_234",
+   "source": "RSS cnbc_world",
+   "detail": "AI jitters are giving this 'Victorian' market an edge over U.S. stocks this year",
+   "date": "2026-12-04T09:07:43+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/ftse-100-ai-volatility-uk-stocks.html"
+  },
+  {
+   "id": "src_235",
+   "source": "RSS cnbc_world",
+   "detail": "Indonesia’s sovereign wealth fund courts global investors across strategic sectors",
+   "date": "2026-12-04T08:38:40+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/indonesia-sovereign-wealth-fund-investment.html"
+  },
+  {
+   "id": "src_236",
+   "source": "FRED (DFF, taux effectif) (registre macro)",
+   "detail": "USD — Taux directeur",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_237",
+   "source": "investinglive",
+   "detail": "Trump says he spoke with Fed Chair Warsh, renews criticism over inflation “yips”",
+   "date": "2026-12-03",
+   "url": "https://investinglive.com/news/trump-says-he-spoke-with-fed-chair-warsh-renews-criticism-over-inflation-yips/"
+  },
+  {
+   "id": "src_238",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Unemployment Rate",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_239",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Non-Farm Employment Change",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_240",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Federal Funds Rate",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_241",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Retail Sales m/m",
+   "date": "2026-12-16",
+   "url": null
+  },
+  {
+   "id": "src_242",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Final GDP q/q",
+   "date": "2026-12-23",
+   "url": null
+  },
+  {
+   "id": "src_243",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — CPI annuel",
+   "date": "2026-10-14",
+   "url": null
+  },
+  {
+   "id": "src_244",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — CPI core annuel",
+   "date": "2026-10-14",
+   "url": null
+  },
+  {
+   "id": "src_245",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — PIB trimestriel",
+   "date": "2026-11-25",
+   "url": null
+  },
+  {
+   "id": "src_246",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_247",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — PMI services",
+   "date": "2026-11-04",
+   "url": null
+  },
+  {
+   "id": "src_248",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — Taux de chômage",
+   "date": "2026-11-06",
+   "url": null
+  },
+  {
+   "id": "src_249",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — Variation de l'emploi",
+   "date": "2026-11-06",
+   "url": null
+  },
+  {
+   "id": "src_250",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — Ventes au détail",
+   "date": "2026-11-17",
+   "url": null
+  },
+  {
+   "id": "src_251",
+   "source": "ForexFactory (calendrier)",
+   "detail": "EUR — Retail Sales m/m",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_252",
+   "source": "ForexFactory (calendrier)",
+   "detail": "EUR — Final Employment Change q/q",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_253",
+   "source": "ForexFactory (calendrier)",
+   "detail": "EUR — Revised GDP q/q",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_254",
+   "source": "ForexFactory (calendrier)",
+   "detail": "EUR — Main Refinancing Rate",
+   "date": "2026-12-17",
+   "url": null
+  },
+  {
+   "id": "src_255",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — CPI annuel",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_256",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — CPI core annuel",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_257",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — PIB trimestriel",
+   "date": "2026-10-30",
+   "url": null
+  },
+  {
+   "id": "src_258",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_259",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — PMI services",
+   "date": "2026-11-23",
+   "url": null
+  },
+  {
+   "id": "src_260",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — Taux de chômage",
+   "date": "2026-10-30",
+   "url": null
+  },
+  {
+   "id": "src_261",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — Variation de l'emploi",
+   "date": "2026-09-07",
+   "url": null
+  },
+  {
+   "id": "src_262",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — Ventes au détail",
+   "date": "2026-11-06",
+   "url": null
+  },
+  {
+   "id": "src_263",
+   "source": "ForexFactory (calendrier)",
+   "detail": "GBP — Unemployment Rate",
+   "date": "2026-12-15",
+   "url": null
+  },
+  {
+   "id": "src_264",
+   "source": "ForexFactory (calendrier)",
+   "detail": "GBP — CPI y/y",
+   "date": "2026-12-16",
+   "url": null
+  },
+  {
+   "id": "src_265",
+   "source": "ForexFactory (calendrier)",
+   "detail": "GBP — Flash Manufacturing PMI",
+   "date": "2026-12-16",
+   "url": null
+  },
+  {
+   "id": "src_266",
+   "source": "ForexFactory (calendrier)",
+   "detail": "GBP — Official Bank Rate",
+   "date": "2026-12-17",
+   "url": null
+  },
+  {
+   "id": "src_267",
+   "source": "ForexFactory (calendrier)",
+   "detail": "GBP — Retail Sales m/m",
+   "date": "2026-12-18",
+   "url": null
+  },
+  {
+   "id": "src_268",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — CPI annuel",
+   "date": "2026-11-18",
+   "url": null
+  },
+  {
+   "id": "src_269",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — CPI core annuel",
+   "date": "2026-11-18",
+   "url": null
+  },
+  {
+   "id": "src_270",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — PIB trimestriel",
+   "date": "2026-11-12",
+   "url": null
+  },
+  {
+   "id": "src_271",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_272",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — PMI services",
+   "date": "2026-11-23",
+   "url": null
+  },
+  {
+   "id": "src_273",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — Taux de chômage",
+   "date": "2026-11-17",
+   "url": null
+  },
+  {
+   "id": "src_274",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — Variation de l'emploi",
+   "date": "2026-11-17",
+   "url": null
+  },
+  {
+   "id": "src_275",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — Ventes au détail",
+   "date": "2026-11-20",
    "url": null
   }
  ],
@@ -7675,25 +8334,24 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 17,
+  "nb_anomalies": 16,
   "anomalies": [
-   "USD : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint) — exclue du classement",
-   "EUR : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint) — exclue du classement",
-   "GBP : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint) — exclue du classement",
-   "JPY : synthèse approfondie indisponible (synthese:JPY : 2 appels déjà faits pendant ce run (repli Python))",
-   "CHF : synthèse approfondie indisponible (synthese:CHF : 2 appels déjà faits pendant ce run (repli Python))",
-   "CAD : synthèse approfondie indisponible (synthese:CAD : 2 appels déjà faits pendant ce run (repli Python))",
-   "AUD : synthèse approfondie indisponible (tous les modèles de la chaîne en échec : réponse précédente inexploitable : gemini-3.5-flash-lite pa)",
-   "NZD : synthèse approfondie indisponible (tous les modèles de la chaîne en échec : réponse précédente inexploitable : gemini-3.5-flash-lite pa)",
-   "CNY : synthèse approfondie indisponible (tous les modèles de la chaîne en échec : réponse précédente inexploitable : gemini-3.5-flash-lite pa)",
-   "8 engrenages : indisponible (engrenages : 2 appels déjà faits pendant ce run (repli Python))",
+   "USD : synthèse approfondie indisponible (synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "EUR : synthèse approfondie indisponible (synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "GBP : synthèse approfondie indisponible (synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "JPY : synthèse approfondie indisponible (synthese:JPY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CHF : synthèse approfondie indisponible (synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CAD : synthèse approfondie indisponible (synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "AUD : synthèse approfondie indisponible (synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "NZD : synthèse approfondie indisponible (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CNY : synthèse approfondie indisponible (synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : JPY/PMI manufacturier : publication manquée (prévue le 01/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux de chômage : publication manquée (prévue le 02/12, aucun « réel » reçu)",
    "tableau macro : JPY/Taux de chômage : publication manquée (prévue le 30/11, aucun « réel » reçu)",
    "tableau macro : CNY/Balance commerciale : publication manquée (prévue le 10/11, aucun « réel » reçu)",
-   "prompt LLM volumineux : 4 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 21549 à 09:01 UTC, modèle gemini-3.8-flash) — le contexte envoyé au LLM a regrossi"
+   "prompt LLM volumineux : 5 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 25601 à 09:21 UTC, modèle gemini-3.5-flash-lite) — le contexte envoyé au LLM a regrossi"
   ]
  },
  "critique": {
@@ -7702,6 +8360,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (tous les modèles de la chaîne en échec : réponse précédente inexploitable : gemini-3.5-flash-lite passé en dernier | gemini-3.5-flash : quota du jour )"
+  "note": "relecture non effectuée (critique : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python))"
  }
 }
