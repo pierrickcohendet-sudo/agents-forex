@@ -1,0 +1,7466 @@
+{
+ "meta": {
+  "date_rapport": "2026-12-05",
+  "type_rapport": "quotidien",
+  "version_schema": "1.0",
+  "modele_llm": "gemini-3.5-flash",
+  "genere_le": "2026-12-05T01:12:42+00:00",
+  "appels_llm": [
+   {
+    "heure": "01:10",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 768,
+    "tokens_message": 6663,
+    "tokens_total": 7431,
+    "ok": false,
+    "etiquette": "engrenages",
+    "echec": "503"
+   },
+   {
+    "heure": "01:11",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 5038,
+    "tokens_message": 20047,
+    "tokens_total": 25085,
+    "ok": true,
+    "etiquette": "analyses:USD-EUR-GBP"
+   },
+   {
+    "heure": "01:11",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 5038,
+    "tokens_message": 16563,
+    "tokens_total": 21601,
+    "ok": true,
+    "etiquette": "analyses:JPY-CHF-CAD"
+   },
+   {
+    "heure": "01:12",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 5038,
+    "tokens_message": 16311,
+    "tokens_total": 21349,
+    "ok": true,
+    "etiquette": "analyses:AUD-NZD-CNY"
+   }
+  ],
+  "quota_llm": {
+   "date": "2026-12-04",
+   "ordre": [
+    "gemini-3.5-flash",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite"
+   ],
+   "appels_aujourdhui": 11,
+   "plafond_jour": 60,
+   "engrenages_faits": true,
+   "reserve_engrenages": 8,
+   "refus_reserve_ce_run": 0,
+   "refus_budget_ce_run": 12,
+   "budget": {
+    "plafond": 45,
+    "mode": "complet",
+    "lundi": false,
+    "max_appels_par_analyse": 2,
+    "prevu_analyses": {
+     "documentaire": 1,
+     "engrenages": 1,
+     "rapport": 8,
+     "devises": 3
+    },
+    "prevu_appels_max": {
+     "documentaire": 2,
+     "engrenages": 2,
+     "rapport": 16,
+     "devises": 6
+    },
+    "consomme_jour": {
+     "documentaire": 2,
+     "engrenages": 1,
+     "rapport": 1,
+     "devises": 6,
+     "reste": 1
+    },
+    "consomme_run": {
+     "documentaire": 0,
+     "engrenages": 0,
+     "rapport": 0,
+     "devises": 3,
+     "reste": 0
+    },
+    "total_jour": 11,
+    "plafond_run": 45,
+    "recues_run": 3,
+    "pannes_jour": 18,
+    "pannes_run": 3,
+    "plafond_pannes": 20,
+    "mode_panne": false,
+    "pannes_avant_correctif": 0,
+    "echecs_jour": {
+     "429": 2,
+     "503": 15,
+     "delai": 1
+    },
+    "echecs_run": {
+     "503": 3
+    },
+    "abandonnees": [],
+    "analyses": {
+     "analyses:AUD-NZD-CNY": {
+      "statut": "faite",
+      "echec": null,
+      "types": {
+       "429": 1,
+       "503": 1
+      },
+      "appels": 2
+     },
+     "analyses:JPY-CHF-CAD": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 2
+     },
+     "analyses:USD-EUR-GBP": {
+      "statut": "faite",
+      "echec": null,
+      "types": {
+       "delai": 1,
+       "503": 1
+      },
+      "appels": 2
+     },
+     "documentaire:g1": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "documentaire:g1:correction": {
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "429": 1,
+       "503": 2
+      },
+      "appels": 0
+     },
+     "documentaire:g2": {
+      "statut": "faite",
+      "echec": null,
+      "types": {
+       "503": 1
+      },
+      "appels": 1
+     },
+     "engrenages": {
+      "statut": "faite",
+      "echec": null,
+      "types": {
+       "503": 4
+      },
+      "appels": 1
+     },
+     "etat_du_monde": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "rapport:redaction": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
+      "appels": 1
+     },
+     "synthese:CAD": {
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "503": 2
+      },
+      "appels": 0
+     },
+     "synthese:CHF": {
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "503": 2
+      },
+      "appels": 0
+     },
+     "synthese:JPY": {
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "503": 2
+      },
+      "appels": 0
+     }
+    }
+   },
+   "modeles": {
+    "gemini-3.5-flash": {
+     "appels_aujourdhui": 1,
+     "plafond_jour": 20,
+     "epuise_jusqu_a": "2026-12-05T07:59:59+00:00",
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 15
+    },
+    "gemini-3.8-flash": {
+     "appels_aujourdhui": 1,
+     "plafond_jour": 20,
+     "epuise_jusqu_a": "2026-12-05T07:59:59+00:00",
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 15
+    },
+    "gemini-3.5-flash-lite": {
+     "appels_aujourdhui": 9,
+     "plafond_jour": 20,
+     "epuise_jusqu_a": null,
+     "appels_ce_run": 15,
+     "reussites_ce_run": 3,
+     "sauts_ce_run": 0
+    }
+   }
+  },
+  "resume_quota": "Gemini : 11/60, engrenages : en attente — Budget (run complet, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 19 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 3, reste 0 (jour : 11/45) ; échecs ce run : 503 × 3 ; tentatives en panne (hors budget) : 3 ce run, 18/20 aujourd'hui ; réponses reçues ce run : 3/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, documentaire:g1 faite, documentaire:g1:correction à rejouer (503), documentaire:g2 faite, engrenages faite, etat_du_monde faite, rapport:redaction faite, synthese:CAD à rejouer (503), synthese:CHF à rejouer (503), synthese:JPY à rejouer (503)",
+  "appels_par_modele": {
+   "gemini-3.5-flash-lite": {
+    "appels": 4,
+    "echecs": 1
+   }
+  },
+  "disjoncteur": [
+   {
+    "heure": "01:17",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 15,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 15
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 15
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   }
+  ]
+ },
+ "synthese_globale": {
+  "biais_macro_global": "risk_off",
+  "commentaire": "Régime de risque global : aversion au risque (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
+  "etat_du_monde": null,
+  "engrenages": {
+   "statut": "indisponible",
+   "raison": "engrenages : 2 appels déjà faits pendant ce run (repli Python)",
+   "tentatives": 0,
+   "genere_le": "2026-12-05T01:10:24+00:00",
+   "engrenages": [
+    {
+     "numero": 1,
+     "cle": "theme",
+     "nom": "Thème macro",
+     "diagnostic": "",
+     "donnees_insuffisantes": false,
+     "direction": {
+      "dollar": "haussier",
+      "risque": "neutre",
+      "calculee": {
+       "dollar": "haussier",
+       "risque": "neutre",
+       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord)"
+      },
+      "origine": {
+       "dollar": "calcul Python",
+       "risque": "calcul Python"
+      },
+      "devises_concernees": [],
+      "texte": ""
+     },
+     "comprendre": "",
+     "desk": "",
+     "conviction": {
+      "niveau": "eleve",
+      "origine": "calcul Python",
+      "justification": ""
+     },
+     "source_ids": [
+      "src_170"
+     ],
+     "donnees_calculees": [
+      {
+       "texte": "Biais global risk_off ; classement : USD 84, CNY 68, GBP 46, CAD 42, AUD 38, NZD 32, CHF 31, JPY 22, EUR 12",
+       "source_id": "src_132"
+      },
+      {
+       "texte": "Directions dollar des engrenages 2 à 8 : 4 haussières, 0 baissière, 3 neutres ; risque de l'engrenage 5 : neutre",
+       "source_id": "src_170"
+      }
+     ],
+     "sources_indisponibles": [],
+     "mesure": null,
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+    },
+    {
+     "numero": 2,
+     "cle": "politique_monetaire",
+     "nom": "Politique monétaire",
+     "diagnostic": "",
+     "donnees_insuffisantes": false,
+     "direction": {
+      "dollar": "haussier",
+      "risque": null,
+      "calculee": {
+       "dollar": "haussier",
+       "risque": null,
+       "regle": "dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier)"
+      },
+      "origine": {
+       "dollar": "calcul Python",
+       "risque": null
+      },
+      "devises_concernees": [
+       "USD",
+       "GBP",
+       "CAD",
+       "AUD"
+      ],
+      "texte": ""
+     },
+     "comprendre": "",
+     "desk": "",
+     "conviction": {
+      "niveau": "eleve",
+      "origine": "calcul Python",
+      "justification": ""
+     },
+     "source_ids": [
+      "src_133",
+      "src_134",
+      "src_135",
+      "src_136"
+     ],
+     "donnees_calculees": [
+      {
+       "texte": "USD taux directeur 3.89% le 2026-12-02 (baisse, précédent 4.00%)",
+       "source_id": "src_133"
+      },
+      {
+       "texte": "EUR taux directeur 2.65% le 2026-10-29 (statu quo, précédent 2.65%)",
+       "source_id": "src_134"
+      },
+      {
+       "texte": "GBP taux directeur 4.00% le 2026-11-05 (hausse, précédent 3.75%)",
+       "source_id": "src_135"
+      },
+      {
+       "texte": "JPY taux directeur <1.25% le 2026-10-30 (statu quo, précédent <1.25%)",
+       "source_id": "src_136"
+      },
+      {
+       "texte": "CHF taux directeur 0.00% le 2026-09-24 (statu quo, précédent 0.00%)",
+       "source_id": "src_137"
+      },
+      {
+       "texte": "CAD taux directeur 2.50% le 2026-10-28 (hausse, précédent 2.25%)",
+       "source_id": "src_138"
+      },
+      {
+       "texte": "AUD taux directeur 4.85% le 2026-11-03 (hausse, précédent 4.60%)",
+       "source_id": "src_139"
+      },
+      {
+       "texte": "NZD taux directeur 2.75% le 2026-10-28 (statu quo, précédent 2.75%)",
+       "source_id": "src_140"
+      },
+      {
+       "texte": "CNY taux directeur 3.00% le 2026-11-20 (statu quo, précédent 3.00%)",
+       "source_id": "src_141"
+      },
+      {
+       "texte": "Rendement US 2 ans 4,86 % le 03/12 contre 4,61 % le 25/11 (+25 pb sur 7 jours)",
+       "source_id": "src_142"
+      }
+     ],
+     "sources_indisponibles": [],
+     "mesure": {
+      "libelle": "2 ans US sur 7 j",
+      "valeur": 25.0,
+      "unite": "pb",
+      "seuil_bas": -10,
+      "seuil_haut": 10,
+      "date": "2026-12-03",
+      "source": "FRED (DGS2), série quotidienne du cache 5 ans",
+      "si_haut": "Dollar haussier",
+      "si_bas": "Dollar baissier",
+      "raison": null
+     },
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+    },
+    {
+     "numero": 3,
+     "cle": "donnees",
+     "nom": "Données économiques",
+     "diagnostic": "",
+     "donnees_insuffisantes": false,
+     "direction": {
+      "dollar": "haussier",
+      "risque": null,
+      "calculee": {
+       "dollar": "haussier",
+       "risque": null,
+       "regle": "dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier)"
+      },
+      "origine": {
+       "dollar": "calcul Python",
+       "risque": null
+      },
+      "devises_concernees": [
+       "NZD",
+       "USD",
+       "EUR"
+      ],
+      "texte": ""
+     },
+     "comprendre": "",
+     "desk": "",
+     "conviction": {
+      "niveau": "faible",
+      "origine": "calcul Python",
+      "justification": ""
+     },
+     "source_ids": [
+      "src_143"
+     ],
+     "donnees_calculees": [
+      {
+       "texte": "Indice de surprise 30 j : USD +1.34, EUR -0.58, GBP +0.18, JPY +0.01, CHF +0.03, CAD -0.53, AUD +0.02, NZD +1.65, CNY -0.43",
+       "source_id": "src_143"
+      }
+     ],
+     "sources_indisponibles": [],
+     "mesure": {
+      "libelle": "surprise USD 30 j",
+      "valeur": 1.34,
+      "unite": "écarts",
+      "seuil_bas": -0.3,
+      "seuil_haut": 0.3,
+      "date": "2026-12-05",
+      "source": "calcul Python (registre macro)",
+      "si_haut": "Dollar haussier",
+      "si_bas": "Dollar baissier",
+      "raison": null
+     },
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+    },
+    {
+     "numero": 4,
+     "cle": "fiscale",
+     "nom": "Politique fiscale",
+     "diagnostic": "",
+     "donnees_insuffisantes": false,
+     "direction": {
+      "dollar": "neutre",
+      "risque": null,
+      "calculee": {
+       "dollar": "neutre",
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Neutre : prime de terme 10 ans US, variation sur 4 semaines (prime de risque budgétaire) : −4 pb, aucun effet sur USD)"
+      },
+      "origine": {
+       "dollar": "calcul Python",
+       "risque": null
+      },
+      "devises_concernees": [
+       "EUR"
+      ],
+      "texte": ""
+     },
+     "comprendre": "",
+     "desk": "",
+     "conviction": {
+      "niveau": "faible",
+      "origine": "calcul Python",
+      "justification": ""
+     },
+     "source_ids": [
+      "src_144",
+      "src_145",
+      "src_146",
+      "src_147"
+     ],
+     "donnees_calculees": [
+      {
+       "texte": "USD : 10 ans 5.08 % (+24 pb sur 4 semaines), prime de terme 10 ans 0.87 %, dette / PIB 121.2 % (2026-04)",
+       "source_id": "src_144"
+      },
+      {
+       "texte": "EUR : 10 ans 3.31 % (+2 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
+       "source_id": "src_145"
+      },
+      {
+       "texte": "GBP : 10 ans 5.24 % (+10 pb sur 4 semaines), dette / PIB 101.2 % (2024)",
+       "source_id": "src_146"
+      },
+      {
+       "texte": "JPY : 10 ans 2.81 % (+0 pb sur 4 semaines), dette / PIB 240.0 % (2023)",
+       "source_id": "src_147"
+      },
+      {
+       "texte": "CHF : 10 ans 0.51 %",
+       "source_id": "src_148"
+      },
+      {
+       "texte": "CAD : 10 ans 3.84 % (+17 pb sur 4 semaines), dette / PIB 110.8 % (2024)",
+       "source_id": "src_149"
+      },
+      {
+       "texte": "AUD : 10 ans 4.92 % (-16 pb sur 4 semaines), dette / PIB 49.8 % (2024)",
+       "source_id": "src_150"
+      },
+      {
+       "texte": "NZD : 10 ans 5.01 %",
+       "source_id": "src_151"
+      },
+      {
+       "texte": "CNY : dette / PIB 88.3 % (2024)",
+       "source_id": "src_152"
+      }
+     ],
+     "sources_indisponibles": [],
+     "mesure": null,
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+    },
+    {
+     "numero": 5,
+     "cle": "interconnexions",
+     "nom": "Interconnexions de marchés",
+     "diagnostic": "",
+     "donnees_insuffisantes": false,
+     "direction": {
+      "dollar": "neutre",
+      "risque": "neutre",
+      "calculee": {
+       "dollar": "neutre",
+       "risque": "neutre",
+       "regle": "risque : VIX (≥ 25 ou +25 % sur 7 j : risk off ; ≤ 14 sans hausse : risk on) ; dollar : indice dollar large Fed sur 7 j (±0,5 %)"
+      },
+      "origine": {
+       "dollar": "calcul Python",
+       "risque": "calcul Python"
+      },
+      "devises_concernees": [],
+      "texte": ""
+     },
+     "comprendre": "",
+     "desk": "",
+     "conviction": {
+      "niveau": "moyen",
+      "origine": "calcul Python",
+      "justification": ""
+     },
+     "source_ids": [
+      "src_010",
+      "src_153",
+      "src_013",
+      "src_154"
+     ],
+     "donnees_calculees": [
+      {
+       "texte": "VIX 18.46 le 2026-12-03 (-31.1 % sur 7 j)",
+       "source_id": "src_010",
+       "indicateur": "vix",
+       "valeur": 18.46,
+       "date": "2026-12-03"
+      },
+      {
+       "texte": "Indice dollar large (Fed) 123.9881 le 2026-11-27 (+0.32 % sur 7 j)",
+       "source_id": "src_153",
+       "indicateur": "dollar_large",
+       "valeur": 123.9881,
+       "date": "2026-11-27"
+      },
+      {
+       "texte": "S&P 500 7405.98 le 2026-12-03 (+0.06 % sur la séance)",
+       "source_id": "src_013",
+       "indicateur": "sp500",
+       "valeur": 7405.98,
+       "date": "2026-12-03"
+      },
+      {
+       "texte": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot : 2260.52 le 2026-12-03 (+4.66 % sur 7 j)",
+       "source_id": "src_154"
+      },
+      {
+       "texte": "Courbe US 10 ans - 2 ans : +0.22 pt le 2026-12-03 (aplatissement : compression du spread — momentum de cycle en question)",
+       "source_id": "src_015"
+      }
+     ],
+     "sources_indisponibles": [],
+     "mesure": {
+      "libelle": "VIX",
+      "valeur": 18.46,
+      "unite": "pts",
+      "seuil_bas": 14,
+      "seuil_haut": 25,
+      "date": "2026-12-03",
+      "source": "FRED (VIXCLS)",
+      "si_haut": "Risk off",
+      "si_bas": "Risk on",
+      "raison": null
+     },
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+    },
+    {
+     "numero": 6,
+     "cle": "geopolitique",
+     "nom": "Géopolitique",
+     "diagnostic": "",
+     "donnees_insuffisantes": false,
+     "direction": {
+      "dollar": "haussier",
+      "risque": "risk_off",
+      "calculee": {
+       "dollar": "haussier",
+       "risque": "risk_off",
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
+      },
+      "origine": {
+       "dollar": "calcul Python",
+       "risque": "calcul Python"
+      },
+      "devises_concernees": [
+       "USD",
+       "JPY",
+       "CHF"
+      ],
+      "texte": ""
+     },
+     "comprendre": "",
+     "desk": "",
+     "conviction": {
+      "niveau": "moyen",
+      "origine": "calcul Python",
+      "justification": ""
+     },
+     "source_ids": [
+      "src_155",
+      "src_156",
+      "src_157",
+      "src_158"
+     ],
+     "donnees_calculees": [
+      {
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Sanctions 1, Refuge (conflits) 10",
+       "source_id": "src_155"
+      },
+      {
+       "texte": "World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_156"
+      },
+      {
+       "texte": "Nvidia’s chips helped train a Chinese satellite’s AI. Then Iran used it to attack the U.S. — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_157"
+      },
+      {
+       "texte": "Business leaders warn AI boom could be leaving Black Americans behind — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_158"
+      }
+     ],
+     "sources_indisponibles": [],
+     "mesure": null,
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+    },
+    {
+     "numero": 7,
+     "cle": "price_action",
+     "nom": "Price action et flux",
+     "diagnostic": "",
+     "donnees_insuffisantes": false,
+     "direction": {
+      "dollar": "haussier",
+      "risque": "risk_on",
+      "calculee": {
+       "dollar": "haussier",
+       "risque": "risk_on",
+       "regle": "dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul)"
+      },
+      "origine": {
+       "dollar": "calcul Python",
+       "risque": "calcul Python"
+      },
+      "devises_concernees": [
+       "NZD",
+       "JPY",
+       "CHF"
+      ],
+      "texte": ""
+     },
+     "comprendre": "",
+     "desk": "",
+     "conviction": {
+      "niveau": "eleve",
+      "origine": "calcul Python",
+      "justification": ""
+     },
+     "source_ids": [
+      "src_026",
+      "src_023",
+      "src_159",
+      "src_159"
+     ],
+     "donnees_calculees": [
+      {
+       "texte": "Indice USD synthétique +0.53 % sur 5 j, RSI 72.9, tendance de fond haussier",
+       "source_id": "src_026"
+      },
+      {
+       "texte": "Variation 5 j (force de la devise) : AUD -0.42 %, NZD -0.90 %, CAD +0.32 %, JPY -0.74 %, CHF -1.25 % ; écart risque - refuge +0.66 pt",
+       "source_id": "src_023"
+      },
+      {
+       "texte": "COT CFTC, spéculateurs (positions du 2026-12-01) : CAD net -65 095 (-30 124 sur la semaine), percentile 52 s 48 ; AUD net -167 381 (+17 447 sur la semaine), percentile 52 s 6 ; NZD net -58 758 (+4 456 sur la semaine), percentile 52 s 13 ; EUR net -95 094 (+27 810 sur la semaine), percentile 52 s 17 ; USD net +12 502 (-649 sur la semaine), percentile 52 s 62 ; JPY net +90 615 (-49 103 sur la semaine), percentile 52 s 88 ; GBP net -36 015 (+598 sur la semaine), percentile 52 s 85 ; CHF net -8 252 (-4 217 sur la semaine), percentile 52 s 98. Non couvert : CNY.",
+       "source_id": "src_159"
+      },
+      {
+       "texte": "Positionnement extrême (≥ 90e ou ≤ 10e percentile sur 52 semaines) : AUD (short extrême), CHF (long extrême) — risque de retournement si le flux s'inverse.",
+       "source_id": "src_159"
+      }
+     ],
+     "sources_indisponibles": [],
+     "mesure": {
+      "libelle": "indice USD synthétique, 5 j",
+      "valeur": 0.53,
+      "unite": "%",
+      "seuil_bas": -0.3,
+      "seuil_haut": 0.3,
+      "date": "2026-12-05",
+      "source": "calcul local (Twelve Data, série unique)",
+      "si_haut": "Dollar haussier",
+      "si_bas": "Dollar baissier",
+      "raison": null
+     },
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+    },
+    {
+     "numero": 8,
+     "cle": "offre_demande",
+     "nom": "Offre et demande",
+     "diagnostic": "",
+     "donnees_insuffisantes": false,
+     "direction": {
+      "dollar": "neutre",
+      "risque": null,
+      "calculee": {
+       "dollar": "neutre",
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Sans règle : aucune règle de cet engrenage ne concerne USD)"
+      },
+      "origine": {
+       "dollar": "calcul Python",
+       "risque": null
+      },
+      "devises_concernees": [
+       "CAD",
+       "NZD",
+       "AUD"
+      ],
+      "texte": ""
+     },
+     "comprendre": "",
+     "desk": "",
+     "conviction": {
+      "niveau": "moyen",
+      "origine": "calcul Python",
+      "justification": ""
+     },
+     "source_ids": [
+      "src_011",
+      "src_012",
+      "src_160",
+      "src_161"
+     ],
+     "donnees_calculees": [
+      {
+       "texte": "WTI 86.72 $ le 2026-12-01 (+5.5 % sur 7 j)",
+       "source_id": "src_011",
+       "indicateur": "wti",
+       "valeur": 86.72,
+       "date": "2026-12-01",
+       "neutralise": false
+      },
+      {
+       "texte": "Brent 98.28 $ le 2026-12-01 (+7.1 % sur 7 j)",
+       "source_id": "src_012",
+       "indicateur": "brent",
+       "valeur": 98.28,
+       "date": "2026-12-01",
+       "neutralise": false
+      },
+      {
+       "texte": "Stocks de brut US hors réserve stratégique : 422.2 M barils au 2026-11-27 (+3.3 M sur la semaine, +12.4 M sur 4 semaines)",
+       "source_id": "src_160"
+      },
+      {
+       "texte": "USD balance commerciale -105.0B (2026-11-04)",
+       "source_id": "src_161"
+      },
+      {
+       "texte": "EUR balance commerciale -8.7B (2026-11-13)",
+       "source_id": "src_162"
+      },
+      {
+       "texte": "GBP balance commerciale -22.3B (2026-11-12)",
+       "source_id": "src_163"
+      },
+      {
+       "texte": "JPY balance commerciale -0.77T (2026-11-17)",
+       "source_id": "src_164"
+      },
+      {
+       "texte": "CHF balance commerciale 1.3B (2026-09)",
+       "source_id": "src_165"
+      },
+      {
+       "texte": "CAD balance commerciale 5.4B (2026-11-04)",
+       "source_id": "src_166"
+      },
+      {
+       "texte": "AUD balance commerciale 2.83B (2026-11-05)",
+       "source_id": "src_167"
+      },
+      {
+       "texte": "NZD balance commerciale -2772M (2026-11-18)",
+       "source_id": "src_168"
+      },
+      {
+       "texte": "CNY balance commerciale 713B (2026-11-10)",
+       "source_id": "src_169"
+      }
+     ],
+     "sources_indisponibles": [],
+     "mesure": null,
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+    }
+   ],
+   "chaines": [],
+   "conflits": [
+    {
+     "engrenages": [
+      6,
+      7
+     ],
+     "texte": "Géopolitique (risk_off) contre Price action et flux (risk_on) sur le risque global",
+     "source_ids": [],
+     "origine": "calcul Python"
+    }
+   ],
+   "concept": null,
+   "controles": [],
+   "coherence": {
+    "alignes": 4,
+    "evaluables": 7,
+    "sur": 7,
+    "engrenages_alignes": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "engrenages_evaluables": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "theme_fort": true,
+    "theme_neutre": false,
+    "libelle": "4 sur 7 évaluables",
+    "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
+   },
+   "repli_python": true,
+   "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
+   "rafraichi_le": "2026-12-05T01:12:41+00:00"
+  },
+  "classement_devises": [
+   {
+    "rang": 1,
+    "devise": "USD",
+    "score_confluence": 84,
+    "risk_on_off": "off"
+   },
+   {
+    "rang": 2,
+    "devise": "CNY",
+    "score_confluence": 68,
+    "risk_on_off": "neutre"
+   },
+   {
+    "rang": 3,
+    "devise": "GBP",
+    "score_confluence": 46,
+    "risk_on_off": "neutre"
+   },
+   {
+    "rang": 4,
+    "devise": "CAD",
+    "score_confluence": 42,
+    "risk_on_off": "on"
+   },
+   {
+    "rang": 5,
+    "devise": "AUD",
+    "score_confluence": 38,
+    "risk_on_off": "on"
+   },
+   {
+    "rang": 6,
+    "devise": "NZD",
+    "score_confluence": 32,
+    "risk_on_off": "on"
+   },
+   {
+    "rang": 7,
+    "devise": "CHF",
+    "score_confluence": 31,
+    "risk_on_off": "off"
+   },
+   {
+    "rang": 8,
+    "devise": "JPY",
+    "score_confluence": 22,
+    "risk_on_off": "off"
+   },
+   {
+    "rang": 9,
+    "devise": "EUR",
+    "score_confluence": 12,
+    "risk_on_off": "neutre"
+   }
+  ],
+  "devises_indisponibles": []
+ },
+ "devises": [
+  {
+   "devise": "USD",
+   "risk_on_off": "off",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 84,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 20,
+     "justification": "Taux directeur effectif à 3,89%, nettement au-dessus de la médiane G8, soutenant structurellement le dollar.",
+     "source_id": "src_005"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Aucune publication d'inflation majeure ce jour, lecture neutre pour l'indice des prix.",
+     "source_id": "src_038"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 1,
+     "poids": 12,
+     "justification": "Spread 10Y-2Y à 0,22% en régime d'aplatissement, confirmant un profil obligataire attractif pour le billet vert.",
+     "source_id": "src_015"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 1,
+     "poids": 10,
+     "justification": "VIX à 18,46 en légère hausse, renforçant le rôle de valeur refuge du dollar.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": 1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 105,26 en progression sur 5 séances (+0,53%), traduisant une dynamique acheteuse.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 1,
+     "poids": 10,
+     "justification": "ISM services à 55,8 vs 54,5 attendu, marquant une surprise positive de l'activité tertiaire.",
+     "source_id": "src_128"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 1,
+     "poids": 8,
+     "justification": "Carry positif de 1,14 par rapport à la médiane G8, attirant des flux réguliers vers les actifs USD.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI à 72,9 en zone de surachat, signalant un risque de consolidation technique à court terme.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": 1,
+     "poids": 7,
+     "justification": "Cours solidement au-dessus des moyennes mobiles (MM100 et MM200), validant la structure haussière de fond.",
+     "source_id": "src_026"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "haussier",
+    "commentaire": "Dow : hauts et bas successivement plus hauts sur l'indice synthétique.",
+    "source_id": "src_026"
+   },
+   "carry": {
+    "taux_directeur": 3.89,
+    "differentiel_vs_mediane_g8": 1.14,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Surveillance du support à 104,51 (3 impacts) : un maintien au-dessus de ce seuil préserverait la dynamique haussière de fond dans le sens de la tendance weekly.",
+     "source_id": "src_026",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Le NFP de novembre ressort à −6K contre +90K attendu, marquant une déception majeure qui pourrait fragiliser le narratif de résilience absolue du marché du travail.",
+     "source_id": "src_120",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le dollar conserve une orientation haussière robuste portée par des taux avantageux et des PMI solides, malgré un NFP décevant et un RSI en surachat.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "3.89 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DFF, taux effectif)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI)",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI — Final Services PMI",
+     "valeur": null,
+     "prevision": "54.7",
+     "precedent": "54.7",
+     "source": "ForexFactory",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "+1.14 pt",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "72.9 (surachat) · percentile 5 ans 97",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "haussier weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La Fed adopte une posture strictement data dependent face à des indicateurs d'emploi en net ralentissement et des pressions sur les prix persistantes.",
+     "source_id": "src_127"
+    },
+    "evenements": [
+     {
+      "texte": "Publication du rapport NFP de novembre affichant −6K créations d'emplois contre +90K attendus.",
+      "source_id": "src_120",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": 1.34,
+    "precedent": 0.87,
+    "tendance": "hausse",
+    "n": 5
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 88
+    },
+    {
+     "date": "2026-12-02",
+     "score": 82
+    },
+    {
+     "date": "2026-12-04",
+     "score": 88
+    },
+    {
+     "date": "2026-12-05",
+     "score": 84
+    }
+   ]
+  },
+  {
+   "devise": "EUR",
+   "risk_on_off": "neutre",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 12,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": -1,
+     "poids": 20,
+     "justification": "Taux de dépôt BCE à 2,50%, inférieur à la médiane G8, pesant sur l'attractivité de la monnaie unique.",
+     "source_id": "src_014"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Estimation flash de l'inflation conforme aux attentes à 3,8% en glissement annuel, sans surprise majeure.",
+     "source_id": "src_080"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Spread de rendement 2 ans face aux États-Unis à −179 pb, pénalisant l'euro en raison d'un différentiel creusé.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 10,
+     "justification": "VIX à 18,46 traduisant une aversion au risque modérée qui ne favorise pas l'euro.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice USD synthétique fort à 105,26 pesant mécaniquement sur la parité EUR/USD.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "PMI services et manufacturiers de la zone euro globalement conformes aux attentes, sans impulsion notable.",
+     "source_id": "src_045"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Carry négatif de −0,25 par rapport à la médiane G8, incitant aux flux de portage sortants.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI à 27,1 en zone de survente, confirmant un momentum lourd et vendeur.",
+     "source_id": "src_018"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Cours de l'EUR/USD sous les MM100 et MM200, aligné sur la tendance baissière weekly.",
+     "source_id": "src_018"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "baissier",
+    "commentaire": "Dow : hauts et bas successivement plus bas sur la paire EUR/USD.",
+    "source_id": "src_018"
+   },
+   "carry": {
+    "taux_directeur": 2.5,
+    "differentiel_vs_mediane_g8": -0.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Test de la zone de survente (RSI à 27,1) : un rebond technique est envisageable si le cours parvient à accrocher les résistances proches de 1,0919.",
+     "source_id": "src_018",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Pression persistante liée au spread de taux 2 ans EUR/USD à −179 pb, confirmant le désavantage de rendement de la zone euro face aux États-Unis.",
+     "source_id": "src_017",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "L'euro subit une forte pression baissière, lesté par un différentiel de taux négatif face au dollar et un momentum en survente.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "2.5 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (ECBDFR, taux de la facilité de dépôt de la BCE)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI) — Core CPI Flash Estimate y/y",
+     "valeur": null,
+     "prevision": "2.6%",
+     "precedent": "2.5%",
+     "source": "ForexFactory",
+     "date": "2026-12-01",
+     "anciennete_jours": 4,
+     "note": ""
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI — Spanish Services PMI",
+     "valeur": null,
+     "prevision": "56.1",
+     "precedent": "57.2",
+     "source": "ForexFactory",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "-0.25 pt · spread 2 ans vs US -179 pb",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config + marché obligataire)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "27.1 (survente) · percentile 5 ans 3",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "baissier weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La BCE reste data dependent tout en préparant le terrain pour un assouplissement progressif face à une économie atone.",
+     "source_id": "src_124"
+    },
+    "evenements": [
+     {
+      "texte": "Interventions publiques de la présidente de la BCE Christine Lagarde et du président de la Bundesbank Joachim Nagel.",
+      "source_id": "src_039",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": -0.58,
+    "precedent": -0.23,
+    "tendance": "baisse",
+    "n": 9
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 0
+    },
+    {
+     "date": "2026-12-02",
+     "score": 30
+    },
+    {
+     "date": "2026-12-04",
+     "score": 12
+    },
+    {
+     "date": "2026-12-05",
+     "score": 12
+    }
+   ]
+  },
+  {
+   "devise": "GBP",
+   "risk_on_off": "neutre",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 46,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 20,
+     "justification": "Taux directeur de la BoE à 4,00%, supérieur à la médiane G8, offrant un soutien de portage.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Aucune publication d'inflation majeure au Royaume-Uni ce jour, impact neutre.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 0,
+     "poids": 12,
+     "justification": "Spread de rendement 2 ans vs USD à −13 pb, traduisant un équilibre relatif sur la partie courte.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 10,
+     "justification": "VIX à 18,46 reflétant une frilosité ambiante peu propice au dynamisme de la livre.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice dollar fort à 105,26 pénalisant la valorisation de la livre sterling.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "PMI construction et services conformes aux attentes de consensus.",
+     "source_id": "src_029"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 1,
+     "poids": 8,
+     "justification": "Carry attractif de +1,25 par rapport à la médiane G8, soutenant structurellement la devise.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI à 32,0 en zone de momentum baissier prononcé.",
+     "source_id": "src_019"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "GBP/USD évoluant sous ses moyennes mobiles 100 et 200, en cohérence avec la tendance weekly baissière.",
+     "source_id": "src_019"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "baissier",
+    "commentaire": "Dow : hauts et bas successivement plus bas sur la paire GBP/USD.",
+    "source_id": "src_019"
+   },
+   "carry": {
+    "taux_directeur": 4.0,
+    "differentiel_vs_mediane_g8": 1.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Le différentiel de taux favorable (+1,25 pt au-dessus de la médiane G8) constitue un socle de soutien en cas de stabilisation de l'indice dollar.",
+     "source_id": "src_016",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "La configuration technique reste sous pression avec un cours sous la MM200 (1,3375) et un PMI construction bas à 44,2.",
+     "source_id": "src_019",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "La livre sterling bénéficie d'un portage de taux attractif mais demeure bridée par une tendance technique baissière face à un dollar fort.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "4.0 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "registre macro (ForexFactory, publication officielle)",
+     "date": "2026-11-05",
+     "anciennete_jours": 30,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI)",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI — Construction PMI",
+     "valeur": null,
+     "prevision": "44.2",
+     "precedent": "43.6",
+     "source": "ForexFactory",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": ""
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "+1.25 pt · spread 2 ans vs US -13 pb",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config + marché obligataire)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "32.0 (momentum baissier) · percentile 5 ans 7",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "baissier weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La BoE maintient une approche data dependent, tiraillée entre une inflation de services tenace et des signes de ralentissement de l'activité.",
+     "source_id": "src_122"
+    },
+    "evenements": [
+     {
+      "texte": "Interventions de plusieurs membres du Monetary Policy Committee (Mann, Pill, Breeden) au cours de la semaine.",
+      "source_id": "src_061",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": 0.18,
+    "precedent": 0.48,
+    "tendance": "baisse",
+    "n": 10
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 52
+    },
+    {
+     "date": "2026-12-02",
+     "score": 46
+    },
+    {
+     "date": "2026-12-04",
+     "score": 40
+    },
+    {
+     "date": "2026-12-05",
+     "score": 46
+    }
+   ]
+  },
+  {
+   "devise": "JPY",
+   "risk_on_off": "off",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 22,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": -1,
+     "poids": 20,
+     "justification": "Taux directeur à 1,227 %, nettement sous la médiane G8 et ancré par un carry négatif persistant.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Aucune publication majeure de CPI surprise sur la période récente observée.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Écart de rendement 2 ans vs États-Unis à −300 pb, pesant structurellement sur la devise.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 1,
+     "poids": 10,
+     "justification": "VIX à 18,46 en légère hausse, offrant un soutien ponctuel au yen par son statut refuge.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 105,26 en phase haussière, pénalisant la parité USD/JPY.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Indicateurs d'activité secondaires sans surprise majeure publiée ce jour.",
+     "source_id": "src_054"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Différentiel de carry à −1,52 par rapport à la médiane G8, défavorable aux flux de placement.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI journalier à 36,1 en zone de momentum baissier affirmé.",
+     "source_id": "src_020"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Prix sous la résistance majeure identifiée à 0,625 (0,00625), confirmant la pression vendeuse.",
+     "source_id": "src_020"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "baissier",
+    "commentaire": "Dow : hauts et bas successivement plus bas sur USD/JPY",
+    "source_id": "src_020"
+   },
+   "carry": {
+    "taux_directeur": 1.227,
+    "differentiel_vs_mediane_g8": -1.52,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Surveillance de la zone de résistance à 0,00625 : une clôture en faveur du yen validerait la structure baissière de fond.",
+     "source_id": "src_020",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Le différentiel de taux négatif de −300 pb face aux États-Unis maintient le risque de débouclage ou de pression sur les rendements.",
+     "source_id": "src_017",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le yen reste pénalisé par un différentiel de taux très défavorable et un momentum technique fragile, malgré un léger soutien des indicateurs de volatilité.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "1.227 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "Banque du Japon (STRDCLUCON, taux d'appel au jour le jour non garanti)",
+     "date": "2026-12-02",
+     "anciennete_jours": 3,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI)",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "-1.52 pt · spread 2 ans vs US -300 pb",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config + marché obligataire)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "36.1 (momentum baissier) · percentile 5 ans 21",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "baissier weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La Banque du Japon maintient une approche prudente et dépendante des données, ajustant progressivement sa politique face aux pressions salariales tout en évitant de brusquer les marchés.",
+     "source_id": "src_016"
+    },
+    "evenements": [
+     {
+      "texte": "Publication de la base monétaire en glissement annuel montrant une contraction de −11,2 %.",
+      "source_id": "src_093",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": 0.01,
+    "precedent": -0.1,
+    "tendance": "stable",
+    "n": 6
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 22
+    },
+    {
+     "date": "2026-12-02",
+     "score": 28
+    },
+    {
+     "date": "2026-12-03",
+     "score": 12
+    },
+    {
+     "date": "2026-12-04",
+     "score": 11
+    },
+    {
+     "date": "2026-12-05",
+     "score": 22
+    }
+   ]
+  },
+  {
+   "devise": "CHF",
+   "risk_on_off": "off",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 31,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": -1,
+     "poids": 20,
+     "justification": "Taux directeur maintenu à 0,0 %, le plus faible de l'espace G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 1,
+     "poids": 15,
+     "justification": "CPI mensuel publié à −0,2 % vs −0,2 % attendu, marquant une stabilité sans surprise excessive de l'inflation.",
+     "source_id": "src_055"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 0,
+     "poids": 12,
+     "justification": "Rendement à 10 ans suisse à 0,51 %, sans dynamique de pentification notable.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 1,
+     "poids": 10,
+     "justification": "VIX à 18,46, apportant un soutien modéré au statut de valeur refuge du franc.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 105,26 en progression, pesant mécaniquement sur la parité USD/CHF.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": -1,
+     "poids": 10,
+     "justification": "PMI manufacturier à 56,2 vs 56,7 en prévision, traduisant un léger fléchissement de l'activité.",
+     "source_id": "src_073"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Carry de −2,75 par rapport à la médiane G8, pénalisant l'attractivité des placements en francs.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI journalier à 32,2 en zone de momentum baissier prononcé.",
+     "source_id": "src_021"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Cours de la devise nettement sous sa moyenne mobile à 200 jours, validant la tendance baissière de fond.",
+     "source_id": "src_021"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "baissier",
+    "commentaire": "Dow : succession de sommets et de creux descendants sur USD/CHF",
+    "source_id": "src_021"
+   },
+   "carry": {
+    "taux_directeur": 0.0,
+    "differentiel_vs_mediane_g8": -2.75,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Surveillance de la résistance majeure à 1,18629 : un test rejeté confirmerait la dynamique de consolidation sous les moyennes mobiles.",
+     "source_id": "src_021",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Le différentiel de taux de −2,75 points face à la médiane G8 prive le franc de tout soutien de portage.",
+     "source_id": "src_016",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le franc suisse souffre d'un portage nul et d'un momentum technique baissier, ne trouvant de répit que dans la volatilité globale des marchés.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "0.0 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "registre macro (ForexFactory, publication officielle)",
+     "date": "2026-09-24",
+     "anciennete_jours": 72,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI) — CPI m/m",
+     "valeur": null,
+     "prevision": "-0.2%",
+     "precedent": "0.2%",
+     "source": "ForexFactory",
+     "date": "2026-12-02",
+     "anciennete_jours": 3,
+     "note": ""
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI — Manufacturing PMI",
+     "valeur": null,
+     "prevision": "56.2",
+     "precedent": "56.7",
+     "source": "ForexFactory",
+     "date": "2026-12-01",
+     "anciennete_jours": 4,
+     "note": ""
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "-2.75 pt",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "32.2 (momentum baissier) · percentile 5 ans 6",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "baissier weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La Banque Nationale Suisse adopte une posture prudente et pragmatique, attentive aux mouvements du taux de change et prête à intervenir pour contrer une appréciation excessive.",
+     "source_id": "src_016"
+    },
+    "evenements": [
+     {
+      "texte": "Publication de l'indice des prix à la consommation mensuel ressortant à −0,2 %.",
+      "source_id": "src_055",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": 0.03,
+    "precedent": 0.45,
+    "tendance": "baisse",
+    "n": 4
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 34
+    },
+    {
+     "date": "2026-12-02",
+     "score": 15
+    },
+    {
+     "date": "2026-12-03",
+     "score": 0
+    },
+    {
+     "date": "2026-12-04",
+     "score": 22
+    },
+    {
+     "date": "2026-12-05",
+     "score": 31
+    }
+   ]
+  },
+  {
+   "devise": "CAD",
+   "risk_on_off": "on",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 42,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 0,
+     "poids": 20,
+     "justification": "Taux directeur stable à 2,50 %, en ligne avec la médiane des économies du G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Pas de surprise majeure d'inflation publiée sur la période récente.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Spread des rendements à 2 ans vs États-Unis à −141 pb, signalant un désavantage comparatif persistant.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 1,
+     "poids": 10,
+     "justification": "VIX à 18,46, traduisant une aversion au risque mesurée qui pèse sur les devises cycliques.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 105,26 en hausse, exerçant une pression sur la paire USD/CAD.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 1,
+     "poids": 10,
+     "justification": "Indicateurs d'emploi robustes avec une variation de +23,9K contre +20K attendus.",
+     "source_id": "src_119"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Différentiel de carry de −0,25 par rapport à la médiane G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": 0,
+     "poids": 8,
+     "justification": "RSI à 50,5, traduisant une neutralité absolue du momentum à court terme.",
+     "source_id": "src_022"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Cours de la devise situé sous la moyenne mobile à 200 jours, reflétant la tendance de fond baissière.",
+     "source_id": "src_022"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "baissier",
+    "commentaire": "Dow : succession de sommets et de creux descendants sur USD/CAD",
+    "source_id": "src_022"
+   },
+   "carry": {
+    "taux_directeur": 2.5,
+    "differentiel_vs_mediane_g8": -0.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Test de la zone de support à 0,7007 : un rebond confirmé par les statistiques d'emploi solides renforcerait le dollar canadien.",
+     "source_id": "src_022",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Le spread obligataire de −141 pb face aux États-Unis limite la portée haussière des bonnes statistiques macroéconomiques internes.",
+     "source_id": "src_017",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le dollar canadien bénéficie de données d'emploi supérieures aux attentes mais reste freiné par un spread obligataire défavorable face au billet vert.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "2.5 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "registre macro (ForexFactory, publication officielle)",
+     "date": "2026-10-28",
+     "anciennete_jours": 38,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI)",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI — Ivey PMI",
+     "valeur": null,
+     "prevision": "57.5",
+     "precedent": "58.3",
+     "source": "ForexFactory",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": ""
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "-0.25 pt · spread 2 ans vs US -141 pb",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config + marché obligataire)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "50.5 (momentum haussier) · percentile 5 ans 59",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "baissier weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "petrole_contexte",
+     "nom": "Pétrole WTI (contexte)",
+     "valeur": 86.72,
+     "prevision": null,
+     "precedent": 82.77,
+     "source": "FRED",
+     "date": "2026-12-01",
+     "anciennete_jours": 4,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La Banque du Canada maintient une approche flexible et dépendante des données, évaluant l'impact des taux sur l'inflation et la croissance après ses récents ajustements.",
+     "source_id": "src_016"
+    },
+    "evenements": [
+     {
+      "texte": "Publication de la variation de l'emploi en novembre ressortant à +23,9K contre +20K estimés.",
+      "source_id": "src_119",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": -0.53,
+    "precedent": -0.59,
+    "tendance": "stable",
+    "n": 7
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 12
+    },
+    {
+     "date": "2026-12-02",
+     "score": 38
+    },
+    {
+     "date": "2026-12-03",
+     "score": 18
+    },
+    {
+     "date": "2026-12-04",
+     "score": 31
+    },
+    {
+     "date": "2026-12-05",
+     "score": 42
+    }
+   ]
+  },
+  {
+   "devise": "AUD",
+   "risk_on_off": "on",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 38,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 20,
+     "justification": "Taux directeur à 4,85% nettement au-dessus de la médiane G8 avec une banque centrale attentive.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Pas de publication CPI majeure récente avec surprise chiffrée ce jour.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 0,
+     "poids": 12,
+     "justification": "Courbe des taux US en aplatissement, impact neutre direct sur l'AUD.",
+     "source_id": "src_015"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 10,
+     "justification": "VIX à 18,46 en hausse traduisant une aversion au risque pénalisant les devises pro-cycliques.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 105,26 en phase haussière exerçant une forte pression baissière sur l'AUD.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Données PMI de services locales sans surprise majeure publiée ce jour.",
+     "source_id": "src_066"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Spread des rendements 2 ans vs États-Unis à −19 pb en contraction sur la semaine, réduisant l'attrait du portage.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI 14 à 27,0 en zone de survente marquant un fort momentum baissier.",
+     "source_id": "src_023"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Structure technique sous les moyennes mobiles avec des résistances proches pesant sur les cours.",
+     "source_id": "src_023"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "range",
+    "commentaire": "Dow : pivots non alignés (structure mixte)",
+    "source_id": "src_023"
+   },
+   "carry": {
+    "taux_directeur": 4.85,
+    "differentiel_vs_mediane_g8": 2.1,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Surveillance de la zone de résistance à 0,6615 (2 impacts) : une clôture daily au-dessus validerait un rééquilibrage technique.",
+     "source_id": "src_023",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Détérioration du sentiment de marché global en séance avec un VIX en hausse pénalisant l'AUD.",
+     "source_id": "src_010",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "L'AUD subit une forte pression baissière, lesté par un dollar fort et des indicateurs de momentum en survente.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "4.85 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "registre macro (ForexFactory, publication officielle)",
+     "date": "2026-11-03",
+     "anciennete_jours": 32,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI)",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI — RatingDog Services PMI",
+     "valeur": null,
+     "prevision": "50.7",
+     "precedent": "50.8",
+     "source": "ForexFactory",
+     "date": "2026-12-02",
+     "anciennete_jours": 3,
+     "note": ""
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "+2.10 pt · spread 2 ans vs US -19 pb",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config + marché obligataire)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "27.0 (survente) · percentile 5 ans 1",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "range weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La RBA maintient un taux directeur élevé à 4,85% tout en restant strictement dépendante des publications pour arbitrer ses prochains mouvements face à la dynamique de croissance.",
+     "source_id": "src_016"
+    },
+    "evenements": [
+     {
+      "texte": "Discours de la gouverneur de la RBA Bullock abordant les perspectives économiques locales.",
+      "source_id": "src_071",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": 0.02,
+    "precedent": 0.04,
+    "tendance": "stable",
+    "n": 6
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 38
+    },
+    {
+     "date": "2026-12-02",
+     "score": 32
+    },
+    {
+     "date": "2026-12-04",
+     "score": 32
+    },
+    {
+     "date": "2026-12-05",
+     "score": 38
+    }
+   ]
+  },
+  {
+   "devise": "NZD",
+   "risk_on_off": "on",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 32,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 0,
+     "poids": 20,
+     "justification": "Taux directeur à 2,75% aligné sur la médiane G8, offrant un portage neutre.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Absence de nouvelle publication d'inflation majeure avec surprise ce jour.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 0,
+     "poids": 12,
+     "justification": "Aplatissement de la courbe US sans impact directionnel direct sur le NZD.",
+     "source_id": "src_015"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 10,
+     "justification": "VIX à 18,46 reflétant une aversion au risque néfaste pour le dollar néo-zélandais.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 105,26 pénalisant l'ensemble des paires majeures cotées contre le dollar.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Indicateurs d'activité sans écart notable par rapport aux attentes.",
+     "source_id": "src_066"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 0,
+     "poids": 8,
+     "justification": "Différentiel de taux neutre face à la médiane G8 sans attrait de portage marqué.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI 14 à 25,9 en zone de survente prononcée confirmant la pression vendeuse.",
+     "source_id": "src_024"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Tendance hebdomadaire baissière confirmée par des prix sous les moyennes mobiles.",
+     "source_id": "src_024"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "baissier",
+    "commentaire": "Dow : hauts et bas successivement plus bas",
+    "source_id": "src_024"
+   },
+   "carry": {
+    "taux_directeur": 2.75,
+    "differentiel_vs_mediane_g8": 0.0,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Test de la zone de résistance à 0,5596 (3 impacts) pour un potentiel retranchement technique conditionnel.",
+     "source_id": "src_024",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Poursuite du repli dans le cadre d'une tendance hebdomadaire fermement orientée à la baisse.",
+     "source_id": "src_024",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le NZD poursuit son mouvement correctif dans une tendance hebdomadaire baissière, pénalisé par la vigueur du dollar.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "2.75 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "registre macro (ForexFactory, publication officielle)",
+     "date": "2026-10-28",
+     "anciennete_jours": 38,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI)",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI — RatingDog Services PMI",
+     "valeur": null,
+     "prevision": "50.7",
+     "precedent": "50.8",
+     "source": "ForexFactory",
+     "date": "2026-12-02",
+     "anciennete_jours": 3,
+     "note": ""
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "+0.00 pt",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "25.9 (survente) · percentile 5 ans 1",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "baissier weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La RBNZ maintient une approche prudente à 2,75% en évaluant l'impact des données d'activité trimestrielles sur l'inflation domestique.",
+     "source_id": "src_016"
+    },
+    "evenements": [
+     {
+      "texte": "Publication de l'indice des prix du commerce extérieur et des permis de construire.",
+      "source_id": "src_092",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": 1.65,
+    "precedent": -1.62,
+    "tendance": "hausse",
+    "n": 2
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 28
+    },
+    {
+     "date": "2026-12-02",
+     "score": 22
+    },
+    {
+     "date": "2026-12-04",
+     "score": 22
+    },
+    {
+     "date": "2026-12-05",
+     "score": 32
+    }
+   ]
+  },
+  {
+   "devise": "CNY",
+   "risk_on_off": "neutre",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 68,
+   "detail_score": [
+    {
+     "indicateur": "fixing_pboc",
+     "sens": 1,
+     "poids": 22,
+     "justification": "Fixing de la PBoC encadrant strictement la parité et absorbant la volatilité extérieure.",
+     "source_id": "src_125"
+    },
+    {
+     "indicateur": "taux_directeur",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Taux directeur stable à 3,00% avec une politique monétaire axée sur le soutien ciblé.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 12,
+     "justification": "Absence de publication d'inflation majeure surprise ce jour.",
+     "source_id": null
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 12,
+     "justification": "Indicateurs PMI de services conformes aux attentes générales.",
+     "source_id": "src_066"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": 1,
+     "poids": 12,
+     "justification": "Indice USD synthétique à 105,26 soutenant la configuration technique de la paire USD/CNH.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 0,
+     "poids": 8,
+     "justification": "Portage neutre à 3,00% proche de la médiane G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 0,
+     "poids": 6,
+     "justification": "Impact neutre de la courbe externe sur le pilotage du yuan.",
+     "source_id": "src_015"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 0,
+     "poids": 6,
+     "justification": "Indicateur de volatilité sans impact directionnel direct sur le flottement dirigé.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": 0,
+     "poids": 4,
+     "justification": "RSI 14 à 51,9 sur USD/CNH en zone neutre pivot autour de 50.",
+     "source_id": "src_025"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": 1,
+     "poids": 3,
+     "justification": "Structure de prix maintenue au-dessus de sa moyenne mobile à 200 jours.",
+     "source_id": "src_025"
+    }
+   ],
+   "biais_banque_centrale": "data_dependent",
+   "tendance_fond": {
+    "unite_temps": "weekly",
+    "sens": "haussier",
+    "commentaire": "Dow : hauts et bas successivement plus hauts sur USD/CNH",
+    "source_id": "src_025"
+   },
+   "carry": {
+    "taux_directeur": 3.0,
+    "differentiel_vs_mediane_g8": 0.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Maintien de la stabilité du taux de référence permettant d'absorber efficacement les turbulences externes.",
+     "source_id": "src_125",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Tensions technologiques et réglementaires internationales pesant sur le climat des affaires en Chine.",
+     "source_id": "src_110",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le CNY évolue sous le contrôle strict du fixing de la PBoC, absorbant la vigueur du dollar et les frictions technologiques.",
+   "indicateurs_tableau": [
+    {
+     "indicateur": "fixing_pboc",
+     "nom": "Fixing / politique PBoC",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "taux_directeur",
+     "nom": "Taux directeur",
+     "valeur": "3.0 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "registre macro (ForexFactory, publication officielle)",
+     "date": "2026-11-20",
+     "anciennete_jours": 15,
+     "note": ""
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "nom": "Inflation (CPI)",
+     "valeur": null,
+     "prevision": null,
+     "precedent": null,
+     "source": "ForexFactory",
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "nom": "PMI — RatingDog Services PMI",
+     "valeur": null,
+     "prevision": "50.7",
+     "precedent": "50.8",
+     "source": "ForexFactory",
+     "date": "2026-12-02",
+     "anciennete_jours": 3,
+     "note": ""
+    },
+    {
+     "indicateur": "dxy",
+     "nom": "Indice USD (5 j)",
+     "valeur": "+0.53 %",
+     "prevision": null,
+     "precedent": null,
+     "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "nom": "Différentiel vs médiane G8",
+     "valeur": "+0.25 pt",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul (FRED + config)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    },
+    {
+     "indicateur": "yield_curve",
+     "nom": "Yield curve US (10Y-2Y)",
+     "valeur": "0.22 (aplatissement)",
+     "prevision": null,
+     "precedent": null,
+     "source": "FRED (DGS10/DGS2)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "vix",
+     "nom": "VIX",
+     "valeur": 18.46,
+     "prevision": null,
+     "precedent": 18.38,
+     "source": "FRED (VIXCLS)",
+     "date": "2026-12-03",
+     "anciennete_jours": 2,
+     "note": ""
+    },
+    {
+     "indicateur": "rsi",
+     "nom": "RSI (daily)",
+     "valeur": "51.9 (momentum haussier) · percentile 5 ans 53",
+     "prevision": null,
+     "precedent": null,
+     "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
+     "date": "2026-12-04",
+     "anciennete_jours": 1,
+     "note": "Deux sources existent : Twelve Data (cours de clôture du jour, 230 séances) et la Fed H.10 (taux de midi à New York, 5 ans, publiés avec une semaine de retard). Retenu : Twelve Data partout où il existe, car c'est le cours du jour ; la Fed H.10 ne sert qu'à prolonger l'historique vers le passé, remise à l'échelle au point de raccord pour ne créer aucun saut. Un seul chiffre est affiché partout."
+    },
+    {
+     "indicateur": "trendline",
+     "nom": "Structure de tendance",
+     "valeur": "haussier weekly, 3 zone(s)",
+     "prevision": null,
+     "precedent": null,
+     "source": "calcul local (Twelve Data)",
+     "date": "2026-12-05",
+     "anciennete_jours": 0,
+     "note": ""
+    }
+   ],
+   "contexte_geopolitique": {
+    "banque_centrale_pourquoi": {
+     "texte": "La PBoC maintient un taux directeur à 3,00% tout en ajustant quotidiennement son fixing pour piloter le yuan face aux pressions extérieures.",
+     "source_id": "src_016"
+    },
+    "evenements": [
+     {
+      "texte": "Surveillance des contrôles à l'exportation de semi-conducteurs et des enquêtes sur les relations technologiques.",
+      "source_id": "src_110",
+      "non_sourcee": false
+     }
+    ]
+   },
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-05T01:12:42+00:00"
+   },
+   "indice_surprise_30j": {
+    "indice": -0.43,
+    "precedent": 0.45,
+    "tendance": "baisse",
+    "n": 7
+   },
+   "historique_score_7j": [
+    {
+     "date": "2026-11-30",
+     "score": 78
+    },
+    {
+     "date": "2026-12-02",
+     "score": 54
+    },
+    {
+     "date": "2026-12-04",
+     "score": 80
+    },
+    {
+     "date": "2026-12-05",
+     "score": 68
+    }
+   ]
+  }
+ ],
+ "sources_citees": [
+  {
+   "id": "src_001",
+   "source": "FRED",
+   "detail": "cpi_us (CPIAUCSL)",
+   "date": "2026-10-01",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+  },
+  {
+   "id": "src_002",
+   "source": "FRED",
+   "detail": "core_pce (PCEPILFE)",
+   "date": "2026-10-01",
+   "url": "https://fred.stlouisfed.org/series/PCEPILFE"
+  },
+  {
+   "id": "src_003",
+   "source": "FRED",
+   "detail": "pib_us (GDP)",
+   "date": "2026-07-01",
+   "url": "https://fred.stlouisfed.org/series/GDP"
+  },
+  {
+   "id": "src_004",
+   "source": "FRED",
+   "detail": "nfp (PAYEMS)",
+   "date": "2026-11-01",
+   "url": "https://fred.stlouisfed.org/series/PAYEMS"
+  },
+  {
+   "id": "src_005",
+   "source": "FRED",
+   "detail": "taux_fed (DFF)",
+   "date": "2026-12-03",
+   "url": "https://fred.stlouisfed.org/series/DFF"
+  },
+  {
+   "id": "src_006",
+   "source": "FRED",
+   "detail": "fed_cible_basse (DFEDTARL)",
+   "date": "2026-12-04",
+   "url": "https://fred.stlouisfed.org/series/DFEDTARL"
+  },
+  {
+   "id": "src_007",
+   "source": "FRED",
+   "detail": "fed_cible_haute (DFEDTARU)",
+   "date": "2026-12-04",
+   "url": "https://fred.stlouisfed.org/series/DFEDTARU"
+  },
+  {
+   "id": "src_008",
+   "source": "FRED",
+   "detail": "rendement_10y (DGS10)",
+   "date": "2026-12-03",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "src_009",
+   "source": "FRED",
+   "detail": "rendement_2y (DGS2)",
+   "date": "2026-12-03",
+   "url": "https://fred.stlouisfed.org/series/DGS2"
+  },
+  {
+   "id": "src_010",
+   "source": "FRED",
+   "detail": "vix (VIXCLS)",
+   "date": "2026-12-03",
+   "url": "https://fred.stlouisfed.org/series/VIXCLS"
+  },
+  {
+   "id": "src_011",
+   "source": "FRED",
+   "detail": "petrole_wti (DCOILWTICO)",
+   "date": "2026-12-01",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+   "id": "src_012",
+   "source": "FRED",
+   "detail": "petrole_brent (DCOILBRENTEU)",
+   "date": "2026-12-01",
+   "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+  },
+  {
+   "id": "src_013",
+   "source": "FRED",
+   "detail": "sp500 (SP500)",
+   "date": "2026-12-03",
+   "url": "https://fred.stlouisfed.org/series/SP500"
+  },
+  {
+   "id": "src_014",
+   "source": "FRED",
+   "detail": "bce_depot (ECBDFR)",
+   "date": "2026-12-04",
+   "url": "https://fred.stlouisfed.org/series/ECBDFR"
+  },
+  {
+   "id": "src_015",
+   "source": "FRED",
+   "detail": "yield curve US 10Y-2Y (DGS10/DGS2)",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_016",
+   "source": "FRED + config",
+   "detail": "taux directeurs des 8 devises",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_017",
+   "source": "Marché obligataire (FRED, Bundesbank, BoE, MoF Japon, BoC, OCDE)",
+   "detail": "rendements souverains 2 ans / 10 ans et spread 2 ans vs USD",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_018",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique EUR — EUR/USD",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_019",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique GBP — GBP/USD",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_020",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique JPY — USD/JPY",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_021",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique CHF — USD/CHF",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_022",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique CAD — USD/CAD",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_023",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique AUD — AUD/USD",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_024",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique NZD — NZD/USD",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_025",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique CNY — USD/CNH",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_026",
+   "source": "Twelve Data (calculs locaux)",
+   "detail": "technique USD — indice USD synthétique (calcul local)",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_027",
+   "source": "Calcul local (Pearson, rendements Twelve Data)",
+   "detail": "matrice de corrélations 8 devises",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_028",
+   "source": "ForexFactory",
+   "detail": "French Industrial Production m/m",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_029",
+   "source": "ForexFactory",
+   "detail": "Construction PMI",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_030",
+   "source": "ForexFactory",
+   "detail": "Italian Retail Sales m/m",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_031",
+   "source": "ForexFactory",
+   "detail": "Retail Sales m/m",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_032",
+   "source": "ForexFactory",
+   "detail": "Employment Change",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_033",
+   "source": "ForexFactory",
+   "detail": "Unemployment Rate",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_034",
+   "source": "ForexFactory",
+   "detail": "Average Hourly Earnings m/m",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_035",
+   "source": "ForexFactory",
+   "detail": "Non-Farm Employment Change",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_036",
+   "source": "ForexFactory",
+   "detail": "Ivey PMI",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_037",
+   "source": "ForexFactory",
+   "detail": "Prelim UoM Consumer Sentiment",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_038",
+   "source": "ForexFactory",
+   "detail": "Prelim UoM Inflation Expectations",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_039",
+   "source": "ForexFactory",
+   "detail": "German Buba President Nagel Speaks",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_040",
+   "source": "ForexFactory",
+   "detail": "Spanish Services PMI",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_041",
+   "source": "ForexFactory",
+   "detail": "Italian Services PMI",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_042",
+   "source": "ForexFactory",
+   "detail": "French Final Services PMI",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_043",
+   "source": "ForexFactory",
+   "detail": "German Final Services PMI",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_044",
+   "source": "ForexFactory",
+   "detail": "ECB President Lagarde Speaks",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_045",
+   "source": "ForexFactory",
+   "detail": "Final Services PMI",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_046",
+   "source": "ForexFactory",
+   "detail": "PPI m/m",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_047",
+   "source": "ForexFactory",
+   "detail": "French 10-y Bond Auction",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_048",
+   "source": "ForexFactory",
+   "detail": "Challenger Job Cuts y/y",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_049",
+   "source": "ForexFactory",
+   "detail": "Labor Productivity q/q",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_050",
+   "source": "ForexFactory",
+   "detail": "Unemployment Claims",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_051",
+   "source": "ForexFactory",
+   "detail": "ISM Services PMI",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_052",
+   "source": "ForexFactory",
+   "detail": "Factory Orders m/m",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_053",
+   "source": "ForexFactory",
+   "detail": "Natural Gas Storage",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_054",
+   "source": "ForexFactory",
+   "detail": "Consumer Confidence",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_055",
+   "source": "ForexFactory",
+   "detail": "CPI m/m",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_056",
+   "source": "ForexFactory",
+   "detail": "French Gov Budget Balance",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_057",
+   "source": "ForexFactory",
+   "detail": "Spanish Unemployment Change",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_058",
+   "source": "ForexFactory",
+   "detail": "ECB President Lagarde Speaks",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_059",
+   "source": "ForexFactory",
+   "detail": "Italian Monthly Unemployment Rate",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_060",
+   "source": "ForexFactory",
+   "detail": "Unemployment Rate",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_061",
+   "source": "ForexFactory",
+   "detail": "MPC Member Mann Speaks",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_062",
+   "source": "ForexFactory",
+   "detail": "ADP Non-Farm Employment Change",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_063",
+   "source": "ForexFactory",
+   "detail": "Crude Oil Inventories",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_064",
+   "source": "ForexFactory",
+   "detail": "ANZ Commodity Prices m/m",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_065",
+   "source": "ForexFactory",
+   "detail": "Goods Trade Balance",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_066",
+   "source": "ForexFactory",
+   "detail": "RatingDog Services PMI",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_067",
+   "source": "ForexFactory",
+   "detail": "10-y Bond Auction",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_068",
+   "source": "ForexFactory",
+   "detail": "Commodity Prices y/y",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_069",
+   "source": "ForexFactory",
+   "detail": "Nationwide HPI m/m",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_070",
+   "source": "ForexFactory",
+   "detail": "Retail Sales y/y",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_071",
+   "source": "ForexFactory",
+   "detail": "RBA Gov Bullock Speaks",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_072",
+   "source": "ForexFactory",
+   "detail": "Spanish Manufacturing PMI",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_073",
+   "source": "ForexFactory",
+   "detail": "Manufacturing PMI",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_074",
+   "source": "ForexFactory",
+   "detail": "Italian Manufacturing PMI",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_075",
+   "source": "ForexFactory",
+   "detail": "French Final Manufacturing PMI",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_076",
+   "source": "ForexFactory",
+   "detail": "German Final Manufacturing PMI",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_077",
+   "source": "ForexFactory",
+   "detail": "MPC Member Pill Speaks",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_078",
+   "source": "ForexFactory",
+   "detail": "Final Manufacturing PMI",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_079",
+   "source": "ForexFactory",
+   "detail": "Core CPI Flash Estimate y/y",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_080",
+   "source": "ForexFactory",
+   "detail": "CPI Flash Estimate y/y",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_081",
+   "source": "ForexFactory",
+   "detail": "MPC Member Breeden Speaks",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_082",
+   "source": "ForexFactory",
+   "detail": "ISM Manufacturing PMI",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_083",
+   "source": "ForexFactory",
+   "detail": "JOLTS Job Openings",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_084",
+   "source": "ForexFactory",
+   "detail": "Construction Spending m/m",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_085",
+   "source": "ForexFactory",
+   "detail": "FOMC Member Bowman Speaks",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_086",
+   "source": "ForexFactory",
+   "detail": "ISM Manufacturing Prices",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_087",
+   "source": "ForexFactory",
+   "detail": "RCM/TIPP Economic Optimism",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_088",
+   "source": "ForexFactory",
+   "detail": "Omdia Total Vehicle Sales",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_089",
+   "source": "ForexFactory",
+   "detail": "GDT Price Index",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_090",
+   "source": "ForexFactory",
+   "detail": "API Weekly Statistical Bulletin",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_091",
+   "source": "ForexFactory",
+   "detail": "Building Consents m/m",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_092",
+   "source": "ForexFactory",
+   "detail": "Overseas Trade Index q/q",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_093",
+   "source": "ForexFactory",
+   "detail": "Monetary Base y/y",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_094",
+   "source": "ForexFactory",
+   "detail": "GDP q/q",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_095",
+   "source": "ForexFactory",
+   "detail": "Housing Starts y/y",
+   "date": "2026-11-30",
+   "url": null
+  },
+  {
+   "id": "src_096",
+   "source": "ForexFactory",
+   "detail": "German Import Prices m/m",
+   "date": "2026-11-30",
+   "url": null
+  },
+  {
+   "id": "src_097",
+   "source": "ForexFactory",
+   "detail": "German Retail Sales m/m",
+   "date": "2026-11-30",
+   "url": null
+  },
+  {
+   "id": "src_098",
+   "source": "ForexFactory",
+   "detail": "German Prelim CPI m/m",
+   "date": "2026-11-30",
+   "url": null
+  },
+  {
+   "id": "src_099",
+   "source": "ForexFactory",
+   "detail": "GDP q/q",
+   "date": "2026-11-30",
+   "url": null
+  },
+  {
+   "id": "src_100",
+   "source": "ForexFactory",
+   "detail": "KOF Economic Barometer",
+   "date": "2026-11-30",
+   "url": null
+  },
+  {
+   "id": "src_101",
+   "source": "ForexFactory",
+   "detail": "M4 Money Supply m/m",
+   "date": "2026-11-30",
+   "url": null
+  },
+  {
+   "id": "src_102",
+   "source": "RSS cnbc_world",
+   "detail": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+   "date": "2026-12-05T00:09:30+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html"
+  },
+  {
+   "id": "src_103",
+   "source": "RSS cnbc_world",
+   "detail": "Bitcoin faces a race against time to prepare for quantum threat",
+   "date": "2026-12-04T21:28:07+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/bitcoin-faces-a-race-against-time-to-prepare-for-quantum-threat.html"
+  },
+  {
+   "id": "src_104",
+   "source": "RSS cnbc_world",
+   "detail": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, committee says",
+   "date": "2026-12-04T22:49:55+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html"
+  },
+  {
+   "id": "src_105",
+   "source": "RSS cnbc_world",
+   "detail": "Trump says he ‘saw nothing criminal’ in Huang’s testimony, wants Congress to wrap hearings",
+   "date": "2026-12-04T16:50:00+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/trump-jensen-huang-nvidia-china.html"
+  },
+  {
+   "id": "src_106",
+   "source": "RSS cnbc_world",
+   "detail": "A piracy ring nabbed nearly $13 million in crypto from streaming ads. Its leader got 10 years in prison",
+   "date": "2026-12-04T06:19:31+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/hianime-piracy-vietnam-sentence.html"
+  },
+  {
+   "id": "src_107",
+   "source": "RSS cnbc_world",
+   "detail": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
+   "date": "2026-12-04T22:03:36+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html"
+  },
+  {
+   "id": "src_108",
+   "source": "RSS cnbc_world",
+   "detail": "OpenAI tells employees it must ‘lean into the pressures’ of being public company",
+   "date": "2026-12-04T20:51:32+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html"
+  },
+  {
+   "id": "src_109",
+   "source": "RSS cnbc_world",
+   "detail": "World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth",
+   "date": "2026-12-04T13:57:27+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html"
+  },
+  {
+   "id": "src_110",
+   "source": "RSS cnbc_world",
+   "detail": "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is ‘too cozy’ with China",
+   "date": "2026-12-04T13:39:52+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/kevin-cramer-jensen-huang-china-chip-risks.html"
+  },
+  {
+   "id": "src_111",
+   "source": "RSS cnbc_world",
+   "detail": "Why the Russian exclave of Kaliningrad is back in the spotlight as a NATO flashpoint",
+   "date": "2026-12-04T16:56:13+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/kaliningrad-russia-nato-burnham-macron-call.html"
+  },
+  {
+   "id": "src_112",
+   "source": "RSS cnbc_world",
+   "detail": "How much data is too much? Inside Max Verstappen's data-driven approach to Formula 1",
+   "date": "2026-12-04T06:55:42+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/max-verstappen-f1-data-driven-ai.html"
+  },
+  {
+   "id": "src_113",
+   "source": "RSS cnbc_world",
+   "detail": "Nvidia’s chips helped train a Chinese satellite’s AI. Then Iran used it to attack the U.S.",
+   "date": "2026-12-03T18:01:31+00:00",
+   "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html"
+  },
+  {
+   "id": "src_114",
+   "source": "RSS cnbc_world",
+   "detail": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+   "date": "2026-12-04T22:04:37+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+  },
+  {
+   "id": "src_115",
+   "source": "RSS cnbc_world",
+   "detail": "Business leaders warn AI boom could be leaving Black Americans behind",
+   "date": "2026-12-04T21:24:04+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/ai-black-workers-jobs.html"
+  },
+  {
+   "id": "src_116",
+   "source": "RSS cnbc_world",
+   "detail": "Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next",
+   "date": "2026-12-04T12:26:31+00:00",
+   "url": "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html"
+  },
+  {
+   "id": "src_117",
+   "source": "RSS investinglive",
+   "detail": "investingLive Americas market news wrap: Non-farm payrolls miss estimates",
+   "date": "2026-12-04T20:56:35+00:00",
+   "url": "https://investinglive.com/news/investinglive-americas-market-news-wrap-non-farm-payrolls-miss-estimates/"
+  },
+  {
+   "id": "src_118",
+   "source": "RSS investinglive",
+   "detail": "US December UMich prelim consumer sentiment 55.7 vs 53.0 expected",
+   "date": "2026-12-04T15:00:25+00:00",
+   "url": "https://investinglive.com/news/us-december-umich-prelim-consumer-sentiment-vs-53-0-expected/"
+  },
+  {
+   "id": "src_119",
+   "source": "RSS investinglive",
+   "detail": "Canada Employment change for November 23.9K vs 20K estimate",
+   "date": "2026-12-04T13:32:16+00:00",
+   "url": "https://investinglive.com/news/canada-employment-change-for-november-23-9k-vs-20k-estimate/"
+  },
+  {
+   "id": "src_120",
+   "source": "RSS investinglive",
+   "detail": "US November non-farm payrolls -6K vs +90K expected",
+   "date": "2026-12-04T13:30:13+00:00",
+   "url": "https://investinglive.com/news/us-november-non-farm-payrolls-k-vs-90k-expected/"
+  },
+  {
+   "id": "src_121",
+   "source": "RSS investinglive",
+   "detail": "Locked and loaded for the November edition of non-farm payrolls",
+   "date": "2026-12-04T13:12:11+00:00",
+   "url": "https://investinglive.com/news/locked-and-loaded-for-the-november-edition-of-non-farm-payrolls/"
+  },
+  {
+   "id": "src_122",
+   "source": "RSS investinglive",
+   "detail": "investingLive European news wrap: Markets consolidate ahead of the US NFP report",
+   "date": "2026-12-04T12:29:10+00:00",
+   "url": "https://investinglive.com/news/investinglive-european-news-wrap-markets-consolidate-ahead-of-the-us-nfp-report-0/"
+  },
+  {
+   "id": "src_123",
+   "source": "RSS investinglive",
+   "detail": "What is the distribution of forecasts for the US NFP?",
+   "date": "2026-12-04T11:31:09+00:00",
+   "url": "https://investinglive.com/news/what-is-the-distribution-of-forecasts-for-the-us-nfp-3/"
+  },
+  {
+   "id": "src_124",
+   "source": "RSS investinglive",
+   "detail": "What are the main events for today?",
+   "date": "2026-12-04T07:16:40+00:00",
+   "url": "https://investinglive.com/news/what-are-the-main-events-for-today-100/"
+  },
+  {
+   "id": "src_125",
+   "source": "RSS investinglive",
+   "detail": "investingLive Asia-Pacific session wrap: Dip buyers lose their grip ahead of US non-farm payrolls",
+   "date": "2026-12-04T05:14:28+00:00",
+   "url": "https://investinglive.com/news/investinglive-asia-pacific-session-wrap-dip-buyers-lose-their-grip-ahead-of-us-non-farm-payrolls/"
+  },
+  {
+   "id": "src_126",
+   "source": "RSS investinglive",
+   "detail": "Stocks and gold stumble as markets grow restless ahead of US jobs report",
+   "date": "2026-12-04T02:58:12+00:00",
+   "url": "https://investinglive.com/news/stocks-and-gold-stumble-as-markets-grow-restless-ahead-of-us-jobs-report/"
+  },
+  {
+   "id": "src_127",
+   "source": "RSS investinglive",
+   "detail": "There's only one game in town for markets today",
+   "date": "2026-12-03T23:47:34+00:00",
+   "url": "https://investinglive.com/news/there-s-only-one-game-in-town-for-markets-today/"
+  },
+  {
+   "id": "src_128",
+   "source": "RSS investinglive",
+   "detail": "investingLive Americas FX news wrap 3 Dec: Bitcoin breaks November low as U.S. stocks rebound",
+   "date": "2026-12-03T22:07:00+00:00",
+   "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-3-dec-bitcoin-breaks-november-low-as-u-s-stocks-rebound/"
+  },
+  {
+   "id": "src_129",
+   "source": "RSS investinglive",
+   "detail": "Trump says he spoke with Fed Chair Warsh, renews criticism over inflation “yips”",
+   "date": "2026-12-03T20:48:07+00:00",
+   "url": "https://investinglive.com/news/trump-says-he-spoke-with-fed-chair-warsh-renews-criticism-over-inflation-yips/"
+  },
+  {
+   "id": "src_130",
+   "source": "RSS investinglive",
+   "detail": "Rubio told NATO Russia isn’t serious about Ukraine peace talks, WSJ reports",
+   "date": "2026-12-03T18:02:54+00:00",
+   "url": "https://investinglive.com/news/rubio-told-nato-russia-isn-t-serious-about-ukraine-peace-talks-wsj-reports/"
+  },
+  {
+   "id": "src_131",
+   "source": "RSS investinglive",
+   "detail": "US factory orders for the month of October rise by a greater 1.0% versus 0.4% estimate",
+   "date": "2026-12-03T15:00:23+00:00",
+   "url": "https://investinglive.com/news/us-factory-orders-for-the-month-of-october-rise-by-a-greater-1-0-versus-0-4-estimate/"
+  },
+  {
+   "id": "src_132",
+   "source": "Calcul Python",
+   "detail": "scores de confluence et biais global du jour",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_133",
+   "source": "FRED (DFF, taux effectif) (registre macro)",
+   "detail": "USD — Taux directeur",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_134",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — Taux directeur",
+   "date": "2026-10-29",
+   "url": null
+  },
+  {
+   "id": "src_135",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — Taux directeur",
+   "date": "2026-11-05",
+   "url": null
+  },
+  {
+   "id": "src_136",
+   "source": "ForexFactory (registre macro)",
+   "detail": "JPY — Taux directeur",
+   "date": "2026-10-30",
+   "url": null
+  },
+  {
+   "id": "src_137",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CHF — Taux directeur",
+   "date": "2026-09-24",
+   "url": null
+  },
+  {
+   "id": "src_138",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CAD — Taux directeur",
+   "date": "2026-10-28",
+   "url": null
+  },
+  {
+   "id": "src_139",
+   "source": "ForexFactory (registre macro)",
+   "detail": "AUD — Taux directeur",
+   "date": "2026-11-03",
+   "url": null
+  },
+  {
+   "id": "src_140",
+   "source": "ForexFactory (registre macro)",
+   "detail": "NZD — Taux directeur",
+   "date": "2026-10-28",
+   "url": null
+  },
+  {
+   "id": "src_141",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CNY — Taux directeur",
+   "date": "2026-11-20",
+   "url": null
+  },
+  {
+   "id": "src_142",
+   "source": "FRED (DGS2), série quotidienne du cache 5 ans",
+   "detail": "USD — rendement 2 ans",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_143",
+   "source": "Calcul Python (registre macro)",
+   "detail": "indice de surprise macro 30 jours par devise",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_144",
+   "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
+   "detail": "USD — politique fiscale",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_145",
+   "source": "Bundesbank (Allemagne 10 ans)",
+   "detail": "EUR — politique fiscale",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_146",
+   "source": "Banque d'Angleterre (courbe nominale zéro-coupon, 10 ans)",
+   "detail": "GBP — politique fiscale",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_147",
+   "source": "Ministère des Finances du Japon (JGB 10 ans)",
+   "detail": "JPY — politique fiscale",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_148",
+   "source": "OCDE via FRED (IRLTLT01CHM156N)",
+   "detail": "CHF — politique fiscale",
+   "date": "2026-10-01",
+   "url": null
+  },
+  {
+   "id": "src_149",
+   "source": "Banque du Canada (Valet, 10 ans)",
+   "detail": "CAD — politique fiscale",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_150",
+   "source": "RBA (tableau F2, obligations d'État 10 ans)",
+   "detail": "AUD — politique fiscale",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_151",
+   "source": "OCDE via FRED (IRLTLT01NZM156N)",
+   "detail": "NZD — politique fiscale",
+   "date": "2026-10-01",
+   "url": null
+  },
+  {
+   "id": "src_152",
+   "source": "FMI via FRED (GGGDTACNA188N, dette publique brute / PIB, Chine)",
+   "detail": "CNY — politique fiscale",
+   "date": "2024",
+   "url": null
+  },
+  {
+   "id": "src_153",
+   "source": "FRED",
+   "detail": "indice dollar large (DTWEXBGS)",
+   "date": "2026-11-27",
+   "url": null
+  },
+  {
+   "id": "src_154",
+   "source": "FRED",
+   "detail": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot (NASDAQQGLDI)",
+   "date": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "src_155",
+   "source": "Calcul Python (fil d'actualité)",
+   "detail": "titres classés par canal",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_156",
+   "source": "cnbc_world",
+   "detail": "World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper gl",
+   "date": "2026-12-04",
+   "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html"
+  },
+  {
+   "id": "src_157",
+   "source": "cnbc_world",
+   "detail": "Nvidia’s chips helped train a Chinese satellite’s AI. Then Iran used it to attac",
+   "date": "2026-12-03",
+   "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html"
+  },
+  {
+   "id": "src_158",
+   "source": "cnbc_world",
+   "detail": "Business leaders warn AI boom could be leaving Black Americans behind",
+   "date": "2026-12-04",
+   "url": "https://www.cnbc.com/2026/12/04/ai-black-workers-jobs.html"
+  },
+  {
+   "id": "src_159",
+   "source": "CFTC (Commitments of Traders, legacy futures only)",
+   "detail": "positions nettes non commerciales (spéculateurs)",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_160",
+   "source": "EIA (Weekly Petroleum Status Report)",
+   "detail": "Stocks de brut US hors réserve stratégique (WCESTUS1)",
+   "date": "2026-11-27",
+   "url": null
+  },
+  {
+   "id": "src_161",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — Balance commerciale",
+   "date": "2026-11-04",
+   "url": null
+  },
+  {
+   "id": "src_162",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — Balance commerciale",
+   "date": "2026-11-13",
+   "url": null
+  },
+  {
+   "id": "src_163",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — Balance commerciale",
+   "date": "2026-11-12",
+   "url": null
+  },
+  {
+   "id": "src_164",
+   "source": "ForexFactory (registre macro)",
+   "detail": "JPY — Balance commerciale",
+   "date": "2026-11-17",
+   "url": null
+  },
+  {
+   "id": "src_165",
+   "source": "FRED (XTEXVA01CHM667S) (registre macro)",
+   "detail": "CHF — Balance commerciale",
+   "date": "2026-09",
+   "url": null
+  },
+  {
+   "id": "src_166",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CAD — Balance commerciale",
+   "date": "2026-11-04",
+   "url": null
+  },
+  {
+   "id": "src_167",
+   "source": "ForexFactory (registre macro)",
+   "detail": "AUD — Balance commerciale",
+   "date": "2026-11-05",
+   "url": null
+  },
+  {
+   "id": "src_168",
+   "source": "ForexFactory (registre macro)",
+   "detail": "NZD — Balance commerciale",
+   "date": "2026-11-18",
+   "url": null
+  },
+  {
+   "id": "src_169",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CNY — Balance commerciale",
+   "date": "2026-11-10",
+   "url": null
+  },
+  {
+   "id": "src_170",
+   "source": "Calcul Python",
+   "detail": "directions des engrenages 2 à 8 (règles Python et matrice d'impact)",
+   "date": "2026-12-05",
+   "url": null
+  },
+  {
+   "id": "src_171",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Trade Balance",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_172",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Federal Funds Rate",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_173",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Retail Sales m/m",
+   "date": "2026-12-16",
+   "url": null
+  },
+  {
+   "id": "src_174",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — Final GDP q/q",
+   "date": "2026-12-23",
+   "url": null
+  },
+  {
+   "id": "src_175",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — CPI annuel",
+   "date": "2026-10-14",
+   "url": null
+  },
+  {
+   "id": "src_176",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — CPI core annuel",
+   "date": "2026-10-14",
+   "url": null
+  },
+  {
+   "id": "src_177",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — PIB trimestriel",
+   "date": "2026-11-25",
+   "url": null
+  },
+  {
+   "id": "src_178",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_179",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — PMI services",
+   "date": "2026-11-04",
+   "url": null
+  },
+  {
+   "id": "src_180",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — Taux de chômage",
+   "date": "2026-11-06",
+   "url": null
+  },
+  {
+   "id": "src_181",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — Variation de l'emploi",
+   "date": "2026-11-06",
+   "url": null
+  },
+  {
+   "id": "src_182",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — Ventes au détail",
+   "date": "2026-11-17",
+   "url": null
+  }
+ ],
+ "donnees_non_rafraichies": [
+  {
+   "source": "RSS",
+   "derniere_donnee_du": null,
+   "raison": "RSS boc_communiques : 403 : accès refusé au robot (jamais contourné)"
+  }
+ ],
+ "graphiques": {
+  "EUR": {
+   "libelle": "Force EUR (EUR/USD)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    1.16233,
+    1.16242,
+    1.16334,
+    1.16105,
+    1.15989,
+    1.15988,
+    1.15987,
+    1.15511,
+    1.1542,
+    1.14635,
+    1.14758,
+    1.14859,
+    1.1486,
+    1.14859,
+    1.14642,
+    1.14494,
+    1.13847,
+    1.13811,
+    1.13913,
+    1.1391,
+    1.13832,
+    1.13716,
+    1.13432,
+    1.133,
+    1.12428,
+    1.12521,
+    1.12549,
+    1.12633,
+    1.122,
+    1.12602,
+    1.11951,
+    1.12135,
+    1.12008,
+    1.12028,
+    1.11951,
+    1.11543,
+    1.11981,
+    1.11571,
+    1.12149,
+    1.1239,
+    1.12389,
+    1.1176,
+    1.12113,
+    1.12351,
+    1.12332,
+    1.12165,
+    1.11949,
+    1.12024,
+    1.12182,
+    1.1178,
+    1.11362,
+    1.1156,
+    1.11621,
+    1.11674,
+    1.11616,
+    1.11602,
+    1.11948,
+    1.119,
+    1.12235,
+    1.12239,
+    1.11396,
+    1.11407,
+    1.11384,
+    1.12242,
+    1.11675,
+    1.10933,
+    1.10556,
+    1.10247,
+    1.1022,
+    1.10215,
+    1.10044,
+    1.10094,
+    1.09651,
+    1.0974,
+    1.09696,
+    1.09681,
+    1.09704,
+    1.09037,
+    1.09657,
+    1.09798,
+    1.09724,
+    1.09354,
+    1.09433,
+    1.09386,
+    1.08883,
+    1.08607,
+    1.0839,
+    1.08217,
+    1.08307,
+    1.08282
+   ]
+  },
+  "GBP": {
+   "libelle": "Force GBP (GBP/USD)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    1.35412,
+    1.35401,
+    1.35469,
+    1.35116,
+    1.3526,
+    1.35282,
+    1.35261,
+    1.35012,
+    1.34768,
+    1.33802,
+    1.33579,
+    1.33941,
+    1.33945,
+    1.33933,
+    1.33697,
+    1.33439,
+    1.32405,
+    1.322,
+    1.32466,
+    1.32473,
+    1.32356,
+    1.32549,
+    1.32318,
+    1.32639,
+    1.3195,
+    1.324,
+    1.32408,
+    1.32412,
+    1.32229,
+    1.32769,
+    1.32129,
+    1.32308,
+    1.32412,
+    1.32301,
+    1.32298,
+    1.3206,
+    1.32529,
+    1.31929,
+    1.3275,
+    1.33287,
+    1.33289,
+    1.33191,
+    1.33039,
+    1.33798,
+    1.33936,
+    1.33996,
+    1.33724,
+    1.33745,
+    1.33813,
+    1.33458,
+    1.33167,
+    1.33263,
+    1.33651,
+    1.3395,
+    1.33888,
+    1.33895,
+    1.34111,
+    1.34149,
+    1.34677,
+    1.34574,
+    1.33488,
+    1.33522,
+    1.33463,
+    1.3441,
+    1.33501,
+    1.328,
+    1.32363,
+    1.32117,
+    1.32113,
+    1.32139,
+    1.31869,
+    1.32156,
+    1.31408,
+    1.31007,
+    1.30874,
+    1.30875,
+    1.30873,
+    1.30353,
+    1.31179,
+    1.31227,
+    1.31089,
+    1.3097,
+    1.31009,
+    1.31049,
+    1.30423,
+    1.30153,
+    1.30152,
+    1.29792,
+    1.29948,
+    1.29885
+   ]
+  },
+  "JPY": {
+   "libelle": "Force JPY (USD/JPY inversée)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    0.00648,
+    0.00649,
+    0.00651,
+    0.00647,
+    0.00651,
+    0.00651,
+    0.00651,
+    0.00648,
+    0.00645,
+    0.0064,
+    0.00641,
+    0.00637,
+    0.00637,
+    0.00637,
+    0.00635,
+    0.00635,
+    0.00632,
+    0.00629,
+    0.00636,
+    0.00636,
+    0.00636,
+    0.00635,
+    0.00636,
+    0.00635,
+    0.00633,
+    0.00633,
+    0.00633,
+    0.00634,
+    0.00633,
+    0.00632,
+    0.00633,
+    0.00633,
+    0.00632,
+    0.00632,
+    0.00632,
+    0.0063,
+    0.00631,
+    0.00632,
+    0.00632,
+    0.00633,
+    0.00633,
+    0.00633,
+    0.00631,
+    0.00632,
+    0.00632,
+    0.00637,
+    0.00638,
+    0.00638,
+    0.00637,
+    0.00635,
+    0.00633,
+    0.00633,
+    0.00633,
+    0.00635,
+    0.00635,
+    0.00635,
+    0.00633,
+    0.0063,
+    0.00631,
+    0.00634,
+    0.00631,
+    0.00631,
+    0.00631,
+    0.00634,
+    0.0063,
+    0.00626,
+    0.00626,
+    0.00626,
+    0.00626,
+    0.00627,
+    0.00627,
+    0.00628,
+    0.00628,
+    0.00626,
+    0.00631,
+    0.00631,
+    0.00631,
+    0.00629,
+    0.00628,
+    0.00628,
+    0.00628,
+    0.00627,
+    0.00627,
+    0.00627,
+    0.00627,
+    0.00622,
+    0.00622,
+    0.00622,
+    0.00622,
+    0.00622
+   ]
+  },
+  "CHF": {
+   "libelle": "Force CHF (USD/CHF inversée)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    1.23521,
+    1.23512,
+    1.23416,
+    1.23006,
+    1.22481,
+    1.22474,
+    1.22477,
+    1.22341,
+    1.22122,
+    1.21074,
+    1.21264,
+    1.21646,
+    1.21557,
+    1.2156,
+    1.2178,
+    1.21868,
+    1.21172,
+    1.2079,
+    1.20694,
+    1.20675,
+    1.20687,
+    1.20179,
+    1.1994,
+    1.19644,
+    1.20325,
+    1.20656,
+    1.20623,
+    1.20667,
+    1.20385,
+    1.20247,
+    1.19959,
+    1.20262,
+    1.20505,
+    1.20486,
+    1.20447,
+    1.19795,
+    1.20081,
+    1.19779,
+    1.20891,
+    1.2135,
+    1.21289,
+    1.20992,
+    1.2096,
+    1.21258,
+    1.21292,
+    1.21846,
+    1.21184,
+    1.21212,
+    1.21337,
+    1.2083,
+    1.2069,
+    1.20713,
+    1.21026,
+    1.21312,
+    1.21214,
+    1.21293,
+    1.22199,
+    1.21809,
+    1.22359,
+    1.22456,
+    1.21849,
+    1.21984,
+    1.21867,
+    1.2209,
+    1.21215,
+    1.20048,
+    1.19702,
+    1.19134,
+    1.19219,
+    1.19202,
+    1.1906,
+    1.19101,
+    1.18493,
+    1.1846,
+    1.19215,
+    1.1907,
+    1.19062,
+    1.18799,
+    1.19703,
+    1.2035,
+    1.19875,
+    1.19556,
+    1.19607,
+    1.19584,
+    1.18834,
+    1.18072,
+    1.17752,
+    1.17441,
+    1.17383,
+    1.17354
+   ]
+  },
+  "CAD": {
+   "libelle": "Force CAD (USD/CAD inversée)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    0.72388,
+    0.72551,
+    0.72435,
+    0.72289,
+    0.72085,
+    0.721,
+    0.72098,
+    0.71937,
+    0.71832,
+    0.7148,
+    0.71471,
+    0.71498,
+    0.71506,
+    0.71491,
+    0.71255,
+    0.71094,
+    0.70903,
+    0.70732,
+    0.70715,
+    0.70707,
+    0.70713,
+    0.7055,
+    0.70472,
+    0.70261,
+    0.70312,
+    0.70169,
+    0.70178,
+    0.70157,
+    0.7013,
+    0.7037,
+    0.70131,
+    0.70327,
+    0.70105,
+    0.70133,
+    0.70137,
+    0.70006,
+    0.70335,
+    0.70243,
+    0.70492,
+    0.70719,
+    0.70713,
+    0.70746,
+    0.70865,
+    0.71132,
+    0.7119,
+    0.71372,
+    0.71387,
+    0.71405,
+    0.71284,
+    0.71329,
+    0.71173,
+    0.71463,
+    0.7147,
+    0.71592,
+    0.7156,
+    0.71569,
+    0.71501,
+    0.71408,
+    0.71572,
+    0.71436,
+    0.70753,
+    0.70776,
+    0.70757,
+    0.70813,
+    0.7052,
+    0.70186,
+    0.70123,
+    0.70099,
+    0.70074,
+    0.70088,
+    0.69958,
+    0.6998,
+    0.6977,
+    0.69752,
+    0.69774,
+    0.69723,
+    0.69732,
+    0.69584,
+    0.7007,
+    0.70396,
+    0.70189,
+    0.7018,
+    0.7013,
+    0.70195,
+    0.70039,
+    0.70044,
+    0.70267,
+    0.70119,
+    0.70365,
+    0.70261
+   ]
+  },
+  "AUD": {
+   "libelle": "Force AUD (AUD/USD)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    0.72193,
+    0.7217,
+    0.72185,
+    0.71565,
+    0.71711,
+    0.71711,
+    0.7163,
+    0.71405,
+    0.71314,
+    0.70874,
+    0.71102,
+    0.71259,
+    0.71277,
+    0.71216,
+    0.71195,
+    0.71153,
+    0.70402,
+    0.70122,
+    0.70257,
+    0.70263,
+    0.70158,
+    0.70174,
+    0.6987,
+    0.69449,
+    0.69311,
+    0.69554,
+    0.69519,
+    0.69572,
+    0.69708,
+    0.69831,
+    0.69633,
+    0.69592,
+    0.6988,
+    0.69858,
+    0.69815,
+    0.6957,
+    0.69827,
+    0.69719,
+    0.69189,
+    0.69458,
+    0.69478,
+    0.69703,
+    0.69792,
+    0.70013,
+    0.70314,
+    0.70188,
+    0.70369,
+    0.70328,
+    0.70371,
+    0.70191,
+    0.70292,
+    0.70561,
+    0.7033,
+    0.70331,
+    0.70317,
+    0.70297,
+    0.70011,
+    0.6964,
+    0.70088,
+    0.6945,
+    0.68652,
+    0.68667,
+    0.68678,
+    0.69248,
+    0.68674,
+    0.68509,
+    0.68029,
+    0.67755,
+    0.67747,
+    0.67797,
+    0.67406,
+    0.67337,
+    0.67117,
+    0.66638,
+    0.66199,
+    0.6621,
+    0.66186,
+    0.66266,
+    0.6641,
+    0.66272,
+    0.66335,
+    0.66489,
+    0.66496,
+    0.66539,
+    0.66118,
+    0.66296,
+    0.66424,
+    0.66302,
+    0.65854,
+    0.65839
+   ]
+  },
+  "NZD": {
+   "libelle": "Force NZD (NZD/USD)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    0.58781,
+    0.58535,
+    0.58384,
+    0.57964,
+    0.58135,
+    0.58136,
+    0.58222,
+    0.57789,
+    0.57585,
+    0.5713,
+    0.57326,
+    0.57231,
+    0.57221,
+    0.57181,
+    0.57155,
+    0.57294,
+    0.56731,
+    0.56619,
+    0.5665,
+    0.56648,
+    0.56599,
+    0.56668,
+    0.56421,
+    0.56333,
+    0.56049,
+    0.56142,
+    0.56149,
+    0.56174,
+    0.5598,
+    0.56246,
+    0.55998,
+    0.56027,
+    0.56151,
+    0.56116,
+    0.56127,
+    0.55857,
+    0.56126,
+    0.55911,
+    0.56152,
+    0.5652,
+    0.56517,
+    0.56625,
+    0.5661,
+    0.5681,
+    0.5702,
+    0.5684,
+    0.57001,
+    0.57001,
+    0.5696,
+    0.56834,
+    0.56854,
+    0.56272,
+    0.56295,
+    0.56319,
+    0.56307,
+    0.56327,
+    0.56221,
+    0.56095,
+    0.56218,
+    0.56027,
+    0.55418,
+    0.55439,
+    0.55648,
+    0.56303,
+    0.56047,
+    0.5566,
+    0.55441,
+    0.55248,
+    0.55229,
+    0.55313,
+    0.55017,
+    0.54971,
+    0.54888,
+    0.54907,
+    0.54756,
+    0.54707,
+    0.54753,
+    0.54461,
+    0.54848,
+    0.54875,
+    0.54711,
+    0.54652,
+    0.54643,
+    0.54661,
+    0.54279,
+    0.54223,
+    0.54287,
+    0.53954,
+    0.53823,
+    0.53793
+   ]
+  },
+  "CNY": {
+   "libelle": "Force CNY (USD/CNH inversée)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    0.14902,
+    0.1491,
+    0.14913,
+    0.14892,
+    0.14907,
+    0.14909,
+    0.14861,
+    0.14897,
+    0.14898,
+    0.14883,
+    0.14916,
+    0.14936,
+    0.14925,
+    0.1493,
+    0.14941,
+    0.14928,
+    0.14899,
+    0.1489,
+    0.14874,
+    0.14849,
+    0.14873,
+    0.14897,
+    0.14907,
+    0.14905,
+    0.14893,
+    0.14911,
+    0.14908,
+    0.14911,
+    0.14917,
+    0.14921,
+    0.14919,
+    0.14917,
+    0.1494,
+    0.14953,
+    0.1494,
+    0.14936,
+    0.1494,
+    0.14936,
+    0.14947,
+    0.14957,
+    0.14955,
+    0.14977,
+    0.14965,
+    0.14982,
+    0.14984,
+    0.14985,
+    0.14993,
+    0.14991,
+    0.14997,
+    0.14998,
+    0.15006,
+    0.15012,
+    0.15022,
+    0.1503,
+    0.15031,
+    0.15032,
+    0.15044,
+    0.14991,
+    0.1498,
+    0.15004,
+    0.14986,
+    0.14991,
+    0.14992,
+    0.14993,
+    0.14976,
+    0.14984,
+    0.14984,
+    0.14984,
+    0.14981,
+    0.14983,
+    0.15004,
+    0.15001,
+    0.14992,
+    0.14942,
+    0.14979,
+    0.14977,
+    0.14982,
+    0.14999,
+    0.15004,
+    0.14998,
+    0.15011,
+    0.15027,
+    0.15026,
+    0.15019,
+    0.15033,
+    0.15003,
+    0.15007,
+    0.15015,
+    0.15002,
+    0.14994
+   ]
+  },
+  "USD": {
+   "libelle": "Force USD (indice synthétique)",
+   "dates": [
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "clotures": [
+    100.08754,
+    100.08043,
+    100.08504,
+    100.49979,
+    100.43385,
+    100.43127,
+    100.47061,
+    100.75171,
+    100.94754,
+    101.5814,
+    101.43008,
+    101.39026,
+    101.40614,
+    101.42324,
+    101.53022,
+    101.57847,
+    102.21463,
+    102.43507,
+    102.26554,
+    102.28988,
+    102.3126,
+    102.36255,
+    102.5511,
+    102.71509,
+    102.95313,
+    102.78886,
+    102.79411,
+    102.76196,
+    102.89035,
+    102.69187,
+    102.98852,
+    102.86774,
+    102.81562,
+    102.8271,
+    102.85819,
+    103.15799,
+    102.8334,
+    103.05575,
+    102.75999,
+    102.43862,
+    102.44726,
+    102.46895,
+    102.46472,
+    102.16165,
+    102.02778,
+    101.90334,
+    101.94252,
+    101.93442,
+    101.92002,
+    102.15321,
+    102.27692,
+    102.27051,
+    102.21994,
+    102.087,
+    102.12243,
+    102.10816,
+    102.06054,
+    102.32693,
+    102.03022,
+    102.14075,
+    102.87826,
+    102.84215,
+    102.81244,
+    102.2708,
+    102.82947,
+    103.36509,
+    103.64163,
+    103.85955,
+    103.8601,
+    103.81909,
+    104.02078,
+    103.9943,
+    104.29702,
+    104.49818,
+    104.41656,
+    104.45871,
+    104.44049,
+    104.70465,
+    104.25222,
+    104.12256,
+    104.25633,
+    104.34209,
+    104.33363,
+    104.32077,
+    104.70894,
+    104.968,
+    104.93858,
+    105.14442,
+    105.21088,
+    105.26192
+   ]
+  }
+ },
+ "graphiques_marche": {
+  "wti": {
+   "dates": [
+    "2025-12-19",
+    "2025-12-26",
+    "2026-01-02",
+    "2026-01-09",
+    "2026-01-16",
+    "2026-01-23",
+    "2026-01-30",
+    "2026-02-06",
+    "2026-02-13",
+    "2026-02-20",
+    "2026-02-27",
+    "2026-03-06",
+    "2026-03-13",
+    "2026-03-20",
+    "2026-03-27",
+    "2026-04-02",
+    "2026-04-10",
+    "2026-04-17",
+    "2026-04-24",
+    "2026-05-01",
+    "2026-05-08",
+    "2026-05-15",
+    "2026-05-22",
+    "2026-05-29",
+    "2026-06-05",
+    "2026-06-12",
+    "2026-06-18",
+    "2026-06-26",
+    "2026-07-02",
+    "2026-07-10",
+    "2026-07-13",
+    "2026-07-14",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-04",
+    "2026-08-05",
+    "2026-08-06",
+    "2026-08-07",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-12",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01"
+   ],
+   "valeurs": [
+    56.8,
+    56.6,
+    57.21,
+    58.96,
+    59.4,
+    60.7,
+    64.5,
+    63.77,
+    63.05,
+    66.69,
+    66.96,
+    90.77,
+    98.48,
+    98.71,
+    101.26,
+    113.23,
+    98.34,
+    85.91,
+    98.42,
+    105.38,
+    98.87,
+    108.99,
+    100.35,
+    91.16,
+    94.32,
+    88.62,
+    80.35,
+    70.3,
+    69.73,
+    72.45,
+    79.2,
+    80.44,
+    80.73,
+    80.03,
+    83.43,
+    84.38,
+    86.04,
+    87.66,
+    93.08,
+    91.74,
+    84.25,
+    80.91,
+    86.08,
+    85.15,
+    86.16,
+    81.96,
+    77.33,
+    76.78,
+    78.88,
+    79.77,
+    83.76,
+    84.77,
+    84.97,
+    82.77,
+    83.99,
+    86.04,
+    86.48,
+    87.28,
+    89.75,
+    87.21,
+    86.34,
+    83.9,
+    83.46,
+    84.81,
+    84.57,
+    87.03,
+    91.48,
+    92.15,
+    92.55,
+    92.69,
+    94.21,
+    97.26,
+    103.57,
+    101.27,
+    102.42,
+    107.02,
+    103.62,
+    103.21,
+    101.44,
+    96.97,
+    96.41,
+    93.38,
+    95.88,
+    85.23,
+    99.37,
+    96.16,
+    97.18,
+    99.77,
+    97.89,
+    96.13,
+    96.24,
+    95.02,
+    98.26,
+    98.73,
+    94.99,
+    95.39,
+    96.34,
+    104.71,
+    108.21,
+    110.01,
+    107.89,
+    103.95,
+    104.27,
+    109.72,
+    105.25,
+    103.37,
+    106.25,
+    105.51,
+    107.56,
+    100.06,
+    99.64,
+    91.73,
+    94.05,
+    94.37,
+    90.4,
+    89.62,
+    89.62,
+    92.3,
+    91.96,
+    89.24,
+    89.53,
+    86.81,
+    86.78,
+    87.59,
+    81.42,
+    82.24,
+    84.02,
+    83.44,
+    82.77,
+    86.72
+   ],
+   "source_canonique": "wti"
+  },
+  "brent": {
+   "dates": [
+    "2025-12-24",
+    "2026-01-02",
+    "2026-01-09",
+    "2026-01-16",
+    "2026-01-23",
+    "2026-01-30",
+    "2026-02-06",
+    "2026-02-13",
+    "2026-02-20",
+    "2026-02-27",
+    "2026-03-06",
+    "2026-03-13",
+    "2026-03-20",
+    "2026-03-27",
+    "2026-04-02",
+    "2026-04-10",
+    "2026-04-17",
+    "2026-04-24",
+    "2026-05-01",
+    "2026-05-08",
+    "2026-05-15",
+    "2026-05-22",
+    "2026-05-29",
+    "2026-06-05",
+    "2026-06-12",
+    "2026-06-19",
+    "2026-06-26",
+    "2026-07-03",
+    "2026-07-10",
+    "2026-07-13",
+    "2026-07-14",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-04",
+    "2026-08-05",
+    "2026-08-06",
+    "2026-08-07",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-12",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01"
+   ],
+   "valeurs": [
+    63.7,
+    61.98,
+    65.11,
+    66.97,
+    68.16,
+    72.25,
+    70.45,
+    69.96,
+    72.75,
+    71.32,
+    95.74,
+    103.23,
+    118.42,
+    121.47,
+    127.61,
+    119.07,
+    98.63,
+    111.86,
+    118.26,
+    103.48,
+    113.96,
+    106.9,
+    92.88,
+    97.29,
+    88.64,
+    80.46,
+    70.16,
+    68.68,
+    74.34,
+    81.62,
+    83.69,
+    83.08,
+    81.23,
+    85.01,
+    86.99,
+    93.85,
+    94.12,
+    105.32,
+    100.31,
+    91.82,
+    85.51,
+    91.95,
+    91.91,
+    96.95,
+    88.9,
+    86.47,
+    86.65,
+    89.65,
+    87.62,
+    92.74,
+    93.26,
+    92.52,
+    92.03,
+    92.02,
+    92.43,
+    95.29,
+    92.37,
+    94.0,
+    96.92,
+    92.71,
+    88.24,
+    87.77,
+    90.18,
+    89.75,
+    96.02,
+    97.59,
+    100.52,
+    102.24,
+    104.47,
+    106.12,
+    109.51,
+    120.98,
+    118.06,
+    121.25,
+    130.8,
+    127.84,
+    121.18,
+    119.66,
+    116.15,
+    114.89,
+    117.45,
+    120.92,
+    116.01,
+    119.97,
+    113.96,
+    115.91,
+    114.82,
+    135.51,
+    125.51,
+    125.44,
+    126.0,
+    130.18,
+    130.03,
+    129.95,
+    125.78,
+    126.55,
+    126.35,
+    119.33,
+    118.82,
+    115.22,
+    117.37,
+    125.39,
+    128.3,
+    128.12,
+    123.1,
+    119.2,
+    115.28,
+    120.15,
+    107.39,
+    107.03,
+    91.84,
+    97.96,
+    97.83,
+    91.03,
+    90.16,
+    92.14,
+    95.42,
+    95.17,
+    92.9,
+    92.94,
+    92.88,
+    95.17,
+    92.76,
+    91.2,
+    91.8,
+    96.11,
+    98.14,
+    99.91,
+    99.13,
+    98.28
+   ],
+   "source_canonique": "brent"
+  },
+  "vix": {
+   "dates": [
+    "2026-01-02",
+    "2026-01-09",
+    "2026-01-16",
+    "2026-01-23",
+    "2026-01-30",
+    "2026-02-06",
+    "2026-02-13",
+    "2026-02-20",
+    "2026-02-27",
+    "2026-03-06",
+    "2026-03-13",
+    "2026-03-20",
+    "2026-03-27",
+    "2026-04-02",
+    "2026-04-10",
+    "2026-04-17",
+    "2026-04-24",
+    "2026-05-01",
+    "2026-05-08",
+    "2026-05-15",
+    "2026-05-22",
+    "2026-05-29",
+    "2026-06-05",
+    "2026-06-12",
+    "2026-06-19",
+    "2026-06-26",
+    "2026-07-03",
+    "2026-07-10",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-04",
+    "2026-08-05",
+    "2026-08-06",
+    "2026-08-07",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-12",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+   ],
+   "valeurs": [
+    14.51,
+    14.49,
+    15.86,
+    16.09,
+    17.44,
+    17.76,
+    20.6,
+    19.09,
+    19.86,
+    29.49,
+    27.19,
+    26.78,
+    31.05,
+    23.87,
+    19.23,
+    17.48,
+    18.71,
+    16.99,
+    17.19,
+    18.43,
+    16.7,
+    15.32,
+    21.51,
+    17.68,
+    16.78,
+    18.41,
+    15.81,
+    15.03,
+    15.67,
+    16.73,
+    18.77,
+    18.65,
+    17.05,
+    16.64,
+    18.7,
+    18.58,
+    18.67,
+    18.21,
+    20.66,
+    17.09,
+    15.99,
+    15.86,
+    16.5,
+    15.81,
+    15.15,
+    14.9,
+    15.46,
+    15.28,
+    14.55,
+    14.63,
+    14.25,
+    15.19,
+    15.84,
+    14.89,
+    16.01,
+    15.13,
+    15.85,
+    15.45,
+    15.21,
+    14.51,
+    14.43,
+    14.92,
+    16.34,
+    15.2,
+    14.32,
+    14.53,
+    15.3,
+    15.72,
+    16.46,
+    17.84,
+    15.84,
+    17.1,
+    17.2,
+    17.71,
+    15.44,
+    14.81,
+    14.87,
+    14.21,
+    15.18,
+    15.67,
+    14.87,
+    16.07,
+    16.04,
+    16.34,
+    16.39,
+    15.31,
+    15.52,
+    15.01,
+    15.08,
+    15.41,
+    14.84,
+    15.21,
+    15.27,
+    16.87,
+    16.46,
+    19.99,
+    18.44,
+    17.31,
+    16.68,
+    19.03,
+    19.45,
+    18.39,
+    17.52,
+    16.91,
+    17.2,
+    19.42,
+    21.15,
+    20.83,
+    16.61,
+    28.18,
+    25.64,
+    19.92,
+    19.46,
+    17.49,
+    18.7,
+    19.3,
+    22.91,
+    25.46,
+    24.56,
+    28.44,
+    35.89,
+    26.62,
+    26.36,
+    28.29,
+    26.8,
+    23.81,
+    21.96,
+    19.26,
+    18.38,
+    18.46
+   ],
+   "source_canonique": "vix"
+  },
+  "dollar_large": {
+   "dates": [
+    "2025-11-28",
+    "2025-12-05",
+    "2025-12-12",
+    "2025-12-19",
+    "2025-12-26",
+    "2026-01-02",
+    "2026-01-09",
+    "2026-01-16",
+    "2026-01-23",
+    "2026-01-30",
+    "2026-02-06",
+    "2026-02-13",
+    "2026-02-20",
+    "2026-02-27",
+    "2026-03-06",
+    "2026-03-13",
+    "2026-03-20",
+    "2026-03-27",
+    "2026-04-03",
+    "2026-04-10",
+    "2026-04-17",
+    "2026-04-24",
+    "2026-05-01",
+    "2026-05-08",
+    "2026-05-15",
+    "2026-05-22",
+    "2026-05-29",
+    "2026-06-05",
+    "2026-06-12",
+    "2026-06-18",
+    "2026-06-26",
+    "2026-07-02",
+    "2026-07-09",
+    "2026-07-10",
+    "2026-07-13",
+    "2026-07-14",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-04",
+    "2026-08-05",
+    "2026-08-06",
+    "2026-08-07",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-12",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27"
+   ],
+   "valeurs": [
+    121.0527,
+    120.6863,
+    120.1442,
+    120.1652,
+    119.4723,
+    119.6059,
+    120.2215,
+    120.0838,
+    118.8976,
+    117.8996,
+    118.2407,
+    117.5258,
+    117.9917,
+    117.8223,
+    119.491,
+    120.5518,
+    120.2757,
+    120.8851,
+    120.6565,
+    118.8552,
+    118.0795,
+    118.7294,
+    118.3926,
+    118.0392,
+    119.2825,
+    119.2868,
+    118.8783,
+    120.0831,
+    119.5073,
+    120.3958,
+    120.8866,
+    120.6902,
+    120.753,
+    120.5046,
+    120.7413,
+    120.4728,
+    120.3088,
+    120.331,
+    120.5315,
+    120.5401,
+    120.5779,
+    120.5736,
+    120.9075,
+    120.7105,
+    120.7739,
+    120.6247,
+    120.7892,
+    119.6753,
+    119.7034,
+    119.6951,
+    119.5977,
+    119.3881,
+    119.5113,
+    119.0649,
+    119.1187,
+    119.179,
+    119.1179,
+    119.1848,
+    118.9028,
+    118.814,
+    118.9831,
+    118.3328,
+    118.2548,
+    118.0628,
+    118.3195,
+    118.2283,
+    118.4461,
+    118.3583,
+    118.7479,
+    118.5679,
+    118.6568,
+    118.5296,
+    118.127,
+    118.0732,
+    117.9127,
+    117.8834,
+    118.0787,
+    118.2126,
+    118.6923,
+    118.8822,
+    118.9206,
+    119.3489,
+    119.5133,
+    119.4014,
+    119.5933,
+    120.1169,
+    120.5521,
+    120.33,
+    120.6958,
+    121.0296,
+    120.9693,
+    121.7882,
+    121.3848,
+    121.2708,
+    120.8976,
+    121.2558,
+    121.4469,
+    121.6023,
+    121.4433,
+    122.0037,
+    121.5693,
+    121.4048,
+    121.3248,
+    121.116,
+    121.3422,
+    121.3531,
+    121.3202,
+    121.6042,
+    121.6622,
+    121.8491,
+    121.7361,
+    121.6656,
+    121.3702,
+    121.8084,
+    121.3983,
+    121.5061,
+    121.8803,
+    121.6623,
+    122.1143,
+    122.5433,
+    122.6503,
+    122.8617,
+    122.6097,
+    123.1376,
+    123.5253,
+    123.5978,
+    124.0404,
+    123.9998,
+    124.1034,
+    123.9881
+   ],
+   "source_canonique": "dollar_large"
+  }
+ },
+ "prix_cloture": {
+  "EUR": 1.08282,
+  "GBP": 1.29885,
+  "JPY": 0.00622,
+  "CHF": 1.17354,
+  "CAD": 0.70261,
+  "AUD": 0.65839,
+  "NZD": 0.53793,
+  "CNY": 0.14994,
+  "USD": 105.26192
+ },
+ "tracabilite": {
+  "mode": "marquer",
+  "marquees": 0,
+  "rejetees": 0
+ },
+ "tableau_macro": {
+  "remplissage": {
+   "Actuel": {
+    "valeur": 101,
+    "explique": 16,
+    "vide": 0,
+    "total": 117,
+    "taux_pct": 100.0
+   },
+   "Précédent": {
+    "valeur": 99,
+    "explique": 16,
+    "vide": 2,
+    "total": 117,
+    "taux_pct": 98.3
+   },
+   "Prévision": {
+    "valeur": 21,
+    "explique": 93,
+    "vide": 3,
+    "total": 117,
+    "taux_pct": 97.4
+   }
+  },
+  "anomalies": [
+   "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
+   "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
+   "tableau macro : JPY/PMI manufacturier : publication manquée (prévue le 01/12, aucun « réel » reçu)",
+   "tableau macro : EUR/PMI services : publication manquée (prévue le 03/12, aucun « réel » reçu)",
+   "tableau macro : GBP/PMI services : publication manquée (prévue le 03/12, aucun « réel » reçu)",
+   "tableau macro : EUR/Taux de chômage : publication manquée (prévue le 02/12, aucun « réel » reçu)",
+   "tableau macro : JPY/Taux de chômage : publication manquée (prévue le 30/11, aucun « réel » reçu)",
+   "tableau macro : USD/Variation de l'emploi : divergence de sources — ForexFactory 165K vs FRED -6K (pér. 2026-11, PAYEMS)",
+   "tableau macro : AUD/Balance commerciale : publication manquée (prévue le 03/12, aucun « réel » reçu)",
+   "tableau macro : CNY/Balance commerciale : publication manquée (prévue le 10/11, aucun « réel » reçu)"
+  ],
+  "indice_surprise_30j": {
+   "USD": {
+    "indice": 1.34,
+    "precedent": 0.87,
+    "tendance": "hausse",
+    "n": 5
+   },
+   "EUR": {
+    "indice": -0.58,
+    "precedent": -0.23,
+    "tendance": "baisse",
+    "n": 9
+   },
+   "GBP": {
+    "indice": 0.18,
+    "precedent": 0.48,
+    "tendance": "baisse",
+    "n": 10
+   },
+   "JPY": {
+    "indice": 0.01,
+    "precedent": -0.1,
+    "tendance": "stable",
+    "n": 6
+   },
+   "CHF": {
+    "indice": 0.03,
+    "precedent": 0.45,
+    "tendance": "baisse",
+    "n": 4
+   },
+   "CAD": {
+    "indice": -0.53,
+    "precedent": -0.59,
+    "tendance": "stable",
+    "n": 7
+   },
+   "AUD": {
+    "indice": 0.02,
+    "precedent": 0.04,
+    "tendance": "stable",
+    "n": 6
+   },
+   "NZD": {
+    "indice": 1.65,
+    "precedent": -1.62,
+    "tendance": "hausse",
+    "n": 2
+   },
+   "CNY": {
+    "indice": -0.43,
+    "precedent": 0.45,
+    "tendance": "baisse",
+    "n": 7
+   }
+  }
+ },
+ "profil_devises": {
+  "USD": {
+   "etat": "Soutenue",
+   "raison": "Signaux favorables : surprises macro 30 j +1,3 ; force +2,3 % sur 20 séances.",
+   "moteur": "Rendement US 10 ans",
+   "r60": 0.45
+  },
+  "EUR": {
+   "etat": "Sous pression",
+   "raison": "Signaux défavorables : surprises macro 30 j −0,6 ; force −2,8 % sur 20 séances.",
+   "moteur": null,
+   "r60": null
+  },
+  "GBP": {
+   "etat": "Sans direction",
+   "raison": "Signaux défavorables : force −2,6 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
+   "moteur": null,
+   "r60": null
+  },
+  "JPY": {
+   "etat": "Sans direction",
+   "raison": "Signaux défavorables : force −1,4 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
+   "moteur": "Rendement US 10 ans",
+   "r60": -0.56
+  },
+  "CHF": {
+   "etat": "Sans direction",
+   "raison": "Signaux défavorables : force −3,7 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
+   "moteur": "Rendement US 10 ans",
+   "r60": -0.63
+  },
+  "CAD": {
+   "etat": "Sans direction",
+   "raison": "Signaux défavorables : surprises macro 30 j −0,5. Total −1 : il faut 2 signaux concordants.",
+   "moteur": "Rendement US 2 ans (écart de taux 2 ans, côté US)",
+   "r60": -0.35
+  },
+  "AUD": {
+   "etat": "Sans direction",
+   "raison": "Signaux défavorables : force −4,1 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
+   "moteur": "Indice actions (S&P 500, ETF SPY)",
+   "r60": 0.49
+  },
+  "NZD": {
+   "etat": "Sans direction",
+   "raison": "Signaux défavorables : banque centrale : maintien à 2,75 % le 28/10, 3,00 % attendu (−25 pb) ; surprises macro 30 j +1,6 ; force −2,9 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
+   "moteur": null,
+   "r60": null
+  },
+  "CNY": {
+   "etat": "Sans direction",
+   "raison": "Signaux défavorables : surprises macro 30 j −0,4. Total −1 : il faut 2 signaux concordants.",
+   "moteur": null,
+   "r60": null
+  }
+ },
+ "controle_qualite": {
+  "conforme": false,
+  "nb_anomalies": 22,
+  "anomalies": [
+   "USD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "EUR : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "GBP : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "JPY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CHF : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CAD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "AUD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "NZD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CNY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "8 engrenages : indisponible (engrenages : 2 appels déjà faits pendant ce run (repli Python))",
+   "état du monde absent de la synthèse globale",
+   "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
+   "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
+   "tableau macro : JPY/PMI manufacturier : publication manquée (prévue le 01/12, aucun « réel » reçu)",
+   "tableau macro : EUR/PMI services : publication manquée (prévue le 03/12, aucun « réel » reçu)",
+   "tableau macro : GBP/PMI services : publication manquée (prévue le 03/12, aucun « réel » reçu)",
+   "tableau macro : EUR/Taux de chômage : publication manquée (prévue le 02/12, aucun « réel » reçu)",
+   "tableau macro : JPY/Taux de chômage : publication manquée (prévue le 30/11, aucun « réel » reçu)",
+   "tableau macro : USD/Variation de l'emploi : divergence de sources — ForexFactory 165K vs FRED -6K (pér. 2026-11, PAYEMS)",
+   "tableau macro : AUD/Balance commerciale : publication manquée (prévue le 03/12, aucun « réel » reçu)",
+   "tableau macro : CNY/Balance commerciale : publication manquée (prévue le 10/11, aucun « réel » reçu)",
+   "prompt LLM volumineux : 3 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 25085 à 01:11 UTC, modèle gemini-3.5-flash-lite) — le contexte envoyé au LLM a regrossi"
+  ]
+ },
+ "critique": {
+  "incoherences": [],
+  "affirmations_non_sourcees": [],
+  "suggestions_connaissances": [],
+  "validation": "non_evalue",
+  "indisponible": true,
+  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
+ }
+}
