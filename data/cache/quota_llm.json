@@ -1,30 +1,29 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "modeles": {
   "gemini-3.5-flash": {
-   "appels": 3,
-   "epuise_jusqu_a": "2026-12-05T07:59:59+00:00"
+   "appels": 5,
+   "epuise_jusqu_a": "2026-12-08T07:59:59+00:00",
+   "pannes": 3
   },
   "gemini-3.8-flash": {
    "appels": 0,
-   "epuise_jusqu_a": "2026-12-05T07:59:59+00:00"
+   "epuise_jusqu_a": "2026-12-08T07:59:59+00:00",
+   "pannes": 12
   },
   "gemini-3.5-flash-lite": {
-   "appels": 0,
+   "appels": 13,
    "epuise_jusqu_a": null
   }
  },
- "engrenages_faits": false,
+ "engrenages_faits": true,
  "categories": {
-  "reste": 1,
-  "documentaire": 2
+  "documentaire": 2,
+  "engrenages": 1,
+  "devises": 2,
+  "reste": 13
  },
  "etiquettes": {
-  "moteurs:intros": {
-   "appels": 1,
-   "echecs": 0,
-   "ok": true
-  },
   "documentaire:g1": {
    "appels": 1,
    "echecs": 0,
@@ -34,19 +33,181 @@
    "appels": 1,
    "echecs": 0,
    "ok": true
+  },
+  "engrenages": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "analyses:USD-EUR-GBP": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "analyses:JPY-CHF-CAD": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "analyses:AUD-NZD-CNY": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 1,
+    "429": 1
+   },
+   "dernier_echec": "429"
+  },
+  "etat_du_monde": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "429": 1,
+    "503": 1
+   },
+   "dernier_echec": "503"
+  },
+  "synthese:USD": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 2
+   },
+   "dernier_echec": "503"
+  },
+  "synthese:EUR": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 1,
+    "delai": 1
+   },
+   "dernier_echec": "delai"
+  },
+  "synthese:GBP": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 2
+   },
+   "dernier_echec": "503"
+  },
+  "synthese:JPY": {
+   "appels": 2,
+   "echecs": 1,
+   "ok": true,
+   "types": {
+    "json_invalide": 1
+   },
+   "dernier_echec": "json_invalide",
+   "run_echec": "2026-12-07T09:33:55.231739+00:00",
+   "echecs_runs": 1
+  },
+  "synthese:CHF": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "synthese:CAD": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "auto_evaluation": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "weekly:USD": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "weekly:EUR": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "weekly:GBP": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "weekly:JPY": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "weekly:CHF": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "weekly:CAD": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "critique": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "paires:synthese": {
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
+  },
+  "rapport:redaction": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 1,
+    "delai": 1
+   },
+   "dernier_echec": "delai"
+  },
+  "rapport:analyse": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 2
+   },
+   "dernier_echec": "503"
+  },
+  "rapport:long1": {
+   "appels": 0,
+   "echecs": 1,
+   "ok": false,
+   "types": {
+    "429": 1
+   },
+   "dernier_echec": "429"
   }
  },
- "echecs": {},
+ "echecs": {
+  "503": 10,
+  "429": 3,
+  "delai": 2,
+  "json_invalide": 1
+ },
  "faits": [
   "documentaire"
  ],
- "pannes": 0,
+ "pannes": 15,
  "pannes_avant_correctif": 0,
  "dernier_run": {
-  "id": "2026-12-06T17:06:20.015942+00:00",
-  "envois": 2,
-  "503": 0,
-  "recues": 2,
-  "mode": "complément"
+  "id": "2026-12-07T09:33:55.231739+00:00",
+  "envois": 31,
+  "503": 10,
+  "recues": 16,
+  "mode": "complet"
  }
 }
