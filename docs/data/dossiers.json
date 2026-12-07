@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-07T11:21:02+00:00",
+ "genere_le": "2026-12-07T12:29:59+00:00",
  "debut_historique": "2021-10-06",
  "erreurs_collecte": [],
  "engrenages": {
@@ -14550,8 +14550,8 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-07T11:21+00:00",
-   "actualites_nb_titres_lus": 51,
+   "actualites_maj": "2026-12-07T12:29+00:00",
+   "actualites_nb_titres_lus": 53,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
     "Prime de terme : modèle Kim-Wright (Fed, via FRED), États-Unis seulement.",
@@ -20691,6 +20691,22 @@
    "titre": "Géopolitique",
    "evenements": [
     {
+     "titre": "Stock trading is moving toward 24/7. Here are the risks for retail investors",
+     "canal": "refuge",
+     "canaux": [
+      "refuge"
+     ],
+     "mecanisme": "conflit armé : fuite vers les valeurs refuges",
+     "devises": [
+      "USD",
+      "JPY",
+      "CHF"
+     ],
+     "source": "cnbc_world",
+     "date": "2026-12-07",
+     "lien": "https://www.cnbc.com/2026/12/07/23-5-stock-trading-risks-retail-investors.html"
+    },
+    {
      "titre": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
      "canal": "refuge",
      "canaux": [
@@ -20705,22 +20721,6 @@
      "source": "cnbc_world",
      "date": "2026-12-07",
      "lien": "https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html"
-    },
-    {
-     "titre": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink",
-     "canal": "refuge",
-     "canaux": [
-      "refuge"
-     ],
-     "mecanisme": "conflit armé : fuite vers les valeurs refuges",
-     "devises": [
-      "USD",
-      "JPY",
-      "CHF"
-     ],
-     "source": "cnbc_world",
-     "date": "2026-12-07",
-     "lien": "https://www.cnbc.com/2026/12/07/putin-ukraine-peace-talks-ratcliffe.html"
     },
     {
      "titre": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
@@ -20758,22 +20758,20 @@
      "lien": "https://www.cnbc.com/2026/12/05/hormuz-disruption-cost-qatar-billions-of-dollars-energy-minister.html"
     },
     {
-     "titre": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
-     "canal": "energie",
+     "titre": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink",
+     "canal": "refuge",
      "canaux": [
-      "energie"
+      "refuge"
      ],
-     "mecanisme": "choc d'offre énergétique : prix du pétrole et du gaz, inflation importée",
+     "mecanisme": "conflit armé : fuite vers les valeurs refuges",
      "devises": [
-      "CAD",
-      "NZD",
-      "AUD",
+      "USD",
       "JPY",
-      "EUR"
+      "CHF"
      ],
      "source": "cnbc_world",
      "date": "2026-12-07",
-     "lien": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html"
+     "lien": "https://www.cnbc.com/2026/12/07/putin-ukraine-peace-talks-ratcliffe.html"
     },
     {
      "titre": "EU makes progress towards 2030 zero-pollution targets, including continued decline of air pollution",
@@ -22021,7 +22019,7 @@
      "barres": [
       {
        "nom": "Énergie",
-       "valeur": 2
+       "valeur": 1
       },
       {
        "nom": "Commerce",
@@ -22033,7 +22031,7 @@
       },
       {
        "nom": "Refuge (conflits)",
-       "valeur": 3
+       "valeur": 4
       },
       {
        "nom": "Politique intérieure",
@@ -22292,8 +22290,8 @@
     {
      "id": "canal_énergi",
      "libelle": "Titres : énergie",
-     "valeur": 2,
-     "texte": "2",
+     "valeur": 1,
+     "texte": "1",
      "unite": "nombre",
      "date": "2026-12-07",
      "frequence": null,
@@ -22509,7 +22507,7 @@
        ],
        [
         "2026-12-07",
-        2
+        1
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
@@ -22976,8 +22974,8 @@
     {
      "id": "canal_refuge",
      "libelle": "Titres : refuge (conflits)",
-     "valeur": 3,
-     "texte": "3",
+     "valeur": 4,
+     "texte": "4",
      "unite": "nombre",
      "date": "2026-12-07",
      "frequence": null,
@@ -23193,7 +23191,7 @@
        ],
        [
         "2026-12-07",
-        3
+        4
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
@@ -44632,7 +44630,7 @@
      "source": "fil d'actualité classé par canal (calcul Python)",
      "raison": null
     },
-    "ligne": "Canaux : refuge (conflits) 3, énergie 2, sanctions 2, commerce 1.",
+    "ligne": "Canaux : refuge (conflits) 4, sanctions 2, énergie 1, commerce 1.",
     "courbe": {
      "points": [],
      "periode": "30 jours",
@@ -44648,7 +44646,7 @@
      "conviction": 2,
      "conviction_niveau": "moyen",
      "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2",
-     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 2, Commerce 1, Sanctions 2, Refuge (conflits) 3"
+     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 1, Commerce 1, Sanctions 2, Refuge (conflits) 4"
     }
    },
    {
@@ -45112,7 +45110,7 @@
       "source": "fil d'actualité classé par canal (calcul Python)",
       "raison": null
      },
-     "ligne": "Canaux : refuge (conflits) 3, énergie 2, sanctions 2, commerce 1.",
+     "ligne": "Canaux : refuge (conflits) 4, sanctions 2, énergie 1, commerce 1.",
      "verdict": {
       "libelle": "Dollar haussier · Risk off",
       "classe": "dn",
@@ -45122,7 +45120,7 @@
      "a_retenir": "Les tensions au Moyen-Orient rebondissent après l'arraisonnement d'un pétrolier iranien par l'armée américaine.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 2, Commerce 1, Sanctions 2, Refuge (conflits) 3"
+     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 1, Commerce 1, Sanctions 2, Refuge (conflits) 4"
     },
     {
      "numero": 7,
@@ -45319,7 +45317,7 @@
       "regles": [
        {
         "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD",
-        "chiffre": "3 titres",
+        "chiffre": "4 titres",
         "source": "flux RSS du jour, classement par mots-clés (Python)",
         "date": "2026-12-07",
         "points": 1
@@ -45438,7 +45436,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "titres du jour au canal « énergie » : 2 titres, aucun effet sur EUR",
+      "raison": "titres du jour au canal « énergie » : 1 titres, aucun effet sur EUR",
       "bornee": false,
       "etat": "neutre"
      },
@@ -45632,7 +45630,7 @@
       "regles": [
        {
         "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour JPY",
-        "chiffre": "3 titres",
+        "chiffre": "4 titres",
         "source": "flux RSS du jour, classement par mots-clés (Python)",
         "date": "2026-12-07",
         "points": 1
@@ -45720,7 +45718,7 @@
       "regles": [
        {
         "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour CHF",
-        "chiffre": "3 titres",
+        "chiffre": "4 titres",
         "source": "flux RSS du jour, classement par mots-clés (Python)",
         "date": "2026-12-07",
         "points": 1
@@ -45821,7 +45819,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "titres du jour au canal « énergie » : 2 titres, aucun effet sur CAD",
+      "raison": "titres du jour au canal « énergie » : 1 titres, aucun effet sur CAD",
       "bornee": false,
       "etat": "neutre"
      },
@@ -47096,12 +47094,12 @@
     "2026-12-03"
    ],
    "titres_refuge": [
-    3,
+    4,
     "flux RSS du jour, classement par mots-clés (Python)",
     "2026-12-07"
    ],
    "titres_energie": [
-    2,
+    1,
     "flux RSS du jour, classement par mots-clés (Python)",
     "2026-12-07"
    ],
@@ -47398,15 +47396,15 @@
     "titre": "Géopolitique",
     "nom": "Géopolitique",
     "libelle": "titres « refuge » du jour",
-    "valeur": 3,
-    "texte_valeur": "3",
+    "valeur": 4,
+    "texte_valeur": "4",
     "unite": "titres",
     "date": "2026-12-07",
     "source": "flux RSS du jour, classement par mots-clés (Python)",
     "raison": null,
     "seuil_bas": null,
     "seuil_haut": 3,
-    "pos": 50.0,
+    "pos": 66.7,
     "pos_bas": null,
     "pos_haut": 50.0,
     "si_haut": "Soutien des refuges (USD, JPY, CHF)",
@@ -47422,7 +47420,7 @@
      "classe": "dn"
     },
     "neutralise": null,
-    "note": "seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, sanctions 2, commerce 1.",
+    "note": "seuils haut 3. Canaux : refuge (conflits) 4, sanctions 2, énergie 1, commerce 1.",
     "indicateur": null
    },
    {
@@ -47561,8 +47559,8 @@
     "libelle": "titres « refuge » du jour",
     "effet_haut": "Soutien des refuges (USD, JPY, CHF)",
     "effet_bas": null,
-    "valeur": 3,
-    "texte_valeur": "3",
+    "valeur": 4,
+    "texte_valeur": "4",
     "unite": "titres",
     "date": "2026-12-07",
     "source": "flux RSS du jour, classement par mots-clés (Python)",
@@ -48553,8 +48551,8 @@
     "libelle": "titres « refuge » du jour",
     "effet_haut": "Soutien des refuges (USD, JPY, CHF)",
     "effet_bas": null,
-    "valeur": 3,
-    "texte_valeur": "3",
+    "valeur": 4,
+    "texte_valeur": "4",
     "unite": "titres",
     "date": "2026-12-07",
     "source": "flux RSS du jour, classement par mots-clés (Python)",
@@ -48566,7 +48564,7 @@
     "distance_pct": 0.0,
     "cote": "haut",
     "distance_texte": "franchi",
-    "phrase": "titres « refuge » du jour : 3, seuil haut franchi"
+    "phrase": "titres « refuge » du jour : 4, seuil haut franchi"
    },
    {
     "id": "ecart_2a_us_var_4s-EUR",
@@ -49442,8 +49440,8 @@
       },
       {
        "date": "2026-12-07",
-       "classe": "nd",
-       "libelle": "Dollar neutre"
+       "classe": "dn",
+       "libelle": "Dollar haussier · Risk off"
       }
      ]
     },
@@ -54184,15 +54182,15 @@
      "titre": "Géopolitique",
      "nom": "Géopolitique",
      "libelle": "titres « refuge » du jour",
-     "valeur": 3,
-     "texte_valeur": "3",
+     "valeur": 4,
+     "texte_valeur": "4",
      "unite": "titres",
      "date": "2026-12-07",
      "source": "flux RSS du jour, classement par mots-clés (Python)",
      "raison": null,
      "seuil_bas": null,
      "seuil_haut": 3,
-     "pos": 50.0,
+     "pos": 66.7,
      "pos_bas": null,
      "pos_haut": 50.0,
      "si_haut": "Soutien des refuges (USD, JPY, CHF)",
@@ -54208,13 +54206,13 @@
       "classe": "dn"
      },
      "neutralise": null,
-     "note": "seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, sanctions 2, commerce 1.",
+     "note": "seuils haut 3. Canaux : refuge (conflits) 4, sanctions 2, énergie 1, commerce 1.",
      "indicateur": null
     },
     "chiffres": [
      {
       "libelle": "Titres : énergie",
-      "texte": "2",
+      "texte": "1",
       "date": "2026-12-07",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "raison": null,
@@ -54244,7 +54242,7 @@
      },
      {
       "libelle": "Titres : refuge (conflits)",
-      "texte": "3",
+      "texte": "4",
       "date": "2026-12-07",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "raison": null,
@@ -54260,7 +54258,7 @@
       "libelle": "titres « refuge » du jour",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "3",
+      "valeur": "4",
       "date": "2026-12-07",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "neutralise": null
@@ -54281,7 +54279,7 @@
       "engrenage": 6,
       "libelle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres",
       "description": "Géopolitique : USD +1, JPY +1, CHF +1",
-      "valeur_actuelle": 3,
+      "valeur_actuelle": 4,
       "unite": "titres",
       "bilans": [
        {
@@ -54356,7 +54354,7 @@
       "engrenage": 6,
       "libelle": "titres du jour au canal « énergie » ≥ 3 titres",
       "description": "Géopolitique : CAD +1, JPY −1, EUR −1",
-      "valeur_actuelle": 2,
+      "valeur_actuelle": 1,
       "unite": "titres",
       "bilans": [
        {
@@ -54680,7 +54678,7 @@
     "lecture": {
      "texte": "Les tensions au Moyen-Orient rebondissent après l'arraisonnement d'un pétrolier iranien par l'armée américaine. Cet événement alimente le canal énergie sans toutefois transmettre de prime de risque globale au dollar.",
      "source": "modèle",
-     "phrase_python": "Dollar haussier · Risk off. seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, sanctions 2, commerce 1.",
+     "phrase_python": "Dollar haussier · Risk off. seuils haut 3. Canaux : refuge (conflits) 4, sanctions 2, énergie 1, commerce 1.",
      "texte_indisponible": null,
      "redige_par": "Flash 3.5",
      "redige_le": "2026-12-07T09:33:55+00:00",
