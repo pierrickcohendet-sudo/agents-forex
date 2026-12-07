@@ -1,14 +1,14 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-07T09:58:02+00:00",
+ "genere_le": "2026-12-07T10:26:34+00:00",
  "sources": {
-  "rapport": "2026-12-07T09:45:45+00:00",
-  "tableau_macro": "2026-12-07T09:16:34+00:00"
+  "rapport": "2026-12-07T10:19:31+00:00",
+  "tableau_macro": "2026-12-07T10:16:10+00:00"
  },
  "regime": {
   "biais": "risk_off",
   "libelle": "Risk Off",
-  "ecart_points": -18.0,
+  "ecart_points": -18.7,
   "seuil_points": 5.0,
   "devises_risque": [
    "AUD",
@@ -22,13 +22,13 @@
   ],
   "explication": "Écart entre le score de confluence moyen des devises « risque » et celui des devises « refuge » (calcul Python) : au-delà du seuil, Risk On ; en deçà de son opposé, Risk Off ; sinon Neutre.",
   "driver": "Régime de risque global : aversion au risque (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
-  "relecture": "a_revoir",
+  "relecture": "non_evalue",
   "date_rapport": "2026-12-07",
-  "maj": "2026-12-07T09:45:45+00:00",
+  "maj": "2026-12-07T10:19:31+00:00",
   "type_rapport": "hebdomadaire",
   "nb_devises": 9,
-  "nb_devises_disponibles": 6,
-  "notion_url": "https://app.notion.com/p/Rapport-du-jour-2026-12-07-longue-42f65bc6466181b2a823df224dacd41b",
+  "nb_devises_disponibles": 9,
+  "notion_url": "https://app.notion.com/p/FX-2026-12-07-hebdomadaire-42f65bc6466181b2a823df224dacd41b",
   "notion_page_du_jour": true
  },
  "colonnes_cles": [
@@ -81,7 +81,7 @@
     "taux_directeur": {
      "texte": "3,75–4,00 % [fourchette cible] · taux effectif 3,89 %",
      "valeur_num": 3.75,
-     "date": "2026-12-04",
+     "date": "2026-12-06",
      "source": "FRED (DFEDTARL / DFEDTARU)",
      "consensus": null,
      "surprise": null,
@@ -707,16 +707,21 @@
      "raison": null
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt"
+     "texte": "32",
+     "valeur_num": 32,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-07",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 32,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "on",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -795,16 +800,21 @@
      "raison": null
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt"
+     "texte": "26",
+     "valeur_num": 26,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-07",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 26,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "on",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -883,16 +893,21 @@
      "raison": null
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt"
+     "texte": "61",
+     "valeur_num": 61,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-07",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Haussier",
+     "valeur_num": 61,
+     "code": "haussier",
+     "etat": "valeur",
+     "profil": "neutre",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   }
@@ -958,7 +973,7 @@
      "taux_directeur": {
       "texte": "3,75–4,00 % [fourchette cible] · taux effectif 3,89 %",
       "valeur_num": 3.75,
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "source": "FRED (DFEDTARL / DFEDTARU)",
       "consensus": null,
       "surprise": null,

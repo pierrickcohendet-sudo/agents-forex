@@ -4,7 +4,7 @@
   "type_rapport": "hebdomadaire",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-07T09:45:45+00:00",
+  "genere_le": "2026-12-07T10:19:31+00:00",
   "appels_llm": [
    {
     "heure": "09:32",
@@ -247,6 +247,25 @@
     "ok": false,
     "etiquette": "rapport:long1",
     "echec": "429"
+   },
+   {
+    "heure": "10:19",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 5038,
+    "tokens_message": 15887,
+    "tokens_total": 20925,
+    "ok": true,
+    "etiquette": "analyses:AUD-NZD-CNY"
+   },
+   {
+    "heure": "10:20",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 2921,
+    "tokens_total": 2921,
+    "ok": false,
+    "etiquette": "rapport:redaction",
+    "echec": "503"
    }
   ],
   "quota_llm": {
@@ -256,15 +275,15 @@
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite"
    ],
-   "appels_aujourdhui": 18,
+   "appels_aujourdhui": 19,
    "plafond_jour": 60,
    "engrenages_faits": true,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 21,
+   "refus_budget_ce_run": 22,
    "budget": {
-    "plafond": 45,
-    "mode": "complet",
+    "plafond": 60,
+    "mode": "complément",
     "lundi": true,
     "max_appels_par_analyse": 2,
     "prevu_analyses": {
@@ -283,46 +302,43 @@
      "documentaire": 2,
      "engrenages": 1,
      "rapport": 0,
-     "devises": 2,
+     "devises": 3,
      "reste": 13
     },
     "consomme_run": {
      "documentaire": 0,
-     "engrenages": 1,
+     "engrenages": 0,
      "rapport": 0,
-     "devises": 2,
-     "reste": 13
+     "devises": 1,
+     "reste": 0
     },
-    "total_jour": 18,
+    "total_jour": 19,
     "plafond_run": 45,
-    "recues_run": 16,
-    "pannes_jour": 15,
-    "pannes_run": 15,
+    "recues_run": 1,
+    "pannes_jour": 17,
+    "pannes_run": 2,
     "plafond_pannes": 20,
     "mode_panne": false,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
-     "503": 10,
+     "503": 12,
      "429": 3,
      "delai": 2,
      "json_invalide": 1
     },
     "echecs_run": {
-     "503": 10,
-     "429": 3,
-     "delai": 2,
-     "json_invalide": 1
+     "503": 2
     },
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
-      "statut": "à rejouer",
-      "echec": "429",
+      "statut": "faite",
+      "echec": null,
       "types": {
        "503": 1,
        "429": 1
       },
-      "appels": 0
+      "appels": 1
      },
      "analyses:JPY-CHF-CAD": {
       "statut": "faite",
@@ -399,9 +415,9 @@
      },
      "rapport:redaction": {
       "statut": "à rejouer",
-      "echec": "delai",
+      "echec": "503",
       "types": {
-       "503": 1,
+       "503": 3,
        "delai": 1
       },
       "appels": 0
@@ -494,29 +510,29 @@
      "appels_aujourdhui": 5,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-08T07:59:59+00:00",
-     "appels_ce_run": 5,
-     "reussites_ce_run": 3,
-     "sauts_ce_run": 24
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 23
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-08T07:59:59+00:00",
-     "appels_ce_run": 8,
+     "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 21
+     "sauts_ce_run": 23
     },
     "gemini-3.5-flash-lite": {
-     "appels_aujourdhui": 13,
+     "appels_aujourdhui": 14,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 27,
-     "reussites_ce_run": 13,
+     "appels_ce_run": 23,
+     "reussites_ce_run": 1,
      "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 18/60, moteurs : fait — Budget (run complet, lundi, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 10 analyses (≤ 20 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 15 ; consommé ce run : documentaire 0, moteurs 1, rapport du jour 0, devises 2, reste 13 (jour : 18/45) ; échecs ce run : 429 × 3, 503 × 10, delai × 2, json_invalide × 1 ; tentatives en panne (hors budget) : 15 ce run, 15/20 aujourd'hui ; réponses reçues ce run : 16/45 ; analyses : analyses:AUD-NZD-CNY à rejouer (429), analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, auto_evaluation faite, critique faite, documentaire:g1 faite, documentaire:g2 faite, moteurs faite, etat_du_monde à rejouer (503), paires:synthese faite, rapport:analyse à rejouer (503), rapport:long1 à rejouer (429), rapport:redaction à rejouer (delai), synthese:CAD faite, synthese:CHF faite, synthese:EUR à rejouer (delai), synthese:GBP à rejouer (503), synthese:JPY faite, synthese:USD à rejouer (503), weekly:CAD faite, weekly:CHF faite, weekly:EUR faite, weekly:GBP faite, weekly:JPY faite, weekly:USD faite",
+  "resume_quota": "Gemini : 19/60, moteurs : fait — Budget (run complément, lundi, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 10 analyses (≤ 20 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 30 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 1, reste 0 (jour : 19/60) ; échecs ce run : 503 × 2 ; tentatives en panne (hors budget) : 2 ce run, 17/20 aujourd'hui ; réponses reçues ce run : 1/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, auto_evaluation faite, critique faite, documentaire:g1 faite, documentaire:g2 faite, moteurs faite, etat_du_monde à rejouer (503), paires:synthese faite, rapport:analyse à rejouer (503), rapport:long1 à rejouer (429), rapport:redaction à rejouer (503), synthese:CAD faite, synthese:CHF faite, synthese:EUR à rejouer (delai), synthese:GBP à rejouer (503), synthese:JPY faite, synthese:USD à rejouer (503), weekly:CAD faite, weekly:CHF faite, weekly:EUR faite, weekly:GBP faite, weekly:JPY faite, weekly:USD faite",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 7,
@@ -527,8 +543,8 @@
     "echecs": 6
    },
    "gemini-3.5-flash-lite": {
-    "appels": 13,
-    "echecs": 0
+    "appels": 15,
+    "echecs": 1
    }
   },
   "disjoncteur": [
@@ -565,9 +581,43 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "10:25",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 23,
+    "replis_json_modele_suivant": 2,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 23
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 23
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 1,
+      "ignores": 0
+     }
+    ]
    }
   ],
-  "notion_url": "https://app.notion.com/p/Rapport-du-jour-2026-12-07-longue-42f65bc6466181b2a823df224dacd41b"
+  "notion_url": "https://app.notion.com/p/FX-2026-12-07-hebdomadaire-42f65bc6466181b2a823df224dacd41b"
  },
  "synthese_globale": {
   "biais_macro_global": "risk_off",
@@ -610,7 +660,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Biais global risk_off ; classement : USD 100, GBP 36, CAD 30, JPY 22, CHF 22, EUR 8",
+       "texte": "Biais global risk_off ; classement : USD 100, CNY 61, GBP 36, AUD 32, CAD 30, NZD 26, JPY 22, CHF 22, EUR 8",
        "source_id": "src_125"
       },
       {
@@ -973,8 +1023,12 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 1, Refuge (conflits) 2",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 1, Sanctions 2, Refuge (conflits) 2",
        "source_id": "src_148"
+      },
+      {
+       "texte": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_316"
       },
       {
        "texte": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall — canal energie (CAD, NZD, AUD, JPY, EUR)",
@@ -983,10 +1037,6 @@
       {
        "texte": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles — canal commerce (CNY, AUD, CAD, EUR)",
        "source_id": "src_150"
-      },
-      {
-       "texte": "Cyberattack disrupts Bain-backed software firm WHI's IPO plan, sources say — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_151"
       }
      ],
      "sources_indisponibles": [],
@@ -1272,8 +1322,8 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-07T09:37:44+00:00"
+   "rafraichi_le": "2026-12-07T10:19:31+00:00",
+   "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
    {
@@ -1284,40 +1334,54 @@
    },
    {
     "rang": 2,
+    "devise": "CNY",
+    "score_confluence": 61,
+    "risk_on_off": "neutre"
+   },
+   {
+    "rang": 3,
     "devise": "GBP",
     "score_confluence": 36,
     "risk_on_off": "neutre"
    },
    {
-    "rang": 3,
+    "rang": 4,
+    "devise": "AUD",
+    "score_confluence": 32,
+    "risk_on_off": "on"
+   },
+   {
+    "rang": 5,
     "devise": "CAD",
     "score_confluence": 30,
     "risk_on_off": "on"
    },
    {
-    "rang": 4,
+    "rang": 6,
+    "devise": "NZD",
+    "score_confluence": 26,
+    "risk_on_off": "on"
+   },
+   {
+    "rang": 7,
     "devise": "JPY",
     "score_confluence": 22,
     "risk_on_off": "off"
    },
    {
-    "rang": 5,
+    "rang": 8,
     "devise": "CHF",
     "score_confluence": 22,
     "risk_on_off": "off"
    },
    {
-    "rang": 6,
+    "rang": 9,
     "devise": "EUR",
     "score_confluence": 8,
     "risk_on_off": "neutre"
    }
   ],
-  "devises_indisponibles": [
-   "AUD",
-   "NZD",
-   "CNY"
-  ]
+  "devises_indisponibles": []
  },
  "devises": [
   {
@@ -1536,9 +1600,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:USD : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-07T09:38:26+00:00"
+    "genere_le": "2026-12-07T10:19:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.29,
@@ -1781,9 +1846,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:EUR : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-07T09:42:19+00:00"
+    "genere_le": "2026-12-07T10:19:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.44,
@@ -2026,9 +2092,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:GBP : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-07T09:44:19+00:00"
+    "genere_le": "2026-12-07T10:19:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.18,
@@ -3331,20 +3398,103 @@
   {
    "devise": "AUD",
    "risk_on_off": "on",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 32,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 20,
+     "justification": "Taux directeur à 4,85 %, nettement au-dessus de la médiane G8, soutenant structurellement l'AUD.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Aucune publication majeure de CPI aujourd'hui, impact neutre sur le sentiment.",
+     "source_id": "src_298"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Aplatissement de la courbe US à 0,22 pb pesant sur le profil des devises matières premières.",
+     "source_id": "src_015"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 10,
+     "justification": "VIX à 18,46 traduisant une aversion au risque modérée défavorable aux actifs pro-cycliques.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 104,72 en hausse, pénalisant mécaniquement la valorisation de l'AUD.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Pas de surprise PMI notable enregistrée ce jour pour l'économie australienne.",
+     "source_id": null
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Écart de taux 2 ans face aux États-Unis à −19 pb, limitant l'attrait comparatif du portage.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI 14 à 30,6 en zone de momentum baissier affirmé sous la ligne pivot.",
+     "source_id": "src_023"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Cours sous la MM200 (−5,92 %) confirmant une pression structurelle baissière.",
+     "source_id": "src_023"
+    }
+   ],
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt)",
-    "source_id": null
+    "commentaire": "Dow : pivots non alignés (structure mixte)",
+    "source_id": "src_023"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "AUD : RSI 14 à 30,6 (momentum baissier, percentile 5 ans 5) ; cours en dessous de sa moyenne mobile 200 jours (−5,92 %) ; positions nettes des spéculateurs (COT) -167 381 contrats, percentile 52 semaines 6, extrême vendeur ; taux directeur 4,85 % (+2,10 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −19 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 4.85,
+    "differentiel_vs_mediane_g8": 2.1,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Surveillance de la résistance à 0,6645 (3 impacts) : une clôture daily au-dessus validerait une reprise technique dans le range hebdomadaire, invalidée sous la MM100.",
+     "source_id": "src_023",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Pression persistante de l'indice USD synthétique à 104,72 conjuguée à un RSI en survente (30,6) menaçant de prolonger la baisse.",
+     "source_id": "src_026",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "L'AUD reste pénalisé par un dollar fort et un momentum technique fragile, malgré un taux directeur élevé.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -3403,14 +3553,14 @@
     },
     {
      "indicateur": "pmi_surprise",
-     "nom": "PMI — RatingDog Services PMI",
+     "nom": "PMI",
      "valeur": null,
-     "prevision": "50.7",
-     "precedent": "50.8",
+     "prevision": null,
+     "precedent": null,
      "source": "ForexFactory",
-     "date": "2026-12-02",
-     "anciennete_jours": 5,
-     "note": ""
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
     },
     {
      "indicateur": "differentiel_taux",
@@ -3448,21 +3598,23 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La RBA maintient un taux directeur restrictif à 4,85 % tout en restant strictement dépendante des publications pour contrer les pressions inflationnistes persistantes.",
+     "source_id": "src_016"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Publication du CB Leading Index prévue pour le 11 décembre sans impact immédiat majeur ce jour.",
+      "source_id": "src_246",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-07",
-    "COT : CFTC, au 2026-12-01",
-    "taux : registre macro (ForexFactory, publication officielle), au 2026-11-03"
-   ],
-   "carry": {
-    "taux_directeur": 4.85,
-    "differentiel_vs_mediane_g8": 2.1,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-07T10:19:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.02,
@@ -3482,26 +3634,113 @@
     {
      "date": "2026-12-05",
      "score": 38
+    },
+    {
+     "date": "2026-12-07",
+     "score": 32
     }
    ]
   },
   {
    "devise": "NZD",
    "risk_on_off": "on",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt",
-   "biais_banque_centrale": "data_dependent",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 26,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 0,
+     "poids": 20,
+     "justification": "Taux directeur à 2,75 %, aligné sur la médiane G8 avec un différentiel neutre.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Pas de surprise CPI publiée aujourd'hui pour la Nouvelle-Zélande.",
+     "source_id": "src_298"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Aplatissement de la courbe américaine à 0,22 traduisant un climat de resserrement global.",
+     "source_id": "src_015"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 10,
+     "justification": "VIX à 18,46 signalant un climat Risk Off modéré pénalisant les devises à beta élevé.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 104,72 en hausse, exerçant une forte pression baissière sur le NZD/USD.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Données PMI en attente pour les prochains jours, sans surprise enregistrée ce jour.",
+     "source_id": null
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 0,
+     "poids": 8,
+     "justification": "Différentiel neutre par rapport à la médiane G8, n'offrant pas d'attrait de portage majeur.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI 14 à 30,6 traduisant un momentum baissier prononcé en zone de survente.",
+     "source_id": "src_024"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Prix sous la moyenne mobile 200 (−6,35 %) confirmant la tendance baissière weekly.",
+     "source_id": "src_024"
+    }
+   ],
+   "biais_banque_centrale": "dovish",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt)",
-    "source_id": null
+    "sens": "baissier",
+    "commentaire": "Dow : hauts et bas successivement plus bas",
+    "source_id": "src_024"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "NZD : RSI 14 à 30,6 (momentum baissier, percentile 5 ans 7) ; cours en dessous de sa moyenne mobile 200 jours (−6,35 %) ; positions nettes des spéculateurs (COT) -58 758 contrats, percentile 52 semaines 13 ; taux directeur 2,75 % (0,00 pt face à la médiane G8). Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 2.75,
+    "differentiel_vs_mediane_g8": 0.0,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Zone de résistance à 0,5596 (3 impacts) sous surveillance pour observer une éventuelle réaction corrective en cas de stabilisation de l'USD.",
+     "source_id": "src_024",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Tendance hebdomadaire clairement baissière et RSI à 30,6 exposant la devise à un risque de cassure des supports récents.",
+     "source_id": "src_024",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le NZD subit une tendance baissière marquée, lesté par la vigueur du dollar américain et un momentum technique en survente.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -3560,14 +3799,14 @@
     },
     {
      "indicateur": "pmi_surprise",
-     "nom": "PMI — RatingDog Services PMI",
+     "nom": "PMI",
      "valeur": null,
-     "prevision": "50.7",
-     "precedent": "50.8",
+     "prevision": null,
+     "precedent": null,
      "source": "ForexFactory",
-     "date": "2026-12-02",
-     "anciennete_jours": 5,
-     "note": ""
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
     },
     {
      "indicateur": "differentiel_taux",
@@ -3605,21 +3844,23 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La RBNZ adopte une posture prudente face à une économie atone, avec des anticipations de taux maintenues autour de 3,00 % pour soutenir l'activité.",
+     "source_id": "src_295"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Décision de politique monétaire de la RBNZ et publication du Statement prévues pour le 8 décembre.",
+      "source_id": "src_295",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-07",
-    "COT : CFTC, au 2026-12-01",
-    "taux : registre macro (ForexFactory, publication officielle), au 2026-10-28"
-   ],
-   "carry": {
-    "taux_directeur": 2.75,
-    "differentiel_vs_mediane_g8": 0.0,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-07T10:19:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.65,
@@ -3639,26 +3880,120 @@
     {
      "date": "2026-12-05",
      "score": 32
+    },
+    {
+     "date": "2026-12-07",
+     "score": 26
     }
    ]
   },
   {
    "devise": "CNY",
    "risk_on_off": "neutre",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt",
+   "redige_par": {
+    "modele": "gemini-3.5-flash-lite",
+    "libelle": "Flash-Lite 3.5"
+   },
+   "score_confluence": 61,
+   "detail_score": [
+    {
+     "indicateur": "fixing_pboc",
+     "sens": 1,
+     "poids": 22,
+     "justification": "Guidage constant de la PBoC via son fixing pour encadrer la parité face à un dollar fort.",
+     "source_id": "src_113"
+    },
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 15,
+     "justification": "Taux directeur à 3,00 %, légèrement supérieur à la médiane G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 12,
+     "justification": "CPI y/y attendu à 0,6 % vs 0,7 % précédent, sans surprise majeure actée ce jour.",
+     "source_id": "src_298"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 12,
+     "justification": "Pas de surprise majeure sur les indices PMI officiels publiés sur la période.",
+     "source_id": null
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Indice USD synthétique à 104,72 en hausse, exerçant une pression sur les actifs émergents et asiatiques.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 0,
+     "poids": 8,
+     "justification": "Différentiel de taux modéré (+0,25 pt vs médiane G8) maintenant un portage stable.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 0,
+     "poids": 6,
+     "justification": "Courbe des taux neutre pour la dynamique interne du yuan encadré.",
+     "source_id": "src_015"
+    },
+    {
+     "indicateur": "vix",
+     "sens": -1,
+     "poids": 6,
+     "justification": "VIX à 18,46 reflétant une aversion au risque globale qui pèse sur le sentiment asiatique.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": 0,
+     "poids": 4,
+     "justification": "RSI 14 à 51,6 proche du niveau pivot de 50, traduisant un équilibre de momentum.",
+     "source_id": "src_025"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": 1,
+     "poids": 3,
+     "justification": "Cours de USD/CNH au-dessus de la MM200 (+1,46 %) dans un canal technique administré.",
+     "source_id": "src_025"
+    }
+   ],
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt)",
-    "source_id": null
+    "commentaire": "Dow : pivots non alignés (structure mixte)",
+    "source_id": "src_025"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "CNY : RSI 14 à 51,6 (momentum haussier, percentile 5 ans 53) ; cours au-dessus de sa moyenne mobile 200 jours (+1,46 %) ; taux directeur 3,00 % (+0,25 pt face à la médiane G8). Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 3.0,
+    "differentiel_vs_mediane_g8": 0.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Stabilité du support à 0,1499 (3 impacts) sur USD/CNH confirmant l'efficacité du corridor de change administré par la PBoC.",
+     "source_id": "src_025",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Tensions commerciales persistantes et pressions de la force du dollar sur les flux de capitaux régionaux.",
+     "source_id": "src_113",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le CNY reste fermement ancré dans sa bande de fluctuation grâce au pilotage de la PBoC, absorbant la volatilité externe.",
    "indicateurs_tableau": [
     {
      "indicateur": "fixing_pboc",
@@ -3695,14 +4030,14 @@
     },
     {
      "indicateur": "pmi_surprise",
-     "nom": "PMI — RatingDog Services PMI",
+     "nom": "PMI",
      "valeur": null,
-     "prevision": "50.7",
-     "precedent": "50.8",
+     "prevision": null,
+     "precedent": null,
      "source": "ForexFactory",
-     "date": "2026-12-02",
-     "anciennete_jours": 5,
-     "note": ""
+     "date": null,
+     "anciennete_jours": null,
+     "note": "aucune publication < 7 j"
     },
     {
      "indicateur": "dxy",
@@ -3773,20 +4108,23 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La PBoC maintient un assouplissement mesuré et un fixing strict pour stabiliser le taux de change face aux incertitudes commerciales et aux pressions sur le crédit.",
+     "source_id": "src_113"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Publications prévues de l'inflation CPI/PPI et des prêts bancaires (New Loans) en milieu de semaine.",
+      "source_id": "src_298",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-07",
-    "taux : registre macro (ForexFactory, publication officielle), au 2026-11-20"
-   ],
-   "carry": {
-    "taux_directeur": 3.0,
-    "differentiel_vs_mediane_g8": 0.25,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-07T10:19:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.43,
@@ -3806,6 +4144,10 @@
     {
      "date": "2026-12-05",
      "score": 68
+    },
+    {
+     "date": "2026-12-07",
+     "score": 61
     }
    ]
   }
@@ -5420,14 +5762,611 @@
    "detail": "CAD — Ventes au détail",
    "date": "2026-11-20",
    "url": null
+  },
+  {
+   "id": "src_231",
+   "source": "ForexFactory",
+   "detail": "GDP m/m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_232",
+   "source": "ForexFactory",
+   "detail": "Construction Output m/m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_233",
+   "source": "ForexFactory",
+   "detail": "Goods Trade Balance",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_234",
+   "source": "ForexFactory",
+   "detail": "Index of Services 3m/3m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_235",
+   "source": "ForexFactory",
+   "detail": "Industrial Production m/m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_236",
+   "source": "ForexFactory",
+   "detail": "Manufacturing Production m/m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_237",
+   "source": "ForexFactory",
+   "detail": "French Final CPI m/m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_238",
+   "source": "ForexFactory",
+   "detail": "Italian Industrial Production m/m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_239",
+   "source": "ForexFactory",
+   "detail": "Consumer Inflation Expectations",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_240",
+   "source": "ForexFactory",
+   "detail": "Italian Quarterly Unemployment Rate",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_241",
+   "source": "ForexFactory",
+   "detail": "ECOFIN Meetings",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_242",
+   "source": "ForexFactory",
+   "detail": "Italian 10-y Bond Auction",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_243",
+   "source": "ForexFactory",
+   "detail": "Building Permits m/m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_244",
+   "source": "ForexFactory",
+   "detail": "FOMC Member Barkin Speaks",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_245",
+   "source": "ForexFactory",
+   "detail": "FOMC Member Goolsbee Speaks",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_246",
+   "source": "ForexFactory",
+   "detail": "CB Leading Index m/m",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_247",
+   "source": "ForexFactory",
+   "detail": "FOMC Member Waller Speaks",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_248",
+   "source": "ForexFactory",
+   "detail": "FOMC Member Cook Speaks",
+   "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_249",
+   "source": "ForexFactory",
+   "detail": "German Final CPI m/m",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_250",
+   "source": "ForexFactory",
+   "detail": "SNB Monetary Policy Assessment",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_251",
+   "source": "ForexFactory",
+   "detail": "SNB Policy Rate",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_252",
+   "source": "ForexFactory",
+   "detail": "SNB Press Conference",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_253",
+   "source": "ForexFactory",
+   "detail": "M2 Money Supply y/y",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_254",
+   "source": "ForexFactory",
+   "detail": "New Loans",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_255",
+   "source": "ForexFactory",
+   "detail": "Eurogroup Meetings",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_256",
+   "source": "ForexFactory",
+   "detail": "Core CPI m/m",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_257",
+   "source": "ForexFactory",
+   "detail": "Core CPI y/y",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_258",
+   "source": "ForexFactory",
+   "detail": "CPI m/m",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_259",
+   "source": "ForexFactory",
+   "detail": "CPI y/y",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_260",
+   "source": "ForexFactory",
+   "detail": "Unemployment Claims",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_261",
+   "source": "ForexFactory",
+   "detail": "Natural Gas Storage",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_262",
+   "source": "ForexFactory",
+   "detail": "30-y Bond Auction",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_263",
+   "source": "ForexFactory",
+   "detail": "Federal Budget Balance",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_264",
+   "source": "ForexFactory",
+   "detail": "BusinessNZ Manufacturing Index",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_265",
+   "source": "ForexFactory",
+   "detail": "Prelim Machine Tool Orders y/y",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_266",
+   "source": "ForexFactory",
+   "detail": "German Trade Balance",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_267",
+   "source": "ForexFactory",
+   "detail": "ECB President Lagarde Speaks",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_268",
+   "source": "ForexFactory",
+   "detail": "BOC Rate Statement",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_269",
+   "source": "ForexFactory",
+   "detail": "Overnight Rate",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_270",
+   "source": "ForexFactory",
+   "detail": "Existing Home Sales",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_271",
+   "source": "ForexFactory",
+   "detail": "Final Wholesale Inventories m/m",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_272",
+   "source": "ForexFactory",
+   "detail": "BOC Press Conference",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_273",
+   "source": "ForexFactory",
+   "detail": "Crude Oil Inventories",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_274",
+   "source": "ForexFactory",
+   "detail": "German Buba President Nagel Speaks",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_275",
+   "source": "ForexFactory",
+   "detail": "Federal Funds Rate",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_276",
+   "source": "ForexFactory",
+   "detail": "FOMC Economic Projections",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_277",
+   "source": "ForexFactory",
+   "detail": "FOMC Statement",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_278",
+   "source": "ForexFactory",
+   "detail": "FOMC Press Conference",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_279",
+   "source": "ForexFactory",
+   "detail": "Visitor Arrivals m/m",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_280",
+   "source": "ForexFactory",
+   "detail": "BSI Manufacturing Index",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_281",
+   "source": "ForexFactory",
+   "detail": "PPI y/y",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_282",
+   "source": "ForexFactory",
+   "detail": "RICS House Price Balance",
+   "date": "2026-12-09",
+   "url": null
+  },
+  {
+   "id": "src_283",
+   "source": "ForexFactory",
+   "detail": "Economy Watchers Sentiment",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_284",
+   "source": "ForexFactory",
+   "detail": "German Industrial Production m/m",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_285",
+   "source": "ForexFactory",
+   "detail": "Italian Bank Holiday",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_286",
+   "source": "ForexFactory",
+   "detail": "French Trade Balance",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_287",
+   "source": "ForexFactory",
+   "detail": "10-y Bond Auction",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_288",
+   "source": "ForexFactory",
+   "detail": "NFIB Small Business Index",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_289",
+   "source": "ForexFactory",
+   "detail": "ADP Weekly Employment Change",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_290",
+   "source": "ForexFactory",
+   "detail": "Trade Balance",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_291",
+   "source": "ForexFactory",
+   "detail": "Revised Nonfarm Productivity q/q",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_292",
+   "source": "ForexFactory",
+   "detail": "Revised Unit Labor Costs q/q",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_293",
+   "source": "ForexFactory",
+   "detail": "API Weekly Statistical Bulletin",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_294",
+   "source": "ForexFactory",
+   "detail": "M2 Money Stock y/y",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_295",
+   "source": "ForexFactory",
+   "detail": "Official Cash Rate",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_296",
+   "source": "ForexFactory",
+   "detail": "RBNZ Monetary Policy Statement",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_297",
+   "source": "ForexFactory",
+   "detail": "RBNZ Rate Statement",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_298",
+   "source": "ForexFactory",
+   "detail": "CPI y/y",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_299",
+   "source": "ForexFactory",
+   "detail": "PPI y/y",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_300",
+   "source": "ForexFactory",
+   "detail": "RBNZ Press Conference",
+   "date": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "src_301",
+   "source": "ForexFactory",
+   "detail": "Leading Indicators",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_302",
+   "source": "ForexFactory",
+   "detail": "German Factory Orders m/m",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_303",
+   "source": "ForexFactory",
+   "detail": "Lloyds HPI m/m",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_304",
+   "source": "ForexFactory",
+   "detail": "Foreign Currency Reserves",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_305",
+   "source": "ForexFactory",
+   "detail": "Unemployment Rate",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_306",
+   "source": "ForexFactory",
+   "detail": "BOE Gov Bailey Speaks",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_307",
+   "source": "ForexFactory",
+   "detail": "Sentix Investor Confidence",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_308",
+   "source": "ForexFactory",
+   "detail": "Final Employment Change q/q",
+   "date": "2026-12-07",
+   "url": null
+  },
+  {
+   "id": "src_309",
+   "source": "RSS cnbc_world",
+   "detail": "Binance co-CEO dismisses imminent quantum risk, says bitcoin is ‘near the bottom’",
+   "date": "2026-12-07T09:54:11+00:00",
+   "url": "https://www.cnbc.com/2026/12/07/binance-ceo-richard-teng-bitcoin-quantum.html"
+  },
+  {
+   "id": "src_310",
+   "source": "RSS cnbc_world",
+   "detail": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink",
+   "date": "2026-12-07T09:54:25+00:00",
+   "url": "https://www.cnbc.com/2026/12/07/putin-ukraine-peace-talks-ratcliffe.html"
+  },
+  {
+   "id": "src_311",
+   "source": "RSS cnbc_world",
+   "detail": "Nasdaq futures fall as traders eye tech trade and wait for Fed rate decision: Live updates",
+   "date": "2026-12-07T08:12:19+00:00",
+   "url": "https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_312",
+   "source": "RSS cnbc_world",
+   "detail": "Treasury yields hold steady ahead of Fed decision and $119 billion in auctions",
+   "date": "2026-12-07T09:54:29+00:00",
+   "url": "https://www.cnbc.com/2026/12/07/treasury-yields-bonds-fed.html"
+  },
+  {
+   "id": "src_313",
+   "source": "RSS cnbc_world",
+   "detail": "Hormuz disruption has cost Qatar 'billions and billions of dollars,' energy minister tells CNBC",
+   "date": "2026-12-07T09:36:11+00:00",
+   "url": "https://www.cnbc.com/2026/12/05/hormuz-disruption-cost-qatar-billions-of-dollars-energy-minister.html"
+  },
+  {
+   "id": "src_314",
+   "source": "RSS cnbc_world",
+   "detail": "Bain-backed software firm WHI pulls IPO after cyberattack",
+   "date": "2026-12-07T10:18:31+00:00",
+   "url": "https://www.cnbc.com/2026/12/07/cyberattack-disrupts-bain-backed-software-firm-whis-ipo-plan-sources-say.html"
+  },
+  {
+   "id": "src_315",
+   "source": "RSS commission_ue",
+   "detail": "Commission adopts new EU Merger Guidelines",
+   "date": "2026-12-06T23:00:00+00:00",
+   "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2673"
+  },
+  {
+   "id": "src_316",
+   "source": "cnbc_world",
+   "detail": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges ",
+   "date": "2026-12-07",
+   "url": "https://www.cnbc.com/2026/12/07/putin-ukraine-peace-talks-ratcliffe.html"
   }
  ],
  "donnees_non_rafraichies": [
-  {
-   "source": "forexfactory",
-   "derniere_donnee_du": "2026-12-05",
-   "raison": "échec (429 Client Error: Too Many Requests for url: https://nfs.faireconomy.media/ff_calendar_thisweek.json)"
-  },
   {
    "source": "RSS",
    "derniere_donnee_du": null,
@@ -8365,12 +9304,12 @@
   "conforme": false,
   "nb_anomalies": 19,
   "anomalies": [
-   "AUD : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt) — exclue du classement",
-   "NZD : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt) — exclue du classement",
-   "CNY : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 429 Client Error: Too Many Requests for url: htt) — exclue du classement",
-   "USD : synthèse approfondie indisponible (synthese:USD : 2 appels déjà faits pendant ce run (repli Python))",
-   "EUR : synthèse approfondie indisponible (synthese:EUR : 2 appels déjà faits pendant ce run (repli Python))",
-   "GBP : synthèse approfondie indisponible (synthese:GBP : 2 appels déjà faits pendant ce run (repli Python))",
+   "USD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "EUR : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "GBP : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "AUD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "NZD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CNY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
    "état du monde absent de la synthèse globale",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
@@ -8383,7 +9322,7 @@
    "tableau macro : EUR/Taux de chômage : publication manquée (prévue le 02/12, aucun « réel » reçu)",
    "tableau macro : JPY/Taux de chômage : publication manquée (prévue le 30/11, aucun « réel » reçu)",
    "tableau macro : … +7 autres anomalies",
-   "prompt LLM volumineux : 5 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 31620 à 09:46 UTC, modèle gemini-3.5-flash-lite) — le contexte envoyé au LLM a regrossi"
+   "prompt LLM volumineux : 6 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 31620 à 09:46 UTC, modèle gemini-3.5-flash-lite) — le contexte envoyé au LLM a regrossi"
   ]
  },
  "auto_evaluation": {
@@ -8467,7 +9406,7 @@
   ],
   "taux_reussite_biais_pct": 22.2,
   "correlation_classement_spearman": null,
-  "commentaire_llm": "Bilan catastrophique sur cette période du 30 novembre au 7 décembre avec un taux de réussite famélique de 22,2% et un biais neutre systématiquement pris en défaut par la volatilité. Seul le call haussier sur l'USD et baissier sur le NZD sauvent péniblement le desk d'un theoricien aveugle."
+  "commentaire_llm": "Taux de réussite : 22.2 % ; corrélation de classement : None."
  },
  "analyse_weekly": {
   "USD": {
@@ -8487,7 +9426,7 @@
     "coherence_directionnelle_pct": 100.0,
     "indicateurs_instables": {}
    },
-   "commentaire": "Le biais USD affiche une stabilité absolue sur la semaine écoulée, le score se maintenant intégralement à 100 lundi (aucune donnée disponible pour les autres jours). Avec une variation nulle et une absence totale d'indicateurs instables, la trajectoire traduit un positionnement directionnel figé et parfaitement cohérent à ce stade."
+   "commentaire": "Score 100 → 100 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
   },
   "EUR": {
    "semaine_iso": "2026-W50",
@@ -8506,7 +9445,7 @@
     "coherence_directionnelle_pct": 100.0,
     "indicateurs_instables": {}
    },
-   "commentaire": "Le biais EUR affiche une stabilité parfaite sur la semaine écoulée, avec un score maintenu à 8 dès l'unique point de mesure disponible le 7 décembre 2026. Cette constance absolue est confirmée par une variation nulle, un écart-type de 0,0 et une absence totale d'indicateurs instables, témoignant d'un positionnement directionnel totalement figé."
+   "commentaire": "Score 8 → 8 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
   },
   "GBP": {
    "semaine_iso": "2026-W50",
@@ -8525,7 +9464,7 @@
     "coherence_directionnelle_pct": 100.0,
     "indicateurs_instables": {}
    },
-   "commentaire": "Le biais GBP s'est avéré parfaitement stable sur la semaine écoulée, affichant un score constant de 36 lundi. L'écart-type nul et une cohérence directionnelle de 100 % confirment l'absence totale de volatilité ou de bascule parmi les indicateurs suivis. Cette trajectoire totalement linéaire reflète un positionnement figé sans aucun signal contradictoire sur la période."
+   "commentaire": "Score 36 → 36 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
   },
   "JPY": {
    "semaine_iso": "2026-W50",
@@ -8544,7 +9483,7 @@
     "coherence_directionnelle_pct": 100.0,
     "indicateurs_instables": {}
    },
-   "commentaire": "Sur la semaine écoulée, le biais JPY a affiché une stabilité absolue avec un score constant de 22 sur l'unique journée analysée. Cette trajectoire plate et l'absence d'indicateurs instables témoignent d'une cohérence directionnelle totale, sans aucune transition ni changement de camp."
+   "commentaire": "Score 22 → 22 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
   },
   "CHF": {
    "semaine_iso": "2026-W50",
@@ -8563,7 +9502,7 @@
     "coherence_directionnelle_pct": 100.0,
     "indicateurs_instables": {}
    },
-   "commentaire": "Le biais CHF affiche une stabilité absolue sur la semaine écoulée, le score s'étant maintenu à un niveau constant de 22 entre le début et la fin de la période sans aucune variation (écart-type de 0,0). Cette trajectoire parfaitement linéaire se traduit par une cohérence directionnelle de 100 %, aucun indicateur n'ayant changé de camp."
+   "commentaire": "Score 22 → 22 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
   },
   "CAD": {
    "semaine_iso": "2026-W50",
@@ -8582,31 +9521,72 @@
     "coherence_directionnelle_pct": 100.0,
     "indicateurs_instables": {}
    },
-   "commentaire": "Sur la semaine écoulée, le biais CAD s'est avéré parfaitement stable avec un score maintenu à 30 sur l'unique journée analysée. Aucune volatilité ni changement de camp n'ont été observés, traduisant une cohérence directionnelle maximale de 100%."
+   "commentaire": "Score 30 → 30 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
+  },
+  "AUD": {
+   "semaine_iso": "2026-W50",
+   "metriques": {
+    "nb_jours": 1,
+    "trajectoire": [
+     {
+      "date": "2026-12-07",
+      "score": 32
+     }
+    ],
+    "score_debut": 32,
+    "score_fin": 32,
+    "variation_score": 0,
+    "ecart_type_score": 0.0,
+    "coherence_directionnelle_pct": 100.0,
+    "indicateurs_instables": {}
+   },
+   "commentaire": "Score 32 → 32 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
+  },
+  "NZD": {
+   "semaine_iso": "2026-W50",
+   "metriques": {
+    "nb_jours": 1,
+    "trajectoire": [
+     {
+      "date": "2026-12-07",
+      "score": 26
+     }
+    ],
+    "score_debut": 26,
+    "score_fin": 26,
+    "variation_score": 0,
+    "ecart_type_score": 0.0,
+    "coherence_directionnelle_pct": 100.0,
+    "indicateurs_instables": {}
+   },
+   "commentaire": "Score 26 → 26 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
+  },
+  "CNY": {
+   "semaine_iso": "2026-W50",
+   "metriques": {
+    "nb_jours": 1,
+    "trajectoire": [
+     {
+      "date": "2026-12-07",
+      "score": 61
+     }
+    ],
+    "score_debut": 61,
+    "score_fin": 61,
+    "variation_score": 0,
+    "ecart_type_score": 0.0,
+    "coherence_directionnelle_pct": 100.0,
+    "indicateurs_instables": {}
+   },
+   "commentaire": "Score 61 → 61 sur 1 jour(s) ; cohérence directionnelle : 100.0 %."
   }
  },
  "critique": {
-  "incoherences": [
-   "Anomalies de complétude majeures : 3 devises sur 9 (AUD, NZD, CNY) ont une analyse entièrement indisponible suite à des erreurs de quota de requêtes (429 Too Many Requests), ce qui fausse le classement de confluence et la fiabilité globale du rapport.",
-   "Indisponibilité des synthèses approfondies pour USD, EUR et GBP (repli Python déclenché par des limites de requêtes), privant le desk de la validation narrative de ces devises clés."
-  ],
+  "incoherences": [],
   "affirmations_non_sourcees": [],
-  "suggestions_connaissances": [
-   {
-    "theme": "Gestion des erreurs d'API et limites de taux (429 Too Many Requests)",
-    "suggestion": "En cas d'erreur de type 429 Too Many Requests sur les appels LLM externes lors de la génération des synthèses approfondies ou des analyses de devises, le système doit appliquer un délai d'attente exponentiel (backoff) ou basculer sur un mode de génération séquentiel espacé pour éviter l'exclusion des devises du classement final.",
-    "fichier_cible": "cas_particuliers.md"
-   },
-   {
-    "theme": "Traitement des données manquantes pour les devises de l'Asie-Pacifique (AUD, NZD, CNY)",
-    "suggestion": "Lorsqu'un lot de devises (comme le bloc antipodien et le yuan) échoue simultanément en raison de limites de services tiers, le rapport doit expliciter l'impact de cette carence sur le calcul des scores de confluence globaux et afficher un avertissement clair de données incomplètes pour le desk.",
-    "fichier_cible": "cas_particuliers.md"
-   }
-  ],
-  "validation": "a_revoir",
-  "redige_par": {
-   "modele": "gemini-3.5-flash-lite",
-   "libelle": "Flash-Lite 3.5"
-  }
+  "suggestions_connaissances": [],
+  "validation": "non_evalue",
+  "indisponible": true,
+  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
  }
 }
