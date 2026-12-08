@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-08T16:19:57+00:00",
+  "genere_le": "2026-12-08T17:19:46+00:00",
   "appels_llm": [
    {
     "heure": "11:35",
@@ -571,6 +571,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "17:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 4
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 4
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-08-quotidien-43065bc6466181659f98e072c1a384f3"
@@ -634,7 +668,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-08T16:19:17+00:00",
+   "genere_le": "2026-12-08T17:19:06+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -995,20 +1029,21 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": "risk_off",
+      "risque": null,
       "calculee": {
        "dollar": "haussier",
-       "risque": "risk_off",
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": "calcul Python"
+       "risque": null
       },
       "devises_concernees": [
        "USD",
-       "JPY",
-       "CHF"
+       "EUR",
+       "CHF",
+       "CAD"
       ],
       "texte": ""
      },
@@ -1027,7 +1062,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 7, Refuge (conflits) 9",
+       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 7, Refuge (conflits) 9",
        "source_id": "src_159"
       },
       {
@@ -1246,7 +1281,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-08T16:19:57+00:00"
+   "rafraichi_le": "2026-12-08T17:19:46+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -4222,6 +4257,41 @@
    "detail": "Trafigura to pay $8 billion to 1,400 traders, executives on Iran war windfall",
    "date": "2026-12-08",
    "url": "https://www.cnbc.com/2026/12/08/trafigura-earnings-oil-iran-war.html"
+  },
+  {
+   "id": "src_212",
+   "source": "RSS cnbc_world",
+   "detail": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+   "date": "2026-12-08T17:16:06+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html"
+  },
+  {
+   "id": "src_213",
+   "source": "RSS cnbc_world",
+   "detail": "Bessent says 'Iran is in a depression' as U.S. ratchets up economic pressure",
+   "date": "2026-12-08T16:58:06+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/bessent-iran-depression-economy-war.html"
+  },
+  {
+   "id": "src_214",
+   "source": "RSS cnbc_world",
+   "detail": "Battered in the AI sell-off: The data center buildout is only half the story for this stock",
+   "date": "2026-12-08T17:01:00+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/ttm-technologies-stock-valuation.html"
+  },
+  {
+   "id": "src_215",
+   "source": "RSS cnbc_world",
+   "detail": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+   "date": "2026-12-08T17:13:26+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html"
+  },
+  {
+   "id": "src_216",
+   "source": "RSS cnbc_world",
+   "detail": "‘Apologize, apologize’ — a fiery Cramer on Jensen Huang’s misstep with senators",
+   "date": "2026-12-08T16:53:04+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/apologize-apologize-cramer-on-jensen-huangs-misstep-with-senators.html"
   }
  ],
  "donnees_non_rafraichies": [
