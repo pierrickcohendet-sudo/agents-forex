@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-08T17:19:47+00:00",
+ "genere_le": "2026-12-08T18:20:03+00:00",
  "debut_historique": "2021-10-07",
  "erreurs_collecte": [],
  "engrenages": {
@@ -1499,7 +1499,7 @@
      {
       "numero": 6,
       "nom": "Géopolitique",
-      "direction": "Dollar haussier",
+      "direction": "Dollar haussier · Risk off",
       "critere": "dollar",
       "accord": "oui",
       "conviction": "moyen"
@@ -14334,8 +14334,8 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-08T17:19+00:00",
-   "actualites_nb_titres_lus": 100,
+   "actualites_maj": "2026-12-08T18:20+00:00",
+   "actualites_nb_titres_lus": 101,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
     "Prime de terme : modèle Kim-Wright (Fed, via FRED), États-Unis seulement.",
@@ -20408,24 +20408,6 @@
      "lien": "https://www.cnbc.com/2026/12/08/trump-ukraine-aid-government-shut-down.html"
     },
     {
-     "titre": "Santoli: S&P 500 heads for just an average return year after Nvidia, Tesla and bitcoin turmoil",
-     "canal": "energie",
-     "canaux": [
-      "energie"
-     ],
-     "mecanisme": "choc d'offre énergétique : prix du pétrole et du gaz, inflation importée",
-     "devises": [
-      "CAD",
-      "NZD",
-      "AUD",
-      "JPY",
-      "EUR"
-     ],
-     "source": "cnbc_world",
-     "date": "2026-12-08",
-     "lien": "https://www.cnbc.com/2026/12/08/sp-500-on-pace-for-average-2026-return.html"
-    },
-    {
      "titre": "China's export machine is still humming, so what of the US trade war?",
      "canal": "commerce",
      "canaux": [
@@ -20626,6 +20608,24 @@
      "source": "onu_paix",
      "date": "2026-12-07",
      "lien": "https://news.un.org/feed/view/en/story/2026/12/1168944"
+    },
+    {
+     "titre": "Policy paper: Fourth UK–Saudi Arabia Aid Dialogue: joint statement",
+     "canal": "energie",
+     "canaux": [
+      "energie"
+     ],
+     "mecanisme": "choc d'offre énergétique : prix du pétrole et du gaz, inflation importée",
+     "devises": [
+      "CAD",
+      "NZD",
+      "AUD",
+      "JPY",
+      "EUR"
+     ],
+     "source": "fcdo",
+     "date": "2026-12-08",
+     "lien": "https://www.gov.uk/government/publications/fourth-uk-saudi-arabia-aid-dialogue-joint-statement"
     }
    ],
    "graphiques": [
@@ -21821,7 +21821,7 @@
      "barres": [
       {
        "nom": "Énergie",
-       "valeur": 3
+       "valeur": 2
       },
       {
        "nom": "Commerce",
@@ -22094,8 +22094,8 @@
     {
      "id": "canal_énergi",
      "libelle": "Titres : énergie",
-     "valeur": 3,
-     "texte": "3",
+     "valeur": 2,
+     "texte": "2",
      "unite": "nombre",
      "date": "2026-12-08",
      "frequence": null,
@@ -22315,7 +22315,7 @@
        ],
        [
         "2026-12-08",
-        3
+        2
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
@@ -44152,7 +44152,7 @@
       "numero": 6,
       "aligne": true,
       "critere": "dollar",
-      "direction": "Dollar haussier"
+      "direction": "Dollar haussier · Risk off"
      },
      {
       "numero": 7,
@@ -44609,7 +44609,7 @@
      "source": "fil d'actualité classé par canal (calcul Python)",
      "raison": null
     },
-    "ligne": "Canaux : refuge (conflits) 9, commerce 7, énergie 3.",
+    "ligne": "Canaux : refuge (conflits) 9, commerce 7, énergie 2.",
     "courbe": {
      "points": [],
      "periode": "30 jours",
@@ -44618,14 +44618,14 @@
     },
     "direction": {
      "dollar": "haussier",
-     "risque": null,
-     "libelle": "Dollar haussier",
-     "classe": "up",
+     "risque": "risk_off",
+     "libelle": "Dollar haussier · Risk off",
+     "classe": "dn",
      "origine": "calcul Python",
      "conviction": 2,
      "conviction_niveau": "moyen",
-     "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)",
-     "raison_couleur": "Vert (Dollar haussier) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD). Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 7, Refuge (conflits) 9"
+     "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2",
+     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 2, Commerce 7, Refuge (conflits) 9"
     }
    },
    {
@@ -45089,17 +45089,17 @@
       "source": "fil d'actualité classé par canal (calcul Python)",
       "raison": null
      },
-     "ligne": "Canaux : refuge (conflits) 9, commerce 7, énergie 3.",
+     "ligne": "Canaux : refuge (conflits) 9, commerce 7, énergie 2.",
      "verdict": {
-      "libelle": "Dollar haussier",
-      "classe": "up",
+      "libelle": "Dollar haussier · Risk off",
+      "classe": "dn",
       "conviction": 2,
       "conviction_niveau": "moyen"
      },
-     "a_retenir": "Dollar haussier. Règle Python : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD).",
+     "a_retenir": "Dollar haussier · Risk off. Règle Python : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2.",
      "a_retenir_source": "calcul Python",
      "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "raison_couleur": "Vert (Dollar haussier) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD). Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 7, Refuge (conflits) 9"
+     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 2, Commerce 7, Refuge (conflits) 9"
     },
     {
      "numero": 7,
@@ -45354,20 +45354,12 @@
      },
      {
       "engrenage": 6,
-      "valeur": -1,
-      "libelle": "Pression",
-      "regles": [
-       {
-        "regle": "titres du jour au canal « énergie » ≥ 3 titres → −1 pour EUR",
-        "chiffre": "3 titres",
-        "source": "flux RSS du jour, classement par mots-clés (Python)",
-        "date": "2026-12-08",
-        "points": -1
-       }
-      ],
-      "raison": null,
+      "valeur": 0,
+      "libelle": "Neutre",
+      "regles": [],
+      "raison": "titres du jour au canal « énergie » : 2 titres, aucun effet sur EUR",
       "bornee": false,
-      "etat": "active"
+      "etat": "neutre"
      },
      {
       "engrenage": 7,
@@ -45396,7 +45388,7 @@
       "etat": "neutre"
      }
     ],
-    "bilan": -5,
+    "bilan": -4,
     "lecture": "sous pression",
     "incompletes": 0
    },
@@ -45562,8 +45554,8 @@
      },
      {
       "engrenage": 6,
-      "valeur": 0,
-      "libelle": "Neutre",
+      "valeur": 1,
+      "libelle": "Soutien",
       "regles": [
        {
         "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour JPY",
@@ -45571,13 +45563,6 @@
         "source": "flux RSS du jour, classement par mots-clés (Python)",
         "date": "2026-12-08",
         "points": 1
-       },
-       {
-        "regle": "titres du jour au canal « énergie » ≥ 3 titres → −1 pour JPY",
-        "chiffre": "3 titres",
-        "source": "flux RSS du jour, classement par mots-clés (Python)",
-        "date": "2026-12-08",
-        "points": -1
        }
       ],
       "raison": null,
@@ -45603,7 +45588,7 @@
       "etat": "neutre"
      }
     ],
-    "bilan": 0,
+    "bilan": 1,
     "lecture": "neutre",
     "incompletes": 0
    },
@@ -45760,20 +45745,12 @@
      },
      {
       "engrenage": 6,
-      "valeur": 1,
-      "libelle": "Soutien",
-      "regles": [
-       {
-        "regle": "titres du jour au canal « énergie » ≥ 3 titres → +1 pour CAD",
-        "chiffre": "3 titres",
-        "source": "flux RSS du jour, classement par mots-clés (Python)",
-        "date": "2026-12-08",
-        "points": 1
-       }
-      ],
-      "raison": null,
+      "valeur": 0,
+      "libelle": "Neutre",
+      "regles": [],
+      "raison": "titres du jour au canal « énergie » : 2 titres, aucun effet sur CAD",
       "bornee": false,
-      "etat": "active"
+      "etat": "neutre"
      },
      {
       "engrenage": 7,
@@ -45802,7 +45779,7 @@
       "etat": "neutre"
      }
     ],
-    "bilan": 0,
+    "bilan": -1,
     "lecture": "neutre",
     "incompletes": 0
    },
@@ -46103,15 +46080,15 @@
    }
   ],
   "comptes": {
-   "active": 24,
+   "active": 22,
    "neutralise": 0,
-   "neutre": 26,
+   "neutre": 28,
    "nd": 3,
    "sans_regle": 19
   },
-  "cases_actives": 24,
+  "cases_actives": 22,
   "cases_total": 72,
-  "compte_libelle": "24 actives, 3 n/d, 19 sans règle",
+  "compte_libelle": "22 actives, 3 n/d, 19 sans règle",
   "seuils_bilan": {
    "soutenue": 3,
    "pression": -3
@@ -47075,7 +47052,7 @@
     "2026-12-08"
    ],
    "titres_energie": [
-    3,
+    2,
     "flux RSS du jour, classement par mots-clés (Python)",
     "2026-12-08"
    ],
@@ -47197,10 +47174,10 @@
     "classe": "up"
    },
    "conviction": "moyen",
-   "cases_actives": 24,
+   "cases_actives": 22,
    "cases_total": 72,
-   "compte_matrice": "24 actives, 3 n/d, 19 sans règle",
-   "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier). Les autres restent dans leur couloir neutre.",
+   "compte_matrice": "22 actives, 3 n/d, 19 sans règle",
+   "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier · Risk off). Les autres restent dans leur couloir neutre.",
    "texte": "Les engrenages ne s'accordent pas : 2 sur 7 évaluables vont dans le sens du thème calculé (Dollar haussier · Risque neutre), sous le seuil de 3 pour parler d'un thème établi.",
    "texte_source": "calcul Python",
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
@@ -47392,11 +47369,11 @@
     "distance_pct": 0.0,
     "cote": "haut",
     "direction": {
-     "libelle": "Dollar haussier",
-     "classe": "up"
+     "libelle": "Dollar haussier · Risk off",
+     "classe": "dn"
     },
     "neutralise": null,
-    "note": "seuils haut 3. Canaux : refuge (conflits) 9, commerce 7, énergie 3.",
+    "note": "seuils haut 3. Canaux : refuge (conflits) 9, commerce 7, énergie 2.",
     "indicateur": null
    },
    {
@@ -49454,8 +49431,8 @@
       },
       {
        "date": "2026-12-08",
-       "classe": "dn",
-       "libelle": "Dollar haussier · Risk off"
+       "classe": "up",
+       "libelle": "Dollar haussier"
       }
      ]
     },
@@ -50501,8 +50478,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50515,8 +50492,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50529,8 +50506,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50583,8 +50560,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50597,8 +50574,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50611,8 +50588,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50658,8 +50635,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50672,8 +50649,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50686,8 +50663,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50740,8 +50717,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -50754,8 +50731,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50768,8 +50745,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -51897,8 +51874,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -51911,8 +51888,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -51925,8 +51902,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -51979,8 +51956,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -51993,8 +51970,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52007,8 +51984,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52054,10 +52031,10 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -3,
+        "avant": -4,
+        "apres": -2,
         "lecture_avant": "sous pression",
-        "lecture_apres": "sous pression"
+        "lecture_apres": "neutre"
        },
        {
         "devise": "GBP",
@@ -52068,8 +52045,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52082,8 +52059,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52136,8 +52113,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52150,8 +52127,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52164,8 +52141,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52211,8 +52188,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -52225,8 +52202,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52239,8 +52216,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53140,8 +53117,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53154,8 +53131,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 1,
+        "avant": 1,
+        "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53168,8 +53145,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": -1,
+        "avant": -1,
+        "apres": -2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53252,8 +53229,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53266,8 +53243,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 1,
+        "avant": 1,
+        "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53280,8 +53257,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": -1,
+        "avant": -1,
+        "apres": -2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53364,8 +53341,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53378,8 +53355,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": -1,
+        "avant": 1,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53392,8 +53369,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53464,8 +53441,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53478,8 +53455,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": -1,
+        "avant": 1,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53492,8 +53469,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53558,8 +53535,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53572,8 +53549,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53586,8 +53563,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53633,8 +53610,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53647,8 +53624,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53661,8 +53638,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53708,8 +53685,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53722,8 +53699,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53736,8 +53713,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53783,8 +53760,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53797,8 +53774,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53811,8 +53788,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53858,8 +53835,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53872,8 +53849,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53886,8 +53863,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53933,8 +53910,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -53947,8 +53924,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53961,8 +53938,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54008,8 +53985,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -4,
+        "avant": -4,
+        "apres": -3,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54022,8 +53999,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54036,8 +54013,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54199,17 +54176,17 @@
      "distance_pct": 0.0,
      "cote": "haut",
      "direction": {
-      "libelle": "Dollar haussier",
-      "classe": "up"
+      "libelle": "Dollar haussier · Risk off",
+      "classe": "dn"
      },
      "neutralise": null,
-     "note": "seuils haut 3. Canaux : refuge (conflits) 9, commerce 7, énergie 3.",
+     "note": "seuils haut 3. Canaux : refuge (conflits) 9, commerce 7, énergie 2.",
      "indicateur": null
     },
     "chiffres": [
      {
       "libelle": "Titres : énergie",
-      "texte": "3",
+      "texte": "2",
       "date": "2026-12-08",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "raison": null,
@@ -54288,8 +54265,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54302,8 +54279,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54316,8 +54293,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54351,7 +54328,7 @@
       "engrenage": 6,
       "libelle": "titres du jour au canal « énergie » ≥ 3 titres",
       "description": "Géopolitique : CAD +1, JPY −1, EUR −1",
-      "valeur_actuelle": 3,
+      "valeur_actuelle": 2,
       "unite": "titres",
       "bilans": [
        {
@@ -54363,7 +54340,7 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
+        "avant": -4,
         "apres": -5,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
@@ -54377,7 +54354,7 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
+        "avant": 1,
         "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
@@ -54391,7 +54368,7 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
+        "avant": -1,
         "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
@@ -54418,8 +54395,27 @@
         "lecture_apres": "neutre"
        }
       ],
-      "cases_changees": [],
-      "effets": "aucun effet (règle déjà déclenchée ou neutralisée)"
+      "cases_changees": [
+       {
+        "devise": "EUR",
+        "engrenage": 6,
+        "avant": 0,
+        "apres": -1
+       },
+       {
+        "devise": "JPY",
+        "engrenage": 6,
+        "avant": 1,
+        "apres": 0
+       },
+       {
+        "devise": "CAD",
+        "engrenage": 6,
+        "avant": 0,
+        "apres": 1
+       }
+      ],
+      "effets": "EUR −1, JPY −1, CAD +1"
      },
      {
       "id": "couverture-or-haut",
@@ -54438,8 +54434,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54452,8 +54448,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54466,8 +54462,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54513,8 +54509,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -54527,8 +54523,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54541,8 +54537,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54656,7 +54652,7 @@
     "lecture": {
      "texte": null,
      "source": "calcul Python",
-     "phrase_python": "Dollar haussier. seuils haut 3. Canaux : refuge (conflits) 9, commerce 7, énergie 3.",
+     "phrase_python": "Dollar haussier · Risk off. seuils haut 3. Canaux : refuge (conflits) 9, commerce 7, énergie 2.",
      "texte_indisponible": "Texte indisponible : quota du jour atteint",
      "redige_par": null,
      "redige_le": null,
@@ -56363,8 +56359,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -6,
+        "avant": -4,
+        "apres": -5,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56377,8 +56373,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": -1,
+        "avant": 1,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56391,8 +56387,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 1,
+        "avant": -1,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56457,8 +56453,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56471,8 +56467,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 1,
+        "avant": 1,
+        "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56485,8 +56481,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": -1,
+        "avant": -1,
+        "apres": -2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56545,8 +56541,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56559,8 +56555,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56573,8 +56569,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 1,
+        "avant": -1,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56627,8 +56623,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56641,8 +56637,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56655,8 +56651,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": -1,
+        "avant": -1,
+        "apres": -2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56709,8 +56705,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56723,8 +56719,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56737,8 +56733,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56784,8 +56780,8 @@
        },
        {
         "devise": "EUR",
-        "avant": -5,
-        "apres": -5,
+        "avant": -4,
+        "apres": -4,
         "lecture_avant": "sous pression",
         "lecture_apres": "sous pression"
        },
@@ -56798,8 +56794,8 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56812,8 +56808,8 @@
        },
        {
         "devise": "CAD",
-        "avant": 0,
-        "apres": 0,
+        "avant": -1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },

@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-08T17:19:46+00:00",
+  "genere_le": "2026-12-08T18:20:02+00:00",
   "appels_llm": [
    {
     "heure": "11:35",
@@ -605,6 +605,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "18:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 4
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 4
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -667,7 +701,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-08T17:19:06+00:00",
+   "genere_le": "2026-12-08T18:19:22+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1028,21 +1062,20 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": null,
+      "risque": "risk_off",
       "calculee": {
        "dollar": "haussier",
-       "risque": null,
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
+       "risque": "risk_off",
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": null
+       "risque": "calcul Python"
       },
       "devises_concernees": [
        "USD",
-       "EUR",
-       "CHF",
-       "CAD"
+       "JPY",
+       "CHF"
       ],
       "texte": ""
      },
@@ -1057,11 +1090,11 @@
       "src_159",
       "src_211",
       "src_160",
-      "src_201"
+      "src_220"
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 7, Refuge (conflits) 9",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 7, Refuge (conflits) 9",
        "source_id": "src_159"
       },
       {
@@ -1073,8 +1106,8 @@
        "source_id": "src_160"
       },
       {
-       "texte": "Santoli: S&P 500 heads for just an average return year after Nvidia, Tesla and bitcoin turmoil — canal energie (CAD, NZD, AUD, JPY, EUR)",
-       "source_id": "src_201"
+       "texte": "China's export machine is still humming, so what of the US trade war? — canal commerce (CNY, AUD, CAD, EUR)",
+       "source_id": "src_220"
       }
      ],
      "sources_indisponibles": [],
@@ -1280,7 +1313,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-08T17:19:46+00:00"
+   "rafraichi_le": "2026-12-08T18:20:02+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -4291,6 +4324,34 @@
    "detail": "‘Apologize, apologize’ — a fiery Cramer on Jensen Huang’s misstep with senators",
    "date": "2026-12-08T16:53:04+00:00",
    "url": "https://www.cnbc.com/2026/12/08/apologize-apologize-cramer-on-jensen-huangs-misstep-with-senators.html"
+  },
+  {
+   "id": "src_217",
+   "source": "RSS cnbc_world",
+   "detail": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+   "date": "2026-12-08T17:20:05+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html"
+  },
+  {
+   "id": "src_218",
+   "source": "RSS cnbc_world",
+   "detail": "Stocks rise as Dow tries to snap 3-day losing streak: Live updates",
+   "date": "2026-12-08T18:17:56+00:00",
+   "url": "https://www.cnbc.com/2026/12/07/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_219",
+   "source": "RSS cnbc_world",
+   "detail": "Stocks making the biggest moves midday: Strategy, Toll Brothers, Cogent Biosciences, Thor Industries, Comcast & more",
+   "date": "2026-12-08T18:04:46+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/stocks-moving-the-most-today-live-updates.html"
+  },
+  {
+   "id": "src_220",
+   "source": "investinglive",
+   "detail": "China's export machine is still humming, so what of the US trade war?",
+   "date": "2026-12-08",
+   "url": "https://investinglive.com/news/china-s-export-machine-is-still-humming-so-what-of-the-us-trade-war/"
   }
  ],
  "donnees_non_rafraichies": [
