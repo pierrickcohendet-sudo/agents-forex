@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-09T21:19:17+00:00",
+  "genere_le": "2026-12-09T23:32:23+00:00",
   "appels_llm": [
    {
     "heure": "09:32",
@@ -406,40 +406,6 @@
   },
   "disjoncteur": [
    {
-    "heure": "10:25",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": false,
-    "appels_total": 0,
-    "replis_json_modele_suivant": 0,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
-   {
     "heure": "11:25",
     "actif": true,
     "seuil_echecs": 3,
@@ -781,6 +747,40 @@
    },
    {
     "heure": "21:19",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "23:32",
     "actif": true,
     "seuil_echecs": 3,
     "ouvert": false,
@@ -1182,15 +1182,15 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": "risk_off",
+      "risque": null,
       "calculee": {
        "dollar": "haussier",
-       "risque": "risk_off",
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": "calcul Python"
+       "risque": null
       },
       "devises_concernees": [
        "USD",
@@ -1215,20 +1215,20 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 6, Sanctions 2, Refuge (conflits) 8, Politique intérieure 2",
+       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 6, Sanctions 2, Refuge (conflits) 9, Politique intérieure 1",
        "source_id": "src_159"
+      },
+      {
+       "texte": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others — canal energie (CAD, NZD, AUD, JPY, EUR)",
+       "source_id": "src_367"
+      },
+      {
+       "texte": "Here are the five key takeaways from the Fed rate decision and Warsh's press conference — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_368"
       },
       {
        "texte": "Rubio warns Venezuela opposition against cancelling U.S. oil deals — canal energie (CAD, NZD, AUD, JPY, EUR)",
        "source_id": "src_350"
-      },
-      {
-       "texte": "House advances government shutdown patch, as Senate mulls dueling proposal — canal budget (EUR, GBP, USD, JPY)",
-       "source_id": "src_342"
-      },
-      {
-       "texte": "Wealthy households are being targeted by AI-driven cyberattacks. Many lack basic protections — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_295"
       }
      ],
      "sources_indisponibles": [],
@@ -1467,15 +1467,6 @@
       "src_158"
      ],
      "origine": "modèle"
-    },
-    {
-     "engrenages": [
-      6,
-      7
-     ],
-     "texte": "Géopolitique (risk_off) contre Price action et flux (risk_on) sur le risque global",
-     "source_ids": [],
-     "origine": "calcul Python"
     }
    ],
    "concept": {
@@ -1494,6 +1485,7 @@
    },
    "controles": [
     "1 mot « record » / « s'envole » remplacé : non justifiés par les percentiles ou les variations",
+    "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction",
     "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction"
    ],
    "coherence": {
@@ -1526,7 +1518,7 @@
     "libelle": "Flash 3.8"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-09T21:19:17+00:00",
+   "rafraichi_le": "2026-12-09T23:32:23+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -6928,6 +6920,90 @@
    "detail": "Broadcom's earnings are out — here are the results",
    "date": "2026-12-09T21:17:05+00:00",
    "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
+  },
+  {
+   "id": "src_357",
+   "source": "RSS cnbc_world",
+   "detail": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others",
+   "date": "2026-12-09T23:08:58+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+  },
+  {
+   "id": "src_358",
+   "source": "RSS cnbc_world",
+   "detail": "Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
+   "date": "2026-12-09T22:10:57+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html"
+  },
+  {
+   "id": "src_359",
+   "source": "RSS cnbc_world",
+   "detail": "OpenAI announces ChatGPT interventions to limit potentially harmful situations",
+   "date": "2026-12-09T21:40:03+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/openai-chatgpt-violence-safeguards.html"
+  },
+  {
+   "id": "src_360",
+   "source": "RSS cnbc_world",
+   "detail": "Stock futures tick higher after Fed rate forecast sends equities on roller-coaster ride: Live updates",
+   "date": "2026-12-09T23:05:47+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_361",
+   "source": "RSS cnbc_world",
+   "detail": "House advances government shutdown patch, as Senate mulls dueling proposal",
+   "date": "2026-12-09T22:01:47+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/house-senate-government-shutdown.html"
+  },
+  {
+   "id": "src_362",
+   "source": "RSS cnbc_world",
+   "detail": "House passes bill to ban Chinese vehicles in the U.S. through at least 2042",
+   "date": "2026-12-09T23:24:09+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/connected-vehicle-security-act-china-cars.html"
+  },
+  {
+   "id": "src_363",
+   "source": "RSS cnbc_world",
+   "detail": "Fed raises rates, signals two more hikes coming in 2027 despite Trump’s protests",
+   "date": "2026-12-09T22:53:22+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+  },
+  {
+   "id": "src_364",
+   "source": "RSS cnbc_world",
+   "detail": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
+   "date": "2026-12-09T23:12:12+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
+  },
+  {
+   "id": "src_365",
+   "source": "RSS investinglive",
+   "detail": "investingLive Americas FX news wrap 9 Dec: Fed hikes, yields fall and stocks recover late",
+   "date": "2026-12-09T21:38:07+00:00",
+   "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-9-dec-fed-hikes-yields-fall-and-stocks-recover-late/"
+  },
+  {
+   "id": "src_366",
+   "source": "RSS investinglive",
+   "detail": "After the Fed's hawkish hike, Japan's factory-gate prices lead a gentler Asian slate",
+   "date": "2026-12-09T21:16:25+00:00",
+   "url": "https://investinglive.com/news/after-the-fed-s-hawkish-hike-japan-s-factory-gate-prices-lead-a-gentler-asian-slate/"
+  },
+  {
+   "id": "src_367",
+   "source": "cnbc_world",
+   "detail": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters",
+   "date": "2026-12-09",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+  },
+  {
+   "id": "src_368",
+   "source": "cnbc_world",
+   "detail": "Here are the five key takeaways from the Fed rate decision and Warsh's press con",
+   "date": "2026-12-09",
+   "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -9871,7 +9947,7 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 21,
+  "nb_anomalies": 22,
   "anomalies": [
    "USD : synthèse approfondie abandonnee (synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "EUR : synthèse approfondie abandonnee (synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
@@ -9880,6 +9956,7 @@
    "NZD : synthèse approfondie abandonnee (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "CNY : synthèse approfondie abandonnee (synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "8 engrenages : 1 mot « record » / « s'envole » remplacé : non justifiés par les percentiles ou les variations",
+   "8 engrenages : direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction",
    "8 engrenages : direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction",
    "état du monde absent de la synthèse globale",
    "tableau macro : AUD/Taux directeur : publication manquée (prévue le 08/12, aucun « réel » reçu)",
