@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-09T17:19:14+00:00",
+  "genere_le": "2026-12-09T18:19:18+00:00",
   "appels_llm": [
    {
     "heure": "09:32",
@@ -164,6 +164,16 @@
     "tokens_total": 2672,
     "ok": true,
     "etiquette": "rapport:redaction"
+   },
+   {
+    "heure": "18:19",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 4213,
+    "tokens_total": 4213,
+    "ok": false,
+    "etiquette": "documentaire:g2",
+    "echec": "503"
    }
   ],
   "quota_llm": {
@@ -388,8 +398,8 @@
     "echecs": 2
    },
    "gemini-3.5-flash-lite": {
-    "appels": 7,
-    "echecs": 3
+    "appels": 8,
+    "echecs": 4
    }
   },
   "disjoncteur": [
@@ -667,6 +677,40 @@
    },
    {
     "heure": "17:19",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "18:19",
     "actif": true,
     "seuil_echecs": 3,
     "ouvert": false,
@@ -1101,8 +1145,12 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 6, Sanctions 2, Refuge (conflits) 5, Politique intérieure 1",
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 6, Sanctions 2, Refuge (conflits) 5, Politique intérieure 2",
        "source_id": "src_159"
+      },
+      {
+       "texte": "House, Senate tee up dueling proposals to avert government shutdown — canal budget (EUR, GBP, USD, JPY)",
+       "source_id": "src_336"
       },
       {
        "texte": "Iran orders nationwide shutdown amid flu surge and fuel shortages — canal budget (EUR, GBP, USD, JPY)",
@@ -1111,10 +1159,6 @@
       {
        "texte": "Wealthy households are being targeted by AI-driven cyberattacks. Many lack basic protections — canal refuge (USD, JPY, CHF)",
        "source_id": "src_295"
-      },
-      {
-       "texte": "U.S. Navy reports 14 suicides among service members deployed with aircraft carriers since Iran war began — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_265"
       }
      ],
      "sources_indisponibles": [],
@@ -1230,19 +1274,19 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "WTI 86.72 $ le 2026-12-01 (+5.5 % sur 7 j)",
-       "source_id": "src_011",
+       "texte": "WTI 84.21 $ le 2026-12-08 (-2.9 % sur 7 j)",
+       "source_id": "src_329",
        "indicateur": "wti",
-       "valeur": 86.72,
-       "date": "2026-12-01",
+       "valeur": 84.21,
+       "date": "2026-12-08",
        "neutralise": false
       },
       {
-       "texte": "Brent 98.28 $ le 2026-12-01 (+7.1 % sur 7 j)",
-       "source_id": "src_012",
+       "texte": "Brent 101.36 $ le 2026-12-08 (+3.1 % sur 7 j)",
+       "source_id": "src_330",
        "indicateur": "brent",
-       "valeur": 98.28,
-       "date": "2026-12-01",
+       "valeur": 101.36,
+       "date": "2026-12-08",
        "neutralise": false
       },
       {
@@ -1412,7 +1456,7 @@
     "libelle": "Flash 3.8"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-09T17:19:14+00:00",
+   "rafraichi_le": "2026-12-09T18:19:18+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -6618,6 +6662,62 @@
    "detail": "Stocks making the biggest moves midday: Micron surges on buyback hopes",
    "date": "2026-12-09T17:14:23+00:00",
    "url": "https://www.cnbc.com/2026/12/09/stocks-moving-the-most-today-live-updates.html"
+  },
+  {
+   "id": "src_329",
+   "source": "FRED",
+   "detail": "petrole_wti (DCOILWTICO)",
+   "date": "2026-12-08",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+   "id": "src_330",
+   "source": "FRED",
+   "detail": "petrole_brent (DCOILBRENTEU)",
+   "date": "2026-12-08",
+   "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+  },
+  {
+   "id": "src_331",
+   "source": "RSS cnbc_world",
+   "detail": "Fed rate decision live updates: Interest rates and 2027 outlook in focus",
+   "date": "2026-12-09T18:09:57+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+  },
+  {
+   "id": "src_332",
+   "source": "RSS cnbc_world",
+   "detail": "Nvidia prioritized growth over governance. Now it's paying the price",
+   "date": "2026-12-09T18:00:35+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-jensen-huang-governance-controls.html"
+  },
+  {
+   "id": "src_333",
+   "source": "RSS cnbc_world",
+   "detail": "House, Senate tee up dueling proposals to avert government shutdown",
+   "date": "2026-12-09T17:55:15+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/house-senate-government-shutdown.html"
+  },
+  {
+   "id": "src_334",
+   "source": "RSS cnbc_world",
+   "detail": "Stocks seesaw ahead of Fed decision, chip stocks bounce: Live updates",
+   "date": "2026-12-09T17:47:51+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_335",
+   "source": "RSS cnbc_world",
+   "detail": "November home sales plunge nearly 15%, even as prices finally fall",
+   "date": "2026-12-09T15:58:44+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/november-home-sales-plunge-even-as-prices-finally-fall.html"
+  },
+  {
+   "id": "src_336",
+   "source": "cnbc_world",
+   "detail": "House, Senate tee up dueling proposals to avert government shutdown",
+   "date": "2026-12-09",
+   "url": "https://www.cnbc.com/2026/12/09/house-senate-government-shutdown.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -8315,11 +8415,6 @@
  "graphiques_marche": {
   "wti": {
    "dates": [
-    "2025-12-19",
-    "2025-12-26",
-    "2026-01-02",
-    "2026-01-09",
-    "2026-01-16",
     "2026-01-23",
     "2026-01-30",
     "2026-02-06",
@@ -8444,14 +8539,14 @@
     "2026-11-25",
     "2026-11-27",
     "2026-11-30",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08"
    ],
    "valeurs": [
-    56.8,
-    56.6,
-    57.21,
-    58.96,
-    59.4,
     60.7,
     64.5,
     63.77,
@@ -8576,17 +8671,17 @@
     84.02,
     83.44,
     82.77,
-    86.72
+    86.72,
+    87.39,
+    84.71,
+    85.15,
+    83.58,
+    84.21
    ],
    "source_canonique": "wti"
   },
   "brent": {
    "dates": [
-    "2025-12-24",
-    "2026-01-02",
-    "2026-01-09",
-    "2026-01-16",
-    "2026-01-23",
     "2026-01-30",
     "2026-02-06",
     "2026-02-13",
@@ -8711,14 +8806,14 @@
     "2026-11-26",
     "2026-11-27",
     "2026-11-30",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08"
    ],
    "valeurs": [
-    63.7,
-    61.98,
-    65.11,
-    66.97,
-    68.16,
     72.25,
     70.45,
     69.96,
@@ -8843,7 +8938,12 @@
     98.14,
     99.91,
     99.13,
-    98.28
+    98.28,
+    101.81,
+    99.52,
+    96.89,
+    95.19,
+    101.36
    ],
    "source_canonique": "brent"
   },
