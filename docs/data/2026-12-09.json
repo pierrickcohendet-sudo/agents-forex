@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-09T10:20:58+00:00",
+  "genere_le": "2026-12-09T11:20:59+00:00",
   "appels_llm": [
    {
     "heure": "09:32",
@@ -460,6 +460,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "11:25",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-09-quotidien-43165bc6466181b1a905e30cf72b6e68"
@@ -831,15 +865,15 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": null,
+      "risque": "risk_off",
       "calculee": {
        "dollar": "haussier",
-       "risque": null,
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
+       "risque": "risk_off",
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": null
+       "risque": "calcul Python"
       },
       "devises_concernees": [
        "USD",
@@ -864,7 +898,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 6, Sanctions 1, Refuge (conflits) 8",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 7, Sanctions 3, Refuge (conflits) 8",
        "source_id": "src_159"
       },
       {
@@ -882,7 +916,8 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 7,
@@ -1115,6 +1150,15 @@
       "src_158"
      ],
      "origine": "modèle"
+    },
+    {
+     "engrenages": [
+      6,
+      7
+     ],
+     "texte": "Géopolitique (risk_off) contre Price action et flux (risk_on) sur le risque global",
+     "source_ids": [],
+     "origine": "calcul Python"
     }
    ],
    "concept": {
@@ -1132,7 +1176,8 @@
     "pertinence": 16
    },
    "controles": [
-    "1 mot « record » / « s'envole » remplacé : non justifiés par les percentiles ou les variations"
+    "1 mot « record » / « s'envole » remplacé : non justifiés par les percentiles ou les variations",
+    "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction"
    ],
    "coherence": {
     "alignes": 2,
@@ -1164,7 +1209,7 @@
     "libelle": "Flash 3.8"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-09T10:19:18+00:00",
+   "rafraichi_le": "2026-12-09T11:19:19+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -1453,8 +1498,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 1,
-    "genere_le": "2026-12-09T10:19:18+00:00"
+    "tentatives": 2,
+    "genere_le": "2026-12-09T11:19:19+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.29,
@@ -1703,8 +1748,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 1,
-    "genere_le": "2026-12-09T10:19:38+00:00"
+    "tentatives": 2,
+    "genere_le": "2026-12-09T11:19:39+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.44,
@@ -2393,8 +2438,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:JPY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 1,
-    "genere_le": "2026-12-09T10:19:58+00:00"
+    "tentatives": 2,
+    "genere_le": "2026-12-09T11:19:59+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.01,
@@ -3090,8 +3135,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 1,
-    "genere_le": "2026-12-09T10:20:18+00:00"
+    "tentatives": 2,
+    "genere_le": "2026-12-09T11:20:19+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.45,
@@ -3777,8 +3822,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 1,
-    "genere_le": "2026-12-09T10:20:38+00:00"
+    "tentatives": 2,
+    "genere_le": "2026-12-09T11:20:39+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.65,
@@ -4045,8 +4090,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 1,
-    "genere_le": "2026-12-09T10:20:58+00:00"
+    "tentatives": 2,
+    "genere_le": "2026-12-09T11:20:59+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.27,
@@ -5999,6 +6044,41 @@
    "detail": "CNY — Ventes au détail",
    "date": "2026-11-16",
    "url": null
+  },
+  {
+   "id": "src_276",
+   "source": "RSS cnbc_world",
+   "detail": "Spotify to cut 5% of its workforce, sees more reductions in 2027",
+   "date": "2026-12-09T11:06:49+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/spotify-layoff-workforce-job-cuts.html"
+  },
+  {
+   "id": "src_277",
+   "source": "RSS cnbc_world",
+   "detail": "Stock futures slip as traders await Fed interest rate decision: Live updates",
+   "date": "2026-12-09T10:36:56+00:00",
+   "url": "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_278",
+   "source": "RSS cnbc_world",
+   "detail": "Volkswagen offers ‘sprint’ bonus of around $54,000 to speed up voluntary job cuts",
+   "date": "2026-12-09T10:27:38+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/volkswagen-vw-autos-bonus-job-cuts.html"
+  },
+  {
+   "id": "src_279",
+   "source": "RSS cnbc_world",
+   "detail": "Turbulence returns to French bond markets amid political uncertainty and crunch budget debate",
+   "date": "2026-12-09T11:08:17+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/france-bonds-lisnard-election-budget.html"
+  },
+  {
+   "id": "src_280",
+   "source": "RSS cnbc_world",
+   "detail": "Auto giant Stellantis shares hit lowest level since 2021 merger as investors question its comeback",
+   "date": "2026-12-09T10:48:36+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/stellantis-shares-turnaround-plan.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -8940,7 +9020,7 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 20,
+  "nb_anomalies": 21,
   "anomalies": [
    "USD : synthèse approfondie indisponible (synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "EUR : synthèse approfondie indisponible (synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
@@ -8949,6 +9029,7 @@
    "NZD : synthèse approfondie indisponible (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "CNY : synthèse approfondie indisponible (synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "8 moteurs du marché : 1 mot « record » / « s'envole » remplacé : non justifiés par les percentiles ou les variations",
+   "8 moteurs du marché : direction recalculée après le texte du modèle pour géopolitique : le texte décrit les chiffres du moment de sa rédaction",
    "état du monde absent de la synthèse globale",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
