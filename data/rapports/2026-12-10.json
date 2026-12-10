@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-10T14:20:10+00:00",
+  "genere_le": "2026-12-10T15:19:25+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -252,7 +252,7 @@
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 14,
+   "refus_budget_ce_run": 8,
    "budget": {
     "plafond": 60,
     "mode": "complément",
@@ -740,6 +740,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "15:19",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 1,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 1
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -836,7 +870,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 1,
-   "genere_le": "2026-12-10T14:19:30+00:00",
+   "genere_le": "2026-12-10T15:19:25+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1148,18 +1182,18 @@
       "justification": ""
      },
      "source_ids": [
-      "src_010",
+      "src_294",
       "src_157",
       "src_013",
       "src_158"
      ],
      "donnees_calculees": [
       {
-       "texte": "VIX 21.83 le 2026-12-08 (+14.4 % sur 7 j)",
-       "source_id": "src_010",
+       "texte": "VIX 20.73 le 2026-12-09 (+13.8 % sur 7 j)",
+       "source_id": "src_294",
        "indicateur": "vix",
-       "valeur": 21.83,
-       "date": "2026-12-08"
+       "valeur": 20.73,
+       "date": "2026-12-09"
       },
       {
        "texte": "Indice dollar large (Fed) 124.5892 le 2026-12-04 (+0.48 % sur 7 j)",
@@ -1187,11 +1221,11 @@
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "VIX",
-      "valeur": 21.83,
+      "valeur": 20.73,
       "unite": "pts",
       "seuil_bas": 14,
       "seuil_haut": 25,
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "source": "FRED (VIXCLS)",
       "si_haut": "Risk off",
       "si_bas": "Risk on",
@@ -1233,14 +1267,18 @@
      },
      "source_ids": [
       "src_159",
+      "src_300",
       "src_274",
-      "src_161",
-      "src_160"
+      "src_161"
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 1, Refuge (conflits) 9",
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 1, Refuge (conflits) 10",
        "source_id": "src_159"
+      },
+      {
+       "texte": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’ — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_300"
       },
       {
        "texte": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war — canal refuge (USD, JPY, CHF)",
@@ -1249,10 +1287,6 @@
       {
        "texte": "Rubio warns Venezuela opposition against cancelling U.S. oil deals — canal energie (CAD, NZD, AUD, JPY, EUR)",
        "source_id": "src_161"
-      },
-      {
-       "texte": "U.S. cannot bring troops back home as Iran must not have a nuclear weapon, Trump says — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_160"
       }
      ],
      "sources_indisponibles": [],
@@ -1456,7 +1490,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-10T14:19:30+00:00"
+   "rafraichi_le": "2026-12-10T15:19:25+00:00"
   },
   "classement_devises": [
    {
@@ -6953,6 +6987,55 @@
    "detail": "investingLive European session wrap: Post-Fed relief fades as markets brace for US inflation test",
    "date": "2026-12-10T13:04:36+00:00",
    "url": "https://investinglive.com/news/investinglive-european-session-wrap-post-fed-relief-fades-as-markets-brace-for-us-inflation-test/"
+  },
+  {
+   "id": "src_294",
+   "source": "FRED",
+   "detail": "vix (VIXCLS)",
+   "date": "2026-12-09",
+   "url": "https://fred.stlouisfed.org/series/VIXCLS"
+  },
+  {
+   "id": "src_295",
+   "source": "RSS cnbc_world",
+   "detail": "U.S. consumer prices dip in November, but annual rate still 3.7%",
+   "date": "2026-12-10T14:38:40+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
+  },
+  {
+   "id": "src_296",
+   "source": "RSS cnbc_world",
+   "detail": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+   "date": "2026-12-10T15:14:18+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html"
+  },
+  {
+   "id": "src_297",
+   "source": "RSS cnbc_world",
+   "detail": "Why Gen Z is choosing screen-free gifts this holiday season",
+   "date": "2026-12-10T14:31:54+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/gen-z-screen-free-gifts-holiday.html"
+  },
+  {
+   "id": "src_298",
+   "source": "RSS cnbc_world",
+   "detail": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war",
+   "date": "2026-12-10T15:06:50+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/rubio-zelenskyy-ukraine-war-peace-talks.html"
+  },
+  {
+   "id": "src_299",
+   "source": "RSS investinglive",
+   "detail": "US initial jobless claims shows 193K vs 191K expected. Jobs market is solid.",
+   "date": "2026-12-10T13:31:00+00:00",
+   "url": "https://investinglive.com/news/us-initial-jobless-claims-shows-193k-vs-191k-expected/"
+  },
+  {
+   "id": "src_300",
+   "source": "cnbc_world",
+   "detail": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+   "date": "2026-12-10",
+   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -9184,7 +9267,6 @@
   },
   "vix": {
    "dates": [
-    "2026-01-09",
     "2026-01-16",
     "2026-01-23",
     "2026-01-30",
@@ -9313,10 +9395,10 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ],
    "valeurs": [
-    14.49,
     15.86,
     16.09,
     17.44,
@@ -9445,7 +9527,8 @@
     18.46,
     21.67,
     23.26,
-    21.83
+    21.83,
+    20.73
    ],
    "source_canonique": "vix"
   },
