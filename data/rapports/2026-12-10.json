@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-10T08:46:47+00:00",
+  "genere_le": "2026-12-10T09:19:52+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -208,6 +208,16 @@
     "ok": false,
     "etiquette": "rapport:synthese_2",
     "echec": "429"
+   },
+   {
+    "heure": "09:19",
+    "modele": "gemini-3.8-flash",
+    "tokens_systeme": 768,
+    "tokens_message": 7470,
+    "tokens_total": 8238,
+    "ok": false,
+    "etiquette": "engrenages",
+    "echec": "503"
    }
   ],
   "quota_llm": {
@@ -222,10 +232,10 @@
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 14,
+   "refus_budget_ce_run": 11,
    "budget": {
-    "plafond": 45,
-    "mode": "complet",
+    "plafond": 60,
+    "mode": "complément",
     "lundi": false,
     "max_appels_par_analyse": 2,
     "prevu_analyses": {
@@ -249,28 +259,26 @@
     },
     "consomme_run": {
      "documentaire": 0,
-     "engrenages": 1,
-     "rapport": 3,
-     "devises": 3,
-     "reste": 8
+     "engrenages": 0,
+     "rapport": 0,
+     "devises": 0,
+     "reste": 0
     },
     "total_jour": 17,
     "plafond_run": 45,
-    "recues_run": 15,
-    "pannes_jour": 15,
-    "pannes_run": 15,
+    "recues_run": 0,
+    "pannes_jour": 17,
+    "pannes_run": 2,
     "plafond_pannes": 20,
     "mode_panne": false,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "json_invalide": 1,
-     "503": 14,
+     "503": 16,
      "429": 1
     },
     "echecs_run": {
-     "json_invalide": 1,
-     "503": 14,
-     "429": 1
+     "503": 2
     },
     "abandonnees": [],
     "analyses": {
@@ -319,7 +327,7 @@
       "echec": "503",
       "types": {
        "json_invalide": 1,
-       "503": 1
+       "503": 3
       },
       "appels": 1
      },
@@ -441,37 +449,37 @@
      "appels_aujourdhui": 16,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-11T07:59:59+00:00",
-     "appels_ce_run": 16,
-     "reussites_ce_run": 14,
-     "sauts_ce_run": 5
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 10
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 1,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-10T07:59:59+00:00",
-     "appels_ce_run": 11,
-     "reussites_ce_run": 1,
-     "sauts_ce_run": 1
+     "appels_ce_run": 10,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 0
     },
     "gemini-3.5-flash-lite": {
      "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 4,
+     "appels_ce_run": 1,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 17/60, engrenages : en attente — Budget (run complet, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 19 ; consommé ce run : documentaire 0, engrenages 1, rapport du jour 3, devises 3, reste 8 (jour : 17/45) ; échecs ce run : 429 × 1, 503 × 14, json_invalide × 1 ; tentatives en panne (hors budget) : 15 ce run, 15/20 aujourd'hui ; réponses reçues ce run : 15/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g2 faite, engrenages à rejouer (503), etat_du_monde faite, paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 à rejouer (503), rapport:synthese_3 à rejouer (503), synthese:AUD à rejouer (503), synthese:CAD faite, synthese:CHF faite, synthese:CNY à rejouer (503), synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD à rejouer (503), synthese:USD faite",
+  "resume_quota": "Gemini : 17/60, engrenages : en attente — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 17/60) ; échecs ce run : 503 × 2 ; tentatives en panne (hors budget) : 2 ce run, 17/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g2 faite, engrenages à rejouer (503), etat_du_monde faite, paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 à rejouer (503), rapport:synthese_3 à rejouer (503), synthese:AUD à rejouer (503), synthese:CAD faite, synthese:CHF faite, synthese:CNY à rejouer (503), synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD à rejouer (503), synthese:USD faite",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 18,
     "echecs": 2
    },
    "gemini-3.8-flash": {
-    "appels": 4,
-    "echecs": 3
+    "appels": 5,
+    "echecs": 4
    }
   },
   "disjoncteur": [
@@ -498,6 +506,40 @@
       "ouvert_a_l_appel": 16,
       "echecs_consecutifs": 3,
       "ignores": 1
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "09:24",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 10,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 10
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 1,
+      "ignores": 0
      },
      {
       "modele": "gemini-3.5-flash-lite",
@@ -601,9 +643,9 @@
   },
   "engrenages": {
    "statut": "indisponible",
-   "raison": "engrenages : 2 appels déjà faits pendant ce run (repli Python) — après : réponse précédente inexploitable : gemini-3.5-flash passé en dernier",
+   "raison": "engrenages : 2 appels déjà faits pendant ce run (repli Python)",
    "tentatives": 1,
-   "genere_le": "2026-12-10T08:33:41+00:00",
+   "genere_le": "2026-12-10T09:19:20+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -623,7 +665,12 @@
        "dollar": "calcul Python",
        "risque": "calcul Python"
       },
-      "devises_concernees": [],
+      "devises_concernees": [
+       "USD",
+       "AUD",
+       "JPY",
+       "EUR"
+      ],
       "texte": ""
      },
      "comprendre": "",
@@ -634,6 +681,7 @@
       "justification": ""
      },
      "source_ids": [
+      "src_136",
       "src_174"
      ],
      "donnees_calculees": [
@@ -684,15 +732,15 @@
       "justification": ""
      },
      "source_ids": [
-      "src_137",
+      "src_271",
       "src_138",
       "src_139",
       "src_140"
      ],
      "donnees_calculees": [
       {
-       "texte": "USD taux directeur 3.89% le 2026-12-07 (baisse, précédent 4.00%)",
-       "source_id": "src_137"
+       "texte": "USD taux directeur 3.89% le 2026-12-08 (baisse, précédent 4.00%)",
+       "source_id": "src_271"
       },
       {
        "texte": "EUR taux directeur 2.65% le 2026-10-29 (statu quo, précédent 2.65%)",
@@ -1000,7 +1048,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 3, Sanctions 2, Refuge (conflits) 9",
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 3, Sanctions 1, Refuge (conflits) 9",
        "source_id": "src_159"
       },
       {
@@ -1217,7 +1265,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-10T08:39:12+00:00"
+   "rafraichi_le": "2026-12-10T09:19:52+00:00"
   },
   "classement_devises": [
    {
@@ -4113,9 +4161,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:AUD : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-10T08:44:44+00:00"
+    "genere_le": "2026-12-10T09:19:52+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.02,
@@ -4362,9 +4411,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:NZD : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-10T08:45:35+00:00"
+    "genere_le": "2026-12-10T09:19:52+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.65,
@@ -4629,9 +4679,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:CNY : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-10T08:46:47+00:00"
+    "genere_le": "2026-12-10T09:19:52+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.02,
@@ -6545,6 +6596,20 @@
    "source": "ForexFactory (registre macro)",
    "detail": "CNY — Ventes au détail",
    "date": "2026-11-16",
+   "url": null
+  },
+  {
+   "id": "src_270",
+   "source": "RSS cnbc_world",
+   "detail": "Nasdaq futures tumble over 1% as traders assess Fed's hawkish rate outlook: Live updates",
+   "date": "2026-12-10T09:07:41+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_271",
+   "source": "FRED (DFF, taux effectif) (registre macro)",
+   "detail": "USD — Taux directeur",
+   "date": "2026-12-08",
    "url": null
   }
  ],
@@ -9493,10 +9558,10 @@
   "conforme": false,
   "nb_anomalies": 16,
   "anomalies": [
-   "AUD : synthèse approfondie indisponible (synthese:AUD : 2 appels déjà faits pendant ce run (repli Python))",
-   "NZD : synthèse approfondie indisponible (synthese:NZD : 2 appels déjà faits pendant ce run (repli Python))",
-   "CNY : synthèse approfondie indisponible (synthese:CNY : 2 appels déjà faits pendant ce run (repli Python))",
-   "8 engrenages : indisponible (engrenages : 2 appels déjà faits pendant ce run (repli Python) — après : réponse précédente inexploi)",
+   "AUD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "NZD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CNY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "8 engrenages : indisponible (engrenages : 2 appels déjà faits pendant ce run (repli Python))",
    "tableau macro : AUD/Taux directeur : publication manquée (prévue le 08/12, aucun « réel » reçu)",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
@@ -9517,6 +9582,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (critique : 2 appels déjà faits pendant ce run (repli Python) — après : réponse précédente inexploitable : gemini-3.5-flash passé en dernier | gemini-3)"
+  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
  }
 }
