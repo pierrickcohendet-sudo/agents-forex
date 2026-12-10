@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-10T11:22:52+00:00",
+  "genere_le": "2026-12-10T12:28:45+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -252,12 +252,12 @@
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 14,
+   "refus_budget_ce_run": 9,
    "budget": {
     "plafond": 60,
     "mode": "complément",
     "lundi": false,
-    "max_appels_par_analyse": 1,
+    "max_appels_par_analyse": 2,
     "prevu_analyses": {
      "documentaire": 1,
      "engrenages": 1,
@@ -265,10 +265,10 @@
      "devises": 3
     },
     "prevu_appels_max": {
-     "documentaire": 1,
-     "engrenages": 1,
-     "rapport": 8,
-     "devises": 3
+     "documentaire": 2,
+     "engrenages": 2,
+     "rapport": 16,
+     "devises": 6
     },
     "consomme_jour": {
      "documentaire": 2,
@@ -287,19 +287,19 @@
     "total_jour": 17,
     "plafond_run": 45,
     "recues_run": 0,
-    "pannes_jour": 19,
+    "pannes_jour": 20,
     "pannes_run": 1,
     "plafond_pannes": 20,
-    "mode_panne": true,
+    "mode_panne": false,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "json_invalide": 1,
-     "503": 18,
+     "503": 19,
      "429": 1,
      "delai": 2
     },
     "echecs_run": {
-     "delai": 2
+     "503": 1
     },
     "abandonnees": [],
     "analyses": {
@@ -345,10 +345,10 @@
      },
      "engrenages": {
       "statut": "à rejouer",
-      "echec": "delai",
+      "echec": "503",
       "types": {
        "json_invalide": 1,
-       "503": 5,
+       "503": 6,
        "delai": 2
       },
       "appels": 1
@@ -473,13 +473,13 @@
      "epuise_jusqu_a": "2026-12-11T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 1
+     "sauts_ce_run": 9
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 1,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-10T07:59:59+00:00",
-     "appels_ce_run": 1,
+     "appels_ce_run": 9,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     },
@@ -493,7 +493,7 @@
     }
    }
   },
-  "resume_quota": "Gemini : 17/60, moteurs : en attente — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); moteurs 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 0, reste 0 (jour : 17/60) ; échecs ce run : delai × 2 ; tentatives en panne (hors budget) : 1 ce run, 19/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g2 faite, moteurs à rejouer (delai), etat_du_monde faite, paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 à rejouer (503), rapport:synthese_3 à rejouer (503), synthese:AUD à rejouer (503), synthese:CAD faite, synthese:CHF faite, synthese:CNY à rejouer (503), synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD à rejouer (503), synthese:USD faite",
+  "resume_quota": "Gemini : 17/60, moteurs : en attente (quota du jour atteint ; directions et titre en calcul Python) — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 0, reste 0 (jour : 17/60) ; échecs ce run : 503 × 1 ; tentatives en panne (hors budget) : 1 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g2 faite, moteurs à rejouer (503), etat_du_monde faite, paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 à rejouer (503), rapport:synthese_3 à rejouer (503), synthese:AUD à rejouer (503), synthese:CAD faite, synthese:CHF faite, synthese:CNY à rejouer (503), synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD à rejouer (503), synthese:USD faite",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 18,
@@ -640,6 +640,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "12:32",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 9,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 9
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-10-quotidien-43265bc6466181f79b03ea286e5c292a"
@@ -734,9 +768,10 @@
   },
   "engrenages": {
    "statut": "indisponible",
-   "raison": "engrenages : 1 appels déjà faits pendant ce run (repli Python)",
+   "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "quota_atteint": true,
    "tentatives": 1,
-   "genere_le": "2026-12-10T11:19:12+00:00",
+   "genere_le": "2026-12-10T12:28:15+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -787,7 +822,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 2,
@@ -883,7 +918,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 3,
@@ -939,7 +974,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 4,
@@ -1017,7 +1052,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 5,
@@ -1097,7 +1132,7 @@
       "si_bas": "Risk on",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 6,
@@ -1134,8 +1169,8 @@
      "source_ids": [
       "src_159",
       "src_274",
-      "src_160",
-      "src_161"
+      "src_161",
+      "src_160"
      ],
      "donnees_calculees": [
       {
@@ -1147,17 +1182,17 @@
        "source_id": "src_274"
       },
       {
-       "texte": "U.S. cannot bring troops back home as Iran must not have a nuclear weapon, Trump says — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_160"
-      },
-      {
        "texte": "Rubio warns Venezuela opposition against cancelling U.S. oil deals — canal energie (CAD, NZD, AUD, JPY, EUR)",
        "source_id": "src_161"
+      },
+      {
+       "texte": "U.S. cannot bring troops back home as Iran must not have a nuclear weapon, Trump says — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_160"
       }
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 7,
@@ -1226,7 +1261,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 8,
@@ -1324,7 +1359,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     }
    ],
    "chaines": [],
@@ -1354,9 +1389,9 @@
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "repli_python": true,
-   "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
+   "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-10T11:22:12+00:00"
+   "rafraichi_le": "2026-12-10T12:28:45+00:00"
   },
   "classement_devises": [
    {
@@ -4252,9 +4287,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 2,
-    "genere_le": "2026-12-10T11:22:12+00:00"
+    "genere_le": "2026-12-10T12:28:45+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.02,
@@ -4501,9 +4537,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 2,
-    "genere_le": "2026-12-10T11:22:32+00:00"
+    "genere_le": "2026-12-10T12:28:45+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.65,
@@ -4768,9 +4805,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 2,
-    "genere_le": "2026-12-10T11:22:52+00:00"
+    "genere_le": "2026-12-10T12:28:45+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.02,
@@ -6734,6 +6772,41 @@
    "detail": "Assassin’s Creed maker Ubisoft jumps 17% as Tencent pledges to help refinance its debt",
    "date": "2026-12-10T11:09:20+00:00",
    "url": "https://www.cnbc.com/2026/12/10/assassins-creed-maker-ubisoft.html"
+  },
+  {
+   "id": "src_277",
+   "source": "RSS cnbc_world",
+   "detail": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+   "date": "2026-12-10T12:23:25+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html"
+  },
+  {
+   "id": "src_278",
+   "source": "RSS cnbc_world",
+   "detail": "Stock futures slide as traders await new U.S. inflation data: Live updates",
+   "date": "2026-12-10T11:35:37+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_279",
+   "source": "RSS cnbc_world",
+   "detail": "Putin pledges to beef up defense of Kaliningrad exclave in annual televised news conference",
+   "date": "2026-12-10T11:15:20+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/russia-putin-annual-news-conference-ukraine-war.html"
+  },
+  {
+   "id": "src_280",
+   "source": "RSS cnbc_world",
+   "detail": "'Assassin’s Creed' maker Ubisoft jumps 17% as Tencent pledges to help refinance its debt",
+   "date": "2026-12-10T12:12:44+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/assassins-creed-maker-ubisoft.html"
+  },
+  {
+   "id": "src_281",
+   "source": "RSS cnbc_world",
+   "detail": "I’m an overscheduled parent. Here's how I vibe coded the family app I never knew I needed",
+   "date": "2026-12-10T12:00:01+00:00",
+   "url": "https://www.cnbc.com/make-it/2026/12/10/vibe-coding-family-scheduling-app.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -9681,10 +9754,10 @@
   "conforme": false,
   "nb_anomalies": 16,
   "anomalies": [
-   "AUD : synthèse approfondie indisponible (synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "NZD : synthèse approfondie indisponible (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "CNY : synthèse approfondie indisponible (synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "8 moteurs du marché : indisponible (moteurs : 1 appels déjà faits pendant ce run (repli Python))",
+   "AUD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "NZD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CNY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "8 moteurs du marché : indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
    "tableau macro : AUD/Taux directeur : publication manquée (prévue le 08/12, aucun « réel » reçu)",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
@@ -9705,6 +9778,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (critique : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python))"
+  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
  }
 }
