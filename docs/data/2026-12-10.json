@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-10T16:19:27+00:00",
+  "genere_le": "2026-12-10T17:19:26+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -808,6 +808,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "17:19",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 1,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 1
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-10-quotidien-43265bc6466181f79b03ea286e5c292a"
@@ -905,7 +939,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 1,
-   "genere_le": "2026-12-10T16:19:27+00:00",
+   "genere_le": "2026-12-10T17:19:26+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1219,7 +1253,7 @@
      "source_ids": [
       "src_294",
       "src_157",
-      "src_013",
+      "src_311",
       "src_158"
      ],
      "donnees_calculees": [
@@ -1238,11 +1272,11 @@
        "date": "2026-12-04"
       },
       {
-       "texte": "S&P 500 7257.08 le 2026-12-08 (+0.48 % sur la séance)",
-       "source_id": "src_013",
+       "texte": "S&P 500 7258.07 le 2026-12-09 (+0.01 % sur la séance)",
+       "source_id": "src_311",
        "indicateur": "sp500",
-       "valeur": 7257.08,
-       "date": "2026-12-08"
+       "valeur": 7258.07,
+       "date": "2026-12-09"
       },
       {
        "texte": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot : 2321.69 le 2026-12-09 (+4.90 % sur 7 j)",
@@ -1303,12 +1337,12 @@
      "source_ids": [
       "src_159",
       "src_300",
-      "src_161",
-      "src_310"
+      "src_320",
+      "src_161"
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 1, Refuge (conflits) 8",
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 2, Refuge (conflits) 8",
        "source_id": "src_159"
       },
       {
@@ -1316,12 +1350,12 @@
        "source_id": "src_300"
       },
       {
-       "texte": "Rubio warns Venezuela opposition against cancelling U.S. oil deals — canal energie (CAD, NZD, AUD, JPY, EUR)",
-       "source_id": "src_161"
+       "texte": "Congress tries to squeeze chip export controls through year-end logjam — canal commerce (CNY, AUD, CAD, EUR)",
+       "source_id": "src_320"
       },
       {
-       "texte": "AI-driven attacks have hit unemployment systems in at least 17 US states — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_310"
+       "texte": "Rubio warns Venezuela opposition against cancelling U.S. oil deals — canal energie (CAD, NZD, AUD, JPY, EUR)",
+       "source_id": "src_161"
       }
      ],
      "sources_indisponibles": [],
@@ -1525,7 +1559,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-10T16:19:27+00:00"
+   "rafraichi_le": "2026-12-10T17:19:26+00:00"
   },
   "classement_devises": [
    {
@@ -7141,6 +7175,76 @@
    "detail": "AI-driven attacks have hit unemployment systems in at least 17 US states",
    "date": "2026-12-10",
    "url": "https://investinglive.com/news/us-jobless-portals-attack-news-hitting-the-ai-hacking-wave-is-spreading/"
+  },
+  {
+   "id": "src_311",
+   "source": "FRED",
+   "detail": "sp500 (SP500)",
+   "date": "2026-12-09",
+   "url": "https://fred.stlouisfed.org/series/SP500"
+  },
+  {
+   "id": "src_312",
+   "source": "RSS cnbc_world",
+   "detail": "Dow drops 1,200 points as sell-off intensifies on AI buildout and interest rate worries: Live updates",
+   "date": "2026-12-10T16:50:38+00:00",
+   "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_313",
+   "source": "RSS cnbc_world",
+   "detail": "Here's the inflation breakdown for November 2026 — in one chart",
+   "date": "2026-12-10T16:46:10+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-november-2026-in-one-chart.html"
+  },
+  {
+   "id": "src_314",
+   "source": "RSS cnbc_world",
+   "detail": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+   "date": "2026-12-10T17:06:47+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html"
+  },
+  {
+   "id": "src_315",
+   "source": "RSS cnbc_world",
+   "detail": "Congress tries to squeeze chip export controls through year-end logjam",
+   "date": "2026-12-10T16:53:07+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html"
+  },
+  {
+   "id": "src_316",
+   "source": "RSS cnbc_world",
+   "detail": "Anthropic gets two more Wall Street endorsements: ‘Multi-year upside’",
+   "date": "2026-12-10T17:00:54+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/anthropic-gets-two-more-wall-street-endorsements-multi-year-upside.html"
+  },
+  {
+   "id": "src_317",
+   "source": "RSS cnbc_world",
+   "detail": "U.S. consumer prices dip in November, but annual rate still 3.7%",
+   "date": "2026-12-10T16:34:49+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
+  },
+  {
+   "id": "src_318",
+   "source": "RSS cnbc_world",
+   "detail": "Stellantis' Maserati turnaround plan includes Chinese tie-ups, new products and an island in Dubai",
+   "date": "2026-12-10T16:52:13+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/new-maserati-plan-includes-chinese-tie-ups-and-an-island-in-dubai.html"
+  },
+  {
+   "id": "src_319",
+   "source": "RSS cnbc_world",
+   "detail": "IBM sees $30 billion in annual quantum revenue potential within a decade",
+   "date": "2026-12-10T17:01:28+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/ibm-quantum-revenue-projection.html"
+  },
+  {
+   "id": "src_320",
+   "source": "cnbc_world",
+   "detail": "Congress tries to squeeze chip export controls through year-end logjam",
+   "date": "2026-12-10",
+   "url": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html"
   }
  ],
  "donnees_non_rafraichies": [
