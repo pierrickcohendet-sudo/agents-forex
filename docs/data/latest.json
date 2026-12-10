@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-10T13:20:02+00:00",
+  "genere_le": "2026-12-10T14:20:10+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -706,6 +706,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "14:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 1,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 1
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-10-quotidien-43265bc6466181f79b03ea286e5c292a"
@@ -803,7 +837,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 1,
-   "genere_le": "2026-12-10T13:19:22+00:00",
+   "genere_le": "2026-12-10T14:19:30+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1200,18 +1234,14 @@
      },
      "source_ids": [
       "src_159",
-      "src_286",
       "src_274",
-      "src_161"
+      "src_161",
+      "src_160"
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 2, Refuge (conflits) 10",
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 1, Refuge (conflits) 9",
        "source_id": "src_159"
-      },
-      {
-       "texte": "Five takeaways from Putin's year-end press conference, from the Ukraine war to Coca-Cola — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_286"
       },
       {
        "texte": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war — canal refuge (USD, JPY, CHF)",
@@ -1220,6 +1250,10 @@
       {
        "texte": "Rubio warns Venezuela opposition against cancelling U.S. oil deals — canal energie (CAD, NZD, AUD, JPY, EUR)",
        "source_id": "src_161"
+      },
+      {
+       "texte": "U.S. cannot bring troops back home as Iran must not have a nuclear weapon, Trump says — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_160"
       }
      ],
      "sources_indisponibles": [],
@@ -1423,7 +1457,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-10T13:19:22+00:00"
+   "rafraichi_le": "2026-12-10T14:19:30+00:00"
   },
   "classement_devises": [
    {
@@ -4318,10 +4352,10 @@
     ]
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-10T13:19:22+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-10T14:19:30+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.02,
@@ -4567,10 +4601,10 @@
     ]
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-10T13:19:42+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-10T14:19:50+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.65,
@@ -4834,10 +4868,10 @@
     ]
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-10T13:20:02+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-10T14:20:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.02,
@@ -6871,6 +6905,55 @@
    "detail": "Five takeaways from Putin's year-end press conference, from the Ukraine war to C",
    "date": "2026-12-10",
    "url": "https://www.cnbc.com/2026/12/10/russia-putin-annual-news-conference-ukraine-war.html"
+  },
+  {
+   "id": "src_287",
+   "source": "RSS cnbc_world",
+   "detail": "U.S. consumer prices dip in November, but annual rate still 3.7%",
+   "date": "2026-12-10T14:16:48+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
+  },
+  {
+   "id": "src_288",
+   "source": "RSS cnbc_world",
+   "detail": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+   "date": "2026-12-10T14:05:17+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html"
+  },
+  {
+   "id": "src_289",
+   "source": "RSS cnbc_world",
+   "detail": "Five takeaways from Putin’s four-hour press conference. From Ukraine to Coca-Cola",
+   "date": "2026-12-10T13:25:18+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/russia-putin-annual-news-conference-ukraine-war.html"
+  },
+  {
+   "id": "src_290",
+   "source": "RSS cnbc_world",
+   "detail": "Scared of getting fired by AI? In Europe, it could soon be banned",
+   "date": "2026-12-10T13:28:56+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html"
+  },
+  {
+   "id": "src_291",
+   "source": "RSS investinglive",
+   "detail": "US initial jobless claims shows 193K vs 191K expected",
+   "date": "2026-12-10T13:31:00+00:00",
+   "url": "https://investinglive.com/news/us-initial-jobless-claims-shows-193k-vs-191k-expected/"
+  },
+  {
+   "id": "src_292",
+   "source": "RSS investinglive",
+   "detail": "US November core CPI +0.2% vs +0.2% expected",
+   "date": "2026-12-10T13:30:13+00:00",
+   "url": "https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/"
+  },
+  {
+   "id": "src_293",
+   "source": "RSS investinglive",
+   "detail": "investingLive European session wrap: Post-Fed relief fades as markets brace for US inflation test",
+   "date": "2026-12-10T13:04:36+00:00",
+   "url": "https://investinglive.com/news/investinglive-european-session-wrap-post-fed-relief-fades-as-markets-brace-for-us-inflation-test/"
   }
  ],
  "donnees_non_rafraichies": [
@@ -9679,6 +9762,7 @@
    "tableau macro : AUD/Taux directeur : publication manquée (prévue le 08/12, aucun « réel » reçu)",
    "tableau macro : NZD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
+   "tableau macro : CNY/CPI annuel : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : EUR/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
    "tableau macro : JPY/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
@@ -9819,21 +9903,21 @@
   "conforme": false,
   "nb_anomalies": 16,
   "anomalies": [
-   "AUD : synthèse approfondie indisponible (synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "NZD : synthèse approfondie indisponible (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "CNY : synthèse approfondie indisponible (synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "AUD : synthèse approfondie abandonnee (synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "NZD : synthèse approfondie abandonnee (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CNY : synthèse approfondie abandonnee (synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "8 moteurs du marché : indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
    "tableau macro : AUD/Taux directeur : publication manquée (prévue le 08/12, aucun « réel » reçu)",
    "tableau macro : NZD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
+   "tableau macro : CNY/CPI annuel : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : USD/CPI core annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : EUR/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
    "tableau macro : JPY/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
    "tableau macro : JPY/PMI manufacturier : publication manquée (prévue le 01/12, aucun « réel » reçu)",
    "tableau macro : USD/PMI services : publication manquée (prévue le 03/12, aucun « réel » reçu)",
    "tableau macro : EUR/PMI services : publication manquée (prévue le 03/12, aucun « réel » reçu)",
-   "tableau macro : GBP/PMI services : publication manquée (prévue le 03/12, aucun « réel » reçu)",
-   "tableau macro : … +15 autres anomalies",
+   "tableau macro : … +16 autres anomalies",
    "prompt LLM volumineux : 5 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 33471 à 08:47 UTC, modèle gemini-3.8-flash) — le contexte envoyé au LLM a regrossi"
   ]
  },
