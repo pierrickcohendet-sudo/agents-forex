@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-11T01:52:43+00:00",
+  "genere_le": "2026-12-11T02:37:37+00:00",
   "appels_llm": [],
   "quota_llm": {
    "date": "2026-12-10",
@@ -20,10 +20,10 @@
    "refus_reserve_ce_run": 0,
    "refus_budget_ce_run": 14,
    "budget": {
-    "plafond": 45,
-    "mode": "complet",
+    "plafond": 60,
+    "mode": "complément",
     "lundi": false,
-    "max_appels_par_analyse": 2,
+    "max_appels_par_analyse": 1,
     "prevu_analyses": {
      "documentaire": 1,
      "engrenages": 1,
@@ -31,10 +31,10 @@
      "devises": 3
     },
     "prevu_appels_max": {
-     "documentaire": 2,
-     "engrenages": 2,
-     "rapport": 16,
-     "devises": 6
+     "documentaire": 1,
+     "engrenages": 1,
+     "rapport": 8,
+     "devises": 3
     },
     "consomme_jour": {
      "documentaire": 2,
@@ -56,7 +56,7 @@
     "pannes_jour": 20,
     "pannes_run": 0,
     "plafond_pannes": 20,
-    "mode_panne": false,
+    "mode_panne": true,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "json_invalide": 1,
@@ -237,13 +237,13 @@
      "epuise_jusqu_a": "2026-12-11T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 14
+     "sauts_ce_run": 4
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 1,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-10T07:59:59+00:00",
-     "appels_ce_run": 14,
+     "appels_ce_run": 4,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     },
@@ -257,7 +257,7 @@
     }
    }
   },
-  "resume_quota": "Gemini : 17/60, engrenages : en attente (quota du jour atteint ; directions et titre en calcul Python) — Budget (run complet, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 19 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 17/45) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g2 faite, engrenages à rejouer (503), etat_du_monde faite, paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 à rejouer (503), rapport:synthese_3 à rejouer (503), synthese:AUD à rejouer (503), synthese:CAD faite, synthese:CHF faite, synthese:CNY à rejouer (503), synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD à rejouer (503), synthese:USD faite",
+  "resume_quota": "Gemini : 17/60, engrenages : en attente (quota du jour atteint ; directions et titre en calcul Python) — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); engrenages 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 17/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g2 faite, engrenages à rejouer (503), etat_du_monde faite, paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 à rejouer (503), rapport:synthese_3 à rejouer (503), synthese:AUD à rejouer (503), synthese:CAD faite, synthese:CHF faite, synthese:CNY à rejouer (503), synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD à rejouer (503), synthese:USD faite",
   "appels_par_modele": {},
   "disjoncteur": [
    {
@@ -293,6 +293,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "02:41",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 4
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -305,7 +339,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-11T01:52:03+00:00",
+   "genere_le": "2026-12-11T02:36:57+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -382,15 +416,15 @@
       "justification": ""
      },
      "source_ids": [
-      "src_137",
+      "src_176",
       "src_138",
       "src_139",
       "src_140"
      ],
      "donnees_calculees": [
       {
-       "texte": "USD taux directeur 3.89% le 2026-12-08 (baisse, précédent 4.00%)",
-       "source_id": "src_137"
+       "texte": "USD taux directeur 3.89% le 2026-12-09 (baisse, précédent 4.00%)",
+       "source_id": "src_176"
       },
       {
        "texte": "EUR taux directeur 2.65% le 2026-10-29 (statu quo, précédent 2.65%)",
@@ -918,7 +952,7 @@
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-11T01:52:43+00:00"
+   "rafraichi_le": "2026-12-11T02:37:37+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -3622,6 +3656,20 @@
    "source": "Calcul Python",
    "detail": "directions des engrenages 2 à 8 (règles Python et matrice d'impact)",
    "date": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "src_175",
+   "source": "RSS cnbc_world",
+   "detail": "Stock futures dip after Thursday’s broad sell-off rocks major indexes: Live updates",
+   "date": "2026-12-11T02:21:47+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_176",
+   "source": "FRED (DFF, taux effectif) (registre macro)",
+   "detail": "USD — Taux directeur",
+   "date": "2026-12-09",
    "url": null
   }
  ],
@@ -6602,6 +6650,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
+  "note": "relecture non effectuée (critique : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python))"
  }
 }
