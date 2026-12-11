@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-11T15:19:16+00:00",
+  "genere_le": "2026-12-11T16:19:24+00:00",
   "appels_llm": [
    {
     "heure": "08:19",
@@ -330,13 +330,13 @@
     "total_jour": 24,
     "plafond_run": 45,
     "recues_run": 0,
-    "pannes_jour": 11,
+    "pannes_jour": 12,
     "pannes_run": 0,
     "plafond_pannes": 20,
     "mode_panne": true,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
-     "503": 11
+     "503": 13
     },
     "echecs_run": {},
     "abandonnees": [],
@@ -376,7 +376,9 @@
      "documentaire:g2": {
       "statut": "faite",
       "echec": null,
-      "types": {},
+      "types": {
+       "503": 2
+      },
       "appels": 1
      },
      "engrenages": {
@@ -536,7 +538,7 @@
     }
    }
   },
-  "resume_quota": "Gemini : 24/60, engrenages : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); engrenages 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 24/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 11/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique faite, documentaire:g1 faite, documentaire:g2 faite, engrenages faite, etat_du_monde faite, moteurs:intros à rejouer (503), paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 faite, rapport:synthese_3 faite, rapport:synthese_4 à rejouer (503), rapport:synthese_5 à rejouer (503), synthese:AUD faite, synthese:CAD faite, synthese:CHF faite, synthese:CNY faite, synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD faite, synthese:USD faite",
+  "resume_quota": "Gemini : 24/60, engrenages : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); engrenages 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 24/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 12/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique faite, documentaire:g1 faite, documentaire:g2 faite, engrenages faite, etat_du_monde faite, moteurs:intros à rejouer (503), paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 faite, rapport:synthese_3 faite, rapport:synthese_4 à rejouer (503), rapport:synthese_5 à rejouer (503), synthese:AUD faite, synthese:CAD faite, synthese:CHF faite, synthese:CNY faite, synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD faite, synthese:USD faite",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 20,
@@ -860,6 +862,40 @@
    },
    {
     "heure": "15:22",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "16:19",
     "actif": true,
     "seuil_echecs": 3,
     "ouvert": false,
@@ -1377,12 +1413,8 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 2, Sanctions 2, Refuge (conflits) 7, Politique intérieure 2",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Sanctions 2, Refuge (conflits) 6, Politique intérieure 2",
        "source_id": "src_159"
-      },
-      {
-       "texte": "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_301"
       },
       {
        "texte": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider — canal refuge (USD, JPY, CHF)",
@@ -1391,6 +1423,10 @@
       {
        "texte": "Senate set to take up funding bill, hours before government shutdown deadline — canal budget (EUR, GBP, USD, JPY)",
        "source_id": "src_319"
+      },
+      {
+       "texte": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation — canal energie (CAD, NZD, AUD, JPY, EUR)",
+       "source_id": "src_312"
       }
      ],
      "sources_indisponibles": [],
@@ -1674,7 +1710,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-11T15:19:16+00:00"
+   "rafraichi_le": "2026-12-11T16:19:24+00:00"
   },
   "classement_devises": [
    {
@@ -7918,6 +7954,27 @@
    "detail": "Senate set to take up funding bill, hours before government shutdown deadline",
    "date": "2026-12-11",
    "url": "https://www.cnbc.com/2026/12/11/government-shutdown-senate.html"
+  },
+  {
+   "id": "src_320",
+   "source": "RSS cnbc_world",
+   "detail": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
+   "date": "2026-12-11T15:49:38+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html"
+  },
+  {
+   "id": "src_321",
+   "source": "RSS cnbc_world",
+   "detail": "Nasdaq rises as traders try to recover from massive sell-off spurred by AI funding fears: Live updates",
+   "date": "2026-12-11T16:08:27+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_322",
+   "source": "RSS cnbc_world",
+   "detail": "IBM's big quantum leap is taking shape, and could occur quicker than imagined",
+   "date": "2026-12-11T15:31:02+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/ibms-big-quantum-leap-is-taking-shape-and-could-occur-quicker-than-imagined.html"
   }
  ],
  "donnees_non_rafraichies": [
