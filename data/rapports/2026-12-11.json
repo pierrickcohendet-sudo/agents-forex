@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-11T12:28:22+00:00",
+  "genere_le": "2026-12-11T13:19:10+00:00",
   "appels_llm": [
    {
     "heure": "08:19",
@@ -285,7 +285,7 @@
    "engrenages_faits": true,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 2,
+   "refus_budget_ce_run": 3,
    "budget": {
     "plafond": 60,
     "mode": "complément",
@@ -775,6 +775,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "13:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -1229,15 +1263,15 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": "risk_off",
+      "risque": null,
       "calculee": {
        "dollar": "haussier",
-       "risque": "risk_off",
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": "calcul Python"
+       "risque": null
       },
       "devises_concernees": [
        "USD",
@@ -1259,7 +1293,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 2, Sanctions 2, Refuge (conflits) 7, Politique intérieure 1",
+       "texte": "Titres du jour par canal de transmission : Énergie 3, Sanctions 2, Refuge (conflits) 7, Politique intérieure 1",
        "source_id": "src_159"
       },
       {
@@ -1277,7 +1311,8 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 7,
@@ -1520,7 +1555,9 @@
     "cycle": null,
     "pertinence": null
    },
-   "controles": [],
+   "controles": [
+    "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction"
+   ],
    "coherence": {
     "alignes": 3,
     "evaluables": 7,
@@ -1552,7 +1589,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-11T12:28:22+00:00"
+   "rafraichi_le": "2026-12-11T13:19:10+00:00"
   },
   "classement_devises": [
    {
@@ -7670,6 +7707,41 @@
    "detail": "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
    "date": "2026-12-11",
    "url": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html"
+  },
+  {
+   "id": "src_302",
+   "source": "RSS cnbc_world",
+   "detail": "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
+   "date": "2026-12-11T12:59:53+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html"
+  },
+  {
+   "id": "src_303",
+   "source": "RSS cnbc_world",
+   "detail": "Nvidia-backed Nscale signed $100 billion in AI deals. Now it’s scrambling for financing",
+   "date": "2026-12-11T12:42:27+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html"
+  },
+  {
+   "id": "src_304",
+   "source": "RSS cnbc_world",
+   "detail": "Border cybersecurity flaws exposed passport data of Sam Altman, Bill Gates and British royals, U.S. researcher finds",
+   "date": "2026-12-11T12:59:15+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/passport-data-cyber-hack-altman-gates-royals.html"
+  },
+  {
+   "id": "src_305",
+   "source": "RSS cnbc_world",
+   "detail": "Nasdaq futures tick higher as traders try to recover from massive sell-off spurred by AI funding fears: Live updates",
+   "date": "2026-12-11T13:03:12+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_306",
+   "source": "RSS investinglive",
+   "detail": "investingLive European session wrap: US futures fight back as oil prices tumble",
+   "date": "2026-12-11T12:42:18+00:00",
+   "url": "https://investinglive.com/news/investinglive-european-session-wrap-us-futures-fight-back-as-oil-prices-tumble/"
   }
  ],
  "donnees_non_rafraichies": [
@@ -10619,8 +10691,9 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 12,
+  "nb_anomalies": 13,
   "anomalies": [
+   "8 engrenages : direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : CAD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : AUD/Taux directeur : publication manquée (prévue le 08/12, aucun « réel » reçu)",
