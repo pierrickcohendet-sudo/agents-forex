@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-11T09:19:20+00:00",
+  "genere_le": "2026-12-11T10:19:14+00:00",
   "appels_llm": [
    {
     "heure": "08:19",
@@ -290,7 +290,7 @@
     "plafond": 60,
     "mode": "complément",
     "lundi": false,
-    "max_appels_par_analyse": 2,
+    "max_appels_par_analyse": 1,
     "prevu_analyses": {
      "documentaire": 1,
      "engrenages": 1,
@@ -298,10 +298,10 @@
      "devises": 3
     },
     "prevu_appels_max": {
-     "documentaire": 2,
-     "engrenages": 2,
-     "rapport": 16,
-     "devises": 6
+     "documentaire": 1,
+     "engrenages": 1,
+     "rapport": 8,
+     "devises": 3
     },
     "consomme_jour": {
      "documentaire": 2,
@@ -313,24 +313,22 @@
     "consomme_run": {
      "documentaire": 0,
      "engrenages": 0,
-     "rapport": 1,
+     "rapport": 0,
      "devises": 0,
      "reste": 0
     },
     "total_jour": 24,
     "plafond_run": 45,
-    "recues_run": 1,
+    "recues_run": 0,
     "pannes_jour": 11,
-    "pannes_run": 5,
+    "pannes_run": 0,
     "plafond_pannes": 20,
-    "mode_panne": false,
+    "mode_panne": true,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "503": 11
     },
-    "echecs_run": {
-     "503": 5
-    },
+    "echecs_run": {},
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
@@ -508,27 +506,27 @@
      "epuise_jusqu_a": "2026-12-11T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 3
+     "sauts_ce_run": 0
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 4,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-10T07:59:59+00:00",
-     "appels_ce_run": 3,
-     "reussites_ce_run": 1,
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
      "sauts_ce_run": 0
     },
     "gemini-3.5-flash-lite": {
      "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 2,
+     "appels_ce_run": 0,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 24/60, engrenages : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 1, devises 0, reste 0 (jour : 24/60) ; échecs ce run : 503 × 5 ; tentatives en panne (hors budget) : 5 ce run, 11/20 aujourd'hui ; réponses reçues ce run : 1/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique faite, documentaire:g1 faite, documentaire:g2 faite, engrenages faite, etat_du_monde faite, moteurs:intros à rejouer (503), paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 faite, rapport:synthese_3 faite, rapport:synthese_4 à rejouer (503), rapport:synthese_5 à rejouer (503), synthese:AUD faite, synthese:CAD faite, synthese:CHF faite, synthese:CNY faite, synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD faite, synthese:USD faite",
+  "resume_quota": "Gemini : 24/60, engrenages : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); engrenages 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 24/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 11/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique faite, documentaire:g1 faite, documentaire:g2 faite, engrenages faite, etat_du_monde faite, moteurs:intros à rejouer (503), paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 faite, rapport:synthese_3 faite, rapport:synthese_4 à rejouer (503), rapport:synthese_5 à rejouer (503), synthese:AUD faite, synthese:CAD faite, synthese:CHF faite, synthese:CNY faite, synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:NZD faite, synthese:USD faite",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 20,
@@ -664,6 +662,40 @@
       "cause": null,
       "ouvert_a_l_appel": null,
       "echecs_consecutifs": 1,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "10:19",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
       "ignores": 0
      },
      {
@@ -1159,7 +1191,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Refuge (conflits) 7, Politique intérieure 1",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Refuge (conflits) 8, Politique intérieure 1",
        "source_id": "src_159"
       },
       {
@@ -1171,8 +1203,8 @@
        "source_id": "src_188"
       },
       {
-       "texte": "Forward-deployed engineers: The six-figure AI job companies can’t fill — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_189"
+       "texte": "IEA dims hopes for a 2027 oil supply rebound as tanker attacks threaten recovery — canal energie (CAD, NZD, AUD, JPY, EUR)",
+       "source_id": "src_291"
       }
      ],
      "sources_indisponibles": [],
@@ -1452,7 +1484,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-11T09:19:20+00:00"
+   "rafraichi_le": "2026-12-11T10:19:14+00:00"
   },
   "classement_devises": [
    {
@@ -7472,6 +7504,34 @@
    "detail": "Oil prices fall 5% as political shifts in the U.S. and Israel raise hopes of Ira",
    "date": "2026-12-11",
    "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html"
+  },
+  {
+   "id": "src_288",
+   "source": "RSS cnbc_world",
+   "detail": "IEA dims hopes for a 2027 oil supply rebound as tanker attacks threaten recovery",
+   "date": "2026-12-11T09:32:44+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html"
+  },
+  {
+   "id": "src_289",
+   "source": "RSS cnbc_world",
+   "detail": "Hedge funds are on a losing streak amid AI volatility. Will investors keep backing them?",
+   "date": "2026-12-10T06:34:35+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/hedge-funds-ai-volatility-returns.html"
+  },
+  {
+   "id": "src_290",
+   "source": "RSS investinglive",
+   "detail": "Trump and Xi set for Florida talks with trade truce deadline just around the corner",
+   "date": "2026-12-11T09:51:35+00:00",
+   "url": "https://investinglive.com/news/trump-and-xi-set-for-florida-talks-with-trade-truce-deadline-just-around-the-corner/"
+  },
+  {
+   "id": "src_291",
+   "source": "cnbc_world",
+   "detail": "IEA dims hopes for a 2027 oil supply rebound as tanker attacks threaten recovery",
+   "date": "2026-12-11",
+   "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -10443,6 +10503,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (critique : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : 503 Server Error:)"
+  "note": "relecture non effectuée (critique : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python))"
  }
 }
