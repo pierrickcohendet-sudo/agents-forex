@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-11T14:19:23+00:00",
+  "genere_le": "2026-12-11T15:19:16+00:00",
   "appels_llm": [
    {
     "heure": "08:19",
@@ -271,6 +271,16 @@
     "ok": false,
     "etiquette": "rapport:synthese_5",
     "echec": "503"
+   },
+   {
+    "heure": "15:21",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 4871,
+    "tokens_total": 4871,
+    "ok": false,
+    "etiquette": "documentaire:g2",
+    "echec": "503"
    }
   ],
   "quota_llm": {
@@ -285,7 +295,7 @@
    "engrenages_faits": true,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 3,
+   "refus_budget_ce_run": 4,
    "budget": {
     "plafond": 60,
     "mode": "complément",
@@ -535,6 +545,10 @@
    "gemini-3.8-flash": {
     "appels": 9,
     "echecs": 5
+   },
+   "gemini-3.5-flash-lite": {
+    "appels": 1,
+    "echecs": 1
    }
   },
   "disjoncteur": [
@@ -843,6 +857,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "15:22",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -945,11 +993,11 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": "neutre",
+      "risque": "risk_off",
       "calculee": {
        "dollar": "haussier",
-       "risque": "neutre",
-       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord)"
+       "risque": "risk_off",
+       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (3 accords, 0 désaccord)"
       },
       "origine": {
        "dollar": "calcul Python",
@@ -961,7 +1009,7 @@
      "comprendre": "Le thème macro agrège les signaux des 7 autres engrenages pour déterminer la force dominante du marché. Quand une majorité d'engrenages convergent vers la même direction, le mouvement de la devise s'en trouve consolidé.",
      "desk": "Surveiller le consensus d'alignement des engrenages pour valider la poursuite des tendances intermarchés.",
      "conviction": {
-      "niveau": "moyen",
+      "niveau": "eleve",
       "origine": "calcul Python",
       "justification": "Accord partiel entre la dynamique macroéconomique, géopolitique et la recherche de rendement."
      },
@@ -974,13 +1022,14 @@
        "source_id": "src_136"
       },
       {
-       "texte": "Directions dollar des engrenages 2 à 8 : 3 haussières, 0 baissière, 4 neutres ; risque de l'engrenage 5 : neutre",
+       "texte": "Directions dollar des engrenages 2 à 8 : 3 haussières, 0 baissière, 4 neutres ; risque de l'engrenage 5 : risk_off",
        "source_id": "src_174"
       }
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 2,
@@ -1217,10 +1266,10 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "neutre",
-      "risque": "neutre",
+      "risque": "risk_off",
       "calculee": {
        "dollar": "neutre",
-       "risque": "neutre",
+       "risque": "risk_off",
        "regle": "risque : VIX (≥ 25 ou +25 % sur 7 j : risk off ; ≤ 14 sans hausse : risk on) ; dollar : indice dollar large Fed sur 7 j (±0,5 %)"
       },
       "origine": {
@@ -1245,11 +1294,11 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "VIX 20.73 le 2026-12-09 (+13.8 % sur 7 j)",
-       "source_id": "src_010",
+       "texte": "VIX 26.23 le 2026-12-10 (+42.1 % sur 7 j)",
+       "source_id": "src_313",
        "indicateur": "vix",
-       "valeur": 20.73,
-       "date": "2026-12-09"
+       "valeur": 26.23,
+       "date": "2026-12-10"
       },
       {
        "texte": "Indice dollar large (Fed) 124.5892 le 2026-12-04 (+0.48 % sur 7 j)",
@@ -1277,17 +1326,18 @@
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "VIX",
-      "valeur": 20.73,
+      "valeur": 26.23,
       "unite": "pts",
       "seuil_bas": 14,
       "seuil_haut": 25,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "FRED (VIXCLS)",
       "si_haut": "Risk off",
       "si_bas": "Risk on",
       "raison": null
      },
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 6,
@@ -1297,15 +1347,15 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": null,
+      "risque": "risk_off",
       "calculee": {
        "dollar": "haussier",
-       "risque": null,
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
+       "risque": "risk_off",
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": null
+       "risque": "calcul Python"
       },
       "devises_concernees": [
        "USD",
@@ -1327,7 +1377,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 3, Sanctions 2, Refuge (conflits) 7, Politique intérieure 1",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Sanctions 2, Refuge (conflits) 7, Politique intérieure 2",
        "source_id": "src_159"
       },
       {
@@ -1335,12 +1385,12 @@
        "source_id": "src_301"
       },
       {
-       "texte": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation — canal energie (CAD, NZD, AUD, JPY, EUR)",
-       "source_id": "src_312"
+       "texte": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_318"
       },
       {
-       "texte": "U.S. House advances resolution to halt Iran war as government shutdown looms — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_188"
+       "texte": "Senate set to take up funding bill, hours before government shutdown deadline — canal budget (EUR, GBP, USD, JPY)",
+       "source_id": "src_319"
       }
      ],
      "sources_indisponibles": [],
@@ -1590,7 +1640,8 @@
     "pertinence": null
    },
    "controles": [
-    "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction"
+    "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction",
+    "direction recalculée après le texte du modèle pour l'engrenage 1, 5, 6 : le texte décrit les chiffres du moment de sa rédaction"
    ],
    "coherence": {
     "alignes": 3,
@@ -1623,7 +1674,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-11T14:19:23+00:00"
+   "rafraichi_le": "2026-12-11T15:19:16+00:00"
   },
   "classement_devises": [
    {
@@ -7818,6 +7869,55 @@
    "detail": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of",
    "date": "2026-12-11",
    "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html"
+  },
+  {
+   "id": "src_313",
+   "source": "FRED",
+   "detail": "vix (VIXCLS)",
+   "date": "2026-12-10",
+   "url": "https://fred.stlouisfed.org/series/VIXCLS"
+  },
+  {
+   "id": "src_314",
+   "source": "RSS cnbc_world",
+   "detail": "Who is Gadi Eisenkot, Israel’s new prime minister?",
+   "date": "2026-12-11T14:28:19+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/gadi-eisenkot-israel-prime-minister.html"
+  },
+  {
+   "id": "src_315",
+   "source": "RSS cnbc_world",
+   "detail": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
+   "date": "2026-12-11T14:56:54+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html"
+  },
+  {
+   "id": "src_316",
+   "source": "RSS cnbc_world",
+   "detail": "Nasdaq wavers as traders try to recover from massive sell-off spurred by AI funding fears: Live updates",
+   "date": "2026-12-11T14:56:46+00:00",
+   "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_317",
+   "source": "RSS cnbc_world",
+   "detail": "Senate set to take up funding bill, hours before government shutdown deadline",
+   "date": "2026-12-11T14:32:17+00:00",
+   "url": "https://www.cnbc.com/2026/12/11/government-shutdown-senate.html"
+  },
+  {
+   "id": "src_318",
+   "source": "cnbc_world",
+   "detail": "Principal outage: American Express, McCormick warn of ongoing disruptions from 4",
+   "date": "2026-12-11",
+   "url": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html"
+  },
+  {
+   "id": "src_319",
+   "source": "cnbc_world",
+   "detail": "Senate set to take up funding bill, hours before government shutdown deadline",
+   "date": "2026-12-11",
+   "url": "https://www.cnbc.com/2026/12/11/government-shutdown-senate.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -10049,7 +10149,6 @@
   },
   "vix": {
    "dates": [
-    "2026-01-09",
     "2026-01-16",
     "2026-01-23",
     "2026-01-30",
@@ -10178,10 +10277,10 @@
     "2026-12-04",
     "2026-12-07",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
    ],
    "valeurs": [
-    14.49,
     15.86,
     16.09,
     17.44,
@@ -10310,7 +10409,8 @@
     21.67,
     23.26,
     21.83,
-    20.73
+    20.73,
+    26.23
    ],
    "source_canonique": "vix"
   },
@@ -10767,9 +10867,10 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 13,
+  "nb_anomalies": 14,
   "anomalies": [
    "8 engrenages : direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction",
+   "8 engrenages : direction recalculée après le texte du modèle pour l'engrenage 1, 5, 6 : le texte décrit les chiffres du moment de sa rédaction",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : CAD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : AUD/Taux directeur : publication manquée (prévue le 08/12, aucun « réel » reçu)",
