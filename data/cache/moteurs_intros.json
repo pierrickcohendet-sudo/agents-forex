@@ -1,11 +1,12 @@
 {
  "date": "2026-12-11",
  "tentatives": [
-  "2026-12-11T01:56:52+00:00"
+  "2026-12-11T01:56:52+00:00",
+  "2026-12-11T08:39:34+00:00"
  ],
  "journal": {
   "par": "secours groq/openai/gpt-oss-120b",
-  "erreur": "modèle principal : BudgetEpuise : indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : plafond de sé",
+  "erreur": "modèle principal : PlafondAnalyse : moteurs:intros : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : 503 Server Error: Ser",
   "acceptes": [
    "1",
    "2",
@@ -13,14 +14,11 @@
    "4",
    "5",
    "6",
-   "7"
+   "7",
+   "8"
   ],
-  "rejetes": {
-   "8": [
-    "phrase sans fait chiffré ni date : L’augmentation du Brent crée une pression sur l’EUR et le JPY, tandis que le CAD bénéficie"
-   ]
-  },
-  "motif": "première tentative du jour"
+  "rejetes": {},
+  "motif": "version du jour en rédaction Python : nouvelle tentative après la remise à zéro du quota (08:15 UTC)"
  },
  "textes": {
   "1": {
@@ -49,6 +47,10 @@
   },
   "7": {
    "texte": "Le moteur Prix et positionnement a franchisé le seuil le 2026-12-11 avec un indice USD synthétique en hausse de +0,82 % sur 5 jours, confirmant un Dollar haussier. Le RSI 14 de l’USD était de 77,9 le 2026-12-11, en hausse de 9,7 points sur 4 semaines, et l’écart du cours à sa moyenne mobile 200 jours était de +4,21 % le même jour, soutenant l’USD. Le COT montre un net vendeur de −167 381 contrats pour l’AUD le 2026-12-01, et un net vendeur de −95 094 contrats pour l’EUR, indiquant une pression sur ces devises. Le CHF, l’EUR, le GBP, le CAD et le NZD affichent tous un écart à la MM200 ≤ −2 % le 2026-12-11, ce qui crée des pressions respectives.",
+   "par": "secours groq/openai/gpt-oss-120b"
+  },
+  "8": {
+   "texte": "Le moteur Commerce et flux a franchi le seuil le 2026-12-08 avec une hausse de +12,42 % du Brent sur 4 semaines, maintenant le Dollar neutre ; le Brent était à 101,4 le 2026-12-08, en hausse de 12,42 % sur 4 semaines, ce qui soutient le CAD et crée une pression sur l'EUR et le JPY ; les stocks de brut US étaient de 424,6 M le 2026-12-04, en hausse de 2,45 % sur 4 semaines, tandis que la production de brut US était de 14 215 k b/j le même jour, en hausse de 1,44 % sur 4 semaines ; l'indice or était de 2 322 le 2026-12-09, en baisse de 5,08 % sur 4 semaines, confirmant la dynamique de risque neutre.",
    "par": "secours groq/openai/gpt-oss-120b"
   }
  }
