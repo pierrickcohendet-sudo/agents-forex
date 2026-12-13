@@ -1,0 +1,701 @@
+{
+ "type": "hebdo",
+ "periode": "2026-W50",
+ "genere_le": "2026-12-13T07:18:03+00:00",
+ "donnees_du": "2026-12-13T07:17:58+00:00",
+ "mention": "Corrélation n'est pas causalité ; aide à la décision, jamais un ordre d'achat ou de vente.",
+ "contexte": {
+  "chiffres_semaine": [
+   {
+    "libelle": "VIX",
+    "variation_5s": 7.77,
+    "unite": "pts",
+    "du": "2026-12-03",
+    "au": "2026-12-10",
+    "niveau": 26.23
+   },
+   {
+    "libelle": "S&P 500",
+    "variation_5s": -3.16,
+    "unite": "%",
+    "du": "2026-12-04",
+    "au": "2026-12-11",
+    "niveau": 7066.17
+   },
+   {
+    "libelle": "Brent",
+    "variation_5s": 3.13,
+    "unite": "%",
+    "du": "2026-12-01",
+    "au": "2026-12-08",
+    "niveau": 101.36
+   },
+   {
+    "libelle": "Indice or (proxy)",
+    "variation_5s": -1.38,
+    "unite": "%",
+    "du": "2026-12-04",
+    "au": "2026-12-11",
+    "niveau": 2255.54
+   },
+   {
+    "libelle": "Rendement 10 ans US",
+    "variation_5s": -13.0,
+    "unite": "pb",
+    "du": "2026-12-04",
+    "au": "2026-12-11",
+    "niveau": 4.88
+   },
+   {
+    "libelle": "Rendement 2 ans US",
+    "variation_5s": -5.0,
+    "unite": "pb",
+    "du": "2026-12-04",
+    "au": "2026-12-11",
+    "niveau": 4.74
+   },
+   {
+    "libelle": "Indice dollar large (Fed)",
+    "variation_5s": 0.48,
+    "unite": "%",
+    "du": "2026-11-27",
+    "au": "2026-12-04",
+    "niveau": 124.59
+   }
+  ],
+  "semaine_suivante": [
+   {
+    "date": "2026-12-17",
+    "devise": "GBP",
+    "evenement": "Votes du MPC (BoE)",
+    "type": "Réunion BC",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-17",
+    "devise": "GBP",
+    "evenement": "Décision de la BoE (Bank Rate)",
+    "type": "Réunion BC",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-17",
+    "devise": "EUR",
+    "evenement": "Décision de la BCE (taux de refinancement)",
+    "type": "Réunion BC",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-18",
+    "devise": "JPY",
+    "evenement": "Décision de la BoJ (taux directeur)",
+    "type": "Réunion BC",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-14",
+    "devise": "CAD",
+    "evenement": "IPC M/M",
+    "type": "Chiffre",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-14",
+    "devise": "CAD",
+    "evenement": "IPC médian A/A",
+    "type": "Chiffre",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-14",
+    "devise": "CAD",
+    "evenement": "IPC tronqué A/A",
+    "type": "Chiffre",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-14",
+    "devise": "USD",
+    "evenement": "Sommet des chefs d'État du G20 (Miami)",
+    "type": "Grand rendez-vous",
+    "consensus": null
+   }
+  ]
+ },
+ "synthese": {
+  "phrase_python": "Moteurs les plus actifs : stocks de brut US contre la moyenne saisonnière 5 ans +4,32 pts sur 1 mois (au-dessus de +1 écart-type, ±3,05) ; VIX +6,77 pts sur 1 mois (au-dessus de +1 écart-type, ±5,13) ; écart 2 ans US − taux effectif Fed −25,00 pb sur 1 mois (zone calme, ±34,77). Chiffres de la semaine : VIX +7,77 pts sur 5 séances ; S&P 500 −3,16 % sur 5 séances ; Brent +3,13 % sur 5 séances. Semaine suivante : GBP Votes du MPC (BoE) (17/12) ; GBP Décision de la BoE (Bank Rate) (17/12) ; EUR Décision de la BCE (taux de refinancement) (17/12) ; JPY Décision de la BoJ (taux directeur) (18/12) ; CAD IPC M/M (14/12).",
+  "texte": null
+ },
+ "devises": {
+  "USD": {
+   "faits": {
+    "devise": "USD",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 34.77,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 53,
+      "borne_wilson_90": 38.9,
+      "sensibilite": 0.45,
+      "mediane_si_hausse": 0.24,
+      "mediane_si_baisse": -0.02,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,77)"
+     },
+     {
+      "engrenage": 4,
+      "nom": "Fiscale",
+      "moteur": "prime de terme 10 ans US",
+      "variation_moteur_1m": 0.6,
+      "unite": "pb",
+      "date": "2026-12-04",
+      "sigma_moteur": 14.8,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 33,
+      "part_sens_attendu": 58,
+      "borne_wilson_90": 43.4,
+      "sensibilite": 0.58,
+      "mediane_si_hausse": 0.5,
+      "mediane_si_baisse": -1.27,
+      "raison": "moteur calme : +0,60 sur 1 mois, dans ±1 écart−type (±14,80)"
+     },
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": 6.77,
+      "unite": "pts",
+      "date": "2026-12-10",
+      "sigma_moteur": 5.13,
+      "zone": "haute",
+      "lecture": "Indice faible",
+      "n": 37,
+      "part_sens_attendu": 46,
+      "borne_wilson_90": 33.2,
+      "sensibilite": 0.45,
+      "mediane_si_hausse": -1.03,
+      "mediane_si_baisse": -0.77,
+      "raison": "moteur en hausse de plus d'1 écart-type sur 1 mois ; sens attendu vérifié dans 46 % des 37 cas, mais la médiane historique (−1,03 %) contredit le sens de la sensibilité"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": 3.54,
+      "unite": "%",
+      "date": "2026-12-08",
+      "sigma_moteur": 12.47,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 50,
+      "borne_wilson_90": 36.0,
+      "sensibilite": 0.13,
+      "mediane_si_hausse": 0.37,
+      "mediane_si_baisse": 0.23,
+      "raison": "moteur calme : +3,54 sur 1 mois, dans ±1 écart−type (±12,47)"
+     },
+     {
+      "engrenage": 8,
+      "nom": "Offre",
+      "moteur": "stocks de brut US contre la moyenne saisonnière 5 ans",
+      "variation_moteur_1m": 4.32,
+      "unite": "pts",
+      "date": "2026-12-04",
+      "sigma_moteur": 3.05,
+      "zone": "haute",
+      "lecture": "n/d",
+      "n": 10,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": -0.24,
+      "mediane_si_hausse": -0.57,
+      "mediane_si_baisse": -0.37,
+      "raison": "échantillon insuffisant (10 cas, minimum 20)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 1,
+     "Neutre": 3,
+     "n/d": 1
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "USD : bilan sans direction établie. Moteurs : stocks de brut US contre la moyenne saisonnière 5 ans +4,32 pts sur 1 mois (au-dessus de +1 écart-type, ±3,05) ; VIX +6,77 pts sur 1 mois (au-dessus de +1 écart-type, ±5,13). 5. Marchés (VIX) : Indice faible · 37 cas.",
+   "texte": null
+  },
+  "EUR": {
+   "faits": {
+    "devise": "EUR",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 34.77,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 44,
+      "borne_wilson_90": 30.4,
+      "sensibilite": -0.42,
+      "mediane_si_hausse": 0.25,
+      "mediane_si_baisse": -0.19,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,77)"
+     },
+     {
+      "engrenage": 4,
+      "nom": "Fiscale",
+      "moteur": "prime de terme 10 ans US",
+      "variation_moteur_1m": 0.6,
+      "unite": "pb",
+      "date": "2026-12-04",
+      "sigma_moteur": 14.8,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 33,
+      "part_sens_attendu": 61,
+      "borne_wilson_90": 46.3,
+      "sensibilite": -0.46,
+      "mediane_si_hausse": -0.44,
+      "mediane_si_baisse": 1.45,
+      "raison": "moteur calme : +0,60 sur 1 mois, dans ±1 écart−type (±14,80)"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": 3.54,
+      "unite": "%",
+      "date": "2026-12-08",
+      "sigma_moteur": 12.47,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 47,
+      "borne_wilson_90": 33.2,
+      "sensibilite": -0.17,
+      "mediane_si_hausse": -0.33,
+      "mediane_si_baisse": -0.37,
+      "raison": "moteur calme : +3,54 sur 1 mois, dans ±1 écart−type (±12,47)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 3,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "EUR : bilan sans direction établie. Moteurs : écart 2 ans US − taux effectif Fed −25,00 pb sur 1 mois (zone calme, ±34,77) ; Brent +3,54 % sur 1 mois (zone calme, ±12,47). Aucun moteur hors de sa zone calme.",
+   "texte": null
+  },
+  "GBP": {
+   "faits": {
+    "devise": "GBP",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 34.77,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 53,
+      "borne_wilson_90": 38.9,
+      "sensibilite": -0.37,
+      "mediane_si_hausse": -0.61,
+      "mediane_si_baisse": -0.28,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,77)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 1,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "GBP : bilan sans direction établie. Moteurs : écart 2 ans US − taux effectif Fed −25,00 pb sur 1 mois (zone calme, ±34,77). Aucun moteur hors de sa zone calme.",
+   "texte": null
+  },
+  "JPY": {
+   "faits": {
+    "devise": "JPY",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 34.77,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 56,
+      "borne_wilson_90": 41.9,
+      "sensibilite": -0.6,
+      "mediane_si_hausse": -0.37,
+      "mediane_si_baisse": -1.77,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,77)"
+     },
+     {
+      "engrenage": 4,
+      "nom": "Fiscale",
+      "moteur": "prime de terme 10 ans US",
+      "variation_moteur_1m": 0.6,
+      "unite": "pb",
+      "date": "2026-12-04",
+      "sigma_moteur": 14.8,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 33,
+      "part_sens_attendu": 61,
+      "borne_wilson_90": 46.3,
+      "sensibilite": -0.67,
+      "mediane_si_hausse": -0.7,
+      "mediane_si_baisse": 2.27,
+      "raison": "moteur calme : +0,60 sur 1 mois, dans ±1 écart−type (±14,80)"
+     },
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": 6.77,
+      "unite": "pts",
+      "date": "2026-12-10",
+      "sigma_moteur": 5.13,
+      "zone": "haute",
+      "lecture": "n/d",
+      "n": 37,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": -0.08,
+      "mediane_si_hausse": -0.58,
+      "mediane_si_baisse": 0.75,
+      "raison": "pas de sens attendu (sensibilité nulle ou non calculable)"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": 3.54,
+      "unite": "%",
+      "date": "2026-12-08",
+      "sigma_moteur": 12.47,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 44,
+      "borne_wilson_90": 30.4,
+      "sensibilite": -0.14,
+      "mediane_si_hausse": -1.22,
+      "mediane_si_baisse": -1.17,
+      "raison": "moteur calme : +3,54 sur 1 mois, dans ±1 écart−type (±12,47)"
+     },
+     {
+      "engrenage": 8,
+      "nom": "Offre",
+      "moteur": "stocks de brut US contre la moyenne saisonnière 5 ans",
+      "variation_moteur_1m": 4.32,
+      "unite": "pts",
+      "date": "2026-12-04",
+      "sigma_moteur": 3.05,
+      "zone": "haute",
+      "lecture": "n/d",
+      "n": 10,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": 0.18,
+      "mediane_si_hausse": 0.73,
+      "mediane_si_baisse": -0.91,
+      "raison": "échantillon insuffisant (10 cas, minimum 20)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 3,
+     "n/d": 2
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "JPY : bilan sans direction établie. Moteurs : stocks de brut US contre la moyenne saisonnière 5 ans +4,32 pts sur 1 mois (au-dessus de +1 écart-type, ±3,05) ; VIX +6,77 pts sur 1 mois (au-dessus de +1 écart-type, ±5,13). Aucun moteur hors de sa zone calme.",
+   "texte": null
+  },
+  "CHF": {
+   "faits": {
+    "devise": "CHF",
+    "lignes": [
+     {
+      "engrenage": 4,
+      "nom": "Fiscale",
+      "moteur": "prime de terme 10 ans US",
+      "variation_moteur_1m": 0.6,
+      "unite": "pb",
+      "date": "2026-12-04",
+      "sigma_moteur": 14.8,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 33,
+      "part_sens_attendu": 55,
+      "borne_wilson_90": 40.5,
+      "sensibilite": -0.62,
+      "mediane_si_hausse": -0.32,
+      "mediane_si_baisse": 2.03,
+      "raison": "moteur calme : +0,60 sur 1 mois, dans ±1 écart−type (±14,80)"
+     },
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": 6.77,
+      "unite": "pts",
+      "date": "2026-12-10",
+      "sigma_moteur": 5.13,
+      "zone": "haute",
+      "lecture": "Indice faible",
+      "n": 37,
+      "part_sens_attendu": 49,
+      "borne_wilson_90": 35.7,
+      "sensibilite": -0.38,
+      "mediane_si_hausse": 1.25,
+      "mediane_si_baisse": 0.68,
+      "raison": "moteur en hausse de plus d'1 écart-type sur 1 mois ; sens attendu vérifié dans 49 % des 37 cas, mais la médiane historique (+1,25 %) contredit le sens de la sensibilité"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 1,
+     "Neutre": 1,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "CHF : bilan sans direction établie. Moteurs : VIX +6,77 pts sur 1 mois (au-dessus de +1 écart-type, ±5,13) ; prime de terme 10 ans US +0,60 pb sur 1 mois (zone calme, ±14,80). 5. Marchés (VIX) : Indice faible · 37 cas.",
+   "texte": null
+  },
+  "CAD": {
+   "faits": {
+    "devise": "CAD",
+    "lignes": [
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": 6.77,
+      "unite": "pts",
+      "date": "2026-12-10",
+      "sigma_moteur": 5.13,
+      "zone": "haute",
+      "lecture": "Indice faible",
+      "n": 37,
+      "part_sens_attendu": 43,
+      "borne_wilson_90": 30.8,
+      "sensibilite": -0.48,
+      "mediane_si_hausse": 0.9,
+      "mediane_si_baisse": -0.4,
+      "raison": "moteur en hausse de plus d'1 écart-type sur 1 mois ; sens attendu vérifié dans 43 % des 37 cas, mais la médiane historique (+0,90 %) contredit le sens de la sensibilité"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": 3.54,
+      "unite": "%",
+      "date": "2026-12-08",
+      "sigma_moteur": 12.47,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": 0.06,
+      "mediane_si_hausse": -0.97,
+      "mediane_si_baisse": -0.69,
+      "raison": "moteur calme : +3,54 sur 1 mois, dans ±1 écart−type (±12,47)"
+     },
+     {
+      "engrenage": 8,
+      "nom": "Offre",
+      "moteur": "stocks de brut US contre la moyenne saisonnière 5 ans",
+      "variation_moteur_1m": 4.32,
+      "unite": "pts",
+      "date": "2026-12-04",
+      "sigma_moteur": 3.05,
+      "zone": "haute",
+      "lecture": "n/d",
+      "n": 10,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": 0.4,
+      "mediane_si_hausse": -0.89,
+      "mediane_si_baisse": 0.2,
+      "raison": "échantillon insuffisant (10 cas, minimum 20)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 1,
+     "Neutre": 1,
+     "n/d": 1
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "CAD : bilan sans direction établie. Moteurs : stocks de brut US contre la moyenne saisonnière 5 ans +4,32 pts sur 1 mois (au-dessus de +1 écart-type, ±3,05) ; VIX +6,77 pts sur 1 mois (au-dessus de +1 écart-type, ±5,13). 5. Marchés (VIX) : Indice faible · 37 cas.",
+   "texte": null
+  },
+  "AUD": {
+   "faits": {
+    "devise": "AUD",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 34.77,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 50,
+      "borne_wilson_90": 36.0,
+      "sensibilite": -0.2,
+      "mediane_si_hausse": 0.1,
+      "mediane_si_baisse": 0.02,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,77)"
+     },
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": 6.77,
+      "unite": "pts",
+      "date": "2026-12-10",
+      "sigma_moteur": 5.13,
+      "zone": "haute",
+      "lecture": "Indice faible",
+      "n": 37,
+      "part_sens_attendu": 46,
+      "borne_wilson_90": 33.2,
+      "sensibilite": -0.54,
+      "mediane_si_hausse": 1.49,
+      "mediane_si_baisse": 0.98,
+      "raison": "moteur en hausse de plus d'1 écart-type sur 1 mois ; sens attendu vérifié dans 46 % des 37 cas, mais la médiane historique (+1,49 %) contredit le sens de la sensibilité"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": 3.54,
+      "unite": "%",
+      "date": "2026-12-08",
+      "sigma_moteur": 12.47,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": 0.0,
+      "mediane_si_hausse": -0.49,
+      "mediane_si_baisse": 0.87,
+      "raison": "moteur calme : +3,54 sur 1 mois, dans ±1 écart−type (±12,47)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 1,
+     "Neutre": 2,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "AUD : bilan sans direction établie. Moteurs : VIX +6,77 pts sur 1 mois (au-dessus de +1 écart-type, ±5,13) ; écart 2 ans US − taux effectif Fed −25,00 pb sur 1 mois (zone calme, ±34,77). 5. Marchés (VIX) : Indice faible · 37 cas.",
+   "texte": null
+  },
+  "NZD": {
+   "faits": {
+    "devise": "NZD",
+    "lignes": [
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": 6.77,
+      "unite": "pts",
+      "date": "2026-12-10",
+      "sigma_moteur": 5.13,
+      "zone": "haute",
+      "lecture": "Indice faible",
+      "n": 37,
+      "part_sens_attendu": 49,
+      "borne_wilson_90": 35.7,
+      "sensibilite": -0.51,
+      "mediane_si_hausse": 1.73,
+      "mediane_si_baisse": 0.56,
+      "raison": "moteur en hausse de plus d'1 écart-type sur 1 mois ; sens attendu vérifié dans 49 % des 37 cas, mais la médiane historique (+1,73 %) contredit le sens de la sensibilité"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 1,
+     "Neutre": 0,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "NZD : bilan sans direction établie. Moteurs : VIX +6,77 pts sur 1 mois (au-dessus de +1 écart-type, ±5,13). 5. Marchés (VIX) : Indice faible · 37 cas.",
+   "texte": null
+  },
+  "CNY": {
+   "faits": {
+    "devise": "CNY",
+    "lignes": [],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 0,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "CNY : aucune ligne du tableau des conséquences ne la concerne cette période.",
+   "texte": null
+  }
+ },
+ "statut": "indisponible",
+ "tentatives": 1,
+ "controles": [],
+ "raison": "réponse du modèle inexploitable : consequences:hebdo : 2 appels déjà faits pendant ce run (repli Python)"
+}
