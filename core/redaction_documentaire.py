@@ -99,6 +99,7 @@ def ddm(iso) -> str:
 
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
 def jour_long(iso) -> str:
@@ -254,7 +255,12 @@ def faits_chapitre(ch: dict, sem: dict, theme_jours: list[dict]) -> list[dict]:
         sortie.append(_fait(f"Le thermomètre de ce moteur ({e.get('libelle')}) est à {e.get('valeur')} au {ddm(e.get('date'))} : {etat}"
                             + (f" ; {dir_txt}" if dir_txt else "") + ".", sens.strip(" ;") or "état du moteur", 3.0, e.get("date"), e.get("source")))
     if n == 1 and len(theme_jours) > 1:
-        etapes = "; ".join(f"{jour_long(t['date'])} : {t['titre']} ({t['alignes']} moteurs alignés)" for t in theme_jours if t.get("titre"))
+        def _jour(t):   # correctif V16.1 : un titre « aversion » un jour où la peur recule est corrigé par l'humeur calculée
+            h = t.get("humeur") or {}
+            nuance = (f", mais la peur recule ce jour-là (VIX {'−' if h['variation'] < 0 else '+'}{fr(abs(h['variation']), 2)})"
+                      if h.get("code") == "recule" and MOTS_PEUR.search(t["titre"]) else "")
+            return f"{jour_long(t['date'])} : {t['titre']} ({t['alignes']} moteurs alignés){nuance}"
+        etapes = "; ".join(_jour(t) for t in theme_jours if t.get("titre"))
         sortie.append(_fait(f"L'humeur du marché jour par jour : {etapes}.", "évolution du thème", 2.5))
     vus = set()
 
@@ -455,7 +461,73 @@ def nombres_introuvables(texte: str, faits: list[dict], dates_semaine: list[str]
     return list(dict.fromkeys(hors))
 
 
-def controler(r: dict, faits: list[dict], dates_semaine: list[str] | None = None) -> dict:
+# ------------------------------------------------------------------ correctif V16.1 : humeur du jour et « majorité »
+SEUIL_VIX_HUMEUR = 0.3   # variation quotidienne du VIX (points) en deçà de laquelle l'humeur est « stable »
+MOTS_PEUR = re.compile(r"\b(peurs?|prudences?|prudent(e|s|es)?|aversions?)\b", re.I)
+PEUR_RECULE = re.compile(r"\b(peurs?|prudences?|aversions?)\b[^.;:]{0,25}\b(recul\w*|reflu\w*|diminu\w*|bais\w*|retomb\w*|apais\w*|dissip\w*|s'efface\w*)"
+                         r"|\bmoins de (peur|prudence)\b|\brecul de la peur\b", re.I)
+MAJORITE = re.compile(r"\bmajorit\w*|\bla plupart des moteurs\b", re.I)
+
+
+def humeur_jours(vix: list[tuple[str, float]], jours: list[str]) -> list[dict]:
+    """Humeur calculée en Python pour chaque jour couvert : variation du VIX à la clôture du jour face à la précédente.
+    -> [{date, vix, variation, humeur: « la peur monte » | « la peur recule » | « humeur stable », code: monte|recule|stable}]."""
+    pts = sorted((str(d)[:10], float(v)) for d, v in vix or [])
+    sortie = []
+    for j in jours or []:
+        avant = [(d, v) for d, v in pts if d < j]
+        jour = next((v for d, v in pts if d == j), None)
+        if jour is None or not avant:
+            sortie.append({"date": j, "vix": jour, "variation": None, "humeur": "n/d (VIX du jour absent)", "code": "nd"})
+            continue
+        var = round(jour - avant[-1][1], 2)
+        code = "monte" if var > SEUIL_VIX_HUMEUR else "recule" if var < -SEUIL_VIX_HUMEUR else "stable"
+        sortie.append({"date": j, "vix": jour, "variation": var, "code": code,
+                       "humeur": {"monte": "la peur monte", "recule": "la peur recule", "stable": "humeur stable"}[code]})
+    return sortie
+
+
+def fait_humeur(humeurs: list[dict]) -> dict | None:
+    """Fait « humeur jour par jour » (Python) : jour, VIX, variation, humeur."""
+    lignes = [f"{jour_long(h['date'])} : VIX {fr(h['vix'], 2)} ({'+' if h['variation'] > 0 else '−' if h['variation'] < 0 else ''}"
+              f"{fr(abs(h['variation']), 2)}), {h['humeur']}" for h in humeurs or [] if h.get("variation") is not None]
+    return _fait("Humeur du marché jour par jour (VIX à la clôture) : " + " ; ".join(lignes) + ".", "humeur jour par jour", 2.8) if lignes else None
+
+
+def _jours_cites(phrase: str, humeurs: list[dict]) -> list[dict]:
+    """Jours de la semaine nommés dans une phrase (« lundi », « 08/12 », « le 8 décembre »)."""
+    p = phrase.lower()
+    cites = []
+    for h in humeurs or []:
+        j = date.fromisoformat(h["date"])
+        motifs = [rf"\b{JOURS[j.weekday()]}\b", rf"\b{j.day:02d}/{j.month:02d}\b", rf"\b{j.day}/{j.month:02d}\b",
+                  rf"\b{j.day}(er)? {MOIS_FR[j.month - 1]}\b"]
+        if any(re.search(m, p) for m in motifs):
+            cites.append(h)
+    return cites
+
+
+def controle_contexte(morceaux: list[str], contexte: dict | None) -> list[str]:
+    """Correctif V16.1. « peur », « prudence » ou « aversion » refusés pour un jour où la peur recule (humeur calculée en
+    Python) ; « majorité » refusé si les moteurs alignés sont au plus la moitié des moteurs évaluables."""
+    if not contexte:
+        return []
+    voc = []
+    humeurs = contexte.get("humeurs") or []
+    alignes, evaluables = contexte.get("alignes"), contexte.get("evaluables")
+    for m in morceaux:
+        for phrase in re.split(r"(?<=[.!?])\s+", m):
+            if MOTS_PEUR.search(phrase) and not PEUR_RECULE.search(phrase):
+                for h in _jours_cites(phrase, humeurs):
+                    if h.get("code") == "recule":
+                        voc.append(f"« {MOTS_PEUR.search(phrase).group()} » le {ddm(h['date'])} alors que la peur recule ce jour-là "
+                                   f"(VIX {fr(h['vix'], 2)}, {'+' if h['variation'] > 0 else '−'}{fr(abs(h['variation']), 2)})")
+            if MAJORITE.search(phrase) and alignes is not None and evaluables and alignes * 2 <= evaluables:
+                voc.append(f"« {MAJORITE.search(phrase).group()} » alors que {alignes} moteurs seulement sont alignés sur {evaluables}")
+    return list(dict.fromkeys(voc))
+
+
+def controler(r: dict, faits: list[dict], dates_semaine: list[str] | None = None, contexte: dict | None = None) -> dict:
     """-> {"nombres": [...], "vocabulaire": [...], "bloquant": bool}. Seuls l'absence de texte, le vocabulaire interdit,
     les ordres et les nombres introuvables comptent ; la longueur n'est plus une cause de rejet au-delà de 120 mots."""
     paras = [str(p) for p in (r.get("paragraphes") or []) if str(p).strip()]
@@ -472,18 +544,29 @@ def controler(r: dict, faits: list[dict], dates_semaine: list[str] | None = None
             voc.append(ENGRENAGE_SEUL.search(m).group())
         if re.search(r"percentile", m, re.I):
             voc.append("percentile")
+    voc += controle_contexte(morceaux, contexte)
     nombres = nombres_introuvables(texte, faits, dates_semaine)
     vide = len(re.findall(r"\w+", " ".join(paras))) < (40 if r.get("_court") else MOTS_MIN_ACCEPTE)
     return {"nombres": nombres, "vocabulaire": list(dict.fromkeys(voc)), "vide": vide, "bloquant": bool(nombres or voc or vide)}
 
 
 # ------------------------------------------------------------------ 5. consignes
-def prompt_groupe(faits_par_ch: dict[str, dict]) -> str:
-    """faits_par_ch : {numéro: {"nom": …, "question": …, "faits": [ {texte, sens}, … ]}}."""
+def prompt_groupe(faits_par_ch: dict[str, dict], contexte: dict | None = None) -> str:
+    """faits_par_ch : {numéro: {"nom": …, "question": …, "faits": [ {texte, sens}, … ]}}. Correctif V16.1 : le tableau jour
+    par jour (humeur calculée en Python) et l'alignement des moteurs accompagnent les faits."""
     demandes = {k: {"moteur": v["nom"], "question": v.get("question"), "faits": [{"texte": f["texte"], "sens": f["sens"]} for f in v["faits"][:22]]}
                 for k, v in faits_par_ch.items()}
+    jours = ""
+    if contexte and contexte.get("humeurs"):
+        tableau = [{"jour": jour_long(h["date"]), "vix": h["vix"], "variation_vix": h["variation"], "humeur": h["humeur"]}
+                   for h in contexte["humeurs"]]
+        jours = ("\nHUMEUR JOUR PAR JOUR (calculée, à respecter) : n'emploie « peur », « prudence » ou « aversion » pour un jour que si "
+                 "l'humeur de ce jour-là n'est pas « la peur recule ».\n" + json.dumps(tableau, ensure_ascii=False))
+    if contexte and contexte.get("evaluables"):
+        jours += (f"\nALIGNEMENT : {contexte.get('alignes')} moteurs alignés sur {contexte['evaluables']} évaluables"
+                  + (" : n'écris pas « majorité »." if (contexte.get("alignes") or 0) * 2 <= contexte["evaluables"] else "."))
     return (CONSIGNE + "\nEXEMPLE :\n" + EXEMPLE + "\n\n" + FORMAT + "\nCHAPITRES DEMANDÉS : " + ", ".join(faits_par_ch)
-            + "\nFAITS :\n" + json.dumps(demandes, ensure_ascii=False))
+            + jours + "\nFAITS :\n" + json.dumps(demandes, ensure_ascii=False))
 
 
 def prompt_correction(textes: dict[str, dict], problemes: dict[str, dict]) -> str:
@@ -529,7 +612,7 @@ def mots(texte: str) -> int:
 
 # ------------------------------------------------------------------ 6. rédaction d'un groupe
 def rediger_groupe(faits_par_ch: dict[str, dict], dates_semaine: list[str], gemini=None, groq=None, etiquette: str = "documentaire:g1",
-                   correction: bool = True) -> tuple[dict, dict]:
+                   correction: bool = True, contexte: dict | None = None) -> tuple[dict, dict]:
     """Gemini (chaîne gemini-3.5-flash -> gemini-3.5-flash-lite) pour tout le groupe, avec un appel de correction ; puis
     Groq chapitre par chapitre pour ce qui manque. -> ({numéro: récit accepté}, journal)."""
     from core.llm import definir_etiquette, libelle_modele, dernier_modele
@@ -544,7 +627,7 @@ def rediger_groupe(faits_par_ch: dict[str, dict], dates_semaine: list[str], gemi
                 continue
             if k in ("0", "final"):
                 r["_court"] = True
-            c = controler(r, restants[k]["faits"], dates_semaine)
+            c = controler(r, restants[k]["faits"], dates_semaine, contexte)
             r.pop("_court", None)
             if c["bloquant"]:
                 problemes[k] = c
@@ -557,7 +640,7 @@ def rediger_groupe(faits_par_ch: dict[str, dict], dates_semaine: list[str], gemi
     if gemini is not None and restants:
         try:
             definir_etiquette(etiquette)
-            brut = gemini.appeler_llm(prompt_groupe(restants))
+            brut = gemini.appeler_llm(prompt_groupe(restants, contexte))
             par = libelle_modele(dernier_modele()) or "modèle principal"
             textes = aligner(extraire(brut), restants)
             problemes = examiner(textes, par)
@@ -577,7 +660,7 @@ def rediger_groupe(faits_par_ch: dict[str, dict], dates_semaine: list[str], gemi
                 journal["tentatives"].append({"par": "groq", "erreur": "quota Groq du jour atteint"})
                 break
             try:
-                brut = groq.appeler(prompt_groupe({k: restants[k]}))
+                brut = groq.appeler(prompt_groupe({k: restants[k]}, contexte))
                 textes = aligner(extraire(brut), [k])
                 par = f"secours {getattr(groq, 'nom', 'groq')}"
                 problemes = examiner(textes, par)

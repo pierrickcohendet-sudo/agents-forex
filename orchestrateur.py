@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import logging
 import os
 import re
@@ -92,9 +93,12 @@ ECHECS: list[str] = []   # étapes en échec de ce run (alertes de fin de run)
 
 def etape(nom: str, fonction, *args, fatal: bool = False, defaut=None, **kwargs):
     """Exécute une étape ; loggue et notifie l'échec. fatal=True arrête le pipeline."""
+    from core import chrono
+    t0 = time.monotonic()
     try:
         resultat = fonction(*args, **kwargs)
         log.info("Étape « %s » : OK", nom)
+        chrono.noter(nom, time.monotonic() - t0)   # lot V18 : durée de chaque étape (runs trop longs)
         return resultat
     except Exception as exc:  # noqa: BLE001
         # Trace COMPLÈTE (fichier + ligne) dans data/logs/ ; la notification
@@ -606,6 +610,8 @@ def main() -> int:
         if url_notion:
             rapport["meta"]["notion_url"] = url_notion   # lien « Ouvrir dans Notion » du site web
     if not arguments.sans_web and config.get("publication_web", {}).get("actif", True):
+        from core import chrono
+        etape("durées des étapes", chrono.ecrire, RACINE, "completer" if arguments.completer else "complet")
         etape("publication web (docs/)", publication_web.ecrire_donnees,
               rapport, RACINE / config["publication_web"]["dossier_docs"])
         etape("archive du contexte (Journal)", _contexte, config, defaut={})

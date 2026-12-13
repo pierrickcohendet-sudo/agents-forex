@@ -69,7 +69,10 @@ concurrency:
 jobs:
   rapport:
     runs-on: ubuntu-latest
-    timeout-minutes: 45       # collecte lente par construction (délais aléatoires 5-90 s)
+    # Lot V18 : 80 min (dépôt public : minutes gratuites). Le run complet du matin dure 39 à 57 min (bougies Twelve Data à
+    # 8 requêtes/min, délais de politesse 5-90 s, appels au modèle espacés) : à 45 min, il était annulé presque chaque matin
+    # (30/11, 01/12, 02/12, 07/12, 08/12, 09/12) et le rapport n'arrivait qu'au rattrapage suivant.
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
 
@@ -88,8 +91,9 @@ jobs:
           IN_DECLENCHEUR: ${{ github.event.inputs.declencheur }}
           IN_CRENEAU: ${{ github.event.inputs.creneau }}
           RUN_ID: ${{ github.run_id }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}   # lot V18 : alerte « aucune donnée depuis plus de 2 h » (secret, jamais affiché)
         run: |
-          RUNS_JSON=$(gh run list --repo "${{ github.repository }}" --workflow rapport.yml --limit 20 --json databaseId,createdAt,status,conclusion,event 2>/dev/null || echo "[]")
+          RUNS_JSON=$(gh run list --repo "${{ github.repository }}" --workflow rapport.yml --limit 20 --json databaseId,createdAt,startedAt,updatedAt,status,conclusion,event 2>/dev/null || echo "[]")
           export RUNS_JSON
           python3 outils/decider_mode.py
 
@@ -133,7 +137,8 @@ jobs:
       # planté après 22 requêtes Gemini, son compteur n'a jamais été publié et le run suivant est reparti de 0).
       # Seul ce fichier est poussé ; tout le reste du run en échec est abandonné.
       - name: Garder le compteur de quota LLM si le run échoue
-        if: failure() && steps.decision.outputs.mode != 'rien'
+        # lot V18 : aussi quand le run est annulé (délai dépassé) : le quota consommé n'est jamais perdu
+        if: (failure() || cancelled()) && steps.decision.outputs.mode != 'rien'
         run: |
           [ -f data/cache/quota_llm.json ] || exit 0
           cp data/cache/quota_llm.json "$RUNNER_TEMP/quota_llm.json"

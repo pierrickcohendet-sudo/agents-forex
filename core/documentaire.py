@@ -516,10 +516,10 @@ def titre_citable(titre) -> bool:
     return bool(t) and not INTERDITS.search(t) and not any(re.search(m, t.lower()) for m in ct.ORDRES)
 
 
-def vocabulaire_interdit(r: dict) -> list[str]:
+def vocabulaire_interdit(r: dict, contexte: dict | None = None) -> list[str]:
     """Mots interdits et formulations d'ordre dans un récit (sans le contrôle des nombres) : même règle que le contrôle de
-    la rédaction (core/redaction_documentaire.controler)."""
-    return rd.controler({**r, "paragraphes": r.get("paragraphes") or ["x " * 200]}, [], None)["vocabulaire"]
+    la rédaction (core/redaction_documentaire.controler), humeur du jour et « majorité » comprises (correctif V16.1)."""
+    return rd.controler({**r, "paragraphes": r.get("paragraphes") or ["x " * 200]}, [], None, contexte)["vocabulaire"]
 
 
 # ------------------------------------------------------------------ cache des récits (un appel par jour et par moteur)
@@ -535,7 +535,8 @@ def forts_du_moteur(ch: dict) -> list[str]:
     return sorted(l)
 
 
-def doit_rediger_recit(entree: dict | None, semaine: str, maintenant: datetime, forts: list[str], remise: str = REMISE_A_ZERO_UTC) -> tuple[bool, str]:
+def doit_rediger_recit(entree: dict | None, semaine: str, maintenant: datetime, forts: list[str], remise: str = REMISE_A_ZERO_UTC,
+                       thermos_changes: list[str] | None = None) -> tuple[bool, str]:
     """Fonction pure. Une rédaction par jour et par moteur, au premier run après la remise à zéro du quota (08:15 UTC) ;
     nouvelle rédaction le même jour seulement si un fait fort nouveau est arrivé ; le samedi, une version « semaine complète »."""
     u = maintenant.astimezone(timezone.utc)
@@ -549,7 +550,41 @@ def doit_rediger_recit(entree: dict | None, semaine: str, maintenant: datetime, 
     nouveaux = sorted(set(forts) - set(entree.get("forts") or []))
     if nouveaux:
         return True, f"fait fort nouveau : {nouveaux[0]}"
+    if thermos_changes and apres:   # correctif V16.1
+        return True, f"thermomètre changé d'état ou de sens depuis le récit : chapitre {', '.join(thermos_changes)}"
     return False, "déjà rédigé aujourd'hui, aucun fait fort nouveau"
+
+
+# ------------------------------------------------------------------ correctif V16.1 : thermomètre du récit
+def thermo_du_chapitre(d: dict, k: str) -> dict | None:
+    """État du thermomètre d'un chapitre au moment présent (chapitres 1 à 8) ; thème du marché pour le chapitre 0."""
+    if k == "0":
+        t = d.get("theme") or {}
+        jpj = t.get("jour_par_jour") or []
+        return {"libelle": "le thème du marché", "etat": t.get("titre"), "direction": (jpj[-1] if jpj else {}).get("direction"),
+                "valeur": f"{t.get('alignes')} moteurs alignés sur {t.get('evaluables')}", "date": (jpj[-1] if jpj else {}).get("date")}
+    ch = (d.get("chapitres") or {}).get(k) or {}
+    e = ch.get("etat") or {}
+    if k == "final" or not e.get("etat"):
+        return None
+    return {"libelle": f"le thermomètre « {e.get('libelle')} »", "etat": e.get("etat"), "direction": e.get("direction"),
+            "valeur": e.get("valeur"), "date": e.get("date")}
+
+
+def thermo_change(avant: dict | None, apres: dict | None) -> bool:
+    return bool(avant and apres and (avant.get("etat") != apres.get("etat") or (avant.get("direction") or "") != (apres.get("direction") or "")))
+
+
+def phrase_depuis(avant: dict, apres: dict) -> str:
+    """« Depuis ce récit : … » (calculé en Python), ajouté à la fin du dernier paragraphe d'un récit repris."""
+    morceaux = []
+    if avant.get("etat") != apres.get("etat"):
+        morceaux.append(f"{apres['libelle']} est passé de « {avant.get('etat')} » à « {apres.get('etat')} »")
+    if (avant.get("direction") or "") != (apres.get("direction") or ""):
+        morceaux.append(f"{'son sens' if morceaux else apres['libelle'] + ' a changé de sens'} : « {avant.get('direction') or 'n/d'} » devient "
+                        f"« {apres.get('direction') or 'n/d'} »")
+    quand = f" (au {ddm(apres.get('date'))}, {apres.get('valeur')})" if apres.get("date") else ""
+    return "Depuis ce récit : " + " ; ".join(morceaux) + quand + "."
 
 
 # ------------------------------------------------------------------ calcul complet
@@ -584,6 +619,13 @@ def calculer(racine: Path, maintenant: datetime | None = None, h5=None, config: 
     ctx = contexte_jours(docs, sem["jours"])
     theme_jours = [{"date": j, "titre": (c.get("theme") or {}).get("titre"), "alignes": (c.get("theme") or {}).get("alignes"),
                     "direction": (c.get("theme") or {}).get("direction")} for j, c in sorted(ctx.items())]
+    try:   # correctif V16.1 : humeur du marché jour par jour, calculée en Python (VIX), transmise au modèle et contrôlée
+        humeurs = rd.humeur_jours(list(h5.serie("vix")) if h5 is not None else [], [j for j in sem["jours"] if j <= sem["fin_donnees"]])
+    except Exception as exc:  # noqa: BLE001
+        humeurs = []
+        log.warning("humeur jour par jour indisponible : %s", exc)
+    for t in theme_jours:   # le thème du jour porte aussi l'humeur calculée (le titre des règles peut dire « aversion » un jour de recul)
+        t["humeur"] = next((h for h in humeurs if h["date"] == t["date"]), None)
     titres = titres_semaine(racine, sem["id"])
     thermos = {t["numero"]: t for t in ((dos.get("cockpit") or {}).get("thermometres") or [])}
     discours = []
@@ -645,7 +687,7 @@ def calculer(racine: Path, maintenant: datetime | None = None, h5=None, config: 
          "bref": [{"numero": int(k), "nom": c["nom"], "importance": c["comprendre"]["importance"], "etat": (c.get("etat") or {}).get("etat"),
                    "code": (c.get("etat") or {}).get("code"), "libelle": (c.get("etat") or {}).get("libelle"), "valeur": (c.get("etat") or {}).get("valeur"),
                    "plus_bouge": c.get("plus_bouge")} for k, c in chapitres.items()],
-         "chapitres": chapitres, "final": final, "erreurs": erreurs,
+         "chapitres": chapitres, "final": final, "erreurs": erreurs, "humeur_jours": humeurs,
          "sources": {"indicateurs": "dossiers.json (tuiles des 8 moteurs)", "graphiques": "historique_5ans.json (FRED et séries uniques)",
                      "publications": "archive des publications du site (ForexFactory)", "titres": "flux RSS collectés à chaque run, classés par moteur",
                      "theme_par_jour": "archive contexte/ du site", "effets": "matrice d'impact (règles Python)"},
@@ -654,6 +696,11 @@ def calculer(racine: Path, maintenant: datetime | None = None, h5=None, config: 
     try:   # lot V15 : faits pré-mâchés de la semaine en bref (chapitre 0) et du chapitre final
         d["bref_faits"] = rd.faits_bref(d)
         d["bref_faits_semaine"] = rd.faits_semaine(d["bref_faits"])
+        fh = rd.fait_humeur(humeurs)   # correctif V16.1 : le tableau jour par jour, aussi dans les faits (nombres autorisés)
+        if fh:
+            d["bref_faits"].insert(1, fh)
+            if not (chapitres.get("1") or {}).get("erreur") and chapitres.get("1"):
+                chapitres["1"].setdefault("faits", []).insert(1, fh)
         if not final.get("erreur"):
             final["faits"] = rd.faits_final(d)
             final["faits_semaine"] = rd.faits_semaine(final["faits"])
@@ -766,10 +813,15 @@ def rediger(d: dict, racine: Path, maintenant: datetime, llm=None, secours=None,
     u = maintenant.astimezone(timezone.utc)
     journal = {}
     gemini, groq, cree = llm, secours, False
+    contexte = {"humeurs": d.get("humeur_jours") or [], "alignes": (d.get("theme") or {}).get("alignes"),
+                "evaluables": (d.get("theme") or {}).get("evaluables")}
     for g, ids in rd.GROUPES.items():
         entree = (cache.get("groupes") or {}).get(g)
         forts = sorted(x for k in ids for x in _forts(d, k))
-        faire, motif = doit_rediger_recit(entree, sem, maintenant, forts)
+        thermos = {k: thermo_du_chapitre(d, k) for k in ids}
+        deja = (entree or {}).get("thermos") or {}
+        changes = [k for k in ids if thermo_change(deja.get(k), thermos.get(k))]
+        faire, motif = doit_rediger_recit(entree, sem, maintenant, forts, thermos_changes=changes)
         if not faire:
             journal[g] = {"motif": motif}
             continue
@@ -783,12 +835,13 @@ def rediger(d: dict, racine: Path, maintenant: datetime, llm=None, secours=None,
         if not faits or (gemini is None and groq is None):
             journal[g] = {"motif": motif, "erreur": "aucun modèle disponible"}
             continue
-        acceptes, j = rd.rediger_groupe(faits, d.get("jours_couverts") or [], gemini, groq, etiquette=f"documentaire:{g}")
+        acceptes, j = rd.rediger_groupe(faits, d.get("jours_couverts") or [], gemini, groq, etiquette=f"documentaire:{g}",
+                                        contexte=contexte)
         journal[g] = {"motif": motif, **j}
         for k, r in acceptes.items():
-            cache.setdefault("ia", {})[k] = {**r, "semaine": sem, "redige_le": u.strftime("%Y-%m-%dT%H:%M+00:00")}
+            cache.setdefault("ia", {})[k] = {**r, "semaine": sem, "redige_le": u.strftime("%Y-%m-%dT%H:%M+00:00"), "thermo": thermos.get(k)}
         meme = bool(entree and entree.get("semaine") == sem)
-        cache.setdefault("groupes", {})[g] = {"semaine": sem, "jour": u.date().isoformat(), "forts": forts,
+        cache.setdefault("groupes", {})[g] = {"semaine": sem, "jour": u.date().isoformat(), "forts": forts, "thermos": thermos,
                                               "complet": (meme and entree.get("complet", False)) or maintenant.astimezone(PARIS).weekday() >= 5}
     try:   # le quota réservé au documentaire est rendu aux autres tâches une fois les tentatives du jour faites
         reg = getattr(gemini, "registre", None)
@@ -802,10 +855,14 @@ def rediger(d: dict, racine: Path, maintenant: datetime, llm=None, secours=None,
             bilan["faits"].append(k)
             continue
         ia = (cache.get("ia") or {}).get(k)
-        if ia and ia.get("semaine") == sem and ia.get("paragraphes") and not vocabulaire_interdit(ia):
+        if ia and ia.get("semaine") == sem and ia.get("paragraphes") and not vocabulaire_interdit(ia, contexte):
             repris = str(ia.get("redige_le") or "")[:10] != u.date().isoformat()
-            r = {"paragraphes": ia["paragraphes"], "exergue": ia.get("exergue") or "", "a_surveiller": ia.get("a_surveiller") or [],
-                 "redige_par": ia.get("redige_par"), "redige_le": ia.get("redige_le"), "mots": rd.mots(" ".join(ia["paragraphes"])),
+            paragraphes = list(ia["paragraphes"])
+            maintenant_thermo = thermo_du_chapitre(d, k)
+            if thermo_change(ia.get("thermo"), maintenant_thermo):   # correctif V16.1 : dans le bloc de texte existant
+                paragraphes[-1] = paragraphes[-1].rstrip() + " " + phrase_depuis(ia["thermo"], maintenant_thermo)
+            r = {"paragraphes": paragraphes, "exergue": ia.get("exergue") or "", "a_surveiller": ia.get("a_surveiller") or [],
+                 "redige_par": ia.get("redige_par"), "redige_le": ia.get("redige_le"), "mots": rd.mots(" ".join(paragraphes)),
                  "repris": repris}
             if repris:
                 r["mention"] = f"Récit écrit le {ddm(ia.get('redige_le'))}, mis à jour au prochain passage du modèle."

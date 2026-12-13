@@ -15,6 +15,10 @@ Règles :
 - avec rapport du jour : complément (le secours de 08:45 ne fait rien) ;
 - garde-fou anti-doublon : un déclenchement automatique (cron ou externe) arrivé moins de 20 minutes après un autre
   run « rapport-fx » réussi ou encore en cours ne fait rien (le cron GitHub et cron-job.org tombent au même quart d'heure).
+  Lot V18 : un run réussi de moins de 5 minutes (lecture ForexFactory, passage « rien ») ne compte pas — le 08/12/2026, une
+  lecture de 08:08 (1 min) a fait sauter le run complet de 08:15, et le rapport n'est arrivé qu'à 11:54.
+- lot V18 : alerte ntfy « aucune donnée publiée depuis plus de 2 h » en semaine entre 07:00 et 22:00 UTC, envoyée par les
+  passages horaires (cron-job.org) d'après l'heure du dernier commit de données (git log), une fois par heure au plus.
 
 Usage dans le workflow : python3 outils/decider_mode.py  (variables d'environnement EVT, CRON, IN_*, RUNS_JSON, RUN_ID)
 Écrit « mode=… » dans $GITHUB_OUTPUT et la raison dans le journal. Python standard seulement (avant l'installation).
@@ -28,7 +32,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ECART_MIN = 20
+DUREE_RUN_LEGER_MIN = 5     # un run terminé en moins de 5 min n'a rien produit d'un run complet (lecture ou « rien »)
 ACTIFS = {"in_progress", "queued", "waiting", "requested", "pending"}
+ALERTE_ABSENCE_H = 2
+FENETRE_ALERTE_UTC = (7, 22)
 
 
 def _date(iso: str | None) -> datetime | None:
@@ -47,9 +54,52 @@ def doublon(runs: list[dict], run_id: str | int | None, maintenant: datetime, ec
         if cree is None or not timedelta(0) <= maintenant - cree < timedelta(minutes=ecart_min):
             continue
         statut, conclusion = r.get("status"), r.get("conclusion")
-        if statut in ACTIFS or conclusion == "success":
+        if statut in ACTIFS:
+            return r
+        if conclusion == "success":
+            debut = _date(r.get("startedAt") or r.get("run_started_at")) or cree
+            fin = _date(r.get("updatedAt") or r.get("updated_at"))
+            if fin is not None and fin - debut < timedelta(minutes=DUREE_RUN_LEGER_MIN):
+                continue   # lot V18 : run léger (lecture, « rien ») : il n'a pas fait le travail du passage
             return r
     return None
+
+
+def alerte_absence(dernier_commit: datetime | None, maintenant: datetime) -> str | None:
+    """Lot V18. En semaine entre 07:00 et 22:00 UTC : message si aucune donnée n'a été publiée depuis plus de 2 h. L'écart se
+    compte depuis le dernier commit, ou depuis 07:00 UTC le matin (la nuit, l'absence de run est normale)."""
+    if maintenant.weekday() >= 5 or not FENETRE_ALERTE_UTC[0] <= maintenant.hour < FENETRE_ALERTE_UTC[1]:
+        return None
+    ouverture = maintenant.replace(hour=FENETRE_ALERTE_UTC[0], minute=0, second=0, microsecond=0)
+    reference = max(dernier_commit, ouverture) if dernier_commit else ouverture
+    ecart = maintenant - reference
+    if ecart <= timedelta(hours=ALERTE_ABSENCE_H):
+        return None
+    h, m = divmod(int(ecart.total_seconds() // 60), 60)
+    quand = dernier_commit.strftime("%d/%m à %H:%M UTC") if dernier_commit else "n/d"
+    return (f"Aucune donnée publiée depuis {h} h {m:02d} (dernier commit du robot : {quand}). "
+            "Voir l'onglet Actions du dépôt : run annulé, bloqué ou non déclenché.")
+
+
+def envoyer_ntfy(sujet: str, texte: str) -> bool:
+    """POST https://ntfy.sh/<canal> (bibliothèque standard : étape avant l'installation). Le canal n'apparaît jamais dans le journal."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(f"https://ntfy.sh/{sujet}", data=texte.encode("utf-8"), method="POST",
+                                     headers={"Title": "Pipeline FX : runs interrompus", "Priority": "high", "Tags": "warning"})
+        urllib.request.urlopen(req, timeout=20).read()
+        return True
+    except Exception as exc:  # noqa: BLE001
+        print(f"Alerte ntfy non envoyée ({type(exc).__name__})")
+        return False
+
+
+def dernier_commit_git() -> datetime | None:
+    import subprocess
+    try:
+        return _date(subprocess.run(["git", "log", "-1", "--format=%cI"], capture_output=True, text=True, timeout=20).stdout.strip())
+    except Exception:  # noqa: BLE001
+        return None
 
 
 CRON_MOTEURS = "15 8 * * 0,6"   # samedi et dimanche, après la remise à zéro du quota Gemini
@@ -126,6 +176,13 @@ def main() -> int:
     mode, raison = decider(env.get("EVT", ""), env.get("CRON", ""), entrees, rapport.exists(), runs, env.get("RUN_ID"), maintenant,
                            lecture)
     print(f"Événement : {env.get('EVT')} {env.get('CRON')} {entrees} -> mode : {mode} ({raison})")
+    # Lot V18 : alerte « aucune donnée depuis plus de 2 h », envoyée par les passages horaires seulement (une fois par heure)
+    horaire = (entrees.get("creneau") in ("heure", "matin")) or str(env.get("CRON", "")).startswith(("15 9-21", "15 8"))
+    message = alerte_absence(dernier_commit_git(), maintenant) if horaire else None
+    if message:
+        print("Alerte : " + message)
+        if env.get("NTFY_TOPIC"):
+            envoyer_ntfy(env["NTFY_TOPIC"], message)
     sortie = env.get("GITHUB_OUTPUT")
     if sortie:
         with open(sortie, "a", encoding="utf-8") as f:

@@ -87,7 +87,7 @@ def test_controle_des_textes_chiffre_absent_ordre_et_citation():
     r = _rapport_min()
     paire = r["watchlist"]["top"][0]["paire"]
     actuel = "The Committee decided to maintain the target range. Inflation remains somewhat elevated and the Committee is attentive."
-    faux = Faux([{"synthese": "Les catalyseurs dominent la semaine. Le dollar montera de 7,77 % d'ici vendredi.",
+    faux = Faux([{"synthese": "Les catalyseurs dominent la semaine. Le dollar montera de 987,6 % d'ici vendredi.",
                   "bilan": "Achetez le yen maintenant.", "conclusion": "Prudence avant les décisions.", "lecture_marche": "Pas de signal net."},
                  {"watchlist": {paire: {"haussier": "Si les conditions haussières se confirment.", "baissier": "Vendez la paire."}},
                   "communiques": {"USD": {"ton": "plus restrictif", "citations": ["Inflation remains somewhat elevated"]},

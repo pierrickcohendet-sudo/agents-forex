@@ -4,6 +4,8 @@ Les crons de GitHub Actions peuvent partir avec plusieurs heures de retard, ou n
 
 Les crons GitHub restent en place **en secours**. Le doublon est évité automatiquement : un passage automatique (cron GitHub ou cron-job.org) qui arrive **moins de 20 minutes** après un autre run réussi ou en cours ne fait rien. Il s'arrête en quelques secondes, sans appel au modèle ni requête de données. Un lancement manuel depuis GitHub n'est jamais bloqué.
 
+Depuis le lot V18, un run réussi de moins de 5 minutes (lecture ForexFactory, passage qui ne fait rien) ne compte pas pour ce garde-fou : il ne peut plus faire sauter le run du matin. Si aucune donnée n'est publiée pendant plus de 2 heures en semaine, entre 07:00 et 22:00 UTC, une alerte ntfy part du passage horaire suivant.
+
 Comptez 15 minutes en tout. Vous avez deux choses à faire : créer un jeton GitHub, puis créer trois tâches dans cron-job.org.
 
 ---
