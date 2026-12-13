@@ -1,7 +1,7 @@
 {
  "semaine": "2026-W50",
- "genere_le": "2026-12-13T07:18:34+00:00",
- "donnees_du": "2026-12-13T07:17:58+00:00",
+ "genere_le": "2026-12-13T22:52:57+00:00",
+ "donnees_du": "2026-12-13T22:52:33+00:00",
  "engrenages": {
   "1": {
    "constat": "Le régime de risque global s'établit en Risk Off, soutenu par un indice de surprise global de +0,27. La cohérence affiche 3 engrenages alignés sur 7 évaluables, reflétant un thème dollar haussier et Risk Off. Le score de confluence de l'USD se situe à 88 au 12/12/2026, après un bas à 82 le 02/12/2026 et un haut à 100 le 07/12/2026.",
@@ -34,8 +34,31 @@
    "nom": "Thème macro"
   },
   "2": {
-   "statut": "indisponible",
-   "raison": "hebdo:2 : 2 appels déjà faits pendant ce run (repli Python)",
+   "constat": "Le taux effectif de la Réserve fédérale s'établit à 4,14 %, tandis que le rendement américain à 2 ans s'affiche à 4,74 %, matérialisant un écart 2 ans − directeur de 60,0 pb. En zone euro, le taux de dépôt de la BCE est de 2,5 % avec un 2 ans allemand à 2,97 %, conservant un écart 2 ans contre US de −177,0 pb. La Banque du Japon affiche un taux directeur à 1,232 %, au percentile 100 sur 5 ans (record sur la période), tandis que la Banque de réserve d'Australie maintient son taux à 4,85 %, également au percentile 100.",
+   "mecanisme": "La politique monétaire oriente les taux d'intérêt à court terme et modifie le rendement des placements sans risque d'une zone économique. Les capitaux se dirigent vers les devises dont les taux réels sont les plus rémunérateurs ou dont les banques centrales adoptent la posture la plus stricte. L'élargissement ou le resserrement du spread à 2 ans entre deux devises dicte ainsi la direction des flux de change.",
+   "ce_qui_pourrait_tout_changer": "Une résurgence de l'inflation sous-jacente américaine au-delà du niveau actuel de 2,9 % forcerait la Fed à durcir son discours. Ce scénario ferait remonter le 2 ans US au-dessus de 4,74 %, élargissant à nouveau le différentiel de rendement au bénéfice du dollar et retournant la lecture neutre actuelle.",
+   "precedent": "Depuis 2021, 48 épisodes où « Écart de taux 2 ans EUR − US (pb) » était entre −214,61 et −139,39 (aujourd'hui −177,00) : EUR médiane −0,12 % à 1 mois (48 cas), −0,17 % à 3 mois (47 cas), +0,47 % à 6 mois (43 cas). Tous épisodes confondus : −0,14 % à 1 mois.",
+   "comprendre": "Le rendement obligataire à 2 ans réagit immédiatement aux ajustements des anticipations de politique monétaire. Lorsque le rendement à 2 ans dépasse le taux directeur actuel, le marché anticipe un durcissement monétaire à venir. Le différentiel de taux 2 ans entre deux pays constitue l'un des moteurs les plus constants des cours de change.",
+   "desk": "Le desk surveille en priorité la variation du spread à 2 ans contre US pour chaque devise majeure, car un décalage de ce différentiel réajuste directement les modèles d'arbitrage de taux.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "Le rendement 2 ans à 4,74 % et le taux effectif à 4,14 % maintiennent une posture neutre à faible conviction en l'absence de décalage marqué cette semaine."
+    },
+    {
+     "devise": "EUR",
+     "texte": "L'écart de taux 2 ans face aux États-Unis figé à −177,0 pb bride la capacité d'appréciation de l'euro."
+    },
+    {
+     "devise": "JPY",
+     "texte": "Malgré un taux directeur au plus haut sur 5 ans à 1,232 %, le différentiel de taux 2 ans de −295,7 pb contre le dollar continue d'entretenir un désavantage de rendement."
+    },
+    {
+     "devise": "AUD",
+     "texte": "L'écart 2 ans − directeur négatif de −30,5 pb indique que le marché intègre des baisses de taux à venir malgré un taux officiel à 4,85 %."
+    }
+   ],
+   "controles": [],
    "precedents": [
     {
      "indicateur": "Écart de taux 2 ans EUR − US (pb)",
@@ -175,7 +198,14 @@
      "suffisant": true,
      "texte": "Depuis 2021, 21 épisodes où « Écart de taux 2 ans CAD − US (pb) » était entre -213,02 et -104,98 (aujourd'hui -159,00) : CAD médiane +0,20 % à 1 mois (21 cas), +0,54 % à 3 mois (19 cas), +0,93 % à 6 mois (16 cas). Tous épisodes confondus : -0,40 % à 1 mois."
     }
-   ]
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 2,
+   "nom": "Politique monétaire"
   },
   "3": {
    "constat": "L'indice de surprise économique américain à 30 jours atteint 1,29 écart au 13/12/2026, au plus haut de sa série récente, soutenu notamment par un PIB trimestriel ressorti à 4,3 % contre 3,5 % attendu (surprise de +2,67) et un PMI manufacturier à 55,4 (consensus 55,0). À l'inverse, la zone euro affiche un indice de surprise négatif de −0,38 écart, marqué par la décélération du CPI core annuel à 2,4 % contre 2,6 % prévu. Le Canada enregistre également des publications décevantes avec un indice à −0,45 écart et un taux de chômage à 6,7 % (82e percentile sur 5 ans), tandis que la Nouvelle-Zélande surprend à la hausse avec un indice à 1,65 écart grâce aux ventes au détail (2,2 % contre 0,5 %).",
@@ -466,15 +496,46 @@
    "nom": "Interconnexions de marchés"
   },
   "6": {
-   "statut": "indisponible",
-   "raison": "hebdo:6 : 2 appels déjà faits pendant ce run (repli Python)",
+   "constat": "Au 08/12/2026, le cours du Brent s'établit à 101,36, affichant une progression de 3,54 % sur un mois. Sur une période de 30 jours, le pétrole a évolué entre un plus bas de 90,16 atteint le 10/11/2026 et un plus haut de 101,81 le 02/12/2026. Le flux d'actualités est marqué par la prédominance des événements du canal refuge, incluant des cyberattaques et des tensions géopolitiques internationales.",
+   "mecanisme": "L'engrenage géopolitique agit sur les devises via la prime de risque globale et le canal énergétique. La multiplication des risques de conflit accroît la demande de valeurs refuges, tandis que les perturbations de l'offre de pétrole renforcent l'inflation importée pour les pays importateurs.",
+   "ce_qui_pourrait_tout_changer": "La concrétisation d'un cessez-le-feu durable ou un apaisement sur le blocus pétrolier supprimerait la prime de risque géopolitique. Un retour du Brent en dessous de son plus bas à 90,16 déclencherait des flux de retraits des valeurs refuges au profit des devises cycliques.",
+   "precedent": "Précédents insuffisants : pas de série chiffrée de la géopolitique.",
+   "comprendre": "En période de crise géopolitique, les investisseurs cherchent à protéger leur capital en vendant les actifs risqués pour acheter des devises de réserve. Parallèlement, toute menace sur l'approvisionnement énergétique crée un choc d'offre qui modifie les termes de l'échange entre pays exportateurs et importateurs.",
+   "desk": "Le desk suit le franchissement du seuil des 101,81 sur le Brent et le décompte des titres du canal refuge pour mesurer l'intensité de l'aversion au risque.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "Bénéficie d'un biais haussier soutenu par la domination du canal refuge dans le flux d'actualités du moment."
+    },
+    {
+     "devise": "JPY",
+     "texte": "Reçoit des flux de sécurité liés au canal refuge, tout en restant vulnérable aux tensions sur l'énergie."
+    },
+    {
+     "devise": "EUR",
+     "texte": "Demeure sous pression en raison de sa sensibilité aux variations des prix de l'énergie et de la proximité des zones de conflit."
+    },
+    {
+     "devise": "CAD",
+     "texte": "Reste directement lié aux évolutions du Brent, qui progresse de 3,54 % sur 1 mois."
+    }
+   ],
+   "precedent_impose": true,
+   "controles": [],
    "precedents": [
     {
      "indicateur": null,
      "suffisant": false,
      "texte": "Précédents insuffisants : pas de série chiffrée de la géopolitique."
     }
-   ]
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 6,
+   "nom": "Géopolitique"
   },
   "7": {
    "constat": "L'indice synthétique du dollar affiche une tendance haussière avec un RSI 14 à 73,3 (percentile 5 ans à 97), confirmant une situation de surachat, tout en se situant 3,49 % au-dessus de sa MM100 et 4,03 % au-dessus de sa MM200. À l'opposé, les devises du G10 évoluent sous leurs moyennes mobiles de long terme, plusieurs enregistrant des signaux de survente comme le CHF (RSI à 28,9) et l'AUD (RSI à 26,6 et écart à la MM200 de −6,90 %). Sur les marchés dérivés, le positionnement COT non commercial montre un extrême haussier relatif sur le GBP avec un percentile 52 semaines de 100 (−10 735 contrats), tandis que des positions vendeuses massives persistent sur l'AUD (−95 822 contrats) et le CAD (−105 031 contrats).",
@@ -790,21 +851,48 @@
     "tokens_total": 4587,
     "ok": true,
     "etiquette": "hebdo:synthese"
+   },
+   {
+    "heure": "22:52",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 1746,
+    "tokens_total": 1746,
+    "ok": true,
+    "etiquette": "consequences:hebdo"
+   },
+   {
+    "heure": "22:53",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 6087,
+    "tokens_total": 6974,
+    "ok": true,
+    "etiquette": "hebdo:2"
+   },
+   {
+    "heure": "22:53",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 2983,
+    "tokens_total": 3870,
+    "ok": true,
+    "etiquette": "hebdo:6"
    }
   ],
   "quota_llm": {
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "ordre": [
     "gemini-3.5-flash",
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite"
    ],
-   "appels_aujourdhui": 8,
+   "appels_aujourdhui": 3,
    "plafond_jour": 60,
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 6,
+   "refus_budget_ce_run": 0,
    "budget": {
     "plafond": 45,
     "mode": "complet",
@@ -827,105 +915,40 @@
      "engrenages": 0,
      "rapport": 0,
      "devises": 0,
-     "reste": 8
+     "reste": 3
     },
     "consomme_run": {
      "documentaire": 0,
      "engrenages": 0,
      "rapport": 0,
      "devises": 0,
-     "reste": 7
+     "reste": 3
     },
-    "total_jour": 8,
+    "total_jour": 3,
     "plafond_run": 45,
-    "recues_run": 7,
-    "pannes_jour": 8,
-    "pannes_run": 8,
+    "recues_run": 3,
+    "pannes_jour": 0,
+    "pannes_run": 0,
     "plafond_pannes": 20,
     "mode_panne": false,
     "pannes_avant_correctif": 0,
-    "echecs_jour": {
-     "503": 6,
-     "delai": 2
-    },
-    "echecs_run": {
-     "503": 6,
-     "delai": 2
-    },
+    "echecs_jour": {},
+    "echecs_run": {},
     "abandonnees": [],
     "analyses": {
      "consequences:hebdo": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "hebdo:1": {
       "statut": "faite",
       "echec": null,
-      "types": {
-       "delai": 1
-      },
+      "types": {},
       "appels": 1
      },
      "hebdo:2": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "delai": 1,
-       "503": 1
-      },
-      "appels": 0
-     },
-     "hebdo:3": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "hebdo:4": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "hebdo:5": {
       "statut": "faite",
       "echec": null,
       "types": {},
       "appels": 1
      },
      "hebdo:6": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "hebdo:7": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "hebdo:8": {
-      "statut": "faite",
-      "echec": null,
-      "types": {
-       "503": 1
-      },
-      "appels": 1
-     },
-     "hebdo:synthese": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "moteurs:intros": {
       "statut": "faite",
       "echec": null,
       "types": {},
@@ -935,19 +958,19 @@
    },
    "modeles": {
     "gemini-3.5-flash": {
-     "appels_aujourdhui": 6,
+     "appels_aujourdhui": 3,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-11T07:59:59+00:00",
-     "appels_ce_run": 8,
-     "reussites_ce_run": 5,
+     "appels_ce_run": 3,
+     "reussites_ce_run": 3,
      "sauts_ce_run": 0
     },
     "gemini-3.8-flash": {
-     "appels_aujourdhui": 2,
+     "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-12T07:59:59+00:00",
-     "appels_ce_run": 4,
-     "reussites_ce_run": 2,
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
      "sauts_ce_run": 0
     },
     "gemini-3.5-flash-lite": {
