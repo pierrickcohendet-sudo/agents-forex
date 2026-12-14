@@ -1,18 +1,18 @@
 {
- "genere_le": "2026-12-14T14:21:06+00:00",
+ "genere_le": "2026-12-14T15:19:23+00:00",
  "date_rapport": "2026-12-14",
  "theme": {
-  "titre": "Aversion au risque, dollar soutenu",
+  "titre": "Pas de régime de risque net, dollar soutenu",
   "titre_impose": false,
   "direction": {
-   "libelle": "Dollar haussier · Risk off",
-   "classe": "dn"
+   "libelle": "Dollar haussier · Risque neutre",
+   "classe": "up"
   },
-  "conviction": "eleve",
+  "conviction": "moyen",
   "alignes": 3,
   "evaluables": 7,
-  "compte_matrice": "30 actives, 3 n/d, 22 sans règle",
-  "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Liens entre marchés (Dollar neutre · Risk off) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
+  "compte_matrice": "22 actives, 3 n/d, 22 sans règle",
+  "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
   "texte": "Le dollar s'affirme dans un climat d'aversion au risque marqué par le bond de la volatilité et des tensions géopolitiques actives. Les flux refuges dominent la dynamique globale face aux incertitudes sur la croissance.",
   "texte_source": "modèle"
  },
@@ -42,19 +42,19 @@
    "source": "CFTC (COT legacy, positions nettes non commerciales)"
   },
   {
-   "id": "ecart_mm200-JPY",
-   "engrenage": 7,
-   "devise": "JPY",
-   "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY",
-   "texte_valeur": "−1,62 %",
-   "distance_texte": "0,38 %",
-   "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY à −1,62 % : 0,38 % du seuil bas (−2,00 %), soit 9,5 % du couloir neutre",
+   "id": "couverture-vix",
+   "engrenage": 5,
+   "devise": null,
+   "libelle": "niveau du VIX",
+   "texte_valeur": "23,25",
+   "distance_texte": "0,62",
+   "phrase": "niveau du VIX à 23,25 : 0,62 du seuil haut (23,87), soit 6,6 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-14",
-   "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période"
+   "date": "2026-12-11",
+   "source": "FRED (VIXCLS)"
   }
  ],
- "franchis": 23,
+ "franchis": 21,
  "evenements": [
   {
    "iso_utc": "2026-12-14T13:30+00:00",
@@ -559,7 +559,7 @@
   "sources": 22,
   "vertes": 22,
   "alertes": [],
-  "calcule_le": "2026-12-14T14:21:06+00:00"
+  "calcule_le": "2026-12-14T15:19:23+00:00"
  },
  "note": "Tableau de bord du jour : faits datés et lectures historiques, jamais un ordre d'achat ou de vente."
 }
