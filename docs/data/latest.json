@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-15T20:19:48+00:00",
+  "genere_le": "2026-12-15T21:19:35+00:00",
   "appels_llm": [
    {
     "heure": "05:30",
@@ -407,40 +407,6 @@
   },
   "disjoncteur": [
    {
-    "heure": "09:56",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": true,
-    "appels_total": 18,
-    "replis_json_modele_suivant": 6,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 18
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": true,
-      "cause": "quota journalier épuisé — quota gratuit journalier épuisé pour gemini-3.8-flash (HTTP 429, requêtes/jour)",
-      "ouvert_a_l_appel": 12,
-      "echecs_consecutifs": 2,
-      "ignores": 6
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": true,
-      "cause": "3 échecs consécutifs — 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-",
-      "ouvert_a_l_appel": 11,
-      "echecs_consecutifs": 3,
-      "ignores": 1
-     }
-    ]
-   },
-   {
     "heure": "10:21",
     "actif": true,
     "seuil_echecs": 3,
@@ -782,6 +748,40 @@
    },
    {
     "heure": "20:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 2,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "21:19",
     "actif": true,
     "seuil_echecs": 3,
     "ouvert": false,
@@ -1554,7 +1554,7 @@
     "libelle": "Flash-Lite 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-15T20:19:48+00:00"
+   "rafraichi_le": "2026-12-15T21:19:35+00:00"
   },
   "classement_devises": [
    {
@@ -5422,6 +5422,13 @@
    "detail": "sp500 (SP500)",
    "date": "2026-12-14",
    "url": "https://fred.stlouisfed.org/series/SP500"
+  },
+  {
+   "id": "src_209",
+   "source": "FRED",
+   "detail": "taux_fed (DFF)",
+   "date": "2026-12-14",
+   "url": "https://fred.stlouisfed.org/series/DFF"
   }
  ],
  "donnees_non_rafraichies": [],
