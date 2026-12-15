@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-15T09:07:19+00:00",
+ "genere_le": "2026-12-15T09:39:31+00:00",
  "debut_historique": "2021-10-14",
  "erreurs_collecte": [],
  "engrenages": {
@@ -10,7 +10,7 @@
    "indicateurs": [
     {
      "libelle": "Régime de risque (biais calculé)",
-     "texte": "Risk Off",
+     "texte": "Neutre",
      "detail": "régime de risque global (engrenage 5), sans attribution devise par devise",
      "source": "calcul Python"
     },
@@ -61,9 +61,9 @@
     },
     {
      "date": "2026-12-15",
-     "biais": "risk_off",
+     "biais": "neutre",
      "score_usd": 91,
-     "ecart": -17.7
+     "ecart": null
     }
    ],
    "graphiques": [
@@ -166,188 +166,95 @@
        ]
       },
       {
-       "nom": "AUD",
+       "nom": "GBP",
        "points": [
         [
          "2026-11-10",
-         39
-        ],
-        [
-         "2026-11-12",
-         49
-        ],
-        [
-         "2026-11-13",
-         50
-        ],
-        [
-         "2026-11-16",
-         44
-        ],
-        [
-         "2026-11-18",
-         44
-        ],
-        [
-         "2026-11-19",
-         44
-        ],
-        [
-         "2026-11-20",
-         44
-        ],
-        [
-         "2026-11-21",
-         44
-        ],
-        [
-         "2026-11-24",
-         36
-        ],
-        [
-         "2026-11-25",
-         42
-        ],
-        [
-         "2026-11-27",
-         49
-        ],
-        [
-         "2026-11-28",
-         46
-        ],
-        [
-         "2026-11-30",
-         38
-        ],
-        [
-         "2026-12-02",
-         32
-        ],
-        [
-         "2026-12-04",
-         32
-        ],
-        [
-         "2026-12-05",
-         38
-        ],
-        [
-         "2026-12-07",
-         32
-        ],
-        [
-         "2026-12-09",
-         44
-        ],
-        [
-         "2026-12-10",
-         50
-        ],
-        [
-         "2026-12-11",
-         44
-        ],
-        [
-         "2026-12-12",
-         36
-        ],
-        [
-         "2026-12-14",
-         36
-        ]
-       ]
-      },
-      {
-       "nom": "CAD",
-       "points": [
-        [
-         "2026-11-10",
-         22
+         78
         ],
         [
          "2026-11-11",
-         42
+         62
         ],
         [
          "2026-11-12",
-         32
+         52
         ],
         [
          "2026-11-13",
-         38
+         52
         ],
         [
          "2026-11-18",
-         22
+         52
         ],
         [
          "2026-11-19",
-         26
+         39
         ],
         [
          "2026-11-20",
-         32
+         64
         ],
         [
          "2026-11-21",
-         32
+         64
         ],
         [
          "2026-11-25",
-         32
+         52
         ],
         [
          "2026-11-27",
-         12
+         52
         ],
         [
          "2026-11-28",
-         22
+         52
         ],
         [
          "2026-11-30",
-         12
+         52
         ],
         [
          "2026-12-02",
-         38
-        ],
-        [
-         "2026-12-03",
-         18
+         46
         ],
         [
          "2026-12-04",
-         31
+         40
         ],
         [
          "2026-12-05",
-         42
+         46
         ],
         [
          "2026-12-07",
-         30
+         36
         ],
         [
          "2026-12-09",
-         26
+         46
         ],
         [
          "2026-12-10",
-         37
-        ],
-        [
-         "2026-12-11",
-         26
-        ],
-        [
-         "2026-12-12",
          32
         ],
         [
+         "2026-12-11",
+         62
+        ],
+        [
+         "2026-12-12",
+         36
+        ],
+        [
          "2026-12-14",
-         26
+         44
+        ],
+        [
+         "2026-12-15",
+         41
         ]
        ]
       },
@@ -568,41 +475,24 @@
        "valeur": 91
       },
       {
-       "nom": "AUD",
-       "valeur": 42
-      },
-      {
        "nom": "GBP",
        "valeur": 41
       },
       {
-       "nom": "CNY",
-       "valeur": 38
-      },
-      {
-       "nom": "NZD",
-       "valeur": 36
-      },
-      {
-       "nom": "JPY",
-       "valeur": 28
-      },
-      {
-       "nom": "CHF",
-       "valeur": 28
-      },
-      {
        "nom": "EUR",
        "valeur": 20
-      },
-      {
-       "nom": "CAD",
-       "valeur": 16
       }
      ],
      "source": "calcul Python (scores de confluence)",
      "note": null,
-     "absentes": [],
+     "absentes": [
+      "JPY",
+      "CHF",
+      "CAD",
+      "AUD",
+      "NZD",
+      "CNY"
+     ],
      "raison": null
     }
    ],
@@ -738,14 +628,14 @@
     {
      "id": "score_cad",
      "libelle": "Score CAD",
-     "valeur": 16,
-     "texte": "16",
+     "valeur": null,
+     "texte": null,
      "unite": "score",
      "date": "2026-12-15",
      "frequence": null,
      "age_jours": 0,
      "source": "calcul Python (score de confluence 0-100)",
-     "raison": null,
+     "raison": "donnée indisponible",
      "variation": {
       "valeur": -12,
       "unite": "pts",
@@ -855,14 +745,14 @@
     {
      "id": "score_aud",
      "libelle": "Score AUD",
-     "valeur": 42,
-     "texte": "42",
+     "valeur": null,
+     "texte": null,
      "unite": "score",
      "date": "2026-12-15",
      "frequence": null,
      "age_jours": 0,
      "source": "calcul Python (score de confluence 0-100)",
-     "raison": null,
+     "raison": "donnée indisponible",
      "variation": {
       "valeur": -8,
       "unite": "pts",
@@ -972,13 +862,13 @@
     {
      "id": "ecart_max",
      "libelle": "Écart meilleur − moins bon score",
-     "valeur": 75,
-     "texte": "75",
+     "valeur": 71,
+     "texte": "71",
      "unite": "score",
      "date": "2026-12-15",
      "frequence": null,
      "age_jours": 0,
-     "source": "calcul Python (USD − CAD)",
+     "source": "calcul Python (USD − EUR)",
      "raison": null,
      "variation": {
       "valeur": 57,
@@ -1617,14 +1507,14 @@
     {
      "id": "duree_theme",
      "libelle": "Régime actuel depuis",
-     "valeur": null,
-     "texte": null,
+     "valeur": 0,
+     "texte": "< 1 sem.",
      "unite": "semaines",
      "date": "2026-12-15",
      "frequence": null,
      "age_jours": 0,
      "source": "rapports archivés (biais calculé)",
-     "raison": "biais du jour indisponible",
+     "raison": null,
      "variation": null,
      "percentile_5a": null,
      "n_5a": null,
@@ -1635,7 +1525,7 @@
       "periode": "30 jours",
       "raison": "non applicable"
      },
-     "lecture": null
+     "lecture": "régime neutre sans interruption depuis le rapport du 2026-12-15"
     },
     {
      "id": "vix",
@@ -14701,7 +14591,7 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-15T09:07+00:00",
+   "actualites_maj": "2026-12-15T09:39+00:00",
    "actualites_nb_titres_lus": 77,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
@@ -44538,7 +44428,7 @@
     "conviction": 2,
     "conviction_niveau": "moyen",
     "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord)",
-    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 91, AUD 42, GBP 41, CNY 38, NZD 36, JPY 28, CHF 28, EUR 20, CAD 16"
+    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global neutre ; classement : USD 91, GBP 41, EUR 20"
    },
    "coherence": {
     "alignes": 3,
@@ -44639,7 +44529,7 @@
      "conviction": 2,
      "conviction_niveau": "moyen",
      "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord)",
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 91, AUD 42, GBP 41, CNY 38, NZD 36, JPY 28, CHF 28, EUR 20, CAD 16"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global neutre ; classement : USD 91, GBP 41, EUR 20"
     }
    },
    {
@@ -45390,7 +45280,7 @@
      "a_retenir": "Les signaux macroéconomiques sont mixtes, sans orientation directrice univoque entre la politique monétaire et les flux de marché.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 91, AUD 42, GBP 41, CNY 38, NZD 36, JPY 28, CHF 28, EUR 20, CAD 16"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global neutre ; classement : USD 91, GBP 41, EUR 20"
     },
     {
      "numero": 1,
@@ -45415,7 +45305,7 @@
      "a_retenir": "Les signaux macroéconomiques sont mixtes, sans orientation directrice univoque entre la politique monétaire et les flux de marché.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 91, AUD 42, GBP 41, CNY 38, NZD 36, JPY 28, CHF 28, EUR 20, CAD 16"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global neutre ; classement : USD 91, GBP 41, EUR 20"
     },
     {
      "numero": 2,
@@ -50154,29 +50044,29 @@
      },
      {
       "libelle": "Score CAD",
-      "texte": "16",
+      "texte": "n/d",
       "date": "2026-12-15",
       "source": "calcul Python (score de confluence 0-100)",
-      "raison": null,
+      "raison": "donnée indisponible",
       "variation": "−12 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      },
      {
       "libelle": "Score AUD",
-      "texte": "42",
+      "texte": "n/d",
       "date": "2026-12-15",
       "source": "calcul Python (score de confluence 0-100)",
-      "raison": null,
+      "raison": "donnée indisponible",
       "variation": "−8 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      },
      {
       "libelle": "Écart meilleur − moins bon score",
-      "texte": "75",
+      "texte": "71",
       "date": "2026-12-15",
-      "source": "calcul Python (USD − CAD)",
+      "source": "calcul Python (USD − EUR)",
       "raison": null,
       "variation": "+57 pts sur 4 semaines",
       "percentile_5a": null,
