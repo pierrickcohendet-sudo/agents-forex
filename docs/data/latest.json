@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-15T05:31:59+00:00",
+  "genere_le": "2026-12-15T06:36:31+00:00",
   "appels_llm": [
    {
     "heure": "05:30",
@@ -37,10 +37,10 @@
    "engrenages_faits": true,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 14,
+   "refus_budget_ce_run": 13,
    "budget": {
-    "plafond": 45,
-    "mode": "complet",
+    "plafond": 60,
+    "mode": "complément",
     "lundi": false,
     "max_appels_par_analyse": 2,
     "prevu_analyses": {
@@ -64,16 +64,16 @@
     },
     "consomme_run": {
      "documentaire": 0,
-     "engrenages": 1,
+     "engrenages": 0,
      "rapport": 0,
-     "devises": 1,
+     "devises": 0,
      "reste": 0
     },
     "total_jour": 23,
     "plafond_run": 45,
-    "recues_run": 2,
+    "recues_run": 0,
     "pannes_jour": 20,
-    "pannes_run": 1,
+    "pannes_run": 0,
     "plafond_pannes": 20,
     "mode_panne": false,
     "pannes_avant_correctif": 0,
@@ -81,9 +81,7 @@
      "503": 18,
      "429": 2
     },
-    "echecs_run": {
-     "503": 1
-    },
+    "echecs_run": {},
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
@@ -211,7 +209,7 @@
      "epuise_jusqu_a": "2026-12-15T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 16
+     "sauts_ce_run": 13
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 7,
@@ -219,19 +217,19 @@
      "epuise_jusqu_a": "2026-12-15T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 16
+     "sauts_ce_run": 13
     },
     "gemini-3.5-flash-lite": {
      "appels_aujourdhui": 16,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 16,
-     "reussites_ce_run": 2,
+     "appels_ce_run": 13,
+     "reussites_ce_run": 0,
      "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 23/60, moteurs : fait — Budget (run complet, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 19 ; consommé ce run : documentaire 0, moteurs 1, rapport du jour 0, devises 1, reste 0 (jour : 23/45) ; échecs ce run : 503 × 1 ; tentatives en panne (hors budget) : 1 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 2/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, documentaire:g2:correction faite, moteurs faite, etat_du_monde faite, rapport:redaction faite, synthese:CAD à rejouer (503), synthese:CHF à rejouer (503), synthese:EUR faite, synthese:GBP à rejouer (503), synthese:JPY à rejouer (503), synthese:USD faite",
+  "resume_quota": "Gemini : 23/60, moteurs : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 0, reste 0 (jour : 23/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, documentaire:g2:correction faite, moteurs faite, etat_du_monde faite, rapport:redaction faite, synthese:CAD à rejouer (503), synthese:CHF à rejouer (503), synthese:EUR faite, synthese:GBP à rejouer (503), synthese:JPY à rejouer (503), synthese:USD faite",
   "appels_par_modele": {
    "gemini-3.5-flash-lite": {
     "appels": 2,
@@ -272,9 +270,43 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "06:41",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 13,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 13
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 13
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
-  "notion_url": "https://app.notion.com/p/Rapport-du-jour-2026-12-15-courte-43765bc6466181b3a81de4ced73b0c9e"
+  "notion_url": "https://app.notion.com/p/FX-2026-12-15-quotidien-43765bc6466181b3a81de4ced73b0c9e"
  },
  "synthese_globale": {
   "biais_macro_global": "neutre",
@@ -368,8 +400,8 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "USD taux directeur 4.14% le 2026-12-10 (hausse, précédent 4.00%)",
-       "source_id": "src_132"
+       "texte": "USD taux directeur 4.14% le 2026-12-11 (hausse, précédent 4.00%)",
+       "source_id": "src_181"
       },
       {
        "texte": "EUR taux directeur 2.65% le 2026-10-29 (statu quo, précédent 2.65%)",
@@ -938,7 +970,7 @@
     "libelle": "Flash-Lite 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-15T05:31:59+00:00"
+   "rafraichi_le": "2026-12-15T06:36:31+00:00"
   },
   "classement_devises": [
    {
@@ -1189,7 +1221,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-15T05:31:59+00:00"
+    "genere_le": "2026-12-15T06:36:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.29,
@@ -1443,7 +1475,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-15T05:31:59+00:00"
+    "genere_le": "2026-12-15T06:36:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.38,
@@ -1697,7 +1729,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-15T05:31:59+00:00"
+    "genere_le": "2026-12-15T06:36:31+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.27,
@@ -4003,6 +4035,13 @@
    "source": "ForexFactory (registre macro)",
    "detail": "USD — Ventes au détail",
    "date": "2026-11-17",
+   "url": null
+  },
+  {
+   "id": "src_181",
+   "source": "FRED (DFF, taux effectif) (registre macro)",
+   "detail": "USD — Taux directeur",
+   "date": "2026-12-11",
    "url": null
   }
  ],
