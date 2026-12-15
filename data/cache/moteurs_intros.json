@@ -1,55 +1,50 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "tentatives": [
-  "2026-12-14T10:08:00+00:00"
+  "2026-12-15T05:36:51+00:00"
  ],
  "journal": {
   "par": "secours groq/openai/gpt-oss-120b",
-  "erreur": "modèle principal : RuntimeError : tous les modèles de la chaîne en échec : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : ignoré (disjoncteur) | gemini-3.5-flash-lite : ignoré (di",
+  "erreur": "modèle principal : BudgetEpuise : indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : plafond de sé",
   "acceptes": [
    "1",
    "2",
-   "3",
    "4",
    "5",
-   "6",
-   "7",
-   "8"
+   "7"
   ],
-  "rejetes": {},
+  "rejetes": {
+   "3": [
+    "phrase sans fait chiffré ni date : Ces indicateurs suggèrent que le soutien à l'USD et au NZD pourrait se maintenir dans les "
+   ],
+   "6": [
+    "phrase sans fait chiffré ni date : Les titres sanctions étaient de 4 le même jour, renforçant la dynamique de fuite vers les "
+   ],
+   "8": [
+    "phrase sans fait chiffré ni date : Le CAD a bénéficié de ce contexte, tandis que l'EUR et le JPY ont été mis sous pression pa"
+   ]
+  },
   "motif": "première tentative du jour"
  },
  "textes": {
   "1": {
-   "texte": "Le 14 / 12 / 2026 le moteur Thème dominant a franchi le seuil avec une valeur de 3 moteurs alignés, ce qui indique un Dollar haussier en mode risk‑off ; le score USD a chuté de 6 pts à 84, le score CAD a baissé de 12 pts à 26 et le score AUD a reculé de 8 pts à 36, renforçant le soutien du USD, JPY et CHF et la pression sur CAD, AUD et NZD ; l’écart entre le meilleur et le moins bon score a bondi de 49 pts à 63, tandis que la surprise globale sur les 9 devises a atteint +0,27, ce qui laisse présager une poursuite de la dynamique haussière du dollar et un maintien de la pression sur les devises sous‑pondérées.",
+   "texte": "Le moteur Thème dominant a franchisé le seuil le 2026-12-15 avec une valeur de 3, ce qui signifie que 3 moteurs sur 7 sont alignés sur le thème du dollar haussier et du risque neutre. Le Score USD a atteint 91 le 2026-12-15, en hausse de +1 point sur 4 semaines, soutenant ainsi l'USD, tandis que le Score CAD a chuté de 12 points le même jour, indiquant une pression sur le CAD. L'écart meilleur‑moins‑bon score s'est élevé à 71 le 2026-12-15, en progression de +57 points sur 4 semaines, renforçant la dominance du thème. La surprise globale moyenne sur 9 devises était de +0,28 le 2026-12-15, confirmant l'absence de choc majeur et laissant présager une poursuite du soutien à l'USD dans les prochains jours.",
    "par": "secours groq/openai/gpt-oss-120b"
   },
   "2": {
-   "texte": "Le 11 / 12 / 2026 le moteur Banques centrales et taux indique un état calme avec le rendement des bons du Trésor US à 2 ans à 4,74 % (−14 pb sur 4 semaines) et le taux effectif de la Fed à 4,14 % (+26 pb sur 4 semaines), créant un écart de −5 pb sur 7 jours qui maintient le dollar neutre ; la BCE a laissé son taux de dépôt inchangé à 2,50 % le même jour, tandis que l’écart de taux de 2 ans entre l’AUD et les États‑Unis a atteint −31 pb le 09 / 12, générant une forte pression sur l’AUD ; les prochains événements incluent le discours de Macklem le 15 / 12 à 20:20 et le vote du MPC le 17 / 12 à 13:00, susceptibles d’influencer les anticipations de taux.",
-   "par": "secours groq/openai/gpt-oss-120b"
-  },
-  "3": {
-   "texte": "Le 14 / 12 / 2026 le moteur Chiffres économiques a franchi le seuil avec une surprise USD de +1,29 (+0,35 sur 4 semaines) et une surprise NZD de +1,65, soutenant fortement le dollar et le dollar néo‑zélandais ; en revanche la surprise CAD de −0,45 (+0,12 sur 4 semaines) pèse sur le CAD, tandis que la surprise AUD reste quasi nulle à +0,02, maintenant la pression sur l’AUD ; ces écarts de surprise macro‑économique laissent entrevoir une continuation du soutien du USD et du NZD dans les prochains jours.",
+   "texte": "Le moteur Banques centrales et taux était près du seuil le 2026-12-14 avec une variation de −7 pb sur 2 ans US, ce qui indique un dollar neutre. Le taux effectif de la Fed était de 4,14 % le 2026-12-11, en hausse de +26 pb sur 4 semaines, tandis que le rendement 2 ans US était de 4,72 % le 2026-12-14, en baisse de −11 pb sur 4 semaines. L'écart 2‑10 ans US a atteint +14 pb le 2026-12-14, après une diminution de −15 pb sur 4 semaines, et le taux de dépôt de la BCE est resté à 2,50 % le 2026-12-14, sans variation. L'écart de taux de 2 ans entre l'AUD et les États‑Unis a atteint −31 pb le 2026-12-15, générant une forte pression sur l'AUD et suggérant une possible poursuite de la faiblesse de l'AUD.",
    "par": "secours groq/openai/gpt-oss-120b"
   },
   "4": {
-   "texte": "Le 04 / 12 / 2026 le moteur Budgets et dette publique montre un état calme avec la prime de terme 10 ans US à +3 pb et le rendement à 4,88 % (−27 pb sur 4 semaines), alors que la dette fédérale/PIB des États‑Unis s’établit à 121,2 % en avril 2026, maintenant le dollar neutre ; l’écart de 10 ans entre l’Italie et l’Allemagne a dépassé 25 pb sur 3 mois, ce qui crée une pression sur l’EUR ; aucune évolution majeure n’est attendue à court terme, le marché restant attentif aux données de dette et de déficit.",
+   "texte": "Le moteur Budgets et dette publique était calme le 2026-12-04 avec une prime de terme 10 ans US de +3 pb, maintenant le dollar neutre. La dette fédérale/PIB US était de 121,2 % en avril 2026, et le solde fédéral/PIB était de −5,8 % en 2025, indiquant une charge budgétaire élevée. Le rendement 10 ans US était de 4,86 % le 2026-12-14, en baisse de −26 pb sur 4 semaines, tandis que le 10 ans Allemagne était de 3,18 % le même jour, en baisse de −27 pb. L'écart entre l'Italie et l'Allemagne sur 10 ans a dépassé 25 pb sur 3 mois, créant une pression sur l'EUR, ce qui pourrait entraîner une faiblesse de l'EUR à court terme.",
    "par": "secours groq/openai/gpt-oss-120b"
   },
   "5": {
-   "texte": "Le 10 / 12 / 2026 le moteur Liens entre marchés a franchi le seuil avec le VIX à 26,23 (+40,27 % sur 4 semaines) et l’indice dollar large à 124,6 (+2,22 % sur 4 semaines), soutenant le USD, JPY et CHF et pressant l’AUD, NZD, EUR et CAD ; le S&P 500 a chuté de 6,55 % sur 4 semaines, l’or a reculé de 5,44 % et le Brent a progressé de 12,42 %, renforçant le profil risk‑off ; ces conditions laissent présager une persistance du soutien du dollar et du yen face aux actifs risqués.",
-   "par": "secours groq/openai/gpt-oss-120b"
-  },
-  "6": {
-   "texte": "Le 14 / 12 / 2026 le moteur Géopolitique a franchi le seuil avec 4 titres classés « refuge (conflits) », soutenant le USD, JPY et CHF dans un contexte risk‑off ; aucune variation n’est observée pour les titres énergie ou commerce, tandis que les titres sanctions affichent 2, indiquant une tension géopolitique modérée ; ces facteurs suggèrent que le dollar continuera de bénéficier du statut de valeur refuge dans les prochains jours.",
+   "texte": "Le moteur Liens entre marchés était calme le 2026-12-11 avec un VIX de 23,25, plaçant le risque à un niveau neutre et le dollar neutre. L'indice dollar large (Fed) était de 125,2 le 2026-12-11, en hausse de +2,05 % sur 4 semaines, ce qui a exercé une pression sur l'EUR, le CHF, l'AUD et le NZD. Le S&P 500 était de 7 066 le 2026-12-11, en baisse de −6,55 % sur 4 semaines, soutenant le JPY. Le prix de l'or était de 2 216 le 2026-12-14, en baisse de −4,56 % sur 4 semaines, et le Brent était de 101,4 le 2026-12-08, en hausse de +12,42 % sur 4 semaines, renforçant le soutien au CAD.",
    "par": "secours groq/openai/gpt-oss-120b"
   },
   "7": {
-   "texte": "Le 14 / 12 / 2026 le moteur Prix et positionnement a franchi le seuil avec l’indice USD synthétique en hausse de +0,96 % sur 5 jours et un RSI 14 de 75,4 (+5,8 pts sur 4 semaines), soutenant le USD ; le GBP, l’EUR, le CHF, le CAD, l’AUD et le NZD affichent tous un écart à leur moyenne mobile 200 jours inférieur à −2 %, générant une pression sur ces devises ; ces dynamiques indiquent que le dollar pourrait poursuivre son élan haussier tandis que les autres monnaies restent sous pression.",
-   "par": "secours groq/openai/gpt-oss-120b"
-  },
-  "8": {
-   "texte": "Le 08 / 12 / 2026 le moteur Commerce et flux a franchi le seuil avec le Brent à 101,4 $ (+12,42 % sur 4 semaines) et les stocks de brut US à 424,6 M (+2,45 % sur 4 semaines), soutenant le CAD et pressant l’EUR et le JPY ; la production de brut US a augmenté de 1,44 % à 14 215 k b/j, tandis que le WTI a reculé de 6,04 % sur 4 semaines, renforçant la dynamique du Brent ; ces évolutions laissent entrevoir un soutien continu du CAD lié aux prix du pétrole, avec une pression persistante sur l’euro et le yen.",
+   "texte": "Le moteur Prix et positionnement a franchisé le seuil le 2026-12-15 avec un indice USD synthétique en hausse de +0,32 %, maintenant le dollar haussier. Le RSI 14 de l'USD était de 77,4 le 2026-12-15, en progression de +8,3 points sur 4 semaines, confirmant le sur‑achat de l'USD. L'écart du cours à la moyenne mobile 200 jours pour l'USD était de +4,48 % le 2026-12-15, soutenant l'USD, tandis que le GBP affichait un écart de −3,91 % le même jour, créant une pression sur le GBP. Les devises EUR, CHF, CAD, AUD et NZD présentaient toutes un écart négatif de plus de −2 % le 2026-12-15, indiquant une pression généralisée sur ces monnaies.",
    "par": "secours groq/openai/gpt-oss-120b"
   }
  }
