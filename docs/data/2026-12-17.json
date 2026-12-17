@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-17T14:20:00+00:00",
+  "genere_le": "2026-12-17T15:10:48+00:00",
   "appels_llm": [
    {
     "heure": "01:45",
@@ -403,7 +403,7 @@
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 12,
+   "refus_budget_ce_run": 10,
    "budget": {
     "plafond": 60,
     "mode": "complément",
@@ -939,6 +939,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "15:11",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-17-quotidien-43965bc64661815d813ccedb9fe490ed"
@@ -1036,11 +1070,11 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": "risk_off",
+      "risque": "neutre",
       "calculee": {
        "dollar": "haussier",
-       "risque": "risk_off",
-       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (4 accords, 0 désaccord)"
+       "risque": "neutre",
+       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord)"
       },
       "origine": {
        "dollar": "calcul Python",
@@ -1057,7 +1091,7 @@
      "comprendre": "Le thème macro agrège les flux, la politique monétaire et l'appétit pour le risque pour identifier la tendance motrice. Quand les surprises économiques convergent avec des tensions géopolitiques, le dollar attire les flux de capitaux défensifs.",
      "desk": "L'alignement directionnel entre l'indice dollar et le VIX pour valider la persistance du régime défensif.",
      "conviction": {
-      "niveau": "eleve",
+      "niveau": "moyen",
       "origine": "calcul Python",
       "justification": "Alignement parfait des composantes évaluables sans aucun désaccord parmi les engrenages clés."
      },
@@ -1070,13 +1104,14 @@
        "source_id": "src_131"
       },
       {
-       "texte": "Directions dollar des engrenages 2 à 8 : 3 haussières, 0 baissière, 4 neutres ; risque de l'engrenage 5 : risk_off",
+       "texte": "Directions dollar des engrenages 2 à 8 : 3 haussières, 0 baissière, 4 neutres ; risque de l'engrenage 5 : neutre",
        "source_id": "src_169"
       }
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 2,
@@ -1315,10 +1350,10 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "neutre",
-      "risque": "risk_off",
+      "risque": "neutre",
       "calculee": {
        "dollar": "neutre",
-       "risque": "risk_off",
+       "risque": "neutre",
        "regle": "risque : VIX (≥ 25 ou +25 % sur 7 j : risk off ; ≤ 14 sans hausse : risk on) ; dollar : indice dollar large Fed sur 7 j (±0,5 %)"
       },
       "origine": {
@@ -1347,11 +1382,11 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "VIX 25.4 le 2026-12-15 (+16.4 % sur 7 j)",
-       "source_id": "src_010",
+       "texte": "VIX 23.77 le 2026-12-16 (+14.7 % sur 7 j)",
+       "source_id": "src_259",
        "indicateur": "vix",
-       "valeur": 25.4,
-       "date": "2026-12-15"
+       "valeur": 23.77,
+       "date": "2026-12-16"
       },
       {
        "texte": "Indice dollar large (Fed) 125.1602 le 2026-12-11 (+0.46 % sur 7 j)",
@@ -1379,17 +1414,18 @@
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "VIX",
-      "valeur": 25.4,
+      "valeur": 23.77,
       "unite": "pts",
       "seuil_bas": 14,
       "seuil_haut": 25,
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "source": "FRED (VIXCLS)",
       "si_haut": "Risk off",
       "si_bas": "Risk on",
       "raison": null
      },
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 6,
@@ -1710,7 +1746,9 @@
     "cycle": 3,
     "pertinence": 9
    },
-   "controles": [],
+   "controles": [
+    "direction recalculée après le texte du modèle pour l'engrenage 1, 5 : le texte décrit les chiffres du moment de sa rédaction"
+   ],
    "coherence": {
     "alignes": 3,
     "evaluables": 7,
@@ -1742,7 +1780,7 @@
     "libelle": "Flash 3.8"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-17T14:19:20+00:00"
+   "rafraichi_le": "2026-12-17T15:10:28+00:00"
   },
   "classement_devises": [
    {
@@ -2033,10 +2071,10 @@
     ]
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-17T14:19:20+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-17T15:10:28+00:00"
    },
    "indice_surprise_30j": {
     "indice": 1.7,
@@ -3925,10 +3963,10 @@
     ]
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-17T14:20:00+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-17T15:10:48+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.24,
@@ -7112,6 +7150,13 @@
    "detail": "CNY — Ventes au détail",
    "date": "2026-11-16",
    "url": null
+  },
+  {
+   "id": "src_259",
+   "source": "FRED",
+   "detail": "vix (VIXCLS)",
+   "date": "2026-12-16",
+   "url": "https://fred.stlouisfed.org/series/VIXCLS"
   }
  ],
  "donnees_non_rafraichies": [],
@@ -9337,7 +9382,6 @@
   },
   "vix": {
    "dates": [
-    "2026-01-16",
     "2026-01-23",
     "2026-01-30",
     "2026-02-06",
@@ -9466,10 +9510,10 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
    ],
    "valeurs": [
-    15.86,
     16.09,
     17.44,
     17.76,
@@ -9598,7 +9642,8 @@
     26.23,
     23.25,
     24.61,
-    25.4
+    25.4,
+    23.77
    ],
    "source_canonique": "vix"
   },
@@ -10057,11 +10102,12 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 15,
+  "nb_anomalies": 16,
   "anomalies": [
-   "USD : synthèse approfondie indisponible (synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "USD : synthèse approfondie abandonnee (synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "CHF : synthèse approfondie abandonnee (synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "CAD : synthèse approfondie indisponible (synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CAD : synthèse approfondie abandonnee (synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "8 moteurs du marché : direction recalculée après le texte du modèle pour thème dominant, 5 : le texte décrit les chiffres du moment de sa rédaction",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : CHF/Taux directeur : publication manquée (prévue le 10/12, aucun « réel » reçu)",
    "tableau macro : CAD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
