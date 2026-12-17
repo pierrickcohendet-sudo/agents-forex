@@ -1,30 +1,24 @@
 {
  "date": "2026-12-17",
  "tentatives": [
-  "2026-12-17T01:53:15+00:00"
+  "2026-12-17T01:53:15+00:00",
+  "2026-12-17T08:56:46+00:00"
  ],
  "journal": {
   "par": "secours groq/openai/gpt-oss-120b",
-  "erreur": "modèle principal : BudgetEpuise : indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : plafond de sé",
+  "erreur": "modèle principal : PlafondAnalyse : moteurs:intros : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : ignoré (disjoncteur)",
   "acceptes": [
+   "1",
    "2",
    "3",
    "4",
    "5",
-   "7"
+   "6",
+   "7",
+   "8"
   ],
-  "rejetes": {
-   "1": [
-    "phrase sans fait chiffré ni date : Les devises soutenues sont l'USD, le JPY et le CHF, toutes affectées par le régime risk_of"
-   ],
-   "6": [
-    "phrase sans fait chiffré ni date : Cette dynamique a soutenu l'USD, le JPY et le CHF, toutes bénéficiant du canal refuge."
-   ],
-   "8": [
-    "phrase sans fait chiffré ni date : Aucun événement futur n'est indiqué dans les données fournies."
-   ]
-  },
-  "motif": "première tentative du jour"
+  "rejetes": {},
+  "motif": "version du jour en rédaction Python : nouvelle tentative après la remise à zéro du quota (08:15 UTC)"
  },
  "textes": {
   "2": {
@@ -45,6 +39,18 @@
   },
   "7": {
    "texte": "Le moteur Prix et positionnement a franchi le seuil le 2026-12-17 avec un indice USD synthétique en hausse de +1,01 % sur 5 jours, dépassant le seuil de ±0,30 % et indiquant un Dollar haussier en mode Risk off ; le RSI 14 de l'USD était de 77,8 le même jour, en hausse de 4,5 points sur 4 semaines. Les écarts à la moyenne mobile 200 jours ont montré des pressions sur le GBP (−4,43 %), l'EUR (−6,47 %), le CHF (−7,11 %), le CAD (−3,32 %), l'AUD (−8,46 %) et le NZD (−7,45 %) le 2026-12-17. Le COT indique un net spéculatif négatif pour l'AUD de −78 962 contrats le 2026-12-14, et pour l'EUR de −75 755 contrats le même jour, renforçant la pression sur ces devises.",
+   "par": "secours groq/openai/gpt-oss-120b"
+  },
+  "1": {
+   "texte": "Le 17 / 12 / 2026, le moteur Thème dominant a franchi le seuil avec 3 moteurs alignés sur 7, ce qui indique un Dollar haussier en mode risk‑off ; le Score USD a chuté de 26 pts à 69, tandis que le Score CAD a progressé de 6 pts à 32, renforçant le soutien du USD, JPY et CHF et la pression sur le CAD, l’AUD et le NZD ; la surprise globale sur 9 devises a atteint +0,30 le même jour, ce qui confirme la dynamique haussière du dollar et laisse présager une poursuite de la tendance tant que les moteurs restent alignés.",
+   "par": "secours groq/openai/gpt-oss-120b"
+  },
+  "6": {
+   "texte": "Le 17 / 12 / 2026, le moteur Géopolitique a franchi le seuil avec 4 titres « refuge » liés aux conflits, soutenant le Dollar haussier en mode risk‑off ; les titres de sanctions étaient au nombre de 3 et ceux d’énergie de 1, tandis que le Brent a baissé de 1,13 % entre le 14 / 12 / 2026 et le 15 / 12 / 2026, reflétant l’impact des tensions géopolitiques ; ce contexte renforce le soutien du USD, JPY et CHF et laisse présager une persistance du sentiment refuge tant que les titres de conflit restent élevés.",
+   "par": "secours groq/openai/gpt-oss-120b"
+  },
+  "8": {
+   "texte": "Le 15 / 12 / 2026, le moteur Commerce et flux a franchi le seuil avec le Brent en baisse de –10,34 % sur 4 semaines, maintenant le Dollar neutre ; les stocks de brut US étaient de 422,5 M le 11 / 12 / 2026, en hausse de 1,12 % sur 4 semaines, tandis que le pétrole WTI était à 77,73 $ le même jour, en chute de 13,18 % sur 4 semaines, soutenant le JPY et exerçant une pression sur le CAD ; l’indice or (2 236) a également reculé de 3,55 % sur 4 semaines, renforçant le profil de risque limité.",
    "par": "secours groq/openai/gpt-oss-120b"
   }
  }

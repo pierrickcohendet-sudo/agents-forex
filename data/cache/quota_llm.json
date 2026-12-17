@@ -1,28 +1,26 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "modeles": {
   "gemini-3.5-flash": {
-   "appels": 20,
-   "epuise_jusqu_a": "2026-12-16T07:59:59+00:00",
-   "pannes": 1
+   "appels": 16,
+   "epuise_jusqu_a": "2026-12-18T07:59:59+00:00",
+   "pannes": 7
   },
   "gemini-3.8-flash": {
-   "appels": 14,
+   "appels": 4,
    "epuise_jusqu_a": "2026-12-16T07:59:59+00:00",
-   "pannes": 15
+   "pannes": 8
   },
   "gemini-3.5-flash-lite": {
    "appels": 2,
    "epuise_jusqu_a": null
   }
  },
- "engrenages_faits": true,
+ "engrenages_faits": false,
  "categories": {
   "documentaire": 5,
-  "engrenages": 2,
-  "devises": 6,
-  "reste": 12,
-  "rapport": 11
+  "reste": 10,
+  "rapport": 7
  },
  "etiquettes": {
   "documentaire:g1": {
@@ -30,41 +28,12 @@
    "echecs": 0,
    "ok": true
   },
+  "documentaire:g1:correction": {
+   "appels": 2,
+   "echecs": 0,
+   "ok": true
+  },
   "documentaire:g2": {
-   "appels": 1,
-   "echecs": 0,
-   "ok": true
-  },
-  "documentaire:g2:correction": {
-   "appels": 1,
-   "echecs": 0,
-   "ok": true
-  },
-  "engrenages": {
-   "appels": 2,
-   "echecs": 1,
-   "ok": true,
-   "types": {
-    "delai": 1
-   },
-   "dernier_echec": "delai"
-  },
-  "analyses:USD-EUR-GBP": {
-   "appels": 2,
-   "echecs": 0,
-   "ok": true
-  },
-  "analyses:JPY-CHF-CAD": {
-   "appels": 2,
-   "echecs": 0,
-   "ok": true
-  },
-  "analyses:AUD-NZD-CNY": {
-   "appels": 2,
-   "echecs": 0,
-   "ok": true
-  },
-  "etat_du_monde": {
    "appels": 1,
    "echecs": 1,
    "ok": true,
@@ -73,10 +42,19 @@
    },
    "dernier_echec": "503"
   },
-  "synthese:USD": {
+  "etat_du_monde": {
    "appels": 1,
    "echecs": 0,
    "ok": true
+  },
+  "synthese:USD": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 2
+   },
+   "dernier_echec": "503"
   },
   "synthese:EUR": {
    "appels": 1,
@@ -90,28 +68,53 @@
   },
   "synthese:JPY": {
    "appels": 1,
-   "echecs": 0,
-   "ok": true
+   "echecs": 1,
+   "ok": true,
+   "types": {
+    "503": 1
+   },
+   "dernier_echec": "503"
   },
   "synthese:CHF": {
    "appels": 1,
-   "echecs": 0,
-   "ok": true
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "json_invalide": 1,
+    "delai": 1
+   },
+   "dernier_echec": "delai",
+   "run_echec": "2026-12-17T08:23:57.979677+00:00",
+   "echecs_runs": 1
   },
   "synthese:CAD": {
-   "appels": 1,
-   "echecs": 0,
-   "ok": true
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 2
+   },
+   "dernier_echec": "503"
   },
   "synthese:AUD": {
    "appels": 1,
-   "echecs": 0,
-   "ok": true
+   "echecs": 1,
+   "ok": true,
+   "types": {
+    "503": 1
+   },
+   "dernier_echec": "503"
   },
   "synthese:NZD": {
-   "appels": 1,
-   "echecs": 0,
-   "ok": true
+   "appels": 2,
+   "echecs": 1,
+   "ok": true,
+   "types": {
+    "json_invalide": 1
+   },
+   "dernier_echec": "json_invalide",
+   "run_echec": "2026-12-17T08:23:57.979677+00:00",
+   "echecs_runs": 1
   },
   "synthese:CNY": {
    "appels": 1,
@@ -119,9 +122,13 @@
    "ok": true
   },
   "critique": {
-   "appels": 1,
-   "echecs": 0,
-   "ok": true
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "503": 2
+   },
+   "dernier_echec": "503"
   },
   "paires:synthese": {
    "appels": 1,
@@ -135,22 +142,13 @@
   },
   "rapport:analyse": {
    "appels": 1,
-   "echecs": 1,
-   "ok": true,
-   "types": {
-    "503": 1
-   },
-   "dernier_echec": "503"
+   "echecs": 0,
+   "ok": true
   },
   "rapport:synthese_1": {
-   "appels": 2,
-   "echecs": 5,
-   "ok": true,
-   "types": {
-    "delai": 2,
-    "503": 3
-   },
-   "dernier_echec": "503"
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
   },
   "rapport:synthese_2": {
    "appels": 1,
@@ -158,14 +156,9 @@
    "ok": true
   },
   "rapport:synthese_3": {
-   "appels": 3,
-   "echecs": 4,
-   "ok": true,
-   "types": {
-    "delai": 2,
-    "503": 2
-   },
-   "dernier_echec": "503"
+   "appels": 1,
+   "echecs": 0,
+   "ok": true
   },
   "rapport:synthese_5": {
    "appels": 1,
@@ -173,45 +166,53 @@
    "ok": true
   },
   "rapport:synthese_6": {
-   "appels": 1,
+   "appels": 0,
    "echecs": 2,
-   "ok": true,
+   "ok": false,
    "types": {
-    "503": 2
+    "429": 1,
+    "503": 1
    },
    "dernier_echec": "503"
   },
   "rapport:synthese_7": {
    "appels": 1,
-   "echecs": 2,
+   "echecs": 1,
    "ok": true,
    "types": {
-    "503": 2
+    "503": 1
    },
    "dernier_echec": "503"
   },
-  "documentaire:g1:correction": {
-   "appels": 1,
-   "echecs": 0,
-   "ok": true
+  "moteurs:intros": {
+   "appels": 0,
+   "echecs": 2,
+   "ok": false,
+   "types": {
+    "delai": 1,
+    "503": 1
+   },
+   "dernier_echec": "503"
   }
  },
  "echecs": {
-  "503": 11,
-  "delai": 5
+  "503": 12,
+  "json_invalide": 2,
+  "delai": 2,
+  "429": 1
  },
  "faits": [
   "documentaire",
   "devises",
   "rapport"
  ],
- "pannes": 16,
+ "pannes": 15,
  "pannes_avant_correctif": 0,
  "dernier_run": {
-  "id": "2026-12-17T01:41:17.856566+00:00",
-  "envois": 5,
+  "id": "2026-12-17T09:01:01.241406+00:00",
+  "envois": 2,
   "503": 0,
-  "recues": 4,
-  "mode": "complet"
+  "recues": 2,
+  "mode": "complément"
  }
 }
