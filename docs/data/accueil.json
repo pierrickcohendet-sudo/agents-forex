@@ -1,8 +1,8 @@
 {
- "genere_le": "2026-12-17T21:19:06+00:00",
- "date_rapport": "2026-12-17",
+ "genere_le": "2026-12-18T00:53:30+00:00",
+ "date_rapport": "2026-12-18",
  "theme": {
-  "titre": "Pas de régime de risque net, dollar en tête",
+  "titre": "Pas de régime de risque net, dollar soutenu",
   "titre_impose": false,
   "direction": {
    "libelle": "Dollar haussier · Risque neutre",
@@ -11,10 +11,10 @@
   "conviction": "moyen",
   "alignes": 3,
   "evaluables": 7,
-  "compte_matrice": "22 actives, 3 n/d, 22 sans règle",
+  "compte_matrice": "24 actives, 3 n/d, 22 sans règle",
   "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risk off). Les autres restent dans leur couloir neutre.",
-  "texte": "Le thème dominant est haussier pour le dollar et orienté risk-off, porté par 3 moteurs haussiers et un environnement de volatilité accrue. Le consensus des signaux directeurs confirme la solidité de ce positionnement d'ensemble.",
-  "texte_source": "modèle"
+  "texte": null,
+  "texte_source": "calcul Python"
  },
  "au_bord": [
   {
@@ -23,8 +23,20 @@
    "devise": null,
    "libelle": "niveau du VIX",
    "texte_valeur": "23,77",
-   "distance_texte": "0,64",
-   "phrase": "niveau du VIX à 23,77 : 0,64 du seuil haut (24,41), soit 6,4 % du couloir neutre",
+   "distance_texte": "0,68",
+   "phrase": "niveau du VIX à 23,77 : 0,68 du seuil haut (24,45), soit 6,9 % du couloir neutre",
+   "etat": "proche",
+   "date": "2026-12-16",
+   "source": "FRED (VIXCLS)"
+  },
+  {
+   "id": "thermometre-5",
+   "engrenage": 5,
+   "devise": null,
+   "libelle": "VIX",
+   "texte_valeur": "23,77",
+   "distance_texte": "1,23",
+   "phrase": "VIX à 23,77 : 1,23 du seuil haut (25,00), soit 11,2 % du couloir neutre",
    "etat": "proche",
    "date": "2026-12-16",
    "source": "FRED (VIXCLS)"
@@ -34,27 +46,15 @@
    "engrenage": 7,
    "devise": "JPY",
    "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY",
-   "texte_valeur": "−1,70 %",
-   "distance_texte": "0,30 %",
-   "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY à −1,70 % : 0,30 % du seuil bas (−2,00 %), soit 7,5 % du couloir neutre",
+   "texte_valeur": "−1,45 %",
+   "distance_texte": "0,55 %",
+   "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY à −1,45 % : 0,55 % du seuil bas (−2,00 %), soit 13,8 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période"
-  },
-  {
-   "id": "couverture-us10a",
-   "engrenage": 4,
-   "devise": null,
-   "libelle": "10 ans US, variation sur 4 semaines",
-   "texte_valeur": "−17 pb",
-   "distance_texte": "4 pb",
-   "phrase": "10 ans US, variation sur 4 semaines à −17 pb : 4 pb du seuil bas (−21 pb), soit 8,7 % du couloir neutre",
-   "etat": "proche",
-   "date": "2026-12-16",
-   "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours"
   }
  ],
- "franchis": 21,
+ "franchis": 23,
  "evenements": [
   {
    "iso_utc": "2026-12-17T23:30+00:00",
@@ -243,16 +243,10 @@
     50.11,
     8.7
    ],
-   "cette_semaine": true,
-   "prochaine": "2026-12-17",
+   "cette_semaine": false,
+   "prochaine": "2027-02-04",
    "taux_texte": "2.50%",
-   "badge": {
-    "sens": "hausse",
-    "texte": "hausse attendue",
-    "pb": 25,
-    "reference": "2.65%",
-    "source_reference": "précédent publié"
-   }
+   "badge": null
   },
   {
    "devise": "GBP",
@@ -261,16 +255,10 @@
     51.51,
     -0.09
    ],
-   "cette_semaine": true,
-   "prochaine": "2026-12-17",
+   "cette_semaine": false,
+   "prochaine": "2027-02-04",
    "taux_texte": "4.00%",
-   "badge": {
-    "sens": "hausse",
-    "texte": "hausse attendue",
-    "pb": 25,
-    "reference": "4.00%",
-    "source_reference": "précédent publié"
-   }
+   "badge": null
   },
   {
    "devise": "JPY",
@@ -349,7 +337,7 @@
   "sources": 22,
   "vertes": 22,
   "alertes": [],
-  "calcule_le": "2026-12-17T21:19:06+00:00"
+  "calcule_le": "2026-12-18T00:53:30+00:00"
  },
  "note": "Tableau de bord du jour : faits datés et lectures historiques, jamais un ordre d'achat ou de vente."
 }
