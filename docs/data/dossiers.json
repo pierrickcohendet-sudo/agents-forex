@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-18T00:47:31+00:00",
+ "genere_le": "2026-12-18T08:52:17+00:00",
  "debut_historique": "2021-10-17",
  "erreurs_collecte": [],
  "engrenages": {
@@ -10,7 +10,7 @@
    "indicateurs": [
     {
      "libelle": "Régime de risque (biais calculé)",
-     "texte": "Neutre",
+     "texte": "Risk Off",
      "detail": "régime de risque global (engrenage 5), sans attribution devise par devise",
      "source": "calcul Python"
     },
@@ -61,9 +61,9 @@
     },
     {
      "date": "2026-12-18",
-     "biais": "neutre",
-     "score_usd": null,
-     "ecart": null
+     "biais": "risk_off",
+     "score_usd": 90,
+     "ecart": -22.7
     }
    ],
    "graphiques": [
@@ -158,6 +158,95 @@
         [
          "2026-12-17",
          69
+        ]
+       ]
+      },
+      {
+       "nom": "GBP",
+       "points": [
+        [
+         "2026-11-13",
+         52
+        ],
+        [
+         "2026-11-18",
+         52
+        ],
+        [
+         "2026-11-19",
+         39
+        ],
+        [
+         "2026-11-20",
+         64
+        ],
+        [
+         "2026-11-21",
+         64
+        ],
+        [
+         "2026-11-25",
+         52
+        ],
+        [
+         "2026-11-27",
+         52
+        ],
+        [
+         "2026-11-28",
+         52
+        ],
+        [
+         "2026-11-30",
+         52
+        ],
+        [
+         "2026-12-02",
+         46
+        ],
+        [
+         "2026-12-04",
+         40
+        ],
+        [
+         "2026-12-05",
+         46
+        ],
+        [
+         "2026-12-07",
+         36
+        ],
+        [
+         "2026-12-09",
+         46
+        ],
+        [
+         "2026-12-10",
+         32
+        ],
+        [
+         "2026-12-11",
+         62
+        ],
+        [
+         "2026-12-12",
+         36
+        ],
+        [
+         "2026-12-14",
+         44
+        ],
+        [
+         "2026-12-15",
+         41
+        ],
+        [
+         "2026-12-16",
+         32
+        ],
+        [
+         "2026-12-17",
+         45
         ]
        ]
       },
@@ -336,21 +425,48 @@
      "type": "barres",
      "titre": "Classement des 9 devises aujourd'hui",
      "unite": "0-100",
-     "barres": [],
+     "barres": [
+      {
+       "nom": "USD",
+       "valeur": 90
+      },
+      {
+       "nom": "GBP",
+       "valeur": 52
+      },
+      {
+       "nom": "JPY",
+       "valeur": 40
+      },
+      {
+       "nom": "AUD",
+       "valeur": 40
+      },
+      {
+       "nom": "CNY",
+       "valeur": 35
+      },
+      {
+       "nom": "CHF",
+       "valeur": 32
+      },
+      {
+       "nom": "CAD",
+       "valeur": 32
+      },
+      {
+       "nom": "NZD",
+       "valeur": 22
+      },
+      {
+       "nom": "EUR",
+       "valeur": 8
+      }
+     ],
      "source": "calcul Python (scores de confluence)",
      "note": null,
-     "absentes": [
-      "USD",
-      "EUR",
-      "GBP",
-      "JPY",
-      "CHF",
-      "CAD",
-      "AUD",
-      "NZD",
-      "CNY"
-     ],
-     "raison": "valeurs indisponibles"
+     "absentes": [],
+     "raison": null
     }
    ],
    "notes": [
@@ -368,14 +484,14 @@
     {
      "id": "score_usd",
      "libelle": "Score USD",
-     "valeur": null,
-     "texte": null,
+     "valeur": 90,
+     "texte": "90",
      "unite": "score",
      "date": "2026-12-18",
      "frequence": null,
      "age_jours": 0,
      "source": "calcul Python (score de confluence 0-100)",
-     "raison": "donnée indisponible",
+     "raison": null,
      "variation": {
       "valeur": -26,
       "unite": "pts",
@@ -481,14 +597,14 @@
     {
      "id": "score_cad",
      "libelle": "Score CAD",
-     "valeur": null,
-     "texte": null,
+     "valeur": 32,
+     "texte": "32",
      "unite": "score",
      "date": "2026-12-18",
      "frequence": null,
      "age_jours": 0,
      "source": "calcul Python (score de confluence 0-100)",
-     "raison": "donnée indisponible",
+     "raison": null,
      "variation": {
       "valeur": 6,
       "unite": "pts",
@@ -594,14 +710,14 @@
     {
      "id": "score_aud",
      "libelle": "Score AUD",
-     "valeur": null,
-     "texte": null,
+     "valeur": 40,
+     "texte": "40",
      "unite": "score",
      "date": "2026-12-18",
      "frequence": null,
      "age_jours": 0,
      "source": "calcul Python (score de confluence 0-100)",
-     "raison": "donnée indisponible",
+     "raison": null,
      "variation": {
       "valeur": 0,
       "unite": "pts",
@@ -711,14 +827,14 @@
     {
      "id": "ecart_max",
      "libelle": "Écart meilleur − moins bon score",
-     "valeur": null,
-     "texte": null,
+     "valeur": 82,
+     "texte": "82",
      "unite": "score",
      "date": "2026-12-18",
      "frequence": null,
      "age_jours": 0,
-     "source": null,
-     "raison": "scores indisponibles",
+     "source": "calcul Python (USD − EUR)",
+     "raison": null,
      "variation": {
       "valeur": -35,
       "unite": "pts",
@@ -1376,14 +1492,14 @@
     {
      "id": "duree_theme",
      "libelle": "Régime actuel depuis",
-     "valeur": 0,
-     "texte": "< 1 sem.",
+     "valeur": null,
+     "texte": null,
      "unite": "semaines",
      "date": "2026-12-18",
      "frequence": null,
      "age_jours": 0,
      "source": "rapports archivés (biais calculé)",
-     "raison": null,
+     "raison": "biais du jour indisponible",
      "variation": null,
      "percentile_5a": null,
      "n_5a": null,
@@ -1394,7 +1510,7 @@
       "periode": "30 jours",
       "raison": "non applicable"
      },
-     "lecture": "régime neutre sans interruption depuis le rapport du 2026-12-18"
+     "lecture": null
     },
     {
      "id": "vix",
@@ -14439,7 +14555,7 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-18T00:47+00:00",
+   "actualites_maj": "2026-12-18T08:52+00:00",
    "actualites_nb_titres_lus": 99,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
@@ -44435,10 +44551,10 @@
    "titre": "Pas de régime de risque net, dollar soutenu",
    "titre_impose": false,
    "texte_python": null,
-   "texte_indisponible": "Texte indisponible : quota du jour atteint",
+   "texte_indisponible": null,
    "phrases_retirees": 0,
-   "texte": null,
-   "texte_redige_par": null,
+   "texte": "Le dollar américain est soutenu par des données économiques très au-dessus des attentes et un biais géopolitique refuge. Trois engrenages sur sept indiquent une hausse de l'USD contre aucun à la baisse.",
+   "texte_redige_par": "Flash 3.5",
    "direction": {
     "dollar": "haussier",
     "risque": "neutre",
@@ -44448,7 +44564,7 @@
     "conviction": 2,
     "conviction_niveau": "moyen",
     "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord)",
-    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Directions dollar des engrenages 2 à 8 : 3 haussières, 0 baissière, 4 neutres ; risque de l'engrenage 5 : neutre"
+    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 90, GBP 52, JPY 40, AUD 40, CNY 35, CHF 32, CAD 32, NZD 22, EUR 8"
    },
    "coherence": {
     "alignes": 3,
@@ -44549,7 +44665,7 @@
      "conviction": 2,
      "conviction_niveau": "moyen",
      "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord)",
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Directions dollar des engrenages 2 à 8 : 3 haussières, 0 baissière, 4 neutres ; risque de l'engrenage 5 : neutre"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 90, GBP 52, JPY 40, AUD 40, CNY 35, CHF 32, CAD 32, NZD 22, EUR 8"
     }
    },
    {
@@ -44669,7 +44785,7 @@
      "conviction": 1,
      "conviction_niveau": "faible",
      "regle": "dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier)",
-     "raison_couleur": "Gris (Dollar neutre) : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier). Chiffre du jour : USD taux directeur 4.14% le 2026-12-15 (hausse, précédent 4.00%)"
+     "raison_couleur": "Gris (Dollar neutre) : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier). Chiffre du jour : USD taux directeur 4.14% le 2026-12-16 (hausse, précédent 4.00%)"
     }
    },
    {
@@ -45305,10 +45421,10 @@
       "conviction": 2,
       "conviction_niveau": "moyen"
      },
-     "a_retenir": "Direction calculée : Dollar haussier · Risque neutre.",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Directions dollar des engrenages 2 à 8 : 3 haussières, 0 baissière, 4 neutres ; risque de l'engrenage 5 : neutre"
+     "a_retenir": "Le dollar américain est soutenu par des données économiques très au-dessus des attentes et un biais géopolitique refuge.",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 90, GBP 52, JPY 40, AUD 40, CNY 35, CHF 32, CAD 32, NZD 22, EUR 8"
     },
     {
      "numero": 1,
@@ -45330,10 +45446,10 @@
       "conviction": 2,
       "conviction_niveau": "moyen"
      },
-     "a_retenir": "Dollar haussier · Risque neutre. Règle Python : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord).",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Directions dollar des engrenages 2 à 8 : 3 haussières, 0 baissière, 4 neutres ; risque de l'engrenage 5 : neutre"
+     "a_retenir": "Le dollar américain est soutenu par des données économiques très au-dessus des attentes et un biais géopolitique refuge.",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 90, GBP 52, JPY 40, AUD 40, CNY 35, CHF 32, CAD 32, NZD 22, EUR 8"
     },
     {
      "numero": 2,
@@ -45355,10 +45471,10 @@
       "conviction": 1,
       "conviction_niveau": "faible"
      },
-     "a_retenir": "Dollar neutre. Règle Python : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier).",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "raison_couleur": "Gris (Dollar neutre) : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier). Chiffre du jour : USD taux directeur 4.14% le 2026-12-15 (hausse, précédent 4.00%)"
+     "a_retenir": "Le rendement US 2 ans s'établit à 4,81 % au 17/12 (+3 pb sur 7 jours).",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
+     "raison_couleur": "Gris (Dollar neutre) : dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier). Chiffre du jour : USD taux directeur 4.14% le 2026-12-16 (hausse, précédent 4.00%)"
     },
     {
      "numero": 3,
@@ -45380,9 +45496,9 @@
       "conviction": 1,
       "conviction_niveau": "faible"
      },
-     "a_retenir": "Dollar haussier. Règle Python : dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier).",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
+     "a_retenir": "L'indice de surprise macroéconomique à 30 jours ressort à +1,70 pour l'USD, contre −0,78 pour l'EUR et +3,00 pour le NZD.",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
      "raison_couleur": "Vert (Dollar haussier) : dollar : indice de surprise 30 j de l'USD (≥ +0,3 haussier, ≤ -0,3 baissier). Chiffre du jour : Indice de surprise 30 j : USD +1.70, EUR -0.78, GBP +0.33, JPY -0.27, CHF +0.03, CAD -0.24, AUD +0.02, NZD +3.00, CNY +0.03"
     },
     {
@@ -45405,9 +45521,9 @@
       "conviction": 1,
       "conviction_niveau": "faible"
      },
-     "a_retenir": "Dollar neutre. Règle Python : dollar : case USD de la matrice d'impact (Neutre : prime de terme 10 ans US, variation sur 4 semaines (prime de risque budgétaire) : −14 pb, aucun effet sur USD).",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
+     "a_retenir": "Le rendement 10 ans US baisse à 4,99 % (−5 pb sur 4 semaines) avec une prime de terme de 0,85 %.",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
      "raison_couleur": "Gris (Dollar neutre) : dollar : case USD de la matrice d'impact (Neutre : prime de terme 10 ans US, variation sur 4 semaines (prime de risque budgétaire) : −14 pb, aucun effet sur USD). Chiffre du jour : USD : 10 ans 4.99 % (-5 pb sur 4 semaines), prime de terme 10 ans 0.85 %, dette / PIB 121.5 % (2026-07)"
     },
     {
@@ -45431,9 +45547,9 @@
       "conviction": 2,
       "conviction_niveau": "moyen"
      },
-     "a_retenir": "Dollar neutre · Risque neutre. Règle Python : risque : VIX (≥ 25 ou +25 % sur 7 j : risk off ; ≤ 14 sans hausse : risk on) ; dollar : indice dollar large Fed sur 7 j (±0,5 %).",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
+     "a_retenir": "Le VIX s'affiche à 23,77 (+14,7 % sur 7 j) et le S&P 500 monte à 6974,08 (+1,17 %).",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
      "raison_couleur": "Gris (Dollar neutre · Risque neutre) : risque : VIX (≥ 25 ou +25 % sur 7 j : risk off ; ≤ 14 sans hausse : risk on) ; dollar : indice dollar large Fed sur 7 j (±0,5 %). Chiffre du jour : VIX 23.77 le 2026-12-16 (+14.7 % sur 7 j)"
     },
     {
@@ -45456,9 +45572,9 @@
       "conviction": 2,
       "conviction_niveau": "moyen"
      },
-     "a_retenir": "Dollar haussier · Risk off. Règle Python : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2.",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
+     "a_retenir": "Les attaques iraniennes sur les pétroliers ont poussé le pétrole en hausse de 4 %.",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
      "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 1, Commerce 3, Sanctions 4, Refuge (conflits) 3"
     },
     {
@@ -45481,9 +45597,9 @@
       "conviction": 3,
       "conviction_niveau": "eleve"
      },
-     "a_retenir": "Dollar haussier · Risk off. Règle Python : dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul).",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
+     "a_retenir": "L'indice synthétique USD progresse de +0,62 % sur 5 j avec un RSI à 69,9.",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
      "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul). Chiffre du jour : Indice USD synthétique +0.62 % sur 5 j, RSI 69.9, tendance de fond haussier"
     },
     {
@@ -45506,9 +45622,9 @@
       "conviction": 2,
       "conviction_niveau": "moyen"
      },
-     "a_retenir": "Dollar neutre. Règle Python : dollar : case USD de la matrice d'impact (Sans règle : aucune règle de cet engrenage ne concerne USD).",
-     "a_retenir_source": "calcul Python",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
+     "a_retenir": "Le Brent recule à 83,33 $ (−17,8 % sur 7 j) et le WTI à 77,73 $ (−7,7 %).",
+     "a_retenir_source": "modèle",
+     "texte_indisponible": null,
      "raison_couleur": "Gris (Dollar neutre) : dollar : case USD de la matrice d'impact (Sans règle : aucune règle de cet engrenage ne concerne USD). Chiffre du jour : WTI 77.73 $ le 2026-12-15 (-7.7 % sur 7 j)"
     }
    ],
@@ -45520,10 +45636,63 @@
     "Hachures : aucune direction déterminée"
    ]
   },
-  "chaines": [],
-  "conflits": [],
-  "statut_texte": "indisponible",
-  "redige_par": null
+  "chaines": [
+   {
+    "titre": "Tensions géopolitiques et réallocation vers la sécurité",
+    "maillons": [
+     {
+      "engrenage": 6,
+      "texte": "L'escalade des attaques iraniennes sur les pétroliers au Moyen-Orient ravive les craintes d'approvisionnement",
+      "non_sourcee": false
+     },
+     {
+      "engrenage": 7,
+      "texte": "Les flux de capitaux délaissent les devises risquées (AUD −1,13 %) au profit des refuges",
+      "non_sourcee": false
+     },
+     {
+      "engrenage": 1,
+      "texte": "Le dollar américain consolide son biais haussier global",
+      "non_sourcee": false
+     }
+    ]
+   },
+   {
+    "titre": "Divergence de surprises économiques et soutien du momentum USD",
+    "maillons": [
+     {
+      "engrenage": 3,
+      "texte": "L'indice de surprise macro ressort très positif sur l'USD (+1,70) et négatif sur l'EUR (−0,78)",
+      "non_sourcee": false
+     },
+     {
+      "engrenage": 7,
+      "texte": "L'indice synthétique USD grimpe de +0,62 % sur 5 jours avec un RSI tendu à 69,9",
+      "non_sourcee": false
+     }
+    ]
+   }
+  ],
+  "conflits": [
+   {
+    "engrenages": [
+     6,
+     8
+    ],
+    "texte": "Les risques géopolitiques font grimper le pétrole de 4 % sur la séance (engrenage 6), alors que les données hebdomadaires montrent un repli marqué du Brent à −17,8 % (engrenage 8).",
+    "origine": "modèle"
+   },
+   {
+    "engrenages": [
+     5,
+     7
+    ],
+    "texte": "Le marché des actions reste optimiste avec un S&P 500 à +1,17 % (engrenage 5), alors que le marché FX affiche un positionnement Risk-Off clair (AUD à −1,13 %, engrenage 7).",
+    "origine": "modèle"
+   }
+  ],
+  "statut_texte": "ok",
+  "redige_par": "Flash 3.5"
  },
  "matrice_impact": {
   "lignes": [
@@ -47554,9 +47723,9 @@
    "cases_total": 72,
    "compte_matrice": "24 actives, 3 n/d, 22 sans règle",
    "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risk off). Les autres restent dans leur couloir neutre.",
-   "texte": null,
-   "texte_source": "calcul Python",
-   "texte_indisponible": "Texte indisponible : quota du jour atteint",
+   "texte": "Le dollar américain est soutenu par des données économiques très au-dessus des attentes et un biais géopolitique refuge. Trois engrenages sur sept indiquent une hausse de l'USD contre aucun à la baisse.",
+   "texte_source": "modèle",
+   "texte_indisponible": null,
    "date_rapport": "2026-12-18"
   },
   "thermometres": [
@@ -49304,54 +49473,88 @@
    }
   ],
   "rendez_vous": {
-   "iso_utc": "2026-12-18T03:30+00:00",
-   "date_paris": "2026-12-18",
-   "heure_paris": "04:30",
+   "iso_utc": "2026-12-21T07:00+00:00",
+   "date_paris": "2026-12-21",
+   "heure_paris": "08:00",
    "heure_connue": true,
-   "devise": "JPY",
-   "evenement": "Décision de la BoJ (taux directeur)",
-   "evenement_en": "BOJ Policy Rate",
+   "devise": "GBP",
+   "evenement": "IPC A/A",
+   "evenement_en": "CPI y/y",
    "traduit": true,
-   "type": "Réunion BC",
+   "type": "Chiffre",
    "impact": "fort",
    "points": "●●●",
-   "precedent": "<1.25%",
-   "consensus": "<1.50%",
+   "precedent": null,
+   "consensus": null,
    "publie": null,
    "source": "ForexFactory, page « mois » (extraction de page, déjà lue pour le tableau macro)",
    "sources": [
-    "ForexFactory, page « mois » (extraction de page, déjà lue pour le tableau macro)",
-    "ForexFactory, flux public JSON de la semaine",
-    "registre macro (ForexFactory, prochaine publication)"
+    "ForexFactory, page « mois » (extraction de page, déjà lue pour le tableau macro)"
    ],
-   "sources_champs": {
-    "precedent": "ForexFactory, flux public JSON de la semaine",
-    "consensus": "ForexFactory, flux public JSON de la semaine"
-   },
+   "sources_champs": {},
    "verifie_le": "2026-12-02T09:16:14+00:00",
-   "engrenage": 2,
+   "engrenage": 3,
    "simulateur": null,
-   "ff_id": 148566,
-   "ff_url": "https://www.forexfactory.com/calendar?day=dec18.2026#detail=148566",
-   "ff_ebase": 641,
-   "officiel": {
-    "source": "Calendrier des réunions de politique monétaire (Banque du Japon)",
-    "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-    "verifie_le": "2026-10-24",
-    "statut": "officiel",
-    "note": "Heure de l'annonce non fixée par la BoJ (en fin de réunion, le second jour)"
+   "ff_id": 151404,
+   "ff_url": "https://www.forexfactory.com/calendar?day=dec21.2026#detail=151404",
+   "ff_ebase": null,
+   "reaction": {
+    "mesure": "force de la devise lue sur GBP/USD, séance suivante, en %",
+    "cote": {
+     "au_dessus": {
+      "n": 1,
+      "mediane": 0.045,
+      "wilson": 27.0,
+      "faible": true
+     },
+     "au_dessous": {
+      "n": 0,
+      "mediane": null,
+      "wilson": null,
+      "faible": true
+     }
+    },
+    "source": "archive des publications du site (depuis le 24/10/2026) et cours sur 5 ans",
+    "lien": "#scenarios",
+    "lecture": "réel au-dessus / au-dessous du consensus (ou du précédent sans consensus)"
    },
-   "badge": null,
-   "raison_badge": "taux publié comme une borne : pas de comparaison chiffrée",
-   "reaction": null,
-   "raison_reaction": "pas d'historique des publications passées pour cet évènement (ALFRED ne couvre que les États-Unis ; archive du site commencée le 24/10/2026)",
-   "statuts": {
-    "consensus": "estimation",
-    "precedent": "confirmé"
-   },
-   "pourquoi": "Pourquoi c'est important : JPY · banques centrales et taux (décisions, ton et anticipations de taux directeurs).",
-   "precedent_texte": "précédent <1,25 %",
-   "te": "https://tradingeconomics.com/japan/interest-rate"
+   "statuts": {},
+   "pourquoi": "Pourquoi c'est important : GBP · chiffres économiques (publications au-dessus ou en dessous du consensus).",
+   "raison_consensus": "pas de consensus publié",
+   "precedent_texte": null,
+   "historique": [
+    [
+     "2026-06-17",
+     "2.8%",
+     "3.0%"
+    ],
+    [
+     "2026-07-22",
+     "2.6%",
+     "2.7%"
+    ],
+    [
+     "2026-08-19",
+     "2.9%",
+     "2.9%"
+    ],
+    [
+     "2026-09-16",
+     "3.1%",
+     "3.1%"
+    ],
+    [
+     "2026-10-21",
+     "3.5%",
+     "3.4%"
+    ],
+    [
+     "2026-11-18",
+     "3.6%",
+     "3.6%"
+    ]
+   ],
+   "te": "https://tradingeconomics.com/united-kingdom/inflation-cpi"
   },
   "fil": {
    "jours": [
@@ -49448,8 +49651,8 @@
       },
       {
        "date": "2026-12-18",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "up",
+       "libelle": "Dollar haussier · Risque neutre"
       }
      ]
     },
@@ -49529,8 +49732,8 @@
       },
       {
        "date": "2026-12-18",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     },
@@ -49610,8 +49813,8 @@
       },
       {
        "date": "2026-12-18",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "up",
+       "libelle": "Dollar haussier"
       }
      ]
     },
@@ -49691,8 +49894,8 @@
       },
       {
        "date": "2026-12-18",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     },
@@ -49772,8 +49975,8 @@
       },
       {
        "date": "2026-12-18",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre · Risque neutre"
       }
      ]
     },
@@ -49853,8 +50056,8 @@
       },
       {
        "date": "2026-12-18",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "dn",
+       "libelle": "Dollar haussier · Risk off"
       }
      ]
     },
@@ -49934,8 +50137,8 @@
       },
       {
        "date": "2026-12-18",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "dn",
+       "libelle": "Dollar haussier · Risk off"
       }
      ]
     },
@@ -50015,8 +50218,8 @@
       },
       {
        "date": "2026-12-18",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     }
@@ -50065,40 +50268,40 @@
     "chiffres": [
      {
       "libelle": "Score USD",
-      "texte": "n/d",
+      "texte": "90",
       "date": "2026-12-18",
       "source": "calcul Python (score de confluence 0-100)",
-      "raison": "donnée indisponible",
+      "raison": null,
       "variation": "−26 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      },
      {
       "libelle": "Score CAD",
-      "texte": "n/d",
+      "texte": "32",
       "date": "2026-12-18",
       "source": "calcul Python (score de confluence 0-100)",
-      "raison": "donnée indisponible",
+      "raison": null,
       "variation": "+6 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      },
      {
       "libelle": "Score AUD",
-      "texte": "n/d",
+      "texte": "40",
       "date": "2026-12-18",
       "source": "calcul Python (score de confluence 0-100)",
-      "raison": "donnée indisponible",
+      "raison": null,
       "variation": "0 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      },
      {
       "libelle": "Écart meilleur − moins bon score",
-      "texte": "n/d",
+      "texte": "82",
       "date": "2026-12-18",
-      "source": null,
-      "raison": "scores indisponibles",
+      "source": "calcul Python (USD − EUR)",
+      "raison": null,
       "variation": "−35 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
@@ -50122,12 +50325,12 @@
      "raison": "pas d'indicateur du simulateur pour ce moteur (thème : synthèse des autres)"
     },
     "lecture": {
-     "texte": null,
-     "source": "calcul Python",
+     "texte": "Le dollar américain est soutenu par des données économiques très au-dessus des attentes et un biais géopolitique refuge. Trois engrenages sur sept indiquent une hausse de l'USD contre aucun à la baisse.",
+     "source": "modèle",
      "phrase_python": "Dollar haussier · Risque neutre. Seuil de thème établi : 3 alignés.",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "redige_par": null,
-     "redige_le": null,
+     "texte_indisponible": null,
+     "redige_par": "Flash 3.5",
+     "redige_le": "2026-12-18T08:22:37+00:00",
      "redige_avant_recalcul": false
     }
    },
@@ -51298,12 +51501,12 @@
      "source": "simulateur d'impact (docs/data/impact.json), 5 ans"
     },
     "lecture": {
-     "texte": null,
-     "source": "calcul Python",
+     "texte": "Le rendement US 2 ans s'établit à 4,81 % au 17/12 (+3 pb sur 7 jours). Le taux directeur effectif américain s'élève à 4,14 % au 16/12.",
+     "source": "modèle",
      "phrase_python": "Dollar neutre. seuils ±10 pb. Fed à 4,14 % effectif, 2 ans +3 pb sur 7 jours.",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "redige_par": null,
-     "redige_le": null,
+     "texte_indisponible": null,
+     "redige_par": "Flash 3.5",
+     "redige_le": "2026-12-18T08:22:37+00:00",
      "redige_avant_recalcul": false
     }
    },
@@ -51561,12 +51764,12 @@
      "source": "simulateur d'impact (docs/data/impact.json), 5 ans"
     },
     "lecture": {
-     "texte": null,
-     "source": "calcul Python",
+     "texte": "L'indice de surprise macroéconomique à 30 jours ressort à +1,70 pour l'USD, contre −0,78 pour l'EUR et +3,00 pour le NZD.",
+     "source": "modèle",
      "phrase_python": "Dollar haussier. seuils ±0,30. Plus fortes surprises ailleurs : NZD +3,00, EUR −0,78.",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "redige_par": null,
-     "redige_le": null,
+     "texte_indisponible": null,
+     "redige_par": "Flash 3.5",
+     "redige_le": "2026-12-18T08:22:37+00:00",
      "redige_avant_recalcul": false
     }
    },
@@ -52754,12 +52957,12 @@
      "source": "simulateur d'impact (docs/data/impact.json), 5 ans"
     },
     "lecture": {
-     "texte": null,
-     "source": "calcul Python",
+     "texte": "Le rendement 10 ans US baisse à 4,99 % (−5 pb sur 4 semaines) avec une prime de terme de 0,85 %. La dette brute des États-Unis atteint 121,5 % du PIB.",
+     "source": "modèle",
      "phrase_python": "Dollar neutre. seuils haut 20 pb. 10 ans US 4,99 %, dette fédérale / PIB 121,5 % (2026-07).",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "redige_par": null,
-     "redige_le": null,
+     "texte_indisponible": null,
+     "redige_par": "Flash 3.5",
+     "redige_le": "2026-12-18T08:22:37+00:00",
      "redige_avant_recalcul": false
     }
    },
@@ -54564,12 +54767,12 @@
      "source": "simulateur d'impact (docs/data/impact.json), 5 ans"
     },
     "lecture": {
-     "texte": null,
-     "source": "calcul Python",
+     "texte": "Le VIX s'affiche à 23,77 (+14,7 % sur 7 j) et le S&P 500 monte à 6974,08 (+1,17 %). L'indice or (proxy) recule de 4,49 % sur 7 j à 2217,36.",
+     "source": "modèle",
      "phrase_python": "Dollar neutre · Risque neutre. seuils bas 14,00 / haut 25,00. Indice dollar +0,46 % sur 7 jours, VIX à 23,8.",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "redige_par": null,
-     "redige_le": null,
+     "texte_indisponible": null,
+     "redige_par": "Flash 3.5",
+     "redige_le": "2026-12-18T08:22:37+00:00",
      "redige_avant_recalcul": false
     }
    },
@@ -55075,12 +55278,12 @@
      "source": "simulateur d'impact (docs/data/impact.json), 5 ans"
     },
     "lecture": {
-     "texte": null,
-     "source": "calcul Python",
+     "texte": "Les attaques iraniennes sur les pétroliers ont poussé le pétrole en hausse de 4 %. 3 titres soulignent le canal refuge vers USD, JPY et CHF.",
+     "source": "modèle",
      "phrase_python": "Dollar haussier · Risk off. seuils haut 3. Canaux : sanctions 4, commerce 3, refuge (conflits) 3, énergie 1.",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "redige_par": null,
-     "redige_le": null,
+     "texte_indisponible": null,
+     "redige_par": "Flash 3.5",
+     "redige_le": "2026-12-18T08:22:37+00:00",
      "redige_avant_recalcul": false
     }
    },
@@ -56018,12 +56221,12 @@
      "source": "simulateur d'impact (docs/data/impact.json), 5 ans"
     },
     "lecture": {
-     "texte": null,
-     "source": "calcul Python",
+     "texte": "L'indice synthétique USD progresse de +0,62 % sur 5 j avec un RSI à 69,9. L'AUD chute de −1,13 % et le CHF de −0,62 %.",
+     "source": "modèle",
      "phrase_python": "Dollar haussier · Risk off. seuils ±0,30 %. RSI USD 69,9, +0,62 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "redige_par": null,
-     "redige_le": null,
+     "texte_indisponible": null,
+     "redige_par": "Flash 3.5",
+     "redige_le": "2026-12-18T08:22:37+00:00",
      "redige_avant_recalcul": false
     }
    },
@@ -57333,12 +57536,12 @@
      "source": "simulateur d'impact (docs/data/impact.json), 5 ans"
     },
     "lecture": {
-     "texte": null,
-     "source": "calcul Python",
+     "texte": "Le Brent recule à 83,33 $ (−17,8 % sur 7 j) et le WTI à 77,73 $ (−7,7 %). Les stocks de brut US hors réserve baissent de 2,1 M barils.",
+     "source": "modèle",
      "phrase_python": "Dollar neutre. seuils ±10,00 %. Stocks −2,1 M de barils sur la semaine, Brent à 83,33 $.",
-     "texte_indisponible": "Texte indisponible : quota du jour atteint",
-     "redige_par": null,
-     "redige_le": null,
+     "texte_indisponible": null,
+     "redige_par": "Flash 3.5",
+     "redige_le": "2026-12-18T08:22:37+00:00",
      "redige_avant_recalcul": false
     }
    }
