@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-18T14:19:50+00:00",
+ "genere_le": "2026-12-18T15:06:22+00:00",
  "date_rapport": "2026-12-18",
  "theme": {
   "titre": "Pas de régime de risque net, dollar soutenu",
@@ -11,36 +11,12 @@
   "conviction": "moyen",
   "alignes": 3,
   "evaluables": 7,
-  "compte_matrice": "24 actives, 3 n/d, 22 sans règle",
+  "compte_matrice": "21 actives, 3 n/d, 22 sans règle",
   "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risk off). Les autres restent dans leur couloir neutre.",
   "texte": null,
   "texte_source": "calcul Python"
  },
  "au_bord": [
-  {
-   "id": "couverture-vix",
-   "engrenage": 5,
-   "devise": null,
-   "libelle": "niveau du VIX",
-   "texte_valeur": "23,77",
-   "distance_texte": "0,68",
-   "phrase": "niveau du VIX à 23,77 : 0,68 du seuil haut (24,45), soit 6,9 % du couloir neutre",
-   "etat": "proche",
-   "date": "2026-12-16",
-   "source": "FRED (VIXCLS)"
-  },
-  {
-   "id": "thermometre-5",
-   "engrenage": 5,
-   "devise": null,
-   "libelle": "VIX",
-   "texte_valeur": "23,77",
-   "distance_texte": "1,23",
-   "phrase": "VIX à 23,77 : 1,23 du seuil haut (25,00), soit 11,2 % du couloir neutre",
-   "etat": "proche",
-   "date": "2026-12-16",
-   "source": "FRED (VIXCLS)"
-  },
   {
    "id": "ecart_mm200-JPY",
    "engrenage": 7,
@@ -52,9 +28,33 @@
    "etat": "proche",
    "date": "2026-12-18",
    "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période"
+  },
+  {
+   "id": "cot_percentile_52s-EUR",
+   "engrenage": 7,
+   "devise": "EUR",
+   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR",
+   "texte_valeur": "21e pct",
+   "distance_texte": "11 pts",
+   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR à 21e pct : 11 points du seuil bas (10e pct), soit 13,8 % du couloir neutre",
+   "etat": "proche",
+   "date": "2026-12-14",
+   "source": "CFTC (COT legacy, positions nettes non commerciales)"
+  },
+  {
+   "id": "cot_percentile_52s-CHF",
+   "engrenage": 7,
+   "devise": "CHF",
+   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF",
+   "texte_valeur": "79e pct",
+   "distance_texte": "11 pts",
+   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF à 79e pct : 11 points du seuil haut (90e pct), soit 13,8 % du couloir neutre",
+   "etat": "proche",
+   "date": "2026-12-14",
+   "source": "CFTC (COT legacy, positions nettes non commerciales)"
   }
  ],
- "franchis": 23,
+ "franchis": 22,
  "evenements": [
   {
    "iso_utc": "2026-12-18T13:30+00:00",
@@ -247,7 +247,7 @@
   "sources": 22,
   "vertes": 22,
   "alertes": [],
-  "calcule_le": "2026-12-18T14:19:50+00:00"
+  "calcule_le": "2026-12-18T15:06:22+00:00"
  },
  "note": "Tableau de bord du jour : faits datés et lectures historiques, jamais un ordre d'achat ou de vente."
 }

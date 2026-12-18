@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-18T14:19:50+00:00",
+ "genere_le": "2026-12-18T15:06:22+00:00",
  "date": "2026-12-18",
- "rapport_genere_le": "2026-12-18T14:19:33+00:00",
+ "rapport_genere_le": "2026-12-18T15:06:12+00:00",
  "titre": "Journée Banque du Japon : décision à 04:30",
  "titre_source": "décision de banque centrale du jour (Agenda)",
  "lignes": [
@@ -395,20 +395,6 @@
   "paire": "USD/JPY",
   "paire_bougies": true,
   "bougies_30min": [
-   [
-    "2026-12-15 11:30:00",
-    161.91899,
-    161.95514,
-    161.91063,
-    161.94586
-   ],
-   [
-    "2026-12-15 12:00:00",
-    161.94383,
-    162.10551,
-    161.93575,
-    162.03364
-   ],
    [
     "2026-12-15 12:30:00",
     162.03294,
@@ -1441,9 +1427,23 @@
    [
     "2026-12-18 14:00:00",
     161.64806,
-    161.69471,
+    161.70267,
     161.64806,
-    161.68492
+    161.70044
+   ],
+   [
+    "2026-12-18 14:30:00",
+    161.69478,
+    161.74762,
+    161.58673,
+    161.65899
+   ],
+   [
+    "2026-12-18 15:00:00",
+    161.67513,
+    161.72431,
+    161.67513,
+    161.70744
    ]
   ],
   "raison_bougies": null,
@@ -1472,51 +1472,6 @@
  ],
  "au_bord": [
   {
-   "id": "couverture-vix",
-   "engrenage": 5,
-   "devise": null,
-   "libelle": "niveau du VIX",
-   "effet_haut": "devises confirmées : CAD, NZD",
-   "effet_bas": null,
-   "valeur": 23.77,
-   "texte_valeur": "23,77",
-   "unite": "pts",
-   "date": "2026-12-16",
-   "source": "FRED (VIXCLS)",
-   "seuil_bas": 14.51,
-   "seuil_haut": 24.454,
-   "declencheur": null,
-   "neutralise": null,
-   "etat": "proche",
-   "distance": 0.684,
-   "distance_pct": 6.9,
-   "cote": "haut",
-   "distance_texte": "0,68",
-   "phrase": "niveau du VIX à 23,77 : 0,68 du seuil haut (24,45), soit 6,9 % du couloir neutre"
-  },
-  {
-   "id": "thermometre-5",
-   "engrenage": 5,
-   "devise": null,
-   "libelle": "VIX",
-   "effet_haut": "Risk off",
-   "effet_bas": "Risk on",
-   "valeur": 23.77,
-   "texte_valeur": "23,77",
-   "unite": "pts",
-   "date": "2026-12-16",
-   "source": "FRED (VIXCLS)",
-   "seuil_bas": 14,
-   "seuil_haut": 25,
-   "neutralise": null,
-   "etat": "proche",
-   "distance": 1.23,
-   "distance_pct": 11.2,
-   "cote": "haut",
-   "distance_texte": "1,23",
-   "phrase": "VIX à 23,77 : 1,23 du seuil haut (25,00), soit 11,2 % du couloir neutre"
-  },
-  {
    "id": "ecart_mm200-JPY",
    "engrenage": 7,
    "devise": "JPY",
@@ -1536,6 +1491,48 @@
    "cote": "bas",
    "distance_texte": "0,55 %",
    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY à −1,45 % : 0,55 % du seuil bas (−2,00 %), soit 13,8 % du couloir neutre"
+  },
+  {
+   "id": "cot_percentile_52s-EUR",
+   "engrenage": 7,
+   "devise": "EUR",
+   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR",
+   "effet_haut": "EUR +1 (règle 7)",
+   "effet_bas": "EUR −1 (règle 7)",
+   "valeur": 21,
+   "texte_valeur": "21e pct",
+   "unite": "percentile",
+   "date": "2026-12-14",
+   "source": "CFTC (COT legacy, positions nettes non commerciales)",
+   "seuil_bas": 10,
+   "seuil_haut": 90,
+   "etat": "proche",
+   "distance": 11,
+   "distance_pct": 13.8,
+   "cote": "bas",
+   "distance_texte": "11 pts",
+   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR à 21e pct : 11 points du seuil bas (10e pct), soit 13,8 % du couloir neutre"
+  },
+  {
+   "id": "cot_percentile_52s-CHF",
+   "engrenage": 7,
+   "devise": "CHF",
+   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF",
+   "effet_haut": "CHF +1 (règle 7)",
+   "effet_bas": "CHF −1 (règle 7)",
+   "valeur": 79,
+   "texte_valeur": "79e pct",
+   "unite": "percentile",
+   "date": "2026-12-14",
+   "source": "CFTC (COT legacy, positions nettes non commerciales)",
+   "seuil_bas": 10,
+   "seuil_haut": 90,
+   "etat": "proche",
+   "distance": 11,
+   "distance_pct": 13.8,
+   "cote": "haut",
+   "distance_texte": "11 pts",
+   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF à 79e pct : 11 points du seuil haut (90e pct), soit 13,8 % du couloir neutre"
   }
  ],
  "marches": [
@@ -1651,8 +1648,8 @@
   },
   {
    "actif": "EUR/USD",
-   "niveau": 1.06859,
-   "variation_j1": -0.39,
+   "niveau": 1.06763,
+   "variation_j1": -0.48,
    "variation_5j": -0.54,
    "unite": "%",
    "serie_30j": [
@@ -1752,7 +1749,7 @@
    "categorie": "fx",
    "decimales": 4,
    "suffixe": "",
-   "heure": "2026-12-18T14:19+00:00",
+   "heure": "2026-12-18T15:05+00:00",
    "source": "Twelve Data (/quote) ; série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
    "statut": "provisoire",
    "alerte_fraicheur": null,
@@ -1761,8 +1758,8 @@
   },
   {
    "actif": "GBP/USD",
-   "niveau": 1.27894,
-   "variation_j1": -0.05,
+   "niveau": 1.27721,
+   "variation_j1": -0.18,
    "variation_5j": -1.01,
    "unite": "%",
    "serie_30j": [
@@ -1862,7 +1859,7 @@
    "categorie": "fx",
    "decimales": 4,
    "suffixe": "",
-   "heure": "2026-12-18T14:19+00:00",
+   "heure": "2026-12-18T15:05+00:00",
    "source": "Twelve Data (/quote) ; série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
    "statut": "provisoire",
    "alerte_fraicheur": null,
@@ -1871,8 +1868,8 @@
   },
   {
    "actif": "USD/JPY",
-   "niveau": 161.67291,
-   "variation_j1": 0.13,
+   "niveau": 161.71653,
+   "variation_j1": 0.16,
    "variation_5j": 0.13,
    "unite": "%",
    "serie_30j": [
@@ -1972,7 +1969,7 @@
    "categorie": "fx",
    "decimales": 2,
    "suffixe": "",
-   "heure": "2026-12-18T14:19+00:00",
+   "heure": "2026-12-18T15:05+00:00",
    "source": "Twelve Data (/quote) ; série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
    "statut": "provisoire",
    "alerte_fraicheur": null,
@@ -2335,15 +2332,11 @@
   },
   {
    "actif": "VIX",
-   "niveau": 23.77,
-   "variation_j1": -1.63,
-   "variation_5j": 3.04,
+   "niveau": 20.38,
+   "variation_j1": -3.39,
+   "variation_5j": -5.85,
    "unite": "pts",
    "serie_30j": [
-    [
-     "2026-11-16",
-     22.91
-    ],
     [
      "2026-11-17",
      25.46
@@ -2431,16 +2424,20 @@
     [
      "2026-12-16",
      23.77
+    ],
+    [
+     "2026-12-17",
+     20.38
     ]
    ],
    "categorie": "vix",
    "decimales": 2,
    "suffixe": "",
-   "heure": "2026-12-16",
+   "heure": "2026-12-17",
    "source": "FRED (VIXCLS)",
    "statut": "confirmé",
    "alerte_fraicheur": null,
-   "lecture": "Volatilité en hausse sur 5 séances : aversion au risque (repli J-1 dans une hausse sur 5 séances)",
+   "lecture": "Volatilité en baisse sur 5 séances : appétit pour le risque",
    "raison": null
   }
  ],
