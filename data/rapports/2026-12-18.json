@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-18T09:33:05+00:00",
+  "genere_le": "2026-12-18T10:25:29+00:00",
   "appels_llm": [
    {
     "heure": "09:21",
@@ -257,7 +257,7 @@
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 4,
+   "refus_budget_ce_run": 0,
    "budget": {
     "plafond": 60,
     "mode": "complément",
@@ -285,15 +285,15 @@
     "consomme_run": {
      "documentaire": 0,
      "engrenages": 0,
-     "rapport": 8,
-     "devises": 2,
-     "reste": 8
+     "rapport": 0,
+     "devises": 0,
+     "reste": 0
     },
     "total_jour": 22,
     "plafond_run": 45,
-    "recues_run": 18,
+    "recues_run": 0,
     "pannes_jour": 14,
-    "pannes_run": 12,
+    "pannes_run": 0,
     "plafond_pannes": 20,
     "mode_panne": false,
     "pannes_avant_correctif": 0,
@@ -301,10 +301,7 @@
      "429": 2,
      "503": 12
     },
-    "echecs_run": {
-     "503": 11,
-     "429": 1
-    },
+    "echecs_run": {},
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
@@ -488,27 +485,27 @@
      "epuise_jusqu_a": "2026-12-19T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 21
+     "sauts_ce_run": 8
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 2,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-19T07:59:59+00:00",
-     "appels_ce_run": 4,
-     "reussites_ce_run": 2,
-     "sauts_ce_run": 17
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 8
     },
     "gemini-3.5-flash-lite": {
      "appels_aujourdhui": 20,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 19,
-     "reussites_ce_run": 16,
-     "sauts_ce_run": 0
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 8
     }
    }
   },
-  "resume_quota": "Gemini : 22/60, engrenages : en attente — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 8, devises 2, reste 8 (jour : 22/60) ; échecs ce run : 429 × 1, 503 × 11 ; tentatives en panne (hors budget) : 12 ce run, 14/20 aujourd'hui ; réponses reçues ce run : 18/45 ; analyses : analyses:AUD-NZD-CNY à rejouer (503), analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique faite, documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, documentaire:g2:correction faite, engrenages à rejouer (503), etat_du_monde faite, paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 faite, rapport:synthese_3 faite, rapport:synthese_4 faite, rapport:synthese_6 faite, rapport:synthese_7 faite, synthese:CAD faite, synthese:CHF à rejouer (503), synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:USD faite",
+  "resume_quota": "Gemini : 22/60, engrenages : en attente (quota du jour atteint ; directions et titre en calcul Python) — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 22/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 14/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY à rejouer (503), analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique faite, documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, documentaire:g2:correction faite, engrenages à rejouer (503), etat_du_monde faite, paires:synthese faite, rapport:analyse faite, rapport:redaction faite, rapport:synthese_1 faite, rapport:synthese_2 faite, rapport:synthese_3 faite, rapport:synthese_4 faite, rapport:synthese_6 faite, rapport:synthese_7 faite, synthese:CAD faite, synthese:CHF à rejouer (503), synthese:EUR faite, synthese:GBP faite, synthese:JPY faite, synthese:USD faite",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 1,
@@ -589,6 +586,40 @@
       "ouvert_a_l_appel": null,
       "echecs_consecutifs": 0,
       "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "10:28",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 8,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 8
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 8
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 8
      }
     ]
    }
@@ -684,9 +715,10 @@
   },
   "engrenages": {
    "statut": "indisponible",
-   "raison": "engrenages : 2 appels déjà faits pendant ce run (repli Python)",
+   "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-18T09:22:50+00:00",
+   "genere_le": "2026-12-18T10:25:29+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -706,7 +738,12 @@
        "dollar": "calcul Python",
        "risque": "calcul Python"
       },
-      "devises_concernees": [],
+      "devises_concernees": [
+       "USD",
+       "GBP",
+       "EUR",
+       "CAD"
+      ],
       "texte": ""
      },
      "comprendre": "",
@@ -717,6 +754,7 @@
       "justification": ""
      },
      "source_ids": [
+      "src_131",
       "src_169"
      ],
      "donnees_calculees": [
@@ -731,7 +769,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 2,
@@ -827,7 +865,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 3,
@@ -883,7 +921,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 4,
@@ -961,7 +999,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 5,
@@ -1041,7 +1079,7 @@
       "si_bas": "Risk on",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 6,
@@ -1101,7 +1139,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 7,
@@ -1172,7 +1210,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 8,
@@ -1272,7 +1310,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     }
    ],
    "chaines": [],
@@ -1303,8 +1341,8 @@
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "repli_python": true,
-   "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
-   "rafraichi_le": "2026-12-18T09:29:24+00:00"
+   "texte_indisponible": "Texte indisponible : quota du jour atteint",
+   "rafraichi_le": "2026-12-18T10:25:29+00:00"
   },
   "classement_devises": [
    {
@@ -3276,9 +3314,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:CHF : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-18T09:32:35+00:00"
+    "genere_le": "2026-12-18T10:25:29+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.03,
@@ -3756,12 +3795,12 @@
    "risk_on_off": "on",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota",
+   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota)",
+    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
     "source_id": null
    },
    "detail_score": [],
@@ -3913,6 +3952,10 @@
     {
      "date": "2026-12-17",
      "score": 44
+    },
+    {
+     "date": "2026-12-18",
+     "score": 40
     }
    ]
   },
@@ -3921,12 +3964,12 @@
    "risk_on_off": "on",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota",
+   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota)",
+    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
     "source_id": null
    },
    "detail_score": [],
@@ -4078,6 +4121,10 @@
     {
      "date": "2026-12-17",
      "score": 30
+    },
+    {
+     "date": "2026-12-18",
+     "score": 22
     }
    ]
   },
@@ -4086,12 +4133,12 @@
    "risk_on_off": "neutre",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota",
+   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota)",
+    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
     "source_id": null
    },
    "detail_score": [],
@@ -4253,6 +4300,10 @@
     {
      "date": "2026-12-17",
      "score": 32
+    },
+    {
+     "date": "2026-12-18",
+     "score": 35
     }
    ]
   }
@@ -8645,6 +8696,7 @@
    "tableau macro : CAD/CPI core annuel : publication manquée (prévue le 14/12, aucun « réel » reçu)",
    "tableau macro : EUR/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
    "tableau macro : JPY/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
+   "tableau macro : NZD/PIB trimestriel : publication manquée (prévue le 16/12, aucun « réel » reçu)",
    "tableau macro : EUR/PMI manufacturier : publication manquée (prévue le 16/12, aucun « réel » reçu)",
    "tableau macro : GBP/PMI manufacturier : publication manquée (prévue le 16/12, aucun « réel » reçu)",
    "tableau macro : JPY/PMI manufacturier : publication manquée (prévue le 01/12, aucun « réel » reçu)",
@@ -8659,8 +8711,7 @@
    "tableau macro : GBP/Taux de chômage : publication manquée (prévue le 15/12, aucun « réel » reçu)",
    "tableau macro : JPY/Taux de chômage : publication manquée (prévue le 30/11, aucun « réel » reçu)",
    "tableau macro : CHF/Taux de chômage : publication manquée (prévue le 07/12, aucun « réel » reçu)",
-   "tableau macro : CAD/Taux de chômage : publication manquée (prévue le 04/12, aucun « réel » reçu)",
-   "tableau macro : CNY/Taux de chômage : publication manquée (prévue le 15/12, aucun « réel » reçu)"
+   "tableau macro : CAD/Taux de chômage : publication manquée (prévue le 04/12, aucun « réel » reçu)"
   ],
   "indice_surprise_30j": {
    "USD": {
@@ -8779,12 +8830,12 @@
   "conforme": false,
   "nb_anomalies": 18,
   "anomalies": [
-   "AUD : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota) — exclue du classement",
-   "NZD : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota) — exclue du classement",
-   "CNY : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota) — exclue du classement",
+   "AUD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
+   "NZD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
+   "CNY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "EUR synthèse approfondie : aucun catalyseur à venir identifié dans le calendrier",
-   "CHF : synthèse approfondie indisponible (synthese:CHF : 2 appels déjà faits pendant ce run (repli Python))",
-   "8 engrenages : indisponible (engrenages : 2 appels déjà faits pendant ce run (repli Python))",
+   "CHF : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "8 engrenages : indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : CHF/Taux directeur : publication manquée (prévue le 10/12, aucun « réel » reçu)",
    "tableau macro : CAD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
@@ -8800,28 +8851,11 @@
   ]
  },
  "critique": {
-  "incoherences": [
-   "Indisponibilité de l'analyse pour trois devises (AUD, NZD, CNY) en raison d'un dépassement de quota d'appels LLM, ce qui invalide partiellement la complétude du rapport et son classement.",
-   "Indisponibilité de la synthèse approfondie pour le CHF (repli Python) et de l'analyse globale des engrenages, affectant la fiabilité de l'analyse desk.",
-   "Multiples publications macroéconomiques manquées signalées dans le tableau macro (taux directeurs, CPI, PMI, chômage), altérant la fraîcheur et la fiabilité des sources de données."
-  ],
+  "incoherences": [],
   "affirmations_non_sourcees": [],
-  "suggestions_connaissances": [
-   {
-    "theme": "Gestion des quotas d'appels API et replis automatiques",
-    "suggestion": "En cas de saturation des quotas d'appels LLM sur plusieurs devises simultanément, le système doit basculer sur un mode de génération synthétique par défaut pour garantir la complétude du classement sans bloquer les blocs d'analyse.",
-    "fichier_cible": "cas_particuliers.md"
-   },
-   {
-    "theme": "Gestion des publications économiques manquées",
-    "suggestion": "Lorsqu'une publication macroéconomique majeure est manquée ou reportée, l'indicateur associé dans le tableau doit explicitement mentionner le report pour éviter toute ambiguïté dans l'évaluation de la fraîcheur des données.",
-    "fichier_cible": "cas_particuliers.md"
-   }
-  ],
-  "validation": "a_revoir",
-  "redige_par": {
-   "modele": "gemini-3.5-flash-lite",
-   "libelle": "Flash-Lite 3.5"
-  }
+  "suggestions_connaissances": [],
+  "validation": "non_evalue",
+  "indisponible": true,
+  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — gemini-3.5-flash : quota du jour atteint | gemini-3.8-flash : quota du)"
  }
 }
