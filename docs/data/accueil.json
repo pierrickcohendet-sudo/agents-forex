@@ -1,30 +1,42 @@
 {
- "genere_le": "2026-12-18T21:19:54+00:00",
- "date_rapport": "2026-12-18",
+ "genere_le": "2026-12-19T00:47:29+00:00",
+ "date_rapport": "2026-12-19",
  "theme": {
-  "titre": "Pas de régime de risque net, dollar soutenu",
-  "titre_impose": false,
+  "titre": "Signaux mixtes",
+  "titre_impose": true,
   "direction": {
    "libelle": "Dollar haussier · Risque neutre",
    "classe": "up"
   },
   "conviction": "moyen",
-  "alignes": 3,
+  "alignes": 1,
   "evaluables": 7,
-  "compte_matrice": "21 actives, 3 n/d, 22 sans règle",
-  "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risk off). Les autres restent dans leur couloir neutre.",
-  "texte": null,
+  "compte_matrice": "19 actives, 3 n/d, 19 sans règle",
+  "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier). Les autres restent dans leur couloir neutre.",
+  "texte": "Les moteurs ne s'accordent pas : 1 sur 7 évaluables vont dans le sens du thème calculé (Dollar haussier · Risque neutre), sous le seuil de 3 pour parler d'un thème établi.",
   "texte_source": "calcul Python"
  },
  "au_bord": [
+  {
+   "id": "cot_percentile_52s-CHF",
+   "engrenage": 7,
+   "devise": "CHF",
+   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF",
+   "texte_valeur": "83e pct",
+   "distance_texte": "7 pts",
+   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF à 83e pct : 7 points du seuil haut (90e pct), soit 8,8 % du couloir neutre",
+   "etat": "proche",
+   "date": "2026-12-16",
+   "source": "CFTC (COT legacy, positions nettes non commerciales)"
+  },
   {
    "id": "ecart_mm200-JPY",
    "engrenage": 7,
    "devise": "JPY",
    "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY",
-   "texte_valeur": "−1,45 %",
-   "distance_texte": "0,55 %",
-   "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY à −1,45 % : 0,55 % du seuil bas (−2,00 %), soit 13,8 % du couloir neutre",
+   "texte_valeur": "−1,48 %",
+   "distance_texte": "0,52 %",
+   "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY à −1,48 % : 0,52 % du seuil bas (−2,00 %), soit 13,0 % du couloir neutre",
    "etat": "proche",
    "date": "2026-12-18",
    "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période"
@@ -38,40 +50,12 @@
    "distance_texte": "11 pts",
    "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR à 21e pct : 11 points du seuil bas (10e pct), soit 13,8 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-14",
-   "source": "CFTC (COT legacy, positions nettes non commerciales)"
-  },
-  {
-   "id": "cot_percentile_52s-CHF",
-   "engrenage": 7,
-   "devise": "CHF",
-   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF",
-   "texte_valeur": "79e pct",
-   "distance_texte": "11 pts",
-   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF à 79e pct : 11 points du seuil haut (90e pct), soit 13,8 % du couloir neutre",
-   "etat": "proche",
-   "date": "2026-12-14",
+   "date": "2026-12-16",
    "source": "CFTC (COT legacy, positions nettes non commerciales)"
   }
  ],
- "franchis": 22,
- "evenements": [
-  {
-   "iso_utc": "2026-12-18T21:00+00:00",
-   "date_paris": "2026-12-18",
-   "heure_paris": "22:00",
-   "devise": "USD",
-   "evenement": "Rapport du Trésor américain sur les changes",
-   "type": "Chiffre",
-   "impact": "moyen",
-   "points": "●●○",
-   "precedent": null,
-   "consensus": null,
-   "publie": null,
-   "badge": null,
-   "engrenage": null
-  }
- ],
+ "franchis": 20,
+ "evenements": [],
  "raison_evenements": null,
  "banques": [
   {
@@ -117,8 +101,8 @@
     35.69,
     139.77
    ],
-   "cette_semaine": true,
-   "prochaine": "2026-12-18",
+   "cette_semaine": false,
+   "prochaine": "2027-01-22",
    "taux_texte": "<1.25%",
    "badge": null
   },
@@ -177,7 +161,7 @@
     39.91,
     116.36
    ],
-   "cette_semaine": false,
+   "cette_semaine": true,
    "prochaine": "2026-12-21",
    "taux_texte": "3.00%",
    "badge": null
@@ -185,9 +169,15 @@
  ],
  "fraicheur": {
   "sources": 22,
-  "vertes": 22,
-  "alertes": [],
-  "calcule_le": "2026-12-18T21:19:54+00:00"
+  "vertes": 21,
+  "alertes": [
+   {
+    "id": "eia",
+    "nom": "EIA (département de l'Énergie)",
+    "texte": "aucune date de donnée"
+   }
+  ],
+  "calcule_le": "2026-12-19T00:47:29+00:00"
  },
  "note": "Tableau de bord du jour : faits datés et lectures historiques, jamais un ordre d'achat ou de vente."
 }
