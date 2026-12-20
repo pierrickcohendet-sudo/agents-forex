@@ -1,7 +1,7 @@
 {
  "semaine": "2026-W51",
- "genere_le": "2026-12-20T07:18:32+00:00",
- "donnees_du": "2026-12-20T07:17:53+00:00",
+ "genere_le": "2026-12-20T13:23:34+00:00",
+ "donnees_du": "2026-12-20T13:23:29+00:00",
  "engrenages": {
   "1": {
    "constat": "Le régime de risque calculé bascule à Neutre le 19 décembre 2026, rompant avec quatre semaines consécutives de Risk Off. L'état du dollar demeure qualifié de « Soutenue », appuyé par des surprises macroéconomiques à 30 jours de +1,7 et une progression de +2,0 % sur 20 séances. Le score de confluence de l'USD ressort à 84 au 18 décembre 2026, remontant après un plus bas à 69 le 17 décembre et en dessous de son plus haut à 100 le 7 décembre. Cependant, la cohérence globale reste faible avec seulement 1 engrenage sur 7 évaluables aligné sur la hausse du dollar.",
@@ -486,19 +486,81 @@
    "nom": "Interconnexions de marchés"
   },
   "6": {
-   "statut": "indisponible",
-   "raison": "hebdo:6 : 2 appels déjà faits pendant ce run (repli Python)",
+   "constat": "Le Brent rebasé s'établit à 83,33 au 15/12/2026, marquant un recul de −13,29 % sur un mois et s'éloignant de son sommet à 101,81 le 02/12/2026 ainsi que du plus haut sur 90 jours à 135,51 enregistré le 02/10/2026. L'actualité géopolitique reste dominée par des sanctions commerciales ciblées, la révision des quotas d'acier par la Commission européenne et des alertes technologiques. Les risques d'approvisionnement énergétique se détendent temporairement par rapport au niveau bas sur un an fixé à 61,35 le 19/12/2025.",
+   "mecanisme": "La géopolitique agit sur le marché des devises par trois canaux distincts : le choc d'offre énergétique qui altère les termes de l'échange, les entraves au commerce qui pèsent sur l'activité des pays exportateurs, et la fuite vers la sécurité qui réoriente les flux de capitaux vers les valeurs refuges.",
+   "ce_qui_pourrait_tout_changer": "Une escalade militaire bloquant une route maritime majeure repousserait instantanément le Brent vers ses plus hauts et ferait grimper l'indice or (proxy). À l'inverse, un accord d'apaisement commercial global supprimerait la prime de risque et libérerait les flux vers les devises à fort bêta.",
+   "precedent": "Précédents insuffisants : pas de série chiffrée de la géopolitique.",
+   "comprendre": "Pour le trader FX, une nouvelle géopolitique ne devient un signal de marché que si elle modifie les flux réels ou les anticipations d'inflation. Un événement sans impact sur les matières premières ou sur l'appétit pour le risque global n'engendre généralement qu'une volatilité éphémère.",
+   "desk": "Le desk surveille l'écart d'évolution entre le Brent et les devises des ressources naturelles pour détecter si une rupture d'approvisionnement commence à primer sur la demande.",
+   "implications": [
+    {
+     "devise": "CAD",
+     "texte": "La baisse de −13,29 % du Brent sur un mois pèse historiquement sur le dollar canadien, dont les gains restent dépendants du secteur énergétique."
+    },
+    {
+     "devise": "JPY",
+     "texte": "Le yen tire profit de l'accalmie sur les cours énergétiques importés et conserve son rôle de valeur refuge en cas d'alerte sécuritaire."
+    },
+    {
+     "devise": "USD",
+     "texte": "Le dollar américain maintient un statut neutre, arbitrant entre des flux de refuge ponctuels et l'absence de choc systémique immédiat."
+    },
+    {
+     "devise": "AUD",
+     "texte": "Le dollar australien reste exposé aux tensions sur le commerce international et aux ajustements de quotas d'échanges de matières premières."
+    }
+   ],
+   "precedent_impose": true,
+   "controles": [],
    "precedents": [
     {
      "indicateur": null,
      "suffisant": false,
      "texte": "Précédents insuffisants : pas de série chiffrée de la géopolitique."
     }
-   ]
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 6,
+   "nom": "Géopolitique"
   },
   "7": {
-   "statut": "indisponible",
-   "raison": "hebdo:7 : 2 appels déjà faits pendant ce run (repli Python)",
+   "constat": "L'indice USD affiche une tendance haussière soutenue par un RSI à 69,3 et une position nette COT spéculative extrême de 17 617 contrats (percentile 92 sur 52 semaines). À l'opposé, l'EUR et le GBP restent inscrits en tendance baissière, la livre affichant un RSI en survente à 28,1 malgré un percentile COT à 100. L'écart à la moyenne mobile à 200 jours s'établit à −6,39 % pour l'EUR, −6,60 % pour le CHF et −7,46 % pour l'AUD.",
+   "mecanisme": "Le price action et le positionnement des flux mesurent le momentum des cours et la saturation des portefeuilles. Lorsqu me devises affichent des écarts importants à leurs moyennes mobiles combinés à des extrêmes COT, le risque de prise de bénéfices ou de rachats de shorts violents s'accroît sur le marché.",
+   "ce_qui_pourrait_tout_changer": "Un enfoncement du support clé à 104,39292 (−1,94 %) sur l'USD déclencherait des prises de bénéfices massives sur les positions longues. Inversement, le franchissement des résistances situées à 1,08232 sur l'EUR ou 1,29826 sur le GBP forcerait des capitulations de vendeurs.",
+   "precedent": "Depuis 2021, 37 épisodes où « Variation sur 4 semaines de l'indice dollar large (%) » était entre 0,65 et 3,45 (aujourd'hui 2,05) : USD médiane +0,22 % à 1 mois (37 cas), +0,20 % à 3 mois (35 cas), +0,59 % à 6 mois (34 cas). Tous épisodes confondus : +0,06 % à 1 mois.",
+   "comprendre": "Le RSI et les écarts aux moyennes mobiles mesurent l'étirement d'un mouvement par rapport à sa moyenne historique. Les données du rapport COT de la CFTC permettent de repérer l'accumulation extrême d'acheteurs ou de vendeurs, souvent précurseur de retournements contrariens par épuisement du flux.",
+   "desk": "Un desk de trading surveille la concomitance entre un RSI en zone d'extrême et un percentile COT élevé pour anticiper les squeezes de liquidité autour des niveaux clés identifiés.",
+   "implications": [
+    {
+     "devise": "USD",
+     "texte": "La dynamique reste haussière mais s'approche de la zone de surachat avec un RSI à 69,3 et un écart à la MM200 de 4,44 %."
+    },
+    {
+     "devise": "EUR",
+     "texte": "La tendance demeure baissière sous la pression d'un écart négatif de −5,12 % à la MM100 et un COT net à −80 294 contrats."
+    },
+    {
+     "devise": "GBP",
+     "texte": "Le RSI signale une survente technique à 28,1 alors que le percentile COT de 52 semaines atteint un extrême à 100."
+    },
+    {
+     "devise": "JPY",
+     "texte": "Le biais reste baissier avec une volatilité annualisée sur 20 jours comprimée à 4,3 %."
+    },
+    {
+     "devise": "CHF",
+     "texte": "La sous-performance s'illustre par un écart à la MM200 de −6,60 % et un RSI contraint à 31,9."
+    },
+    {
+     "devise": "CAD",
+     "texte": "La configuration est baissière avec le positionnement vendeur non commercial le plus lourd du tableau à −126 089 contrats."
+    }
+   ],
+   "controles": [],
    "precedents": [
     {
      "indicateur": "Variation sur 4 semaines de l'indice dollar large (%)",
@@ -546,7 +608,14 @@
      "suffisant": true,
      "texte": "Depuis 2021, 37 épisodes où « Variation sur 4 semaines de l'indice dollar large (%) » était entre 0,65 et 3,45 (aujourd'hui 2,05) : USD médiane +0,22 % à 1 mois (37 cas), +0,20 % à 3 mois (35 cas), +0,59 % à 6 mois (34 cas). Tous épisodes confondus : +0,06 % à 1 mois."
     }
-   ]
+   ],
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "statut": "ok",
+   "numero": 7,
+   "nom": "Price action et flux"
   },
   "8": {
    "constat": "Les stocks et la production de brut US sont indisponibles suite à l'indisponibilité de l'EIA aujourd'hui. Le pétrole WTI s'établit à 77,73 le 2026-12-15, en recul de 7,7 sur 1 semaine et de 13,18 sur 4 semaines. Le pétrole Brent s'établit à 83,33 le 2026-12-15, en recul de 17,79 sur 1 semaine et de 10,34 sur 4 semaines. L'indice or (proxy) s'établit à 2215,29 le 2026-12-18, en recul de 1,78 sur 1 semaine et en progression de 3,98 sur 4 semaines.",
@@ -779,21 +848,49 @@
     "tokens_total": 4342,
     "ok": true,
     "etiquette": "hebdo:synthese"
+   },
+   {
+    "heure": "13:27",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 4500,
+    "tokens_total": 5387,
+    "ok": false,
+    "etiquette": "hebdo:4",
+    "echec": "delai"
+   },
+   {
+    "heure": "13:32",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 2303,
+    "tokens_total": 3190,
+    "ok": true,
+    "etiquette": "hebdo:6"
+   },
+   {
+    "heure": "13:33",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 887,
+    "tokens_message": 10027,
+    "tokens_total": 10914,
+    "ok": true,
+    "etiquette": "hebdo:7"
    }
   ],
   "quota_llm": {
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "ordre": [
     "gemini-3.5-flash",
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite"
    ],
-   "appels_aujourdhui": 11,
+   "appels_aujourdhui": 2,
    "plafond_jour": 60,
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 6,
+   "refus_budget_ce_run": 2,
    "budget": {
     "plafond": 45,
     "mode": "complet",
@@ -812,158 +909,85 @@
      "devises": 6
     },
     "consomme_jour": {
-     "documentaire": 3,
+     "documentaire": 0,
      "engrenages": 0,
      "rapport": 0,
      "devises": 0,
-     "reste": 8
+     "reste": 2
     },
     "consomme_run": {
      "documentaire": 0,
      "engrenages": 0,
      "rapport": 0,
      "devises": 0,
-     "reste": 7
+     "reste": 2
     },
-    "total_jour": 11,
+    "total_jour": 2,
     "plafond_run": 45,
-    "recues_run": 7,
-    "pannes_jour": 11,
-    "pannes_run": 6,
+    "recues_run": 2,
+    "pannes_jour": 3,
+    "pannes_run": 3,
     "plafond_pannes": 20,
     "mode_panne": false,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
-     "delai": 4,
-     "503": 7
+     "503": 1,
+     "delai": 2
     },
     "echecs_run": {
-     "503": 6
+     "503": 1,
+     "delai": 2
     },
     "abandonnees": [],
     "analyses": {
-     "consequences:hebdo": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "documentaire:g1": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "documentaire:g1:correction": {
-      "statut": "faite",
-      "echec": null,
+     "hebdo:4": {
+      "statut": "à rejouer",
+      "echec": "delai",
       "types": {
        "503": 1,
        "delai": 1
       },
-      "appels": 1
-     },
-     "documentaire:g2": {
-      "statut": "faite",
-      "echec": null,
-      "types": {
-       "delai": 2
-      },
-      "appels": 1
-     },
-     "hebdo:1": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "hebdo:2": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "hebdo:3": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "hebdo:4": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
       "appels": 0
-     },
-     "hebdo:5": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
      },
      "hebdo:6": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "hebdo:7": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "hebdo:8": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "hebdo:synthese": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "moteurs:intros": {
       "statut": "faite",
       "echec": null,
       "types": {
        "delai": 1
       },
+      "appels": 1
+     },
+     "hebdo:7": {
+      "statut": "faite",
+      "echec": null,
+      "types": {},
       "appels": 1
      }
     }
    },
    "modeles": {
     "gemini-3.5-flash": {
-     "appels_aujourdhui": 6,
-     "plafond_jour": 20,
-     "epuise_jusqu_a": "2026-12-19T07:59:59+00:00",
-     "appels_ce_run": 7,
-     "reussites_ce_run": 4,
-     "sauts_ce_run": 2
-    },
-    "gemini-3.8-flash": {
      "appels_aujourdhui": 2,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-19T07:59:59+00:00",
-     "appels_ce_run": 4,
+     "appels_ce_run": 3,
      "reussites_ce_run": 2,
      "sauts_ce_run": 0
     },
+    "gemini-3.8-flash": {
+     "appels_aujourdhui": 0,
+     "plafond_jour": 20,
+     "epuise_jusqu_a": "2026-12-19T07:59:59+00:00",
+     "appels_ce_run": 1,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 0
+    },
     "gemini-3.5-flash-lite": {
-     "appels_aujourdhui": 3,
+     "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 2,
-     "reussites_ce_run": 1,
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
      "sauts_ce_run": 0
     }
    }
