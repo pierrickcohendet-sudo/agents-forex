@@ -1,0 +1,623 @@
+{
+ "type": "hebdo",
+ "periode": "2026-W51",
+ "genere_le": "2026-12-20T07:17:57+00:00",
+ "donnees_du": "2026-12-20T07:17:53+00:00",
+ "mention": "Corrélation n'est pas causalité ; aide à la décision, jamais un ordre d'achat ou de vente.",
+ "contexte": {
+  "chiffres_semaine": [
+   {
+    "libelle": "Brent",
+    "variation_5s": -17.79,
+    "unite": "%",
+    "du": "2026-12-08",
+    "au": "2026-12-15",
+    "niveau": 83.33
+   },
+   {
+    "libelle": "VIX",
+    "variation_5s": -5.85,
+    "unite": "pts",
+    "du": "2026-12-10",
+    "au": "2026-12-17",
+    "niveau": 20.38
+   },
+   {
+    "libelle": "S&P 500",
+    "variation_5s": 2.13,
+    "unite": "%",
+    "du": "2026-12-10",
+    "au": "2026-12-17",
+    "niveau": 7196.6
+   },
+   {
+    "libelle": "Indice or (proxy)",
+    "variation_5s": -1.78,
+    "unite": "%",
+    "du": "2026-12-11",
+    "au": "2026-12-18",
+    "niveau": 2215.29
+   },
+   {
+    "libelle": "Rendement 10 ans US",
+    "variation_5s": 10.0,
+    "unite": "pb",
+    "du": "2026-12-11",
+    "au": "2026-12-18",
+    "niveau": 4.98
+   },
+   {
+    "libelle": "Rendement 2 ans US",
+    "variation_5s": 7.0,
+    "unite": "pb",
+    "du": "2026-12-11",
+    "au": "2026-12-18",
+    "niveau": 4.81
+   },
+   {
+    "libelle": "Indice dollar large (Fed)",
+    "variation_5s": 0.46,
+    "unite": "%",
+    "du": "2026-12-04",
+    "au": "2026-12-11",
+    "niveau": 125.16
+   }
+  ],
+  "semaine_suivante": [
+   {
+    "date": "2026-12-21",
+    "devise": "GBP",
+    "evenement": "IPC A/A",
+    "type": "Chiffre",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-23",
+    "devise": "CAD",
+    "evenement": "PIB M/M",
+    "type": "Chiffre",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-23",
+    "devise": "USD",
+    "evenement": "Indice des prix PCE sous-jacent M/M",
+    "type": "Chiffre",
+    "consensus": null
+   },
+   {
+    "date": "2026-12-23",
+    "devise": "USD",
+    "evenement": "PIB T/T, définitif",
+    "type": "Chiffre",
+    "consensus": null
+   }
+  ]
+ },
+ "synthese": {
+  "phrase_python": "Moteurs les plus actifs : Brent −13,29 % sur 1 mois (au-dessous de −1 écart-type, ±12,47) ; VIX −5,08 pts sur 1 mois (zone calme, ±5,13) ; écart 2 ans US − taux effectif Fed −25,00 pb sur 1 mois (zone calme, ±34,83). Chiffres de la semaine : Brent −17,79 % sur 5 séances ; VIX −5,85 pts sur 5 séances ; S&P 500 +2,13 % sur 5 séances. Semaine suivante : GBP IPC A/A (21/12) ; CAD PIB M/M (23/12) ; USD Indice des prix PCE sous-jacent M/M (23/12) ; USD PIB T/T, définitif (23/12).",
+  "texte": "Les moteurs les plus actifs sur un mois sont le Brent (−13,29 %, zone basse au-delà d'un écart-type) et le VIX (−5,08 pts, zone calme). Au cours de la semaine, les chiffres les plus marquants montrent un recul du Brent de −17,79 %, une baisse du VIX de −5,85 pts et une hausse du rendement 10 ans US de 10,0 pb. La semaine suivante sera rythmée par l'IPC au Royaume-Uni, le PIB au Canada, ainsi que le PIB et l'indice des prix PCE sous-jacent aux États-Unis."
+ },
+ "devises": {
+  "USD": {
+   "faits": {
+    "devise": "USD",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-18",
+      "sigma_moteur": 34.83,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 53,
+      "borne_wilson_90": 38.9,
+      "sensibilite": 0.41,
+      "mediane_si_hausse": 0.24,
+      "mediane_si_baisse": -0.02,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,83)"
+     },
+     {
+      "engrenage": 4,
+      "nom": "Fiscale",
+      "moteur": "prime de terme 10 ans US",
+      "variation_moteur_1m": -7.03,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 14.79,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 33,
+      "part_sens_attendu": 58,
+      "borne_wilson_90": 43.4,
+      "sensibilite": 0.46,
+      "mediane_si_hausse": 0.5,
+      "mediane_si_baisse": -1.27,
+      "raison": "moteur calme : −7,03 sur 1 mois, dans ±1 écart−type (±14,79)"
+     },
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": -5.08,
+      "unite": "pts",
+      "date": "2026-12-17",
+      "sigma_moteur": 5.13,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 37,
+      "part_sens_attendu": 46,
+      "borne_wilson_90": 33.2,
+      "sensibilite": 0.43,
+      "mediane_si_hausse": -0.66,
+      "mediane_si_baisse": -0.67,
+      "raison": "moteur calme : −5,08 sur 1 mois, dans ±1 écart−type (±5,13)"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": -13.29,
+      "unite": "%",
+      "date": "2026-12-15",
+      "sigma_moteur": 12.47,
+      "zone": "basse",
+      "lecture": "n/d",
+      "n": 32,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": 0.01,
+      "mediane_si_hausse": 0.37,
+      "mediane_si_baisse": 0.23,
+      "raison": "pas de sens attendu (sensibilité nulle ou non calculable)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 3,
+     "n/d": 1
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "USD : bilan sans direction établie. Moteurs : Brent −13,29 % sur 1 mois (au-dessous de −1 écart-type, ±12,47) ; VIX −5,08 pts sur 1 mois (zone calme, ±5,13). Aucun moteur hors de sa zone calme.",
+   "texte": "Le dollar évolue sans direction établie sous l'influence du Brent (−13,29 %, zone basse) et du VIX (−5,08 pts, zone calme). L'écart 2 ans US − taux effectif Fed (−25,0 pb, zone calme) complète ce panorama sans exercer de pression déterminante."
+  },
+  "EUR": {
+   "faits": {
+    "devise": "EUR",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-18",
+      "sigma_moteur": 34.83,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 44,
+      "borne_wilson_90": 30.4,
+      "sensibilite": -0.42,
+      "mediane_si_hausse": 0.25,
+      "mediane_si_baisse": -0.19,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,83)"
+     },
+     {
+      "engrenage": 4,
+      "nom": "Fiscale",
+      "moteur": "prime de terme 10 ans US",
+      "variation_moteur_1m": -7.03,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 14.79,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 33,
+      "part_sens_attendu": 61,
+      "borne_wilson_90": 46.3,
+      "sensibilite": -0.37,
+      "mediane_si_hausse": -0.44,
+      "mediane_si_baisse": 1.45,
+      "raison": "moteur calme : −7,03 sur 1 mois, dans ±1 écart−type (±14,79)"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": -13.29,
+      "unite": "%",
+      "date": "2026-12-15",
+      "sigma_moteur": 12.47,
+      "zone": "basse",
+      "lecture": "n/d",
+      "n": 32,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": -0.03,
+      "mediane_si_hausse": -0.33,
+      "mediane_si_baisse": -0.37,
+      "raison": "pas de sens attendu (sensibilité nulle ou non calculable)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 2,
+     "n/d": 1
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "EUR : bilan sans direction établie. Moteurs : Brent −13,29 % sur 1 mois (au-dessous de −1 écart-type, ±12,47) ; écart 2 ans US − taux effectif Fed −25,00 pb sur 1 mois (zone calme, ±34,83). Aucun moteur hors de sa zone calme.",
+   "texte": "L'euro reste sans direction établie face au Brent (−13,29 %, zone basse) et à la prime de terme 10 ans US (−7,03 pb, zone calme). L'écart 2 ans US − taux effectif Fed (−25,0 pb, zone calme) ne fournit pas davantage de soutien."
+  },
+  "GBP": {
+   "faits": {
+    "devise": "GBP",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-18",
+      "sigma_moteur": 34.83,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 53,
+      "borne_wilson_90": 38.9,
+      "sensibilite": -0.34,
+      "mediane_si_hausse": -0.61,
+      "mediane_si_baisse": -0.28,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,83)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 1,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "GBP : bilan sans direction établie. Moteurs : écart 2 ans US − taux effectif Fed −25,00 pb sur 1 mois (zone calme, ±34,83). Aucun moteur hors de sa zone calme.",
+   "texte": "La livre sterling s'inscrit sans direction établie, guidée par l'écart 2 ans US − taux effectif Fed (−25,0 pb, zone calme). Aucun soutien ni aucune pression majeure ne se dégage de cette configuration."
+  },
+  "JPY": {
+   "faits": {
+    "devise": "JPY",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-18",
+      "sigma_moteur": 34.83,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 56,
+      "borne_wilson_90": 41.9,
+      "sensibilite": -0.56,
+      "mediane_si_hausse": -0.37,
+      "mediane_si_baisse": -1.77,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,83)"
+     },
+     {
+      "engrenage": 4,
+      "nom": "Fiscale",
+      "moteur": "prime de terme 10 ans US",
+      "variation_moteur_1m": -7.03,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 14.79,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 33,
+      "part_sens_attendu": 61,
+      "borne_wilson_90": 46.3,
+      "sensibilite": -0.59,
+      "mediane_si_hausse": -0.69,
+      "mediane_si_baisse": 2.27,
+      "raison": "moteur calme : −7,03 sur 1 mois, dans ±1 écart−type (±14,79)"
+     },
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": -5.08,
+      "unite": "pts",
+      "date": "2026-12-17",
+      "sigma_moteur": 5.13,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 37,
+      "part_sens_attendu": null,
+      "borne_wilson_90": null,
+      "sensibilite": -0.05,
+      "mediane_si_hausse": -0.66,
+      "mediane_si_baisse": 0.6,
+      "raison": "moteur calme : −5,08 sur 1 mois, dans ±1 écart−type (±5,13)"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": -13.29,
+      "unite": "%",
+      "date": "2026-12-15",
+      "sigma_moteur": 12.47,
+      "zone": "basse",
+      "lecture": "Indice faible",
+      "n": 32,
+      "part_sens_attendu": 44,
+      "borne_wilson_90": 30.4,
+      "sensibilite": -0.14,
+      "mediane_si_hausse": -1.22,
+      "mediane_si_baisse": -1.17,
+      "raison": "moteur en baisse de plus d'1 écart-type sur 1 mois ; sens attendu vérifié dans 44 % des 32 cas, mais la médiane historique (−1,17 %) contredit le sens de la sensibilité"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 1,
+     "Neutre": 3,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "JPY : bilan sans direction établie. Moteurs : Brent −13,29 % sur 1 mois (au-dessous de −1 écart-type, ±12,47) ; VIX −5,08 pts sur 1 mois (zone calme, ±5,13). 6. Géopolitique (Brent) : Indice faible · 32 cas.",
+   "texte": "Le yen se maintient sans direction établie alors que le Brent (−13,29 %, zone basse) et le VIX (−5,08 pts, zone calme) agissent comme moteurs. L'engrenage géopolitique lié au Brent constitue un indice faible, représentant une preuve insuffisante et non un signal."
+  },
+  "CHF": {
+   "faits": {
+    "devise": "CHF",
+    "lignes": [
+     {
+      "engrenage": 4,
+      "nom": "Fiscale",
+      "moteur": "prime de terme 10 ans US",
+      "variation_moteur_1m": -7.03,
+      "unite": "pb",
+      "date": "2026-12-11",
+      "sigma_moteur": 14.79,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 33,
+      "part_sens_attendu": 55,
+      "borne_wilson_90": 40.5,
+      "sensibilite": -0.52,
+      "mediane_si_hausse": -0.32,
+      "mediane_si_baisse": 2.03,
+      "raison": "moteur calme : −7,03 sur 1 mois, dans ±1 écart−type (±14,79)"
+     },
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": -5.08,
+      "unite": "pts",
+      "date": "2026-12-17",
+      "sigma_moteur": 5.13,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 37,
+      "part_sens_attendu": 49,
+      "borne_wilson_90": 35.7,
+      "sensibilite": -0.23,
+      "mediane_si_hausse": 1.2,
+      "mediane_si_baisse": 0.45,
+      "raison": "moteur calme : −5,08 sur 1 mois, dans ±1 écart−type (±5,13)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 2,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "CHF : bilan sans direction établie. Moteurs : VIX −5,08 pts sur 1 mois (zone calme, ±5,13) ; prime de terme 10 ans US −7,03 pb sur 1 mois (zone calme, ±14,79). Aucun moteur hors de sa zone calme.",
+   "texte": "Le franc suisse affiche un bilan sans direction établie en présence du VIX (−5,08 pts, zone calme) et de la prime de terme 10 ans US (−7,03 pb, zone calme). Les facteurs actuels ne font ressortir ni soutien ni pression explicite."
+  },
+  "CAD": {
+   "faits": {
+    "devise": "CAD",
+    "lignes": [
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": -5.08,
+      "unite": "pts",
+      "date": "2026-12-17",
+      "sigma_moteur": 5.13,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 37,
+      "part_sens_attendu": 46,
+      "borne_wilson_90": 33.2,
+      "sensibilite": -0.51,
+      "mediane_si_hausse": 0.87,
+      "mediane_si_baisse": -0.17,
+      "raison": "moteur calme : −5,08 sur 1 mois, dans ±1 écart−type (±5,13)"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": -13.29,
+      "unite": "%",
+      "date": "2026-12-15",
+      "sigma_moteur": 12.47,
+      "zone": "basse",
+      "lecture": "Indice faible",
+      "n": 32,
+      "part_sens_attendu": 44,
+      "borne_wilson_90": 30.4,
+      "sensibilite": 0.19,
+      "mediane_si_hausse": -0.97,
+      "mediane_si_baisse": -0.69,
+      "raison": "moteur en baisse de plus d'1 écart-type sur 1 mois ; sens attendu vérifié dans 44 % des 32 cas ; borne basse de Wilson à 90 % : 30,4 % (doit dépasser 50 %)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 1,
+     "Neutre": 1,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "CAD : bilan sans direction établie. Moteurs : Brent −13,29 % sur 1 mois (au-dessous de −1 écart-type, ±12,47) ; VIX −5,08 pts sur 1 mois (zone calme, ±5,13). 6. Géopolitique (Brent) : Indice faible · 32 cas.",
+   "texte": "Le dollar canadien demeure sans direction établie sous le poids du Brent (−13,29 %, zone basse) et du VIX (−5,08 pts, zone calme). La composante géopolitique associée au Brent reste un indice faible et donc une preuve insuffisante."
+  },
+  "AUD": {
+   "faits": {
+    "devise": "AUD",
+    "lignes": [
+     {
+      "engrenage": 2,
+      "nom": "Monétaire",
+      "moteur": "écart 2 ans US − taux effectif Fed",
+      "variation_moteur_1m": -25.0,
+      "unite": "pb",
+      "date": "2026-12-18",
+      "sigma_moteur": 34.83,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 32,
+      "part_sens_attendu": 50,
+      "borne_wilson_90": 36.0,
+      "sensibilite": -0.11,
+      "mediane_si_hausse": 0.1,
+      "mediane_si_baisse": 0.02,
+      "raison": "moteur calme : −25,00 sur 1 mois, dans ±1 écart−type (±34,83)"
+     },
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": -5.08,
+      "unite": "pts",
+      "date": "2026-12-17",
+      "sigma_moteur": 5.13,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 37,
+      "part_sens_attendu": 43,
+      "borne_wilson_90": 30.8,
+      "sensibilite": -0.57,
+      "mediane_si_hausse": 1.48,
+      "mediane_si_baisse": 0.7,
+      "raison": "moteur calme : −5,08 sur 1 mois, dans ±1 écart−type (±5,13)"
+     },
+     {
+      "engrenage": 6,
+      "nom": "Géopolitique",
+      "moteur": "Brent",
+      "variation_moteur_1m": -13.29,
+      "unite": "%",
+      "date": "2026-12-15",
+      "sigma_moteur": 12.47,
+      "zone": "basse",
+      "lecture": "Indice faible",
+      "n": 32,
+      "part_sens_attendu": 41,
+      "borne_wilson_90": 27.6,
+      "sensibilite": 0.15,
+      "mediane_si_hausse": -0.49,
+      "mediane_si_baisse": 0.87,
+      "raison": "moteur en baisse de plus d'1 écart-type sur 1 mois ; sens attendu vérifié dans 41 % des 32 cas, mais la médiane historique (+0,87 %) contredit le sens de la sensibilité"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 1,
+     "Neutre": 2,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "AUD : bilan sans direction établie. Moteurs : Brent −13,29 % sur 1 mois (au-dessous de −1 écart-type, ±12,47) ; VIX −5,08 pts sur 1 mois (zone calme, ±5,13). 6. Géopolitique (Brent) : Indice faible · 32 cas.",
+   "texte": "Le dollar australien évolue sans direction établie avec le Brent (−13,29 %, zone basse) et l'écart 2 ans US − taux effectif Fed (−25,0 pb, zone calme). Le volet géopolitique sur le Brent s'analyse comme un indice faible, constituant une preuve insuffisante."
+  },
+  "NZD": {
+   "faits": {
+    "devise": "NZD",
+    "lignes": [
+     {
+      "engrenage": 5,
+      "nom": "Marchés",
+      "moteur": "VIX",
+      "variation_moteur_1m": -5.08,
+      "unite": "pts",
+      "date": "2026-12-17",
+      "sigma_moteur": 5.13,
+      "zone": "calme",
+      "lecture": "Neutre",
+      "n": 37,
+      "part_sens_attendu": 46,
+      "borne_wilson_90": 33.2,
+      "sensibilite": -0.5,
+      "mediane_si_hausse": 1.6,
+      "mediane_si_baisse": 0.48,
+      "raison": "moteur calme : −5,08 sur 1 mois, dans ±1 écart−type (±5,13)"
+     }
+    ],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 1,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "NZD : bilan sans direction établie. Moteurs : VIX −5,08 pts sur 1 mois (zone calme, ±5,13). Aucun moteur hors de sa zone calme.",
+   "texte": "Le dollar néo-zélandais s'établit sans direction claire, sous le seul repère du VIX (−5,08 pts, zone calme). La situation ne montre ni pression baissière ni soutien particulier."
+  },
+  "CNY": {
+   "faits": {
+    "devise": "CNY",
+    "lignes": [],
+    "comptes": {
+     "Soutien": 0,
+     "Pression": 0,
+     "Indice faible": 0,
+     "Neutre": 0,
+     "n/d": 0
+    },
+    "bilan": "sans direction établie"
+   },
+   "phrase_python": "CNY : aucune ligne du tableau des conséquences ne la concerne cette période.",
+   "texte": "Le yuan reste sans direction établie dans un environnement de marché encadré par le Brent (−13,29 %, zone basse). Le VIX (−5,08 pts, zone calme) n'apporte aucun soutien ni impulsion spécifique."
+  }
+ },
+ "statut": "ok",
+ "tentatives": 1,
+ "controles": [],
+ "redige_par": {
+  "modele": "gemini-3.5-flash",
+  "libelle": "Flash 3.5"
+ },
+ "raison": null
+}
