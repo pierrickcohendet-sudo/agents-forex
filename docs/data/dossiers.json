@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-21T10:22:28+00:00",
+ "genere_le": "2026-12-21T11:22:26+00:00",
  "debut_historique": "2021-10-20",
  "erreurs_collecte": [
   "EIA : 403 Client Error: Forbidden for url: https://api.eia.gov/v2/petroleum/sum/sndw/data/?api_key=***&frequency=weekly&data%5B0%5D=value&facets%5Bseries%5D%5B%5D=WCESTUS1&facets%5Bseries%5D%5B%5D=WCR"
@@ -18,7 +18,7 @@
     },
     {
      "libelle": "Cohérence des engrenages",
-     "texte": "Thème neutre : pas d'alignement à mesurer",
+     "texte": "2 sur 7 évaluables",
      "detail": "règle unique de la page (voir « Qui suit le thème ? »)",
      "source": "règles Python des 8 engrenages",
      "raison": null
@@ -998,8 +998,8 @@
     {
      "id": "coherence",
      "libelle": "Moteurs alignés sur le thème",
-     "valeur": 0,
-     "texte": "Thème neutre : pas d'alignement à mesurer",
+     "valeur": 2,
+     "texte": "2 sur 7 évaluables",
      "unite": "nombre",
      "date": "2026-12-21",
      "frequence": null,
@@ -1267,13 +1267,13 @@
        ],
        [
         "2026-12-21",
-        0
+        2
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
       "raison": null
      },
-     "lecture": "Thème neutre : pas d'alignement à mesurer"
+     "lecture": "2 sur 7 évaluables"
     },
     {
      "id": "surprise_globale",
@@ -1705,62 +1705,62 @@
     }
    ],
    "suivi_theme": {
-    "theme": "Dollar neutre · Risque neutre",
+    "theme": "Dollar haussier · Risque neutre",
     "lignes": [
      {
       "numero": 2,
       "nom": "Politique monétaire",
       "direction": "Dollar neutre",
-      "critere": null,
-      "accord": "non évaluable",
+      "critere": "dollar",
+      "accord": "non",
       "conviction": "faible"
      },
      {
       "numero": 3,
       "nom": "Données économiques",
       "direction": "Dollar haussier",
-      "critere": null,
-      "accord": "non évaluable",
+      "critere": "dollar",
+      "accord": "oui",
       "conviction": "faible"
      },
      {
       "numero": 4,
       "nom": "Politique fiscale",
       "direction": "Dollar neutre",
-      "critere": null,
-      "accord": "non évaluable",
+      "critere": "dollar",
+      "accord": "non",
       "conviction": "faible"
      },
      {
       "numero": 5,
       "nom": "Interconnexions de marchés",
       "direction": "Dollar neutre · Risque neutre",
-      "critere": null,
-      "accord": "non évaluable",
+      "critere": "dollar",
+      "accord": "non",
       "conviction": "moyen"
      },
      {
       "numero": 6,
       "nom": "Géopolitique",
-      "direction": "Dollar neutre · Risk on",
-      "critere": null,
-      "accord": "non évaluable",
+      "direction": "Dollar haussier",
+      "critere": "dollar",
+      "accord": "oui",
       "conviction": "moyen"
      },
      {
       "numero": 7,
       "nom": "Price action et flux",
       "direction": "Dollar baissier · Risk on",
-      "critere": null,
-      "accord": "non évaluable",
+      "critere": "dollar",
+      "accord": "non",
       "conviction": "moyen"
      },
      {
       "numero": 8,
       "nom": "Offre et demande",
       "direction": "Dollar neutre",
-      "critere": null,
-      "accord": "non évaluable",
+      "critere": "dollar",
+      "accord": "non",
       "conviction": "moyen"
      }
     ],
@@ -9219,10 +9219,6 @@
      "courbe": {
       "points": [
        [
-        "2026-11-16",
-        3.9833
-       ],
-       [
         "2026-11-17",
         3.984
        ],
@@ -9309,6 +9305,10 @@
        [
         "2026-12-16",
         3.9867
+       ],
+       [
+        "2026-12-17",
+        3.9875
        ]
       ],
       "periode": "30 jours (SONIA quotidien)",
@@ -14640,8 +14640,8 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-21T10:22+00:00",
-   "actualites_nb_titres_lus": 36,
+   "actualites_maj": "2026-12-21T11:22+00:00",
+   "actualites_nb_titres_lus": 43,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
     "Prime de terme : modèle Kim-Wright (Fed, via FRED), États-Unis seulement.",
@@ -20792,6 +20792,39 @@
    "titre": "Géopolitique",
    "evenements": [
     {
+     "titre": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
+     "canal": "refuge",
+     "canaux": [
+      "refuge"
+     ],
+     "mecanisme": "conflit armé : fuite vers les valeurs refuges",
+     "devises": [
+      "USD",
+      "JPY",
+      "CHF"
+     ],
+     "source": "cnbc_world",
+     "date": "2026-12-21",
+     "lien": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html"
+    },
+    {
+     "titre": "AI trade in focus as Senate passes pill to tighten chip export controls",
+     "canal": "commerce",
+     "canaux": [
+      "commerce"
+     ],
+     "mecanisme": "tensions commerciales : volumes d'échanges, chaînes d'approvisionnement",
+     "devises": [
+      "CNY",
+      "AUD",
+      "CAD",
+      "EUR"
+     ],
+     "source": "cnbc_world",
+     "date": "2026-12-21",
+     "lien": "https://www.cnbc.com/2026/12/21/briefing-room-chip-exports-nvidia.html"
+    },
+    {
      "titre": "War, upsets and upheaval: Defining geopolitical moments of 2026",
      "canal": "refuge",
      "canaux": [
@@ -20806,6 +20839,24 @@
      "source": "cnbc_world",
      "date": "2026-12-21",
      "lien": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html"
+    },
+    {
+     "titre": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027",
+     "canal": "energie",
+     "canaux": [
+      "energie"
+     ],
+     "mecanisme": "choc d'offre énergétique : prix du pétrole et du gaz, inflation importée",
+     "devises": [
+      "CAD",
+      "NZD",
+      "AUD",
+      "JPY",
+      "EUR"
+     ],
+     "source": "cnbc_world",
+     "date": "2026-12-20",
+     "lien": "https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html"
     },
     {
      "titre": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
@@ -20825,24 +20876,6 @@
      "source": "cnbc_world",
      "date": "2026-12-21",
      "lien": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
-    },
-    {
-     "titre": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027",
-     "canal": "energie",
-     "canaux": [
-      "energie"
-     ],
-     "mecanisme": "choc d'offre énergétique : prix du pétrole et du gaz, inflation importée",
-     "devises": [
-      "CAD",
-      "NZD",
-      "AUD",
-      "JPY",
-      "EUR"
-     ],
-     "source": "cnbc_world",
-     "date": "2026-12-20",
-     "lien": "https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html"
     },
     {
      "titre": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
@@ -22082,7 +22115,7 @@
       },
       {
        "nom": "Commerce",
-       "valeur": 1
+       "valeur": 2
       },
       {
        "nom": "Sanctions",
@@ -22090,7 +22123,7 @@
       },
       {
        "nom": "Refuge (conflits)",
-       "valeur": 2
+       "valeur": 3
       },
       {
        "nom": "Politique intérieure",
@@ -22631,8 +22664,8 @@
     {
      "id": "canal_commer",
      "libelle": "Titres : commerce",
-     "valeur": 1,
-     "texte": "1",
+     "valeur": 2,
+     "texte": "2",
      "unite": "nombre",
      "date": "2026-12-21",
      "frequence": null,
@@ -22904,7 +22937,7 @@
        ],
        [
         "2026-12-21",
-        1
+        2
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
@@ -23199,8 +23232,8 @@
     {
      "id": "canal_refuge",
      "libelle": "Titres : refuge (conflits)",
-     "valeur": 2,
-     "texte": "2",
+     "valeur": 3,
+     "texte": "3",
      "unite": "nombre",
      "date": "2026-12-21",
      "frequence": null,
@@ -23472,7 +23505,7 @@
        ],
        [
         "2026-12-21",
-        2
+        3
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
@@ -43495,72 +43528,83 @@
   "theme": {
    "titre": "Signaux mixtes",
    "titre_impose": true,
-   "texte_python": "Thème neutre (Dollar neutre · Risque neutre) : pas d'alignement à mesurer, aucun thème n'est annoncé.",
+   "texte_python": "Les engrenages ne s'accordent pas : 2 sur 7 évaluables vont dans le sens du thème calculé (Dollar haussier · Risque neutre), sous le seuil de 3 pour parler d'un thème établi.",
    "texte_indisponible": null,
    "phrases_retirees": 1,
    "texte": "L'opposition entre données macro solides aux États-Unis et prises de bénéfices sur le dollar neutralise l'orientation globale.",
    "texte_redige_par": "Flash 3.5",
    "direction": {
-    "dollar": "neutre",
+    "dollar": "haussier",
     "risque": "neutre",
-    "libelle": "Dollar neutre · Risque neutre",
-    "classe": "nd",
+    "libelle": "Dollar haussier · Risque neutre",
+    "classe": "up",
     "origine": "calcul Python",
     "conviction": 1,
     "conviction_niveau": "faible",
-    "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord)",
-    "raison_couleur": "Gris (Dollar neutre · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 78, CNY 60, AUD 54, GBP 46, NZD 40, EUR 18"
+    "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord)",
+    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 78, CNY 60, AUD 54, GBP 46, NZD 40, EUR 18"
    },
    "coherence": {
-    "alignes": 0,
-    "evaluables": 0,
+    "alignes": 2,
+    "evaluables": 7,
     "sur": 7,
-    "engrenages_alignes": [],
-    "engrenages_evaluables": [],
+    "engrenages_alignes": [
+     3,
+     6
+    ],
+    "engrenages_evaluables": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
     "theme_fort": false,
-    "theme_neutre": true,
-    "libelle": "Thème neutre : pas d'alignement à mesurer",
+    "theme_neutre": false,
+    "libelle": "2 sur 7 évaluables",
     "detail": [
      {
       "numero": 2,
       "aligne": false,
-      "critere": null,
+      "critere": "dollar",
       "direction": "Dollar neutre"
      },
      {
       "numero": 3,
-      "aligne": false,
-      "critere": null,
+      "aligne": true,
+      "critere": "dollar",
       "direction": "Dollar haussier"
      },
      {
       "numero": 4,
       "aligne": false,
-      "critere": null,
+      "critere": "dollar",
       "direction": "Dollar neutre"
      },
      {
       "numero": 5,
       "aligne": false,
-      "critere": null,
+      "critere": "dollar",
       "direction": "Dollar neutre · Risque neutre"
      },
      {
       "numero": 6,
-      "aligne": false,
-      "critere": null,
-      "direction": "Dollar neutre · Risk on"
+      "aligne": true,
+      "critere": "dollar",
+      "direction": "Dollar haussier"
      },
      {
       "numero": 7,
       "aligne": false,
-      "critere": null,
+      "critere": "dollar",
       "direction": "Dollar baissier · Risk on"
      },
      {
       "numero": 8,
       "aligne": false,
-      "critere": null,
+      "critere": "dollar",
       "direction": "Dollar neutre"
      }
     ],
@@ -43590,15 +43634,15 @@
      "raison": "historique insuffisant pour une mini-courbe"
     },
     "direction": {
-     "dollar": "neutre",
+     "dollar": "haussier",
      "risque": "neutre",
-     "libelle": "Dollar neutre · Risque neutre",
-     "classe": "nd",
+     "libelle": "Dollar haussier · Risque neutre",
+     "classe": "up",
      "origine": "calcul Python",
      "conviction": 1,
      "conviction_niveau": "faible",
-     "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord)",
-     "raison_couleur": "Gris (Dollar neutre · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 78, CNY 60, AUD 54, GBP 46, NZD 40, EUR 18"
+     "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord)",
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 78, CNY 60, AUD 54, GBP 46, NZD 40, EUR 18"
     }
    },
    {
@@ -44011,14 +44055,14 @@
     "titre": "Géopolitique",
     "chiffre": {
      "libelle": "Événements retenus",
-     "valeur": 6.0,
-     "texte": "6",
+     "valeur": 8.0,
+     "texte": "8",
      "unite": "",
      "date": "2026-12-21",
      "source": "fil d'actualité classé par canal (calcul Python)",
      "raison": null
     },
-    "ligne": "Canaux : énergie 3, refuge (conflits) 2, commerce 1, politique intérieure 1.",
+    "ligne": "Canaux : énergie 3, refuge (conflits) 3, commerce 2, politique intérieure 1.",
     "courbe": {
      "points": [],
      "periode": "30 jours",
@@ -44026,15 +44070,15 @@
      "raison": "pas de série chiffrée gratuite pour la géopolitique"
     },
     "direction": {
-     "dollar": "neutre",
-     "risque": "risk_on",
-     "libelle": "Dollar neutre · Risk on",
+     "dollar": "haussier",
+     "risque": null,
+     "libelle": "Dollar haussier",
      "classe": "up",
      "origine": "calcul Python",
      "conviction": 2,
      "conviction_niveau": "moyen",
-     "regle": "dollar : case USD de la matrice d'impact (Neutre : titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD) ; risque : matrice d'impact, devises risque − refuge = +2",
-     "raison_couleur": "Vert (Dollar neutre · Risk on) : dollar : case USD de la matrice d'impact (Neutre : titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD) ; risque : matrice d'impact, devises risque − refuge = +2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 1, Refuge (conflits) 2, Politique intérieure 1"
+     "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)",
+     "raison_couleur": "Vert (Dollar haussier) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD). Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 2, Refuge (conflits) 3, Politique intérieure 1"
     }
    },
    {
@@ -44233,22 +44277,22 @@
      "titre": "Signaux mixtes",
      "chiffre": {
       "libelle": "Cohérence des engrenages",
-      "texte": "Neutre",
+      "texte": "2 sur 7",
       "raison": null,
       "date": "2026-12-21",
-      "source": "Thème neutre : pas d'alignement à mesurer"
+      "source": "règles Python des 8 engrenages"
      },
-     "ligne": "Direction du thème : Dollar neutre · Risque neutre. Thème neutre : pas d'alignement à mesurer.",
+     "ligne": "Direction du thème : Dollar haussier · Risque neutre. Cohérence : 2 sur 7 évaluables.",
      "verdict": {
-      "libelle": "Dollar neutre · Risque neutre",
-      "classe": "nd",
+      "libelle": "Dollar haussier · Risque neutre",
+      "classe": "up",
       "conviction": 1,
       "conviction_niveau": "faible"
      },
      "a_retenir": "L'opposition entre données macro solides aux États-Unis et prises de bénéfices sur le dollar neutralise l'orientation globale.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Gris (Dollar neutre · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 78, CNY 60, AUD 54, GBP 46, NZD 40, EUR 18"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 78, CNY 60, AUD 54, GBP 46, NZD 40, EUR 18"
     },
     {
      "numero": 1,
@@ -44265,15 +44309,15 @@
      },
      "ligne": "Profil des devises indisponible.",
      "verdict": {
-      "libelle": "Dollar neutre · Risque neutre",
-      "classe": "nd",
+      "libelle": "Dollar haussier · Risque neutre",
+      "classe": "up",
       "conviction": 1,
       "conviction_niveau": "faible"
      },
      "a_retenir": "Les signaux économiques et de marché sont mixtes et aucun thème dominant ne s'impose aujourd'hui.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Gris (Dollar neutre · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 78, CNY 60, AUD 54, GBP 46, NZD 40, EUR 18"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 78, CNY 60, AUD 54, GBP 46, NZD 40, EUR 18"
     },
     {
      "numero": 2,
@@ -44382,16 +44426,16 @@
      "titre": "Géopolitique",
      "chiffre": {
       "libelle": "Événements retenus",
-      "valeur": 6.0,
-      "texte": "6",
+      "valeur": 8.0,
+      "texte": "8",
       "unite": "",
       "date": "2026-12-21",
       "source": "fil d'actualité classé par canal (calcul Python)",
       "raison": null
      },
-     "ligne": "Canaux : énergie 3, refuge (conflits) 2, commerce 1, politique intérieure 1.",
+     "ligne": "Canaux : énergie 3, refuge (conflits) 3, commerce 2, politique intérieure 1.",
      "verdict": {
-      "libelle": "Dollar neutre · Risk on",
+      "libelle": "Dollar haussier",
       "classe": "up",
       "conviction": 2,
       "conviction_niveau": "moyen"
@@ -44399,7 +44443,7 @@
      "a_retenir": "Les tensions géopolitiques autour du détroit de Hormuz persistent mais sont atténuées par les perspectives d'extension d'oléoducs.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Vert (Dollar neutre · Risk on) : dollar : case USD de la matrice d'impact (Neutre : titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD) ; risque : matrice d'impact, devises risque − refuge = +2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 1, Refuge (conflits) 2, Politique intérieure 1"
+     "raison_couleur": "Vert (Dollar haussier) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD). Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 2, Refuge (conflits) 3, Politique intérieure 1"
     },
     {
      "numero": 7,
@@ -44510,6 +44554,22 @@
     ],
     "texte": "Les données économiques américaines bien orientées (engrenage 3, indice de surprise à +1,70) s'opposent au repli du dollar sur le marché au comptant (engrenage 7, indice USD synthétique à −0,47 % sur 5 j sous l'effet du positionnement long extrême).",
     "origine": "modèle"
+   },
+   {
+    "engrenages": [
+     1,
+     7
+    ],
+    "texte": "Thème macro (haussier) contre Price action et flux (baissier) sur le dollar",
+    "origine": "calcul Python"
+   },
+   {
+    "engrenages": [
+     6,
+     7
+    ],
+    "texte": "Géopolitique (haussier) contre Price action et flux (baissier) sur le dollar",
+    "origine": "calcul Python"
    }
   ],
   "statut_texte": "ok",
@@ -44525,7 +44585,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -44583,12 +44643,20 @@
      },
      {
       "engrenage": 6,
-      "valeur": 0,
-      "libelle": "Neutre",
-      "regles": [],
-      "raison": "titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD",
+      "valeur": 1,
+      "libelle": "Soutien",
+      "regles": [
+       {
+        "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD",
+        "chiffre": "3 titres",
+        "source": "flux RSS du jour, classement par mots-clés (Python)",
+        "date": "2026-12-21",
+        "points": 1
+       }
+      ],
+      "raison": null,
       "bornee": false,
-      "etat": "neutre"
+      "etat": "active"
      },
      {
       "engrenage": 7,
@@ -44624,7 +44692,7 @@
       "etat": "sans_regle"
      }
     ],
-    "bilan": 3,
+    "bilan": 4,
     "lecture": "soutenue",
     "incompletes": 0
    },
@@ -44636,7 +44704,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -44765,7 +44833,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -44868,7 +44936,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -44910,9 +44978,16 @@
      },
      {
       "engrenage": 6,
-      "valeur": -1,
-      "libelle": "Pression",
+      "valeur": 0,
+      "libelle": "Neutre",
       "regles": [
+       {
+        "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour JPY",
+        "chiffre": "3 titres",
+        "source": "flux RSS du jour, classement par mots-clés (Python)",
+        "date": "2026-12-21",
+        "points": 1
+       },
        {
         "regle": "titres du jour au canal « énergie » ≥ 3 titres → −1 pour JPY",
         "chiffre": "3 titres",
@@ -44952,7 +45027,7 @@
       "etat": "active"
      }
     ],
-    "bilan": 0,
+    "bilan": 1,
     "lecture": "neutre",
     "incompletes": 0
    },
@@ -44964,7 +45039,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -45006,12 +45081,20 @@
      },
      {
       "engrenage": 6,
-      "valeur": 0,
-      "libelle": "Neutre",
-      "regles": [],
-      "raison": "titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur CHF",
+      "valeur": 1,
+      "libelle": "Soutien",
+      "regles": [
+       {
+        "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour CHF",
+        "chiffre": "3 titres",
+        "source": "flux RSS du jour, classement par mots-clés (Python)",
+        "date": "2026-12-21",
+        "points": 1
+       }
+      ],
+      "raison": null,
       "bornee": false,
-      "etat": "neutre"
+      "etat": "active"
      },
      {
       "engrenage": 7,
@@ -45040,7 +45123,7 @@
       "etat": "sans_regle"
      }
     ],
-    "bilan": -1,
+    "bilan": 0,
     "lecture": "neutre",
     "incompletes": 1
    },
@@ -45052,7 +45135,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -45164,7 +45247,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -45268,7 +45351,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -45364,7 +45447,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer); direction du dollar dans le thème global : non appliqué, signaux mixtes (Thème neutre : pas d'alignement à mesurer)",
+      "raison": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
       "bornee": false,
       "etat": "neutre"
      },
@@ -45438,15 +45521,15 @@
    }
   ],
   "comptes": {
-   "active": 23,
+   "active": 25,
    "neutralise": 0,
-   "neutre": 27,
+   "neutre": 25,
    "nd": 3,
    "sans_regle": 19
   },
-  "cases_actives": 23,
+  "cases_actives": 25,
   "cases_total": 72,
-  "compte_libelle": "23 actives, 3 n/d, 19 sans règle",
+  "compte_libelle": "25 actives, 3 n/d, 19 sans règle",
   "seuils_bilan": {
    "soutenue": 3,
    "pression": -3
@@ -46300,7 +46383,7 @@
     "2026-12-21"
    ],
    "theme_dollar": [
-    "neutre",
+    "haussier",
     "règles Python (thème global)",
     "2026-12-21"
    ],
@@ -46405,7 +46488,7 @@
     "2026-12-17"
    ],
    "titres_refuge": [
-    2,
+    3,
     "flux RSS du jour, classement par mots-clés (Python)",
     "2026-12-21"
    ],
@@ -46514,23 +46597,23 @@
  },
  "cockpit": {
   "entete": {
-   "alignes": 0,
-   "evaluables": 0,
+   "alignes": 2,
+   "evaluables": 7,
    "sur": 7,
-   "theme_neutre": true,
+   "theme_neutre": false,
    "titre": "Signaux mixtes",
    "titre_impose": true,
-   "dollar": "neutre",
+   "dollar": "haussier",
    "risque": "neutre",
    "direction": {
-    "libelle": "Dollar neutre · Risque neutre",
-    "classe": "nd"
+    "libelle": "Dollar haussier · Risque neutre",
+    "classe": "up"
    },
    "conviction": "faible",
-   "cases_actives": 23,
+   "cases_actives": 25,
    "cases_total": 72,
-   "compte_matrice": "23 actives, 3 n/d, 19 sans règle",
-   "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar neutre · Risk on) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
+   "compte_matrice": "25 actives, 3 n/d, 19 sans règle",
+   "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar haussier) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
    "texte": "L'opposition entre données macro solides aux États-Unis et prises de bénéfices sur le dollar neutralise l'orientation globale.",
    "texte_source": "modèle",
    "texte_indisponible": null,
@@ -46542,15 +46625,15 @@
     "titre": "Thème",
     "nom": "Thème macro",
     "libelle": "moteurs alignés sur 7",
-    "valeur": 0,
-    "texte_valeur": "0",
+    "valeur": 2,
+    "texte_valeur": "2",
     "unite": "alignés",
     "date": "2026-12-21",
     "source": "règles Python des 8 moteurs du marché",
     "raison": null,
     "seuil_bas": null,
     "seuil_haut": 3,
-    "pos": 0.0,
+    "pos": 28.6,
     "pos_bas": null,
     "pos_haut": 42.9,
     "si_haut": "Thème établi",
@@ -46558,15 +46641,15 @@
     "classe_haut": "nd",
     "classe_bas": "nd",
     "etat": "non",
-    "distance": 3,
-    "distance_pct": 100.0,
+    "distance": 1,
+    "distance_pct": 33.3,
     "cote": "haut",
     "direction": {
-     "libelle": "Dollar neutre · Risque neutre",
-     "classe": "nd"
+     "libelle": "Dollar haussier · Risque neutre",
+     "classe": "up"
     },
     "neutralise": null,
-    "note": "Thème neutre : pas d'alignement à mesurer.",
+    "note": "Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes ».",
     "indicateur": null
    },
    {
@@ -46702,31 +46785,31 @@
     "titre": "Géopolitique",
     "nom": "Géopolitique",
     "libelle": "titres « refuge » du jour",
-    "valeur": 2,
-    "texte_valeur": "2",
+    "valeur": 3,
+    "texte_valeur": "3",
     "unite": "titres",
     "date": "2026-12-21",
     "source": "flux RSS du jour, classement par mots-clés (Python)",
     "raison": null,
     "seuil_bas": null,
     "seuil_haut": 3,
-    "pos": 33.3,
+    "pos": 50.0,
     "pos_bas": null,
     "pos_haut": 50.0,
     "si_haut": "Soutien des refuges (USD, JPY, CHF)",
     "si_bas": null,
     "classe_haut": "dn",
     "classe_bas": "nd",
-    "etat": "non",
-    "distance": 1,
-    "distance_pct": 33.3,
+    "etat": "franchi",
+    "distance": 0.0,
+    "distance_pct": 0.0,
     "cote": "haut",
     "direction": {
-     "libelle": "Dollar neutre · Risk on",
+     "libelle": "Dollar haussier",
      "classe": "up"
     },
     "neutralise": null,
-    "note": "seuils haut 3. Canaux : énergie 3, refuge (conflits) 2, commerce 1, politique intérieure 1.",
+    "note": "seuils haut 3. Canaux : énergie 3, refuge (conflits) 3, commerce 2, politique intérieure 1.",
     "indicateur": null
    },
    {
@@ -46809,6 +46892,27 @@
     "source": "calcul Python (registre macro)",
     "seuil_bas": -0.3,
     "seuil_haut": 0.3,
+    "neutralise": null,
+    "etat": "franchi",
+    "distance": 0.0,
+    "distance_pct": 0.0,
+    "cote": "haut",
+    "distance_texte": "franchi"
+   },
+   {
+    "id": "thermometre-6",
+    "engrenage": 6,
+    "devise": null,
+    "libelle": "titres « refuge » du jour",
+    "effet_haut": "Soutien des refuges (USD, JPY, CHF)",
+    "effet_bas": null,
+    "valeur": 3,
+    "texte_valeur": "3",
+    "unite": "titres",
+    "date": "2026-12-21",
+    "source": "flux RSS du jour, classement par mots-clés (Python)",
+    "seuil_bas": null,
+    "seuil_haut": 3,
     "neutralise": null,
     "etat": "franchi",
     "distance": 0.0,
@@ -47446,17 +47550,17 @@
     "distance_texte": "7 pb"
    },
    {
-    "id": "thermometre-6",
-    "engrenage": 6,
+    "id": "thermometre-1",
+    "engrenage": 1,
     "devise": null,
-    "libelle": "titres « refuge » du jour",
-    "effet_haut": "Soutien des refuges (USD, JPY, CHF)",
+    "libelle": "moteurs alignés sur 7",
+    "effet_haut": "Thème établi",
     "effet_bas": null,
     "valeur": 2,
     "texte_valeur": "2",
-    "unite": "titres",
+    "unite": "alignés",
     "date": "2026-12-21",
-    "source": "flux RSS du jour, classement par mots-clés (Python)",
+    "source": "règles Python des 8 moteurs du marché",
     "seuil_bas": null,
     "seuil_haut": 3,
     "neutralise": null,
@@ -47674,27 +47778,6 @@
     "distance_texte": "0,47"
    },
    {
-    "id": "thermometre-1",
-    "engrenage": 1,
-    "devise": null,
-    "libelle": "moteurs alignés sur 7",
-    "effet_haut": "Thème établi",
-    "effet_bas": null,
-    "valeur": 0,
-    "texte_valeur": "0",
-    "unite": "alignés",
-    "date": "2026-12-21",
-    "source": "règles Python des 8 moteurs du marché",
-    "seuil_bas": null,
-    "seuil_haut": 3,
-    "neutralise": null,
-    "etat": "non",
-    "distance": 3,
-    "distance_pct": 100.0,
-    "cote": "haut",
-    "distance_texte": "3"
-   },
-   {
     "id": "thermometre-4",
     "engrenage": 4,
     "devise": null,
@@ -47803,6 +47886,28 @@
     "cote": "haut",
     "distance_texte": "franchi",
     "phrase": "surprise USD 30 j : +1,70, seuil haut franchi"
+   },
+   {
+    "id": "thermometre-6",
+    "engrenage": 6,
+    "devise": null,
+    "libelle": "titres « refuge » du jour",
+    "effet_haut": "Soutien des refuges (USD, JPY, CHF)",
+    "effet_bas": null,
+    "valeur": 3,
+    "texte_valeur": "3",
+    "unite": "titres",
+    "date": "2026-12-21",
+    "source": "flux RSS du jour, classement par mots-clés (Python)",
+    "seuil_bas": null,
+    "seuil_haut": 3,
+    "neutralise": null,
+    "etat": "franchi",
+    "distance": 0.0,
+    "distance_pct": 0.0,
+    "cote": "haut",
+    "distance_texte": "franchi",
+    "phrase": "titres « refuge » du jour : 3, seuil haut franchi"
    },
    {
     "id": "thermometre-7",
@@ -49048,15 +49153,15 @@
      "titre": "Thème",
      "nom": "Thème macro",
      "libelle": "moteurs alignés sur 7",
-     "valeur": 0,
-     "texte_valeur": "0",
+     "valeur": 2,
+     "texte_valeur": "2",
      "unite": "alignés",
      "date": "2026-12-21",
      "source": "règles Python des 8 moteurs du marché",
      "raison": null,
      "seuil_bas": null,
      "seuil_haut": 3,
-     "pos": 0.0,
+     "pos": 28.6,
      "pos_bas": null,
      "pos_haut": 42.9,
      "si_haut": "Thème établi",
@@ -49064,15 +49169,15 @@
      "classe_haut": "nd",
      "classe_bas": "nd",
      "etat": "non",
-     "distance": 3,
-     "distance_pct": 100.0,
+     "distance": 1,
+     "distance_pct": 33.3,
      "cote": "haut",
      "direction": {
-      "libelle": "Dollar neutre · Risque neutre",
-      "classe": "nd"
+      "libelle": "Dollar haussier · Risque neutre",
+      "classe": "up"
      },
      "neutralise": null,
-     "note": "Thème neutre : pas d'alignement à mesurer.",
+     "note": "Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes ».",
      "indicateur": null
     },
     "chiffres": [
@@ -49123,8 +49228,8 @@
      {
       "libelle": "moteurs alignés sur 7",
       "etat": "non",
-      "distance": "3",
-      "valeur": "0",
+      "distance": "1",
+      "valeur": "2",
       "date": "2026-12-21",
       "source": "règles Python des 8 moteurs du marché",
       "neutralise": null
@@ -49137,11 +49242,11 @@
     "lecture": {
      "texte": "Les signaux économiques et de marché sont mixtes et aucun thème dominant ne s'impose aujourd'hui. L'opposition entre données macro solides aux États-Unis et prises de bénéfices sur le dollar neutralise l'orientation globale.",
      "source": "modèle",
-     "phrase_python": "Dollar neutre · Risque neutre. Thème neutre : pas d'alignement à mesurer.",
+     "phrase_python": "Dollar haussier · Risque neutre. Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes ».",
      "texte_indisponible": null,
      "redige_par": "Flash 3.5",
      "redige_le": "2026-12-21T08:34:40+00:00",
-     "redige_avant_recalcul": false
+     "redige_avant_recalcul": true
     }
    },
    "2": {
@@ -49910,8 +50015,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 4,
+        "avant": 4,
+        "apres": 5,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -49931,15 +50036,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -49992,8 +50097,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -50013,15 +50118,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50067,8 +50172,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 0,
+        "avant": 4,
+        "apres": 1,
         "lecture_avant": "soutenue",
         "lecture_apres": "neutre"
        },
@@ -50088,15 +50193,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -50149,8 +50254,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 1,
+        "avant": 4,
+        "apres": 2,
         "lecture_avant": "soutenue",
         "lecture_apres": "neutre"
        },
@@ -50170,15 +50275,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -51298,10 +51403,10 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 2,
+        "avant": 4,
+        "apres": 3,
         "lecture_avant": "soutenue",
-        "lecture_apres": "neutre"
+        "lecture_apres": "soutenue"
        },
        {
         "devise": "EUR",
@@ -51319,15 +51424,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -51380,8 +51485,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -51401,15 +51506,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -51455,8 +51560,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -51476,15 +51581,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -51537,8 +51642,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -51558,15 +51663,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -51612,8 +51717,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -51633,15 +51738,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52541,8 +52646,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 4,
+        "avant": 4,
+        "apres": 5,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52562,15 +52667,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 2,
+        "avant": 1,
+        "apres": 3,
         "lecture_avant": "neutre",
-        "lecture_apres": "neutre"
+        "lecture_apres": "soutenue"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": 1,
+        "avant": 0,
+        "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52653,8 +52758,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 4,
+        "avant": 4,
+        "apres": 5,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52674,15 +52779,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 1,
+        "avant": 1,
+        "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": 0,
+        "avant": 0,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52765,8 +52870,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52786,15 +52891,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": -1,
+        "avant": 1,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -2,
+        "avant": 0,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52865,8 +52970,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52886,15 +52991,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -52953,8 +53058,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -52974,15 +53079,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 1,
+        "avant": 1,
+        "apres": 2,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53047,8 +53152,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53068,15 +53173,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53122,8 +53227,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53143,15 +53248,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53197,8 +53302,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53218,15 +53323,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53272,8 +53377,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53293,15 +53398,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53347,8 +53452,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53368,15 +53473,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53422,8 +53527,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53443,15 +53548,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": 0,
+        "avant": 0,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53600,31 +53705,31 @@
      "titre": "Géopolitique",
      "nom": "Géopolitique",
      "libelle": "titres « refuge » du jour",
-     "valeur": 2,
-     "texte_valeur": "2",
+     "valeur": 3,
+     "texte_valeur": "3",
      "unite": "titres",
      "date": "2026-12-21",
      "source": "flux RSS du jour, classement par mots-clés (Python)",
      "raison": null,
      "seuil_bas": null,
      "seuil_haut": 3,
-     "pos": 33.3,
+     "pos": 50.0,
      "pos_bas": null,
      "pos_haut": 50.0,
      "si_haut": "Soutien des refuges (USD, JPY, CHF)",
      "si_bas": null,
      "classe_haut": "dn",
      "classe_bas": "nd",
-     "etat": "non",
-     "distance": 1,
-     "distance_pct": 33.3,
+     "etat": "franchi",
+     "distance": 0.0,
+     "distance_pct": 0.0,
      "cote": "haut",
      "direction": {
-      "libelle": "Dollar neutre · Risk on",
+      "libelle": "Dollar haussier",
       "classe": "up"
      },
      "neutralise": null,
-     "note": "seuils haut 3. Canaux : énergie 3, refuge (conflits) 2, commerce 1, politique intérieure 1.",
+     "note": "seuils haut 3. Canaux : énergie 3, refuge (conflits) 3, commerce 2, politique intérieure 1.",
      "indicateur": null
     },
     "chiffres": [
@@ -53640,7 +53745,7 @@
      },
      {
       "libelle": "Titres : commerce",
-      "texte": "1",
+      "texte": "2",
       "date": "2026-12-21",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "raison": null,
@@ -53660,7 +53765,7 @@
      },
      {
       "libelle": "Titres : refuge (conflits)",
-      "texte": "2",
+      "texte": "3",
       "date": "2026-12-21",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "raison": null,
@@ -53673,21 +53778,21 @@
     "raison_courbe": "pas de série sur 5 ans pour cette mesure",
     "regles": [
      {
+      "libelle": "titres « refuge » du jour",
+      "etat": "déclenchée",
+      "distance": "franchi",
+      "valeur": "3",
+      "date": "2026-12-21",
+      "source": "flux RSS du jour, classement par mots-clés (Python)",
+      "neutralise": null
+     },
+     {
       "libelle": "indice or (proxy), variation sur 4 semaines",
       "etat": "déclenchée",
       "distance": "franchi",
       "valeur": "+3,98 %",
       "date": "2026-12-18",
       "source": "FRED (NASDAQQGLDI) — indice or (proxy)",
-      "neutralise": null
-     },
-     {
-      "libelle": "titres « refuge » du jour",
-      "etat": "non",
-      "distance": "1",
-      "valeur": "2",
-      "date": "2026-12-21",
-      "source": "flux RSS du jour, classement par mots-clés (Python)",
       "neutralise": null
      }
     ],
@@ -53697,12 +53802,12 @@
       "engrenage": 6,
       "libelle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres",
       "description": "Géopolitique : USD +1, JPY +1, CHF +1",
-      "valeur_actuelle": 2,
+      "valeur_actuelle": 3,
       "unite": "titres",
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
+        "avant": 4,
         "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
@@ -53723,14 +53828,14 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
+        "avant": 1,
         "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
+        "avant": 0,
         "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
@@ -53764,27 +53869,8 @@
         "lecture_apres": "neutre"
        }
       ],
-      "cases_changees": [
-       {
-        "devise": "USD",
-        "engrenage": 6,
-        "avant": 0,
-        "apres": 1
-       },
-       {
-        "devise": "JPY",
-        "engrenage": 6,
-        "avant": -1,
-        "apres": 0
-       },
-       {
-        "devise": "CHF",
-        "engrenage": 6,
-        "avant": 0,
-        "apres": 1
-       }
-      ],
-      "effets": "USD +1, JPY +1, CHF +1"
+      "cases_changees": [],
+      "effets": "aucun effet (règle déjà déclenchée ou neutralisée)"
      },
      {
       "id": "titres_energie->=3",
@@ -53796,8 +53882,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53817,15 +53903,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53871,8 +53957,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53892,15 +53978,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -53946,8 +54032,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -53967,15 +54053,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -54096,11 +54182,11 @@
     "lecture": {
      "texte": "Les tensions géopolitiques autour du détroit de Hormuz persistent mais sont atténuées par les perspectives d'extension d'oléoducs. L'impact direct sur le dollar reste neutre sur le canal refuge.",
      "source": "modèle",
-     "phrase_python": "Dollar neutre · Risk on. seuils haut 3. Canaux : énergie 3, refuge (conflits) 2, commerce 1, politique intérieure 1.",
+     "phrase_python": "Dollar haussier. seuils haut 3. Canaux : énergie 3, refuge (conflits) 3, commerce 2, politique intérieure 1.",
      "texte_indisponible": null,
      "redige_par": "Flash 3.5",
      "redige_le": "2026-12-21T08:34:40+00:00",
-     "redige_avant_recalcul": false
+     "redige_avant_recalcul": true
     }
    },
    "7": {
@@ -55792,8 +55878,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -55813,15 +55899,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": -2,
+        "avant": 1,
+        "apres": -1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -55886,8 +55972,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -55907,15 +55993,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -55961,8 +56047,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -55982,15 +56068,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56043,8 +56129,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56064,15 +56150,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56125,8 +56211,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56146,15 +56232,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
@@ -56200,8 +56286,8 @@
       "bilans": [
        {
         "devise": "USD",
-        "avant": 3,
-        "apres": 3,
+        "avant": 4,
+        "apres": 4,
         "lecture_avant": "soutenue",
         "lecture_apres": "soutenue"
        },
@@ -56221,15 +56307,15 @@
        },
        {
         "devise": "JPY",
-        "avant": 0,
-        "apres": 0,
+        "avant": 1,
+        "apres": 1,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },
        {
         "devise": "CHF",
-        "avant": -1,
-        "apres": -1,
+        "avant": 0,
+        "apres": 0,
         "lecture_avant": "neutre",
         "lecture_apres": "neutre"
        },

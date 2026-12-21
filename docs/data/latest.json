@@ -4,7 +4,7 @@
   "type_rapport": "hebdomadaire",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-21T10:22:27+00:00",
+  "genere_le": "2026-12-21T11:22:25+00:00",
   "appels_llm": [
    {
     "heure": "08:32",
@@ -521,6 +521,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "11:22",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 1,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-21-hebdomadaire-43d65bc6466181cb85a1cb101bf3f5a2"
@@ -597,12 +631,12 @@
      "diagnostic": "Les signaux économiques et de marché sont mixtes et aucun thème dominant ne s'impose aujourd'hui. L'opposition entre données macro solides aux États-Unis et prises de bénéfices sur le dollar neutralise l'orientation globale.",
      "donnees_insuffisantes": false,
      "direction": {
-      "dollar": "neutre",
+      "dollar": "haussier",
       "risque": "neutre",
       "calculee": {
-       "dollar": "neutre",
+       "dollar": "haussier",
        "risque": "neutre",
-       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord)"
+       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord)"
       },
       "origine": {
        "dollar": "calcul Python",
@@ -627,13 +661,14 @@
        "source_id": "src_132"
       },
       {
-       "texte": "Directions dollar des engrenages 2 à 8 : 1 haussière, 1 baissière, 5 neutres ; risque de l'engrenage 5 : neutre",
+       "texte": "Directions dollar des engrenages 2 à 8 : 2 haussières, 1 baissière, 4 neutres ; risque de l'engrenage 5 : neutre",
        "source_id": "src_169"
       }
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 2,
@@ -950,16 +985,16 @@
      "diagnostic": "Les tensions géopolitiques autour du détroit de Hormuz persistent mais sont atténuées par les perspectives d'extension d'oléoducs. L'impact direct sur le dollar reste neutre sur le canal refuge.",
      "donnees_insuffisantes": false,
      "direction": {
-      "dollar": "neutre",
-      "risque": "risk_on",
+      "dollar": "haussier",
+      "risque": null,
       "calculee": {
-       "dollar": "neutre",
-       "risque": "risk_on",
-       "regle": "dollar : case USD de la matrice d'impact (Neutre : titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD) ; risque : matrice d'impact, devises risque − refuge = +2"
+       "dollar": "haussier",
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": "calcul Python"
+       "risque": null
       },
       "devises_concernees": [
        "EUR",
@@ -983,25 +1018,26 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 1, Refuge (conflits) 2, Politique intérieure 1",
+       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 2, Refuge (conflits) 3, Politique intérieure 1",
        "source_id": "src_155"
+      },
+      {
+       "texte": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_239"
+      },
+      {
+       "texte": "AI trade in focus as Senate passes pill to tighten chip export controls — canal commerce (CNY, AUD, CAD, EUR)",
+       "source_id": "src_240"
       },
       {
        "texte": "War, upsets and upheaval: Defining geopolitical moments of 2026 — canal refuge (USD, JPY, CHF)",
        "source_id": "src_156"
-      },
-      {
-       "texte": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue — canal energie (CAD, NZD, AUD, JPY, EUR)",
-       "source_id": "src_157"
-      },
-      {
-       "texte": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027 — canal energie (CAD, NZD, AUD, JPY, EUR)",
-       "source_id": "src_158"
       }
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 7,
@@ -1233,6 +1269,24 @@
       "src_159"
      ],
      "origine": "modèle"
+    },
+    {
+     "engrenages": [
+      1,
+      7
+     ],
+     "texte": "Thème macro (haussier) contre Price action et flux (baissier) sur le dollar",
+     "source_ids": [],
+     "origine": "calcul Python"
+    },
+    {
+     "engrenages": [
+      6,
+      7
+     ],
+     "texte": "Géopolitique (haussier) contre Price action et flux (baissier) sur le dollar",
+     "source_ids": [],
+     "origine": "calcul Python"
     }
    ],
    "concept": {
@@ -1249,16 +1303,29 @@
     "cycle": 3,
     "pertinence": 6
    },
-   "controles": [],
+   "controles": [
+    "direction recalculée après le texte du modèle pour l'engrenage 1, 6 : le texte décrit les chiffres du moment de sa rédaction"
+   ],
    "coherence": {
-    "alignes": 0,
-    "evaluables": 0,
+    "alignes": 2,
+    "evaluables": 7,
     "sur": 7,
-    "engrenages_alignes": [],
-    "engrenages_evaluables": [],
+    "engrenages_alignes": [
+     3,
+     6
+    ],
+    "engrenages_evaluables": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
     "theme_fort": false,
-    "theme_neutre": true,
-    "libelle": "Thème neutre : pas d'alignement à mesurer",
+    "theme_neutre": false,
+    "libelle": "2 sur 7 évaluables",
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "statut": "ok",
@@ -1269,7 +1336,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-21T10:21:27+00:00",
+   "rafraichi_le": "2026-12-21T11:21:25+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -1969,8 +2036,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 2,
-    "genere_le": "2026-12-21T10:21:27+00:00"
+    "tentatives": 3,
+    "genere_le": "2026-12-21T11:21:25+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.78,
@@ -2212,8 +2279,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 2,
-    "genere_le": "2026-12-21T10:21:47+00:00"
+    "tentatives": 3,
+    "genere_le": "2026-12-21T11:21:45+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.33,
@@ -2965,8 +3032,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 2,
-    "genere_le": "2026-12-21T10:22:07+00:00"
+    "tentatives": 3,
+    "genere_le": "2026-12-21T11:22:05+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.9,
@@ -3213,8 +3280,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 2,
-    "genere_le": "2026-12-21T10:22:27+00:00"
+    "tentatives": 3,
+    "genere_le": "2026-12-21T11:22:25+00:00"
    },
    "indice_surprise_30j": {
     "indice": 3.0,
@@ -5304,6 +5371,76 @@
    "detail": "Joint Statement by HR/VP Kallas and Commissioners Suica and Lahbib on latest executions in Jordan",
    "date": "2026-12-20T09:51:15+00:00",
    "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2889"
+  },
+  {
+   "id": "src_231",
+   "source": "RSS cnbc_world",
+   "detail": "Higher yields are only half the story. Why bond pros see more upside in 2027",
+   "date": "2026-12-21T10:29:41+00:00",
+   "url": "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html"
+  },
+  {
+   "id": "src_232",
+   "source": "RSS cnbc_world",
+   "detail": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
+   "date": "2026-12-21T10:55:35+00:00",
+   "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html"
+  },
+  {
+   "id": "src_233",
+   "source": "RSS cnbc_world",
+   "detail": "Stock futures tick higher after Wall Street posts winning week: Live updates",
+   "date": "2026-12-21T11:06:02+00:00",
+   "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_234",
+   "source": "RSS cnbc_world",
+   "detail": "AI trade in focus as Senate passes pill to tighten chip export controls",
+   "date": "2026-12-21T11:10:02+00:00",
+   "url": "https://www.cnbc.com/2026/12/21/briefing-room-chip-exports-nvidia.html"
+  },
+  {
+   "id": "src_235",
+   "source": "RSS investinglive",
+   "detail": "Market radar: The three market risks that aren't taking a Christmas break",
+   "date": "2026-12-21T10:05:20+00:00",
+   "url": "https://investinglive.com/news/market-radar-the-three-market-risks-that-aren-t-taking-a-christmas-break/"
+  },
+  {
+   "id": "src_236",
+   "source": "RSS bce_communiques",
+   "detail": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+   "date": "2026-12-21T11:00:00+00:00",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html"
+  },
+  {
+   "id": "src_237",
+   "source": "RSS bce_communiques",
+   "detail": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+   "date": "2026-12-21T11:00:00+00:00",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html"
+  },
+  {
+   "id": "src_238",
+   "source": "RSS bns_actualites",
+   "detail": "2026-12-21 - Web-TV - Web TV: SNB events",
+   "date": "2026-12-21T11:10:59+00:00",
+   "url": "https://www.snb.ch/en/services-events/digital-services/webtv/webtv-2026-12-10"
+  },
+  {
+   "id": "src_239",
+   "source": "cnbc_world",
+   "detail": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending ag",
+   "date": "2026-12-21",
+   "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html"
+  },
+  {
+   "id": "src_240",
+   "source": "cnbc_world",
+   "detail": "AI trade in focus as Senate passes pill to tighten chip export controls",
+   "date": "2026-12-21",
+   "url": "https://www.cnbc.com/2026/12/21/briefing-room-chip-exports-nvidia.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -8255,7 +8392,7 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 19,
+  "nb_anomalies": 20,
   "anomalies": [
    "JPY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "CHF : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
@@ -8264,6 +8401,7 @@
    "GBP : synthèse approfondie indisponible (synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "AUD : synthèse approfondie indisponible (synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "NZD : synthèse approfondie indisponible (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "8 moteurs du marché : direction recalculée après le texte du modèle pour thème dominant, 6 : le texte décrit les chiffres du moment de sa rédaction",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : publication manquée (prévue le 17/12, aucun « réel » reçu)",
    "tableau macro : GBP/Taux directeur : publication manquée (prévue le 17/12, aucun « réel » reçu)",
