@@ -1,22 +1,34 @@
 {
- "genere_le": "2026-12-19T00:47:29+00:00",
- "date_rapport": "2026-12-19",
+ "genere_le": "2026-12-21T09:06:50+00:00",
+ "date_rapport": "2026-12-21",
  "theme": {
   "titre": "Signaux mixtes",
   "titre_impose": true,
   "direction": {
-   "libelle": "Dollar haussier · Risque neutre",
-   "classe": "up"
+   "libelle": "Dollar neutre · Risque neutre",
+   "classe": "nd"
   },
-  "conviction": "moyen",
-  "alignes": 1,
-  "evaluables": 7,
-  "compte_matrice": "19 actives, 3 n/d, 19 sans règle",
-  "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier). Les autres restent dans leur couloir neutre.",
-  "texte": "Les moteurs ne s'accordent pas : 1 sur 7 évaluables vont dans le sens du thème calculé (Dollar haussier · Risque neutre), sous le seuil de 3 pour parler d'un thème établi.",
-  "texte_source": "calcul Python"
+  "conviction": "faible",
+  "alignes": 0,
+  "evaluables": 0,
+  "compte_matrice": "23 actives, 3 n/d, 19 sans règle",
+  "explication": "Moteurs orientés : Chiffres économiques (Dollar haussier) ; Géopolitique (Dollar neutre · Risk on) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
+  "texte": "L'opposition entre données macro solides aux États-Unis et prises de bénéfices sur le dollar neutralise l'orientation globale.",
+  "texte_source": "modèle"
  },
  "au_bord": [
+  {
+   "id": "ecart_2a_us_var_4s-JPY",
+   "engrenage": 2,
+   "devise": "JPY",
+   "libelle": "écart de taux 2 ans face aux États-Unis, variation sur 4 semaines — JPY",
+   "texte_valeur": "−14 pb",
+   "distance_texte": "1 pb",
+   "phrase": "écart de taux 2 ans face aux États-Unis, variation sur 4 semaines — JPY à −14 pb : 1 pb du seuil bas (−15 pb), soit 4,7 % du couloir neutre",
+   "etat": "proche",
+   "date": "2026-12-18",
+   "source": "calcul : 2 ans local − 2 ans US (DGS2)"
+  },
   {
    "id": "cot_percentile_52s-CHF",
    "engrenage": 7,
@@ -34,28 +46,62 @@
    "engrenage": 7,
    "devise": "JPY",
    "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY",
-   "texte_valeur": "−1,48 %",
-   "distance_texte": "0,52 %",
-   "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY à −1,48 % : 0,52 % du seuil bas (−2,00 %), soit 13,0 % du couloir neutre",
+   "texte_valeur": "−1,46 %",
+   "distance_texte": "0,54 %",
+   "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY à −1,46 % : 0,54 % du seuil bas (−2,00 %), soit 13,5 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période"
-  },
-  {
-   "id": "cot_percentile_52s-EUR",
-   "engrenage": 7,
-   "devise": "EUR",
-   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR",
-   "texte_valeur": "21e pct",
-   "distance_texte": "11 pts",
-   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR à 21e pct : 11 points du seuil bas (10e pct), soit 13,8 % du couloir neutre",
-   "etat": "proche",
-   "date": "2026-12-16",
-   "source": "CFTC (COT legacy, positions nettes non commerciales)"
   }
  ],
- "franchis": 20,
- "evenements": [],
+ "franchis": 23,
+ "evenements": [
+  {
+   "iso_utc": "2026-12-22T07:00+00:00",
+   "date_paris": "2026-12-22",
+   "heure_paris": "08:00",
+   "devise": "GBP",
+   "evenement": "Besoin net de financement du secteur public",
+   "type": "Chiffre",
+   "impact": "moyen",
+   "points": "●●○",
+   "precedent": "17.0B",
+   "consensus": "10.9B",
+   "publie": null,
+   "badge": null,
+   "engrenage": null
+  },
+  {
+   "iso_utc": "2026-12-22T15:00+00:00",
+   "date_paris": "2026-12-22",
+   "heure_paris": "16:00",
+   "devise": "USD",
+   "evenement": "Confiance des consommateurs (Conference Board)",
+   "type": "Chiffre",
+   "impact": "moyen",
+   "points": "●●○",
+   "precedent": "103.3",
+   "consensus": "101.6",
+   "publie": null,
+   "badge": null,
+   "engrenage": 3
+  },
+  {
+   "iso_utc": "2026-12-22T18:00+00:00",
+   "date_paris": "2026-12-22",
+   "heure_paris": "19:00",
+   "devise": "USD",
+   "evenement": "Adjudication du Trésor US : obligation 19 ans 11-Month",
+   "type": "Adjudication",
+   "impact": "moyen",
+   "points": "●●○",
+   "precedent": null,
+   "consensus": null,
+   "publie": null,
+   "badge": null,
+   "engrenage": 4
+  }
+ ],
  "raison_evenements": null,
  "banques": [
   {
@@ -164,7 +210,13 @@
    "cette_semaine": true,
    "prochaine": "2026-12-21",
    "taux_texte": "3.00%",
-   "badge": null
+   "badge": {
+    "sens": "statu_quo",
+    "texte": "statu quo attendu",
+    "pb": 0,
+    "reference": "3.00%",
+    "source_reference": "précédent publié"
+   }
   }
  ],
  "fraicheur": {
@@ -177,7 +229,7 @@
     "texte": "aucune date de donnée"
    }
   ],
-  "calcule_le": "2026-12-19T00:47:29+00:00"
+  "calcule_le": "2026-12-21T09:06:50+00:00"
  },
  "note": "Tableau de bord du jour : faits datés et lectures historiques, jamais un ordre d'achat ou de vente."
 }
