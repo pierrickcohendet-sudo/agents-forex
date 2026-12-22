@@ -257,3 +257,12 @@ horizontal. Comparer côte à côte avec `docs/design/reference/` et lister les 
   la colonne des liens devient la 9e (`nth-child(9)` de `v14.css`). Téléphone : « Pertinence ▬ N » sous le nom. Panneau
   « Ce que ça change » : « Pertinence N sur 100 : … » puis « Scénarios · réaction médiane, séance suivante » (deux lignes),
   qui remplacent « Réaction passée : … ». Score et scénarios calculés en Python (`core/agenda.pertinence`, `scenarios`).
+
+## Lot V19 — Agenda : sources honnêtes (aucun changement de style)
+
+- Réel passé absent : « non lu » (classe `muted`, raison au survol, `raison_reel` calculée en Python), à la place de
+  « en attente ».
+- Date venue seulement de la page « mois » ForexFactory, fermée (403) depuis le 03/12 : étiquette `ag-tag`
+  « date à confirmer » (raison au survol), sans pertinence.
+- Bandeau `#agPrev` : texte produit en Python (`agenda.previsions.texte`) : « Prévisions de la semaine lues dans le
+  flux public ForexFactory le JJ/MM à HH:MM, réels lus aux sources officielles ».
