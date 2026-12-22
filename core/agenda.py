@@ -850,9 +850,10 @@ def pertinences(ag: "Agenda", cfg_tm: dict) -> None:
 
 
 # ------------------------------------------------------------------ banques centrales
-def _references_taux(registre: dict | None, macro: dict | None) -> dict[str, dict]:
+def _references_taux(registre: dict | None, macro: dict | None, taux_off: dict | None = None) -> dict[str, dict]:
     """Taux actuel servant de référence au badge : registre ; USD : borne haute de la fourchette cible (FRED DFEDTARU),
-    car ForexFactory publie la décision de la Fed comme une borne haute."""
+    car ForexFactory publie la décision de la Fed comme une borne haute. Lot V19 : taux officiel lu à jour en priorité
+    (BCE : refinancement, comparé au refinancement de ForexFactory)."""
     refs = {}
     for devise in DEVISES:
         actuel = (((registre or {}).get("cases") or {}).get(rm.cle("taux_directeur", devise)) or {}).get("actuel") or {}
@@ -863,6 +864,13 @@ def _references_taux(registre: dict | None, macro: dict | None) -> dict[str, dic
     if haute.get("valeur") is not None:
         refs["USD"] = {"valeur": f"{float(haute['valeur']):.2f}%", "source": "FRED (DFEDTARU, borne haute de la fourchette cible)",
                        "date": haute.get("date")}
+    for devise, t in (taux_off or {}).items():
+        if t.get("statut") != "a_jour" or t.get("dernier_lu") is None:
+            continue
+        v = ((t.get("secondaire") or {}).get("valeur") if devise == "EUR" else t["dernier_lu"])
+        if v is not None:
+            refs[devise] = {"valeur": f"{float(v):.2f}%", "source": (t.get("secondaire") or {}).get("source") if devise == "EUR" else t.get("source"),
+                            "date": t.get("date_decision") or t.get("date_effet")}
     return refs
 
 
@@ -908,8 +916,43 @@ def taux_principal(devise: str, actuel: dict, macro: dict | None) -> dict:
             "date": actuel.get("date_pub"), "secondaire": None}
 
 
+def appliquer_taux_officiel(ligne: dict, t: dict | None, cfg_bc: dict | None, macro: dict | None = None) -> None:
+    """Lot V19 (2.2) : taux de la banque lu à sa source officielle (BRI en secours) ; date de décision et date d'effet
+    distinctes ; une réunion passée non lue n'affiche jamais l'ancien taux comme à jour."""
+    if not t or t.get("statut") == "nd":
+        if t:
+            ligne["raison_taux_officiel"] = t.get("raison")
+        return
+    commun = {"statut_taux": t["statut"], "date_decision": t.get("date_decision"), "date_effet": t.get("date_effet"),
+              "texte_decision": t.get("texte_decision"), "valeur_bri": t.get("valeur_bri"), "date_bri": t.get("date_bri"),
+              "controle_bri": t.get("controle_bri"), "derniere_donnee_taux": t.get("derniere_donnee")}
+    ligne.update(commun)
+    if t["statut"] == "non_lue":
+        ligne.update(taux=None, borne=None, taux_texte=t["texte"], raison_taux=t.get("raison"), source_taux=t.get("source"),
+                     date_taux=t.get("reunion"), variation_pb=None, date_variation=None,
+                     raison_variation=f"{t['texte']} : variation n/d")
+        return
+    v = t["dernier_lu"]
+    ligne.update(taux=v, borne=None, source_taux=t.get("source"), date_taux=t.get("date_decision") or t.get("date_effet"), raison_taux=None)
+    if ligne["devise"] != "USD" or not ligne.get("taux_texte") or "–" not in str(ligne.get("taux_texte")):
+        ligne["taux_texte"] = f"{v:.2f}%"
+    if ligne["devise"] == "USD":   # le taux effectif (FRED DFF), jamais la borne haute présentée comme « effectif »
+        dff = ((macro or {}).get("taux_directeurs") or {}).get("USD") or {}
+        ligne["taux_secondaire"] = f"taux effectif {dff['taux']:.2f}% (FRED DFF, {dff.get('date')})" if dff.get("taux") is not None else None
+    if ligne["devise"] == "EUR":
+        s = t.get("secondaire") or {}
+        ligne["type_taux"] = "dépôt"
+        ligne["taux_secondaire"] = f"refinancement {s['valeur']:.2f}% ({s.get('source')})" if s.get("valeur") is not None else None
+    if t.get("date_effet") and t.get("valeur_avant") is not None:
+        effet = date.fromisoformat(t["date_effet"])
+        avant = [d for d in dates_reunions(cfg_bc or {}, effet - timedelta(days=90), effet) if d <= effet]
+        ligne["variation_pb"] = round((v - t["valeur_avant"]) * 100)
+        ligne["date_variation"] = max(avant).isoformat() if avant else t["date_effet"]
+        ligne["raison_variation"] = None
+
+
 def banques_centrales(registre: dict | None, config: dict | None, ag: Agenda, refs: dict[str, dict],
-                      macro: dict | None = None) -> list[dict]:
+                      macro: dict | None = None, taux_off: dict | None = None) -> list[dict]:
     infos = tableau_macro.infos_taux(registre or {}, DEVISES)
     officiels = ((config or {}).get("agenda") or {}).get("reunions") or {}
     aujourd = ag.maintenant.astimezone(ag.paris).date()
@@ -950,6 +993,7 @@ def banques_centrales(registre: dict | None, config: dict | None, ag: Agenda, re
             "reunions": reunions, "calendrier": {k: cfg_bc.get(k) for k in ("source", "url", "verifie_le", "statut", "note")},
             "raison_reunions": None if len(reunions) >= 3 else
             (cfg_bc.get("note") or "calendrier officiel au-delà non publié") + " : réunions suivantes n/d"})
+        appliquer_taux_officiel(sortie[-1], (taux_off or {}).get(devise), cfg_bc, macro)
     return sortie
 
 
@@ -959,7 +1003,7 @@ def calculer(ff_brut: str | None, glissants: list[dict] | None, registre: dict |
              impact: dict | None = None, archive: dict | None = None, series: dict | None = None,
              macro: dict | None = None, verifs: dict | None = None, tresor: dict | None = None,
              revisions: dict | None = None, archive_surprises: dict | None = None,
-             historique_ff: dict | None = None) -> dict:
+             historique_ff: dict | None = None, taux_off: dict | None = None) -> dict:
     maintenant = maintenant or datetime.now(timezone.utc)
     ag = Agenda(config, maintenant)
     cfg = ag.cfg
@@ -973,7 +1017,7 @@ def calculer(ff_brut: str | None, glissants: list[dict] | None, registre: dict |
     _depuis_tresor(ag, tresor)
     grands = _depuis_grands(ag, cfg.get("grands_rendez_vous"))
     rapprochements = rapprocher_ff(ag, mois)
-    refs = _references_taux(registre, macro)
+    refs = _references_taux(registre, macro, taux_off)
     badges(ag, refs)
     reactions(ag, impact, archive, series or {})
     pertinences(ag, (config or {}).get("tableau_macro") or {})   # lot V18b
@@ -1013,7 +1057,7 @@ def calculer(ff_brut: str | None, glissants: list[dict] | None, registre: dict |
             "aujourdhui": maintenant.astimezone(ag.paris).date().isoformat(),
             "jours": jours, "n_evenements": len(evts), "comptes": comptes,
             "n_forts": sum(1 for e in evts if e["impact"] == "fort"),
-            "banques_centrales": banques_centrales(registre, config, ag, refs, macro),
+            "banques_centrales": banques_centrales(registre, config, ag, refs, macro, taux_off),
             "grands_rendez_vous": grands, "grands_rendez_vous_absents": cfg.get("grands_rendez_vous_absents"),
             "prises_de_parole": [e for e in evts if e["type"] in ("Discours", "Conférence")],
             "non_traduits": sorted(ag.trad.non_traduits),
@@ -1229,7 +1273,13 @@ def ecrire(racine: str | Path, registre: dict | None, config: dict, h5=None, tec
                                                   os.environ.get("FRED_API_KEY", "").strip(), aujourd)
         except Exception as exc:  # noqa: BLE001
             revisions = {"series": {}, "erreurs": [str(exc)[:200]]}
-        donnees = calculer(ff, glissants, registre, config, mois=mois.get("evenements"), fred=fred,
+        try:   # lot V19 (2.2) : taux et décisions des banques centrales à leur source officielle (cache de 2 h)
+            from core import taux_officiels
+            taux_off = taux_officiels.mettre_a_jour(racine, config)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("taux officiels non lus : %s", exc)
+            taux_off = {}
+        donnees = calculer(ff, glissants, registre, config, mois=mois.get("evenements"), fred=fred, taux_off=taux_off,
                            impact=_lire_json(docs / "impact.json"),
                            archive=_lire_json(racine / "data" / "archives" / "publications.json"),
                            series=_series_principales(h5, technique) if h5 is not None else {}, macro=macro,

@@ -779,6 +779,11 @@ def mettre_a_jour(config: dict, racine: str | Path, chemin_config: str | Path | 
 
     # 2. Taux directeurs + cases manquantes (jamais de cellule absente du registre)
     rm.integrer_taux(registre, _taux_directeurs(config, donnees / "cache"))
+    try:   # lot V19 (2.2) : taux et décisions lus à la source officielle de chaque banque (BRI en secours)
+        from core import taux_officiels
+        rm.integrer_taux_officiels(registre, taux_officiels.mettre_a_jour(racine, config))
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Tableau macro : taux officiels non intégrés : %s", exc)
     for indicateur, par_devise in cfg_tm["correspondances"].items():
         for devise, mapping in par_devise.items():
             case = rm._case(registre, indicateur, devise)

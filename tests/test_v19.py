@@ -114,3 +114,81 @@ def test_reels_appeles_dans_agenda_ecrire_et_lecture():
     i = orch.index("def mode_lecture")
     assert "reels_officiels.rafraichir" in orch[i:i + 1200]
     assert "reels_officiels.dus(" in (RACINE / "outils" / "decider_mode.py").read_text(encoding="utf-8")
+
+
+# ------------------------------------------------------------------ partie 2.2 : décisions de taux à la source officielle
+from core import taux_officiels as to   # noqa: E402
+
+DONNEES = RACINE / "tests" / "donnees" / "v19"
+
+
+def test_lecteurs_des_sources_officielles():
+    assert to.lire_valet({"observations": [{"d": "2026-12-09", "V39079": {"v": "2.50"}}, {"d": "2026-12-10", "V39079": {"v": "2.75"}}]})[-1] == ("2026-12-10", 2.75)
+    assert to.lire_boe("DATE,IUDBEDR\n04 Nov 2026,3.75\n05 Nov 2026,4\n21 Dec 2026,4\n") == [("2026-11-04", 3.75), ("2026-11-05", 4.0), ("2026-12-21", 4.0)]
+    assert to.lire_snb('"Date";"D0";"Value"\n"2026-12-17";"LZ";"0"\n"2026-12-17";"SARON";"0.01"\n"2026-12-18";"LZ";"0"') == [("2026-12-17", 0.0), ("2026-12-18", 0.0)]
+    boj = {"RESULTSET": [{"VALUES": {"SURVEY_DATES": [20260923, 20260924, 20261221], "VALUES": [1.25, 1.5, 1.75]}}]}
+    assert to.lire_boj(boj) == [("2026-09-23", 1.0), ("2026-09-24", 1.25), ("2026-12-21", 1.5)]      # taux de base − 0,25 point
+    bri = "FREQ,REF_AREA,TIME_PERIOD,OBS_VALUE\nD,CA,2026-12-09,2.5\nD,CA,2026-12-10,2.75\nD,NZ,2026-12-10,3\n"
+    assert to.lire_bri(bri) == {"CA": [("2026-12-09", 2.5), ("2026-12-10", 2.75)], "NZ": [("2026-12-10", 3.0)]}
+    rba = "F1.1 INTEREST RATES\nSeries ID,FIRMMCRTD,FIRMMCRID\n08-Dec-2026,4.85,4.84\n09-Dec-2026,4.85,4.85\n"
+    assert to.lire_rba_f11(rba) == [("2026-12-08", 4.85), ("2026-12-09", 4.85)]
+
+
+def _brut(points, bri=None, **kw):
+    return {"officiel": {"points": points, **kw}, "bri": {"points": bri or []}}
+
+
+def test_decision_lue_maintien_et_non_lue():
+    # BoC : hausse décidée le 09/12, en vigueur le 10/12
+    t = to.taux_affiche("CAD", _brut([("2026-12-08", 2.5), ("2026-12-09", 2.5), ("2026-12-10", 2.75), ("2026-12-21", 2.75)],
+                                     [("2026-12-11", 2.75)]), "2026-12-09")
+    assert (t["texte"], t["statut"], t["date_decision"], t["date_effet"]) == ("2,75 %", "a_jour", "2026-12-09", "2026-12-10")
+    assert t["texte_decision"] == "décision du 09/12, en vigueur le 10/12" and t["controle_bri"]["concorde"] is True
+    # BoE : maintien le 17/12 (données jusqu'au 21/12, taux inchangé depuis le 05/11)
+    t = to.taux_affiche("GBP", _brut([("2026-11-04", 3.75), ("2026-11-05", 4.0), ("2026-12-21", 4.0)]), "2026-12-17")
+    assert (t["texte"], t["texte_decision"]) == ("4,00 %", "maintenu le 17/12")
+    # BoJ : réunion du 18/12, série arrêtée au 20/12 (effet attendu le 21/12) : jamais l'ancien taux comme à jour
+    t = to.taux_affiche("JPY", _brut([("2026-09-24", 1.25), ("2026-12-20", 1.25)], [("2026-12-15", 1.25)]), "2026-12-18")
+    assert t["statut"] == "non_lue" and t["valeur"] is None and t["texte"] == "décision du 18/12 non lue"
+    assert "dernier taux lu : 1,25 %" in t["raison"]
+    # BCE : date de changement publiée le jour de la décision, en vigueur 6 jours plus tard
+    t = to.taux_affiche("EUR", _brut([("2026-09-16", 2.5), ("2026-12-23", 2.75)], changements_seuls=True, frais="2026-12-21"), "2026-12-17")
+    assert t["texte_decision"] == "décision du 17/12, en vigueur le 23/12" and t["valeur"] == 2.75
+    # RBNZ : site refusé (403) : la BRI prend le relais, sourcée
+    t = to.taux_affiche("NZD", {"officiel": {"raison": to.SANS_SOURCE["NZD"]}, "bri": {"points": [("2026-12-09", 2.75), ("2026-12-10", 3.0)]}}, "2026-12-09")
+    assert t["texte"] == "3,00 %" and t["choisi"] == "bri" and "403" in t["source"]
+
+
+def test_le_plus_recent_des_taux_officiels():
+    """La source de la banque est en retard sur la réunion, la BRI l'a lue : la BRI fait foi."""
+    t = to.taux_affiche("CHF", _brut([("2026-12-09", 0.25)], [("2026-12-10", 0.25), ("2026-12-11", 0.0)]), "2026-12-10")
+    assert t["choisi"] == "bri" and t["texte"] == "0,00 %"
+
+
+def test_registre_et_agenda_sans_ancien_taux():
+    from core import agenda as agm
+    from core import registre_macro as rm
+    reg = {"cases": {}}
+    rm._case(reg, "taux_directeur", "CAD")["actuel"] = {"valeur": "2.50%", "date_pub": "2026-10-28", "source": "ForexFactory"}
+    rm._case(reg, "taux_directeur", "JPY")["actuel"] = {"valeur": "<1.25%", "date_pub": "2026-10-30", "source": "ForexFactory"}
+    etats = {"CAD": to.taux_affiche("CAD", _brut([("2026-12-09", 2.5), ("2026-12-10", 2.75)]), "2026-12-09"),
+             "JPY": to.taux_affiche("JPY", _brut([("2026-09-24", 1.25), ("2026-12-20", 1.25)]), "2026-12-18")}
+    assert rm.integrer_taux_officiels(reg, etats) == 2
+    assert rm.valeur_cellule(reg["cases"]["CAD|taux_directeur"], "Actuel", "%").startswith("2,75")
+    assert rm.valeur_cellule(reg["cases"]["JPY|taux_directeur"], "Actuel", "%") == "décision du 18/12 non lue"
+    ligne = {"devise": "JPY", "taux": 1.25, "taux_texte": "<1.25%"}
+    agm.appliquer_taux_officiel(ligne, etats["JPY"], {})
+    assert ligne["taux"] is None and ligne["taux_texte"] == "décision du 18/12 non lue"
+
+
+def test_decision_dans_l_agenda_bce_refinancement_avec_refinancement():
+    t = to.taux_affiche("EUR", _brut([("2026-09-16", 2.5), ("2026-12-23", 2.75)], changements_seuls=True, frais="2026-12-21",
+                                     secondaire={"type": "refinancement", "valeur": 2.9, "date_effet": "2026-12-23", "source": "BCE (MRR)"}), "2026-12-17")
+    t["secondaire"] = {"type": "refinancement", "valeur": 2.9, "date_effet": "2026-12-23", "source": "BCE (MRR)"}
+    ev = lambda nom: {"ff_id": nom, "devise": "EUR", "type": "Réunion BC", "evenement_en": nom, "date_paris": "2026-12-17",  # noqa: E731
+                      "iso_utc": "2026-12-17T13:15:00+00:00"}
+    ag = {"jours": [{"evenements": [ev("Main Refinancing Rate"), ev("Deposit Facility Rate")]}]}
+    d = ro.decisions(ag, {"EUR": t}, datetime(2026, 12, 18, tzinfo=UTC))
+    assert [(e["evenement_en"], v) for e, v, _ in d] == [("Main Refinancing Rate", "2.90%"), ("Deposit Facility Rate", "2.75%")]
+    t2 = {**t, "secondaire": {"valeur": 2.65, "date_effet": "2026-09-16"}}   # refinancement pas encore mis à jour
+    assert [e["evenement_en"] for e, _, _ in ro.decisions(ag, {"EUR": t2}, datetime(2026, 12, 18, tzinfo=UTC))] == ["Deposit Facility Rate"]

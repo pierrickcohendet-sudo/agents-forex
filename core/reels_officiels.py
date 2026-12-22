@@ -151,6 +151,35 @@ def candidates(agenda: dict, maintenant: datetime, faits: dict, essais: dict | N
     return sortie
 
 
+def decisions(agenda: dict, etats: dict, maintenant: datetime) -> list[tuple[dict, str, str]]:
+    """Lot V19 (2.2) : décisions de taux passées sans réel -> (événement, valeur au format ForexFactory, source), si la
+    source officielle a lu la réunion de ce jour-là. BCE : refinancement pour « Main Refinancing Rate », dépôt pour
+    « Deposit Facility Rate » ; Fed : borne haute (comme ForexFactory)."""
+    from core import agenda as ag
+    sortie = []
+    for j in agenda.get("jours") or []:
+        for e in j.get("evenements") or []:
+            nom = str(e.get("evenement_en") or "")
+            if e.get("publie") or e.get("type") != "Réunion BC" or not ag.DECISION.search(nom) or not e.get("iso_utc"):
+                continue
+            if maintenant - datetime.fromisoformat(str(e["iso_utc"]).replace("Z", "+00:00")) < timedelta(minutes=DELAI_MIN):
+                continue
+            t = etats.get(e.get("devise")) or {}
+            if t.get("statut") != "a_jour" or t.get("date_decision") != e.get("date_paris"):
+                continue
+            v, source = t.get("dernier_lu"), t.get("source")
+            if e.get("devise") == "EUR" and "refinancing" in nom.lower():
+                s = t.get("secondaire") or {}
+                change = (t.get("date_effet") or "") >= e["date_paris"]   # le dépôt a changé à cette réunion
+                if s.get("valeur") is None or (change and (s.get("date_effet") or "") < e["date_paris"]):
+                    continue   # refinancement pas encore mis à jour : jamais l'ancien taux comme décision du jour
+                v, source = s["valeur"], s.get("source")
+            if v is None:
+                continue
+            sortie.append((e, f"{v:.2f}%", source))
+    return sortie
+
+
 def valide(lecture: dict | None, e_date: date, spec: dict) -> tuple[bool, str]:
     """La valeur officielle porte-t-elle sur la publication du jour ?"""
     if not lecture:
@@ -225,6 +254,17 @@ def completer(agenda: dict, racine: str | Path, config: dict, maintenant: dateti
     remis = reappliquer(agenda, faits, cfg_tm)
     cands = candidates(agenda, maintenant, faits, essais)
     bilan = {"dus": len(cands), "remis": remis, "appliques": [], "attente": [], "erreurs": []}
+    try:   # lot V19 (2.2) : décisions de taux lues à la source officielle de chaque banque (cache, sans réseau ici)
+        from core import taux_officiels
+        etats = taux_officiels.etats_publies(taux_officiels.lire(racine), config, maintenant)
+        for e, valeur, libelle in decisions(agenda, etats, maintenant):
+            appliquer(e, valeur, libelle, maintenant, cfg_tm)
+            faits[str(e.get("ff_id"))] = {"le": maintenant.isoformat(timespec="minutes"), "valeur": valeur, "source": libelle,
+                                          "date": e.get("date_paris"), "devise": e.get("devise"), "nom": e.get("evenement_en"),
+                                          "heure_officielle": e.get("iso_utc"), "decision": True}
+            bilan["appliques"].append(f"{e['devise']} {e.get('evenement_en')} : {valeur} ({libelle})")
+    except Exception as exc:  # noqa: BLE001
+        bilan["erreurs"].append(f"décisions de taux : {str(exc)[:120]}")
     cache_bls, cache_off = {}, None
     for c in cands:
         e, spec = c["evenement"], c["spec"]

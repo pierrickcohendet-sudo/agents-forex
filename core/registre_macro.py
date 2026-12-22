@@ -196,6 +196,49 @@ def integrer_taux(registre: dict, taux: dict[str, dict]) -> None:
             case["statut"] = "ok"
 
 
+def integrer_taux_officiels(registre: dict, etats: dict[str, dict]) -> int:
+    """Lot V19 (2.2) : taux directeurs lus à la source officielle de chaque banque (core/taux_officiels). Ils remplacent la
+    valeur ForexFactory dès qu'ils sont au moins aussi récents ; une réunion passée et non lue efface l'ancien taux
+    (« décision du JJ/MM non lue »), qui n'est jamais présenté comme à jour. -> cases modifiées."""
+    n = 0
+    for devise, t in (etats or {}).items():
+        case = _case(registre, "taux_directeur", devise)
+        if case.get("statut") == "non_applicable":
+            continue
+        actuel = case.get("actuel") or {}
+        if devise == "EUR" and t.get("statut") == "a_jour":   # la case BCE est le refinancement : refinancement avec refinancement
+            s = t.get("secondaire") or {}
+            change = (t.get("date_effet") or "") >= (t.get("reunion") or "9")
+            if s.get("valeur") is None or (change and (s.get("date_effet") or "") < (t.get("reunion") or "")):
+                t = {**t, "statut": "non_lue", "texte": f"décision du {t['reunion'][8:10]}/{t['reunion'][5:7]} non lue (refinancement)",
+                     "raison": "taux de refinancement de la BCE non relu"}
+            else:
+                t = {**t, "dernier_lu": s["valeur"], "source": s.get("source"), "date_effet": s.get("date_effet")}
+        date_off = (t.get("reunion") if t.get("statut") == "non_lue" else t.get("date_decision") or t.get("date_effet")) or ""
+        if (actuel.get("date_pub") or "") > date_off and actuel.get("origine") not in ("officielle", "taux_config"):
+            continue
+        if t.get("statut") == "a_jour" and t.get("dernier_lu") is not None:
+            v = t["dernier_lu"]
+            nouveau = {"valeur": f"{v:.2f}%", "valeur_num": v, "date_pub": date_off or None, "dateline": None,
+                       "consensus": actuel.get("consensus") if actuel.get("date_pub") == date_off else None,
+                       "surprise": None, "source": t.get("source"), "origine": "officielle",
+                       "date_effet": t.get("date_effet"), "decision": t.get("texte_decision")}
+        elif t.get("statut") == "non_lue":
+            nouveau = {"valeur": None, "valeur_num": None, "date_pub": t.get("reunion"), "dateline": None, "consensus": None,
+                       "surprise": None, "source": f"{t.get('texte')} ({t.get('raison')})", "origine": "officielle",
+                       "non_lue": True}
+        else:
+            continue
+        if {k: actuel.get(k) for k in ("valeur", "date_pub", "source")} != {k: nouveau.get(k) for k in ("valeur", "date_pub", "source")}:
+            if actuel.get("valeur") and actuel.get("origine") != "officielle":
+                _archiver(case, actuel)
+            case["actuel"] = nouveau
+            n += 1
+        if case.get("statut") == "a_initialiser":
+            case["statut"] = "ok"
+    return n
+
+
 # ---------------------------------------------------------------- formatage
 def _fr(valeur: str, unite: str) -> str:
     v = str(valeur).strip().replace(".", ",")
@@ -230,6 +273,8 @@ def valeur_cellule(case: dict, type_valeur: str, unite: str) -> str:
     etiquette = _etiquette(case)
     if type_valeur == "Actuel":
         a = case.get("actuel")
+        if a and a.get("non_lue"):
+            return (a.get("source") or "décision non lue").split(" (")[0]   # lot V19 : « décision du JJ/MM non lue »
         if not a or a.get("valeur") in (None, ""):
             return "n/d — historique à initialiser"
         return f"{_fr(a['valeur'], unite)}{etiquette}"
