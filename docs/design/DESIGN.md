@@ -244,3 +244,16 @@ horizontal. Comparer côte à côte avec `docs/design/reference/` et lister les 
 - Retirés (jamais chargés) : `docs/site/accueil.js` (l'adresse #accueil ouvre le Briefing depuis le lot V8) et
   `docs/site/synthese.js` (remplacé par `synthese_v9.js`).
 - Outils : `outils/mesure_perf.mjs` (méthode Lighthouse mobile reproduite), `outils/comparer_captures.mjs` (pixels).
+
+## Lot V18b — « Ce qui est dans les prix » et « Pertinence », dans le design actuel
+
+- Référence : `docs/design/v18b/` (8 captures et `v18b_patch_data.json` ; `v18b_patch.js` n'a pas été fourni).
+- Briefing, entre « Ta journée » et « Jour de décision » : `sec-head` puis `card` > `dec-l` > table `dtab px-tab` (styles
+  `v8.css`). Données : `briefing.json` > `dans_les_prix` (Python, `core/briefing.dans_les_prix`) ; 2 ans et taux
+  directeur du registre (`taux.*2A`, `dir.*` de `chiffres.json`), recalculés à l'harmonisation. Pastilles `chip warn`
+  (hausse), `chip acc` (baisse), `chip` (statu quo). Barre centrée sur 0 (±150 pb), orange au-dessus, bleu en dessous.
+  Sous 700 px : la table défile dans sa carte, colonne « Anticipations 2 ans » masquée, noms repliés.
+- Agenda : colonne « Pertinence » (8e, barre de 46 px et note ; rouge ≥ 80, orange 55-79, gris), vide pour les faibles ;
+  la colonne des liens devient la 9e (`nth-child(9)` de `v14.css`). Téléphone : « Pertinence ▬ N » sous le nom. Panneau
+  « Ce que ça change » : « Pertinence N sur 100 : … » puis « Scénarios · réaction médiane, séance suivante » (deux lignes),
+  qui remplacent « Réaction passée : … ». Score et scénarios calculés en Python (`core/agenda.pertinence`, `scenarios`).

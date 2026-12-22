@@ -789,6 +789,66 @@ def reactions(ag: Agenda, impact: dict | None, archive: dict | None, series: dic
                                     "les États-Unis ; archive du site commencée le 24/10/2026)")
 
 
+# ------------------------------------------------------------------ lot V18b : pertinence et scénarios
+INDICATEURS_CLES = {"taux_directeur", "cpi", "cpi_core", "pib", "emploi", "chomage"}   # décision de taux, inflation, PIB, emploi
+# Même famille reconnue par le nom ForexFactory quand l'indicateur n'a pas de ligne au tableau macro (PCE, payrolls…)
+MOTS_CLES = re.compile(r"\b(cpi|pce|inflation|gdp|non-farm|payrolls|employment change|unemployment rate)\b", re.I)
+MOTS_DECISION = re.compile(r"\b(funds rate|policy rate|cash rate|bank rate|overnight rate|refinancing rate|loan prime rate|interest rate decision)\b", re.I)
+
+
+def pertinence(e: dict, indicateur: str | None) -> dict | None:
+    """Score de 0 à 99 (fonction pure, testée) pour les publications d'impact moyen et fort : base 55 (fort) ou 30
+    (moyen) ; +20 pour une décision de taux, une inflation, un PIB ou un emploi ; + min(25, |réaction médiane| × 120 +
+    min(10, nombre de cas / 4)) quand une réaction passée existe (le côté le plus parlant) ; plafond 99."""
+    if e.get("impact") not in ("fort", "moyen"):
+        return None
+    note = 55 if e["impact"] == "fort" else 30
+    nom = str(e.get("evenement_en") or "")
+    decision = e.get("type") == "Réunion BC" and (indicateur == "taux_directeur" or bool(MOTS_DECISION.search(nom)))
+    cle = decision or (e.get("type") != "Réunion BC" and (indicateur in INDICATEURS_CLES - {"taux_directeur"} or bool(MOTS_CLES.search(nom))))
+    morceaux = [f"impact {e['impact']}"]
+    if cle:
+        note += 20
+        morceaux.append("publication qui déplace les anticipations de taux")
+    cote = ((e.get("reaction") or {}).get("cote")) or {}
+    meilleur = None
+    for c in cote.values():
+        if c and c.get("n") and c.get("mediane") is not None:
+            bonus = min(25.0, abs(c["mediane"]) * 120 + min(10.0, c["n"] / 4))
+            if meilleur is None or bonus > meilleur[0]:
+                meilleur = (bonus, c)
+    if meilleur:
+        note += meilleur[0]
+        m = meilleur[1]["mediane"]
+        morceaux.append(f"réaction passée de {'+' if m > 0 else '−' if m < 0 else ''}{abs(m):.2f} % sur {meilleur[1]['n']} cas".replace(".", ","))
+    note = min(99, int(round(note)))
+    return {"note": note, "pourquoi": ", ".join(morceaux) + ".", "cle": bool(cle)}
+
+
+def scenarios(e: dict) -> list[dict]:
+    """Deux lignes : réel au-dessus / en dessous de la prévision, réaction médiane la séance suivante (Python)."""
+    cote = ((e.get("reaction") or {}).get("cote")) or {}
+    sortie = []
+    for cle, libelle in (("au_dessus", "Au-dessus de la prévision"), ("au_dessous", "En dessous de la prévision")):
+        c = cote.get(cle) or {}
+        if not c.get("n") or c.get("mediane") is None:
+            sortie.append({"cas": libelle, "mediane": None, "n": 0, "texte": "pas d'historique"})
+            continue
+        m = c["mediane"]
+        sortie.append({"cas": libelle, "mediane": m, "n": c["n"], "faible": c["n"] < 10,
+                       "texte": f"{'+' if m > 0 else '−' if m < 0 else ''}{abs(m):.2f} %".replace(".", ","),
+                       "note": "trop peu pour conclure" if c["n"] < 10 else None})
+    return sortie
+
+
+def pertinences(ag: "Agenda", cfg_tm: dict) -> None:
+    for e in ag.lignes.values():
+        p = pertinence(e, _indicateur(e, cfg_tm))
+        if p:
+            e["pertinence"] = p
+            e["scenarios"] = scenarios(e)
+
+
 # ------------------------------------------------------------------ banques centrales
 def _references_taux(registre: dict | None, macro: dict | None) -> dict[str, dict]:
     """Taux actuel servant de référence au badge : registre ; USD : borne haute de la fourchette cible (FRED DFEDTARU),
@@ -916,6 +976,7 @@ def calculer(ff_brut: str | None, glissants: list[dict] | None, registre: dict |
     refs = _references_taux(registre, macro)
     badges(ag, refs)
     reactions(ag, impact, archive, series or {})
+    pertinences(ag, (config or {}).get("tableau_macro") or {})   # lot V18b
     statuts(ag, revisions)
     ecarts(ag, (config or {}).get("tableau_macro") or {}, archive_surprises)
     pourquoi(ag, config or {})

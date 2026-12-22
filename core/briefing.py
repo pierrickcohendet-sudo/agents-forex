@@ -150,8 +150,123 @@ def jour_de_decision(bq: dict, evenements: list[dict], rj: dict, paires: dict | 
             "note": "Le tableau se remplit à la publication ; le run horaire suivant ajoute le résultat et la réaction."}
 
 
+# ------------------------------------------------------------------ lot V18b : « Ce qui est dans les prix »
+JOURS_ABR = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+ECHELLE_BARRE_PB = 150   # ±150 pb : barre pleine
+NOTE_PRIX = ("Au-dessus de 0, le marché attend des taux plus hauts sur deux ans. Approximation ; pour la Fed et la BoE, le site "
+             "affichera les probabilités tirées des contrats à terme (Fed d'Atlanta, courbe OIS de la BoE).")
+
+
+def _pct(v) -> str:
+    return f"{float(v):.2f}".replace(".", ",") + " %"
+
+
+def phrase_ensuite(ecart_pb: float | None) -> str:
+    """« Et ensuite » (seuils du lot V18b) : au-delà de +50 pb, d'autres hausses ; +15 à +50, une hausse de plus ;
+    −15 à +15, pas de mouvement net ; en dessous de −15, plutôt des baisses."""
+    if ecart_pb is None:
+        return "Au-delà de cette réunion : n/d, faute de rendement à 2 ans gratuit pour cette devise."
+    points = f"{abs(ecart_pb) / 100:.2f}".replace(".", ",")
+    sens = "au-dessus du" if ecart_pb >= 0 else "en dessous du"
+    if ecart_pb > 50:
+        attente = "le marché attend encore d'autres hausses"
+    elif ecart_pb > 15:
+        attente = "le marché attend une hausse de plus"
+    elif ecart_pb >= -15:
+        attente = "le marché n'attend pas de mouvement net"
+    else:
+        attente = "le marché attend plutôt des baisses"
+    return f"Au-delà de cette réunion, {attente} : le 2 ans est {points} point {sens} taux directeur."
+
+
+def reunion(precedent, consensus) -> dict:
+    """Pastille « À la réunion » : écart entre le consensus et le taux actuel (ForexFactory), en pb."""
+    p, c = nombre_taux(precedent), nombre_taux(consensus)
+    if p is None or c is None:
+        return {"texte": "consensus n/d", "classe": "", "pb": None}
+    pb = round((c - p) * 100)
+    if pb > 0:
+        return {"texte": f"hausse de {pb} pb attendue", "classe": "warn", "pb": pb}
+    if pb < 0:
+        return {"texte": f"baisse de {abs(pb)} pb attendue", "classe": "acc", "pb": pb}
+    return {"texte": "statu quo attendu", "classe": "", "pb": 0}
+
+
+def nombre_taux(v):
+    import re
+    m = re.match(r"\s*[<>]?\s*(-?\d+(?:[.,]\d+)?)", str(v or ""))
+    return float(m.group(1).replace(",", ".")) if m else None
+
+
+def dans_les_prix(agenda: dict | None, registre: dict | None, config: dict | None, maintenant: datetime | None = None) -> dict:
+    """Décisions de banques centrales des 7 prochains jours (Agenda) ; rendement à 2 ans et taux directeur du registre des
+    chiffres (docs/data/chiffres.json : même valeur partout). Tout est calculé ici ; le navigateur n'affiche que du texte."""
+    import yaml
+    from core import registre_chiffres as rc
+    from core.sources_officielles import refus_connus
+    if config is None:
+        try:
+            config = yaml.safe_load((Path(__file__).resolve().parents[1] / "config.yaml").read_text(encoding="utf-8"))
+        except OSError:
+            config = {}
+    maintenant = maintenant or datetime.now(timezone.utc)
+    agenda = agenda or {}
+    aujourd = date.fromisoformat(agenda.get("aujourdhui") or maintenant.astimezone(_zone("Europe/Paris")).date().isoformat())
+    fin = aujourd + timedelta(days=7)
+    corr = ((config.get("tableau_macro") or {}).get("correspondances") or {}).get("taux_directeur") or {}
+    ids = {d: {f.get("id") for f in (m.get("ff") or [])} for d, m in corr.items()}
+    banques = {b["devise"]: b for b in agenda.get("banques_centrales") or []}
+    R = (registre or {}).get("chiffres") or {}
+    absents = {f"{d}_{m}": s.get("absent") for d, par in (((config.get("tableau_macro") or {}).get("taux_obligataires") or {}).get("sources") or {}).items()
+               for m, s in (par or {}).items() if (s or {}).get("absent")}
+    refus = refus_connus()
+    lignes = []
+    for j in agenda.get("jours") or []:
+        if not (aujourd.isoformat() <= str(j.get("date")) < fin.isoformat()):
+            continue
+        for e in j.get("evenements") or []:
+            dev = e.get("devise")
+            if e.get("ff_ebase") not in ids.get(dev, set()):
+                continue
+            b = banques.get(dev) or {}
+            jour = date.fromisoformat(e["date_paris"])
+            y2 = R.get(rc.DEUX_ANS.get(dev, "")) or {}
+            dr = R.get(f"dir.{dev}") or {}
+            if y2.get("valeur") is not None and dr.get("valeur") is not None:
+                ecart = round((y2["valeur"] - dr["valeur"]) * 100)
+                anticip = {"pb": ecart, "texte": f"{'+' if ecart > 0 else '−' if ecart < 0 else ''}{abs(ecart)} pb",
+                           "barre": max(-1.0, min(1.0, ecart / ECHELLE_BARRE_PB)),
+                           "infobulle": f"2 ans {_pct(y2['valeur'])} ({y2.get('source')}, {str(y2.get('date'))[8:10]}/{str(y2.get('date'))[5:7]}) − "
+                                        f"taux directeur {_pct(dr['valeur'])}",
+                           "y2": y2["valeur"], "y2_date": y2.get("date"), "dir": dr["valeur"], "dir_date": dr.get("date")}
+            else:
+                raison = (refus.get(f"{dev}_2a") or absents.get(f"{dev}_2a") or ("taux directeur absent" if y2.get("valeur") is not None
+                                                                                  else "pas de rendement à 2 ans gratuit pour cette devise"))
+                anticip = {"pb": None, "raison": raison}
+            lignes.append({"devise": dev, "banque": b.get("banque") or dev, "court": b.get("court"), "iso_utc": e.get("iso_utc"),
+                           "quand": f"{JOURS_ABR[jour.weekday()]} {jour.strftime('%d/%m')} · {e.get('heure_paris')} Paris",
+                           "actuel": _pct(nombre_taux(e.get("precedent"))) if nombre_taux(e.get("precedent")) is not None else None,
+                           "attendu": _pct(nombre_taux(e.get("consensus"))) if nombre_taux(e.get("consensus")) is not None else None,
+                           "publie": e.get("publie"), "reunion": reunion(e.get("precedent"), e.get("consensus")),
+                           "anticipations": anticip, "ensuite": phrase_ensuite(anticip["pb"])})
+    lignes.sort(key=lambda l: l.get("iso_utc") or "")
+    sortie = {"titre": "Ce qui est dans les prix", "lignes": lignes, "note": NOTE_PRIX,
+              "sous_titre": (f"Les {len(lignes)} banque{'s' if len(lignes) > 1 else ''} centrale{'s' if len(lignes) > 1 else ''} qui "
+                             f"décide{'nt' if len(lignes) > 1 else ''} cette semaine · consensus ForexFactory · anticipations : écart entre le "
+                             "rendement à 2 ans et le taux directeur"),
+              "sources": "Agenda (ForexFactory) ; registre des chiffres (docs/data/chiffres.json)"}
+    if not lignes:
+        prochaines = sorted((b["prochaine"], b) for b in banques.values() if b.get("prochaine") and b["prochaine"] >= aujourd.isoformat())
+        if prochaines:
+            p, b = prochaines[0]
+            sortie["aucune"] = f"Aucune décision de banque centrale cette semaine. Prochaine réunion connue : {b.get('banque')}, le {p[8:10]}/{p[5:7]}/{p[:4]}."
+        else:
+            sortie["aucune"] = "Aucune décision de banque centrale cette semaine ; prochaine réunion n/d (aucune date au calendrier collecté)."
+    return sortie
+
+
 def calculer(rj: dict, dossiers: dict | None, agenda: dict | None, paires: dict | None, seance: dict | None,
-             maintenant: datetime | None = None) -> dict:
+             maintenant: datetime | None = None, registre: dict | None = None) -> dict:
     maintenant = maintenant or datetime.now(timezone.utc)
     aujourd = (agenda or {}).get("aujourdhui") or maintenant.astimezone(_zone("Europe/Paris")).date().isoformat()
     entete = ((dossiers or {}).get("cockpit") or {}).get("entete") or {}
@@ -169,6 +284,7 @@ def calculer(rj: dict, dossiers: dict | None, agenda: dict | None, paires: dict 
         "lignes": lignes_contexte(rj, entete),
         "sessions": sessions_paris(date.fromisoformat(aujourd)),
         "evenements": evenements,
+        "dans_les_prix": dans_les_prix(agenda, registre, None, maintenant),   # lot V18b
         "decision": jour_de_decision(bq, evenements, rj, paires, (seance or {}).get("cotations") or {}) if bq else None,
         "paires": [{"paire": w["paire"], "libelle": w.get("libelle"), "score": w.get("score"),
                     "texte": (tw.get(w["paire"]) or {}).get("haussier") or (w.get("scenario_haussier") or {}).get("texte")}
@@ -193,8 +309,13 @@ def ecrire(racine: str | Path, config: dict, maintenant: datetime | None = None)
         rj = _lire(docs / "rapport_jour.json")
         if not rj:
             return None
+        from core import registre_chiffres as rc   # lot V18b : même registre que chiffres.json (même règle, mêmes caches)
+        cache = Path(racine) / "data" / "cache"
+        registre = rc.construire((_lire(cache / "collecte_historiques.json") or {}).get("donnees") or {}, _lire(docs / "seance.json"),
+                                 _lire(docs / "cours.json"), (_lire(cache / "bce_reference.json") or {}).get("dernier"), maintenant,
+                                 (_lire(docs / "agenda.json") or {}).get("banques_centrales"))
         donnees = calculer(rj, _lire(docs / "dossiers.json"), _lire(docs / "agenda.json"), _paires_completes(docs),
-                           _lire(docs / "seance.json"), maintenant)
+                           _lire(docs / "seance.json"), maintenant, registre)
         (docs / "briefing.json").write_text(json.dumps(donnees, ensure_ascii=False, indent=1), encoding="utf-8")
         return donnees
     except Exception as exc:  # noqa: BLE001

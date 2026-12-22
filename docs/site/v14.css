@@ -87,7 +87,8 @@
  .ag14 .ag-tbl > tbody > tr.ag-ev > td:nth-child(2){grid-area:c}
  .ag14 .ag-tbl > tbody > tr.ag-ev > td:nth-child(3){display:none}
  .ag14 .ag-tbl > tbody > tr.ag-ev > td:nth-child(4){grid-area:n}
- .ag14 .ag-tbl > tbody > tr.ag-ev > td:nth-child(8){grid-area:l}
+ .ag14 .ag-tbl > tbody > tr.ag-ev > td:nth-child(8){display:none}
+ .ag14 .ag-tbl > tbody > tr.ag-ev > td:nth-child(9){grid-area:l}
  .ag14 .ag-tbl > tbody > tr.ag-ev > td.n{display:none}
  .ag14 .ag-tbl > tbody > tr.ag-ev > td.ag-vals{grid-area:v;display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;text-align:left}
  .ag14 .ag-mob{display:inline}
@@ -105,3 +106,16 @@
 /* Lot V16.2 : fraîcheur des prévisions */
 .ag14 .ag-prev{font-size:13px;color:var(--muted);padding:2px 2px}
 .ag14 .ag-prev.alerte{color:var(--warn);background:var(--warn-soft);padding:8px 12px;border-radius:10px;font-weight:600}
+
+/* Lot V18b : colonne « Pertinence » (barre de 46 px, note sur 100) et scénarios du panneau */
+.ag14 .ag-pert{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ag14 .ag-pert b{font-weight:600;font-size:13.5px;min-width:18px}
+.ag14 .ag-pert-m{display:none;margin-top:4px;font-size:12px;color:var(--muted)}
+.ag14 .ag-pb{display:inline-block;width:46px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;font-style:normal}
+.ag14 .ag-pb > i{display:block;height:100%;border-radius:2px;background:var(--muted)}
+.ag14 .ag-pb.moyen > i{background:var(--warn)}
+.ag14 .ag-pb.fort > i{background:var(--down)}
+.ag14 .ag-scen{display:flex;flex-direction:column;margin-top:4px}
+.ag14 .ag-scen > div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.ag14 .ag-scen .ag-k{margin-bottom:4px}
+@media (max-width:700px){.ag14 .ag-pert-m{display:flex}}   /* téléphone : la pertinence sous le nom de la publication */

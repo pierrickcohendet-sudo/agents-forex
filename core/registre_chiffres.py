@@ -123,8 +123,29 @@ def _lire(chemin: Path) -> dict:
 
 
 # ------------------------------------------------------------------ construction
+DEUX_ANS = {"USD": "taux.US2A", "EUR": "taux.DE2A", "GBP": "taux.GB2A", "JPY": "taux.JP2A", "CAD": "taux.CA2A", "AUD": "taux.AU2A"}
+
+
+def taux_directeurs(sortie: dict, banques: list[dict] | None) -> None:
+    """Lot V18b : dir.<devise>, taux directeur de chaque banque centrale (Agenda, registre macro) ; pour la Fed, le taux
+    effectif des fed funds (taux.US_EFFECTIF), comparable au rendement à 2 ans."""
+    for b in banques or []:
+        dev, ident = b.get("devise"), f"dir.{b.get('devise')}"
+        if dev == "USD" and (sortie.get("taux.US_EFFECTIF") or {}).get("valeur") is not None:
+            e = sortie["taux.US_EFFECTIF"]
+            sortie[ident] = {**e, "id": ident, "libelle": f"Taux directeur de la Fed (taux effectif ; {b.get('type_taux') or 'fourchette cible'} "
+                                                          f"{b.get('taux_texte') or ''})".replace(" )", ")")}
+        elif b.get("taux") is not None:
+            sortie[ident] = {"id": ident, "libelle": f"Taux directeur ({b.get('court') or dev}, {b.get('type_taux') or 'taux directeur'})",
+                             "unite": "%", "valeur": round(float(b["taux"]), 2), "date": str(b.get("date_taux") or "")[:10],
+                             "source": b.get("source_taux") or "registre macro", "methode": "taux de la banque centrale (Agenda)",
+                             "controle": None}
+        else:
+            sortie[ident] = {"id": ident, "libelle": f"Taux directeur ({dev})", "valeur": None, "raison": b.get("raison_taux") or "taux absent"}
+
+
 def construire(historiques: dict, seance: dict | None = None, cours: dict | None = None, ecb: dict | None = None,
-               maintenant: datetime | None = None) -> dict:
+               maintenant: datetime | None = None, banques: list[dict] | None = None) -> dict:
     """Registre complet à partir des caches canoniques : historique 5 ans (séries officielles, Trésor, FRED, Twelve Data),
     cotations de séance (Twelve Data /quote), clôtures de la série unique (cours.json), cours de référence de la BCE
     (contrôle des changes)."""
@@ -169,6 +190,7 @@ def construire(historiques: dict, seance: dict | None = None, cours: dict | None
             if ref:
                 entree["controle_bce"] = {**ref, "ecart_pct": round((r["valeur"] / ref["valeur"] - 1) * 100, 3)}
         sortie[ident] = entree
+    taux_directeurs(sortie, banques)
     return {"genere_le": maintenant.isoformat(timespec="seconds"),
             "regle": "valeur la plus récente parmi les sources autorisées ; à date égale : institut ou banque centrale, FRED, "
                      "cotation Twelve Data, série unique calculée",
@@ -198,7 +220,8 @@ def ecrire(racine: str | Path, maintenant: datetime | None = None) -> dict:
     cache = racine / "data" / "cache"
     hist = (_lire(cache / "collecte_historiques.json").get("donnees")) or {}
     reg = construire(hist, _lire(racine / "docs" / "data" / "seance.json"), _lire(racine / "docs" / "data" / "cours.json"),
-                     _lire(cache / "bce_reference.json").get("dernier"), maintenant)
+                     _lire(cache / "bce_reference.json").get("dernier"), maintenant,
+                     _lire(racine / "docs" / "data" / "agenda.json").get("banques_centrales"))
     (racine / CHEMIN).parent.mkdir(parents=True, exist_ok=True)
     (racine / CHEMIN).write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
     return reg
@@ -260,6 +283,12 @@ def releves(racine: str | Path) -> list[dict]:
     b = _lire(D / "briefing.json")
     for m in b.get("marches") or []:
         noter(BRIEFING.get(m.get("actif")), "briefing.json", f"marches[{m.get('actif')}]", m.get("niveau"), m.get("heure"))
+    for l in ((b.get("dans_les_prix") or {}).get("lignes")) or []:
+        a = l.get("anticipations") or {}
+        if a.get("y2") is not None:
+            noter(DEUX_ANS.get(l.get("devise")), "briefing.json", f"dans_les_prix[{l.get('devise')}].y2", a["y2"], a.get("y2_date"))
+        if a.get("dir") is not None:
+            noter(f"dir.{l.get('devise')}", "briefing.json", f"dans_les_prix[{l.get('devise')}].dir", a["dir"], a.get("dir_date"))
     c = _lire(D / "cours.json")
     for dev, v in (c.get("devises") or {}).items():
         ident = next((k for k, d in DEFINITIONS.items() if d.get("devise") == dev), None)
@@ -353,6 +382,15 @@ def harmoniser(racine: str | Path, registre: dict) -> dict:
         m.update(niveau=e["valeur"], heure=e["date"], source=e["source"] if m.get("unite") != "pb" or e["source"] else m.get("source"))
         m["serie_30j"] = serie[-len(m.get("serie_30j") or serie):] if serie else m.get("serie_30j")
         n += 1
+    if "dans_les_prix" in b:   # lot V18b : recalculé avec le registre final (même 2 ans et même taux partout)
+        try:
+            from core import briefing as bf
+            nouveau = bf.dans_les_prix(_lire(D / "agenda.json"), registre, None)
+            if nouveau != b["dans_les_prix"]:
+                b["dans_les_prix"] = nouveau
+                n += 1
+        except Exception as exc:  # noqa: BLE001
+            log.warning("bloc « Ce qui est dans les prix » non recalculé : %s", exc)
     ecrire_si("briefing.json", b, n)
     # Cours des devises : dernier (dollars US pour 1 unité) et sa date
     c = _lire(D / "cours.json")

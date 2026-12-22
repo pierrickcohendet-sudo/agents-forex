@@ -232,3 +232,17 @@ dialog.palette::backdrop{background:color-mix(in srgb,var(--ink) 35%,transparent
   .fiche table.compact td.quand{color:var(--muted);font-size:12px}
   .fiche table.compact td.vide{display:none}
 }
+
+/* Lot V18b : « Ce qui est dans les prix » (Briefing), dans la carte dec-l et la table dtab existantes */
+.px-tab td:first-child small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:2px}
+.px-tab th:last-child,.px-tab td.px-ens{text-align:left}
+.px-tab td.px-ens{color:var(--ink-2);min-width:260px;max-width:520px;line-height:1.45}
+.px-tab td{vertical-align:middle;white-space:nowrap}
+.px-tab td.px-ens{white-space:normal}
+.px-ant{display:inline-flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.px-bar{position:relative;display:inline-block;width:150px;height:6px;border-radius:3px;background:var(--line);font-style:normal}
+.px-bar::after{content:"";position:absolute;left:50%;top:-2px;width:1px;height:10px;background:var(--line-2)}
+.px-bar > i{position:absolute;top:0;height:100%;border-radius:3px}
+.px-bar > i.haut{background:var(--warn)}
+.px-bar > i.bas{background:var(--accent)}
+@media (max-width:700px){.px-tab .px-c{display:none}.px-tab td:first-child{white-space:normal;min-width:120px;max-width:150px}}   /* téléphone : l'information reste dans « Et ensuite » */

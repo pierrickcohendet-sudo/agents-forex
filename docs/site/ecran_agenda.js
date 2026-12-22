@@ -60,8 +60,13 @@ function consequences(e) {
   const r = e.reaction?.cote || {}, k = ec.sens === "en dessous" ? "au_dessous" : "au_dessus", x = r[k];
   const rea = x && x.n ? `<span><b>Réaction passée :</b> après ${x.n} publication${x.n > 1 ? "s" : ""} ${k === "au_dessus" ? "au-dessus" : "en dessous"} de la prévision, ${esc(e.devise)} a varié de ${frTxt(Number(x.mediane).toFixed(2))} % en médiane la séance suivante${x.faible ? " <b>(échantillon trop petit pour conclure)</b>" : ""}.</span>`
     : e.raison_reaction ? `<span class="ag-src">Réaction passée : ${esc(e.raison_reaction)}.</span>` : "";
+  // Lot V18b : pertinence et scénarios (Python) ; les scénarios remplacent « Réaction passée : … », qui disait la même chose
+  const pert = e.pertinence ? `<span><b>Pertinence ${e.pertinence.note} sur 100 :</b> ${esc(e.pertinence.pourquoi.replace(/\.$/, ""))}.</span>` : "";
+  const scen = e.scenarios?.length ? `<div class="ag-scen"><span class="ag-k">Scénarios · réaction médiane, séance suivante</span>${e.scenarios.map(x =>
+    `<div><span>${esc(x.cas)}</span>${x.mediane == null ? `<span class="muted">${esc(x.texte)}</span>`
+      : `<span><b class="${x.mediane > 0 ? "pos" : x.mediane < 0 ? "neg" : ""}">${esc(x.texte)}</b> (${x.n} cas)${x.note ? ` <span class="muted">${esc(x.note)}</span>` : ""}</span>`}</div>`).join("")}</div>` : "";
   return `<div><span class="ag-k">Ce que ça change</span>${res}
-    ${e.engrenage ? `<span><b>Moteur :</b> ${esc(nomMoteur(e.engrenage))}.</span>` : ""}${e.pourquoi ? `<span>${esc(e.pourquoi)}</span>` : ""}${rea}
+    ${e.engrenage ? `<span><b>Moteur :</b> ${esc(nomMoteur(e.engrenage))}.</span>` : ""}${e.pourquoi ? `<span>${esc(e.pourquoi)}</span>` : ""}${e.scenarios?.length ? "" : rea}${pert}${scen}
     ${e.impact_releve ? `<span class="ag-src">Impact : ${esc(e.impact_releve)}.</span>` : ""}</div>`;
 }
 
@@ -75,6 +80,9 @@ function sources(e) {
     ${lienTE(e.te)}
     ${e.engrenage ? `<a href="#engrenages/c${e.engrenage}">Voir dans le documentaire ›</a>` : ""}</div>`;
 }
+
+/* Lot V18b : barre de 46 px et note (rouge à 80 et plus, orange de 55 à 79, gris en dessous) ; note calculée en Python. */
+const barrePert = n => `<i class="ag-pb ${n >= 80 ? "fort" : n >= 55 ? "moyen" : ""}"><i style="width:${Math.max(0, Math.min(100, n))}%"></i></i><b>${n}</b>`;
 
 function lienFF(e) {
   if (e.ff_url) return `<a class="ag-lk" href="${esc(e.ff_url)}" target="_blank" rel="noopener" title="Ouvrir sur ForexFactory" data-stop>FF ↗</a>`;
@@ -95,7 +103,7 @@ export async function ecranAgenda(section, parametre) {
     </div>
     <div class="ag-prev" id="agPrev" hidden></div>
     <div class="ag-now" id="agNow" aria-live="polite"></div>
-    <div class="card ag-tblwrap"><table class="ag-tbl"><thead><tr><th>Heure</th><th>Devise</th><th>Impact</th><th>Publication</th><th class="n">Réel</th><th class="n">Prévision</th><th class="n">Précédent</th><th></th></tr></thead><tbody id="agTb"></tbody></table></div>
+    <div class="card ag-tblwrap"><table class="ag-tbl"><thead><tr><th>Heure</th><th>Devise</th><th>Impact</th><th>Publication</th><th class="n">Réel</th><th class="n">Prévision</th><th class="n">Précédent</th><th>Pertinence</th><th></th></tr></thead><tbody id="agTb"></tbody></table></div>
     <p class="ag-note" id="agNote"></p>
     <div class="card pad full globe-carte"><div class="sec-head"><h3>Banques centrales</h3><p>Orange : réunion cette semaine ; bleu : plus tard. Cliquer une banque ouvre sa fiche.</p></div><div class="ag-globe-zone grand" id="globe"><div class="skel" style="height:280px"></div></div><p class="src" id="globeNote"></p></div>
     <div class="cols2 full"><div class="card pad" style="display:flex;flex-direction:column;gap:10px"><h3>Prochaines réunions</h3><div id="bcNext" style="display:flex;flex-direction:column;gap:8px;font-size:13.5px"></div></div>
@@ -103,7 +111,7 @@ export async function ecranAgenda(section, parametre) {
     <div id="detaille"></div>`;
   const q = s => section.querySelector(s);
   const a = await donnees("agenda");
-  if (!a) { q("#agTb").innerHTML = '<tr><td colspan="8" class="ag-empty">Agenda indisponible (agenda.json absent : prochain run).</td></tr>'; return; }
+  if (!a) { q("#agTb").innerHTML = '<tr><td colspan="9" class="ag-empty">Agenda indisponible (agenda.json absent : prochain run).</td></tr>'; return; }
   const EV = lignes(a);
   const P = a.previsions || {};   // lot V16.2 : fraîcheur des prévisions (page « mois » ForexFactory)
   if (P.texte) { const b = q("#agPrev"); b.hidden = false; b.classList.toggle("alerte", !!P.alerte); b.textContent = P.texte + (P.alerte ? ". Le lien ↗ de chaque ligne donne la prévision en direct sur ForexFactory." : "."); }
@@ -130,12 +138,12 @@ export async function ecranAgenda(section, parametre) {
       if (e.date_paris !== dernier) {
         dernier = e.date_paris;
         const n = ev.filter(x => x.date_paris === e.date_paris && !x.glob).length;
-        html += `<tr class="ag-day"><td colspan="8">${jourSem(e.date_paris)} ${ddm(e.date_paris)}${e.date_paris === aujourd ? " · aujourd'hui" : ""}<span>${n} publication${n > 1 ? "s" : ""}</span></td></tr>`;
+        html += `<tr class="ag-day"><td colspan="9">${jourSem(e.date_paris)} ${ddm(e.date_paris)}${e.date_paris === aujourd ? " · aujourd'hui" : ""}<span>${n} publication${n > 1 ? "s" : ""}</span></td></tr>`;
       }
       const t = Date.parse(e.iso_utc);
       if (!ligneFaite && t > maintenant && (e.date_paris === aujourd || ev[0] !== e)) {
         ligneFaite = true;
-        html += `<tr class="ag-nowline" aria-hidden="true"><td colspan="8" data-t="${heureP(new Date(maintenant).toISOString())} maintenant"></td></tr>`;
+        html += `<tr class="ag-nowline" aria-hidden="true"><td colspan="9" data-t="${heureP(new Date(maintenant).toISOString())} maintenant"></td></tr>`;
       }
       const attendu = !e.glob && !e.publie && t < maintenant && e.type === "Chiffre";
       const tag = e.glob ? `<span class="ag-tag vac">${esc(e.type)}</span>` : e.type && e.type !== "Chiffre" ? `<span class="ag-tag">${esc(e.type)}</span>` : "";
@@ -144,15 +152,16 @@ export async function ecranAgenda(section, parametre) {
       const prec = e.precedent ? esc(frTxt(e.precedent)) + (e.revision && String(e.revision) !== String(e.precedent) ? `<span class="ag-rev" title="valeur révisée">révisé ${esc(frTxt(e.revision))}</span>` : "") : "";
       html += `<tr class="ag-ev ${e.publie ? "past" : ""} ${e.glob ? "ag-glob" : ""} ${st.ouvert === e.cle ? "open" : ""}" data-k="${esc(e.cle)}" tabindex="0" aria-expanded="${st.ouvert === e.cle}">
         <td class="ag-t">${e.heure_connue === false || e.heure_paris === "journée" ? "Journée" : esc(e.heure_paris)}</td><td><span class="ag-cur">${esc(e.devise)}</span></td><td>${imp(e.impact)}</td>
-        <td class="ag-name"><b>${esc(e.evenement)}</b>${tag}${rel}${e.evenement_en && e.evenement_en !== e.evenement ? `<small>${esc(e.evenement_en)}</small>` : ""}</td>
+        <td class="ag-name"><b>${esc(e.evenement)}</b>${tag}${rel}${e.evenement_en && e.evenement_en !== e.evenement ? `<small>${esc(e.evenement_en)}</small>` : ""}${e.pertinence ? `<span class="ag-pert ag-pert-m" title="${esc(e.pertinence.pourquoi)}">Pertinence ${barrePert(e.pertinence.note)}</span>` : ""}</td>
         <td class="n ag-vals">${e.glob ? "" : `<span class="ag-v r ${classeReel(e)}" data-l="Réel" title="${esc(e.ecart?.texte || "")}">${reel}</span><span class="ag-v ag-mob" data-l="Prév.">${esc(frTxt(e.consensus))}</span><span class="ag-v ag-mob" data-l="Préc.">${prec}</span>`}</td>
         <td class="n"><span class="ag-v">${e.glob ? "" : esc(frTxt(e.consensus))}</span></td>
         <td class="n"><span class="ag-v">${e.glob ? "" : prec}</span></td>
+        <td class="ag-pc">${e.pertinence ? `<span class="ag-pert" title="${esc(e.pertinence.pourquoi)}">${barrePert(e.pertinence.note)}</span>` : ""}</td>
         <td>${lienFF(e)}</td></tr>`;
-      if (st.ouvert === e.cle) html += e.glob ? `<tr class="ag-det"><td colspan="8"><div class="ag-dg"><div><span class="ag-k">${esc(e.type)}</span><span>${esc(e.evenement)}${e.evenement_en ? ` (${esc(e.evenement_en)})` : ""}.</span><span class="ag-src">Devises : ${esc((e.devises || []).join(", "))}. Source : ${esc(e.source || "n/d")}.</span>${e.ff_url ? `<a href="${esc(e.ff_url)}" target="_blank" rel="noopener">Ouvrir sur ForexFactory ↗</a>` : ""}</div></div></td></tr>`
-        : `<tr class="ag-det"><td colspan="8"><div class="ag-dg">${historique(e)}${consequences(e)}${sources(e)}</div></td></tr>`;
+      if (st.ouvert === e.cle) html += e.glob ? `<tr class="ag-det"><td colspan="9"><div class="ag-dg"><div><span class="ag-k">${esc(e.type)}</span><span>${esc(e.evenement)}${e.evenement_en ? ` (${esc(e.evenement_en)})` : ""}.</span><span class="ag-src">Devises : ${esc((e.devises || []).join(", "))}. Source : ${esc(e.source || "n/d")}.</span>${e.ff_url ? `<a href="${esc(e.ff_url)}" target="_blank" rel="noopener">Ouvrir sur ForexFactory ↗</a>` : ""}</div></div></td></tr>`
+        : `<tr class="ag-det"><td colspan="9"><div class="ag-dg">${historique(e)}${consequences(e)}${sources(e)}</div></td></tr>`;
     }
-    q("#agTb").innerHTML = html || '<tr><td colspan="8" class="ag-empty">Aucune publication avec ces filtres.</td></tr>';
+    q("#agTb").innerHTML = html || '<tr><td colspan="9" class="ag-empty">Aucune publication avec ces filtres.</td></tr>';
     bandeau();
     document.documentElement.style.setProperty("--ag14-barre", (q("#agBar").offsetHeight || 0) + "px");
   }

@@ -18,6 +18,7 @@ const SQUELETTE = `
   <div class="tl" id="tl"></div>
   <p class="src" id="tlSrc"></p>
 </div>
+<div id="prixBloc"><div class="sec-head"><h2>Ce qui est dans les prix</h2><p id="prixSub"></p></div><div id="prix" style="margin-top:22px"></div></div>
 <div id="decBloc"><div class="sec-head"><h2>Jour de décision</h2><p id="decSub"></p></div><div id="dec" style="margin-top:22px"></div></div>
 <div class="two">
   <div class="card" style="overflow:hidden">
@@ -92,6 +93,20 @@ export async function ecranBriefing(section) {
     q("#tlSrc").textContent = `Sessions : heures locales des places (${(b.sessions || []).map(x => x.nom).join(", ")}), heure d'été et d'hiver comprises · publications : Agenda (ForexFactory et sites officiels)`;
   }
   frise();
+
+  // Lot V18b : « Ce qui est dans les prix » (briefing.json, clé dans_les_prix : tout est calculé en Python)
+  bloc(q("#prix"), () => {
+    const p = b.dans_les_prix;
+    if (!p) { q("#prixBloc").hidden = true; return; }
+    q("#prixSub").textContent = p.lignes?.length ? p.sous_titre : "";
+    if (!p.lignes?.length) { q("#prix").innerHTML = `<div class="card pad muted">${esc(p.aucune || "Aucune décision de banque centrale cette semaine.")}</div>`; return; }
+    const ant = a => a.pb == null ? nd(a.raison) : `<span class="px-ant" title="${esc(a.infobulle)}"><i class="px-bar"><i class="${a.pb > 0 ? "haut" : "bas"}" style="${a.pb >= 0 ? "left:50%" : "right:50%"};width:${Math.max(4, Math.abs(a.barre) * 50)}%"></i></i><b>${esc(a.texte)}</b></span>`;
+    q("#prix").innerHTML = `<div class="card"><div class="dec-l"><div class="scroll"><table class="dtab px-tab"><thead><tr><th>Banque centrale</th><th>Actuel</th><th>Attendu</th><th>À la réunion</th><th class="px-c">Anticipations 2 ans</th><th>Et ensuite</th></tr></thead><tbody>
+      ${p.lignes.map(l => `<tr><td><b>${esc(l.banque)}</b><small>${esc(l.quand)}</small></td><td>${l.actuel ? esc(l.actuel) : nd("taux actuel absent de l'agenda")}</td>
+        <td>${l.attendu ? `<b>${esc(l.attendu)}</b>` : nd("consensus pas encore publié")}</td><td><span class="chip ${esc(l.reunion.classe)}">${esc(l.reunion.texte)}</span></td>
+        <td class="px-c">${ant(l.anticipations)}</td><td class="px-ens">${esc(l.ensuite)}</td></tr>`).join("")}
+      </tbody></table></div><span class="small">${esc(p.note)}</span></div></div>`;
+  });
 
   // Jour de décision
   bloc(q("#dec"), () => {
