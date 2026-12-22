@@ -244,7 +244,7 @@ def decisions(agenda: dict, etats: dict, maintenant: datetime) -> list[tuple[dic
     for j in agenda.get("jours") or []:
         for e in j.get("evenements") or []:
             nom = str(e.get("evenement_en") or "")
-            if e.get("publie") or e.get("type") != "Réunion BC" or not ag.DECISION.search(nom) or not e.get("iso_utc"):
+            if e.get("publie") or e.get("type") != "Réunion BC" or not ag.DECISION.search(nom) or "vote" in nom.lower() or not e.get("iso_utc"):
                 continue
             if maintenant - datetime.fromisoformat(str(e["iso_utc"]).replace("Z", "+00:00")) < timedelta(minutes=DELAI_MIN):
                 continue
@@ -299,6 +299,33 @@ def appliquer(e: dict, valeur: str, libelle: str, maintenant: datetime, cfg_tm: 
 
 
 # ------------------------------------------------------------------ mémoire (réappliquée à chaque reconstruction)
+def fiche(e: dict) -> dict:
+    """Champs gardés avec chaque réel : consensus et précédent de l'époque (surprises, moteur 3), identifiants FF."""
+    return {k: e.get(c) for k, c in (("consensus", "consensus"), ("precedent", "precedent"), ("ebase", "ff_ebase"), ("impact", "impact"),
+                                     ("type", "type"), ("iso_utc", "iso_utc"), ("evenement", "evenement"), ("heure_paris", "heure_paris"))}
+
+
+def evenements_registre(faits: dict) -> list[dict]:
+    """Lot V19 (2.5) : réels officiels au format des événements ForexFactory du registre macro (surprises, moteur 3). Une
+    valeur seulement révisée (pas la première publication) n'a pas de consensus : aucune surprise n'en est tirée."""
+    sortie = []
+    for ff_id, f in (faits or {}).items():
+        if f.get("decision") or not f.get("iso_utc") or not f.get("valeur"):
+            continue
+        ts = int(datetime.fromisoformat(str(f["iso_utc"]).replace("Z", "+00:00")).timestamp())
+        sortie.append({"devise": f.get("devise"), "nom": f.get("nom"), "ebase_id": f.get("ebase"), "dateline": ts, "reel": f["valeur"],
+                       "prevision": None if f.get("revisee") else f.get("consensus"), "precedent": f.get("precedent"), "revision": None,
+                       "impact": f.get("impact"), "source": f.get("source"), "revisee": bool(f.get("revisee"))})
+    return sortie
+
+
+def entrees_archive(faits: dict) -> list[dict]:
+    """Lot V19 (2.5) : réels officiels au format de data/cache/publications_archive.json."""
+    return [{"date": f.get("date"), "heure_paris": f.get("heure_paris"), "iso_utc": f.get("iso_utc"), "devise": f.get("devise"),
+             "evenement": f.get("evenement"), "evenement_en": f.get("nom"), "type": f.get("type") or ("Réunion BC" if f.get("decision") else "Chiffre"),
+             "impact": f.get("impact"), "reel": f.get("valeur"), "consensus": None if f.get("revisee") else f.get("consensus"),
+             "precedent": f.get("precedent"), "statut": "révisé" if f.get("revisee") else None, "source": f.get("source")}
+            for f in (faits or {}).values() if f.get("date") and f.get("valeur")]
 def lire_memoire(racine: str | Path) -> dict:
     try:
         return json.loads((Path(racine) / MEMOIRE).read_text(encoding="utf-8"))
@@ -404,7 +431,7 @@ def completer(agenda: dict, racine: str | Path, config: dict, maintenant: dateti
             appliquer(e, valeur, libelle, maintenant, cfg_tm)
             faits[str(e.get("ff_id"))] = {"le": maintenant.isoformat(timespec="minutes"), "valeur": valeur, "source": libelle,
                                           "date": e.get("date_paris"), "devise": e.get("devise"), "nom": e.get("evenement_en"),
-                                          "heure_officielle": e.get("iso_utc"), "decision": True}
+                                          **fiche(e), "heure_officielle": e.get("iso_utc"), "decision": True}
             bilan["appliques"].append(f"{e['devise']} {e.get('evenement_en')} : {valeur} ({libelle})")
     except Exception as exc:  # noqa: BLE001
         bilan["erreurs"].append(f"décisions de taux : {str(exc)[:120]}")
@@ -422,6 +449,7 @@ def completer(agenda: dict, racine: str | Path, config: dict, maintenant: dateti
             appliquer(e, valeur, libelle, maintenant, cfg_tm)
             faits[str(e.get("ff_id"))] = {"le": maintenant.isoformat(timespec="minutes"), "valeur": valeur, "source": libelle,
                                           "date": e.get("date_paris"), "devise": e.get("devise"), "nom": e.get("evenement_en"),
+                                          **fiche(e),
                                           "heure_officielle": c["heure"].isoformat(timespec="minutes"),
                                           "delai_min": round((maintenant - c["heure"]).total_seconds() / 60)}
             bilan["appliques"].append(f"{e['devise']} {e.get('evenement_en')} : {valeur} ({libelle})")

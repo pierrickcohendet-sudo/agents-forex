@@ -149,6 +149,11 @@ def mettre_a_jour(agenda: dict | None, racine: Path | None = None, aujourd: date
         connus = {(e.get("devise"), e.get("nom")): IMPACTS.get(str(e.get("impact") or "").lower()) for e in mois.get("evenements") or []}
         entrees = ([{**e, "rang": 0} for e in depuis_agenda(agenda)] + [{**e, "rang": 1} for e in depuis_calendrier_mois(mois, traduire)]
                    + [{**e, "rang": 2} for e in depuis_ff_mois(_lire(racine / "data" / "archives" / "publications.json"), traduire, connus)])
+        try:   # lot V19 (2.5) : réels lus à la source officielle (mémoire du dépôt), y compris ceux reconstitués depuis le 03/12
+            from core import reels_officiels
+            entrees += [{**e, "rang": 0} for e in reels_officiels.entrees_archive(reels_officiels.lire_memoire(racine).get("faits"))]
+        except Exception as exc:  # noqa: BLE001
+            log.warning("réels officiels non archivés : %s", exc)
         archive = fusionner(_lire(chemin), entrees, aujourd, maintenant)
         chemin.parent.mkdir(parents=True, exist_ok=True)
         chemin.write_text(json.dumps(archive, ensure_ascii=False, indent=0), encoding="utf-8")

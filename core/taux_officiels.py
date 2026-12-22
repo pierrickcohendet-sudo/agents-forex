@@ -231,6 +231,32 @@ def taux_affiche(devise: str, brut: dict, reunion: str | None) -> dict:
     return sortie
 
 
+def taux_apres_reunion(brut: dict, reunion: str, serie: str = "points") -> tuple[float | None, str | None]:
+    """Lot V19 (2.5) : taux décidé à une réunion passée (reconstitution) -> (valeur, source). Séries quotidiennes : première
+    donnée au jour d'effet attendu ou après ; séries de dates de changement (BCE) : changement publié dans les 14 jours
+    suivant la réunion, sinon le taux en vigueur si une donnée quotidienne postérieure confirme le maintien."""
+    effet = jour_ouvre_suivant(date.fromisoformat(reunion)).isoformat()
+    fin = (date.fromisoformat(reunion) + timedelta(days=14)).isoformat()
+    for cle in ("officiel", "bri"):
+        b = brut.get(cle) or {}
+        pts = sorted(b.get(serie if cle == "officiel" else "points") or [])
+        if not pts:
+            continue
+        src = b.get("source") or (SOURCES.get(brut.get("devise")) if cle == "officiel" else SOURCE_BRI)
+        if cle == "officiel" and b.get("changements_seuls"):
+            ch = [v for d, v in pts if reunion <= d <= fin]
+            if ch:
+                return ch[0], src
+            avant = [v for d, v in pts if d < reunion]
+            if avant and (b.get("frais") or "") >= effet:
+                return avant[-1], src
+            continue
+        apres = [v for d, v in pts if d >= effet]
+        if apres:
+            return apres[0], src if cle == "officiel" else SOURCE_BRI
+    return None, None
+
+
 # ------------------------------------------------------------------ collecte (réseau)
 def collecter(session=None, aujourd: date | None = None) -> dict:
     """Lit chaque source ; une source en échec n'arrête pas les autres. -> {devise: {officiel, bri}, erreurs, collecte_le}."""
@@ -314,7 +340,7 @@ def _bce(get, fred) -> dict:
             m, src_m = (etat_serie(q) if q else None), "FRED (ECBMRRFR, refinancement de la BCE ; API de la BCE sans réponse)"
         except Exception:  # noqa: BLE001
             m = None
-    return {"points": dfr, "changements_seuls": True, "frais": quotidien[-1][0] if quotidien else None,
+    return {"points": dfr, "changements_seuls": True, "frais": quotidien[-1][0] if quotidien else None, "points_mrr": mrr,
             "points_bri_comparables": quotidien,
             "secondaire": {"type": "refinancement", "valeur": m["valeur"], "date_effet": m["date_effet"], "source": src_m} if m else None}
 

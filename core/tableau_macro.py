@@ -779,6 +779,11 @@ def mettre_a_jour(config: dict, racine: str | Path, chemin_config: str | Path | 
 
     # 2. Taux directeurs + cases manquantes (jamais de cellule absente du registre)
     rm.integrer_taux(registre, _taux_directeurs(config, donnees / "cache"))
+    try:   # lot V19 (2.5) : réels officiels (mémoire du dépôt), avec le consensus de l'époque : surprises et moteur 3
+        from core import reels_officiels
+        rm.integrer_reels_officiels(registre, reels_officiels.evenements_registre(reels_officiels.lire_memoire(racine).get("faits")), cfg_tm)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Tableau macro : réels officiels non intégrés : %s", exc)
     try:   # lot V19 (2.2) : taux et décisions lus à la source officielle de chaque banque (BRI en secours)
         from core import taux_officiels
         rm.integrer_taux_officiels(registre, taux_officiels.mettre_a_jour(racine, config))

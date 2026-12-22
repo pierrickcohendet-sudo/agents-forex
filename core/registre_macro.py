@@ -196,6 +196,35 @@ def integrer_taux(registre: dict, taux: dict[str, dict]) -> None:
             case["statut"] = "ok"
 
 
+def integrer_reels_officiels(registre: dict, evenements: list[dict], cfg_tm: dict) -> int:
+    """Lot V19 (2.5) : réels lus à la source officielle (core/reels_officiels), avec le consensus de l'époque, intégrés
+    comme une publication ForexFactory (même correspondance de cases) ; la source officielle est gardée. Une publication
+    plus ancienne que la case est ignorée (_integrer_publication). -> publications intégrées."""
+    n = 0
+    for indicateur, par_devise in (cfg_tm.get("correspondances") or {}).items():
+        if indicateur == "taux_directeur":
+            continue
+        for devise, mapping in par_devise.items():
+            if mapping.get("absent"):
+                continue
+            trouves = sorted((e for e in evenements if any(_correspond(e, devise, ent) for ent in mapping.get("ff", []))),
+                             key=lambda e: e["dateline"])
+            if not trouves:
+                continue
+            case = _case(registre, indicateur, devise)
+            for e in trouves:
+                avant = (case.get("actuel") or {}).get("dateline")
+                if avant and e["dateline"] <= avant:
+                    continue
+                _integrer_publication(case, e)
+                case["actuel"].update(source=e.get("source") or "source officielle", origine="reel_officiel")
+                if e.get("revisee"):
+                    case["actuel"]["revisee"] = True
+                n += 1
+            case["statut"] = "ok"
+    return n
+
+
 def integrer_taux_officiels(registre: dict, etats: dict[str, dict]) -> int:
     """Lot V19 (2.2) : taux directeurs lus à la source officielle de chaque banque (core/taux_officiels). Ils remplacent la
     valeur ForexFactory dès qu'ils sont au moins aussi récents ; une réunion passée et non lue efface l'ancien taux

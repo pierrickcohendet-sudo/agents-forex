@@ -230,3 +230,52 @@ def test_lecteurs_ons_statcan_abs():
 def test_non_mesurables_avec_raison():
     assert "privé" in ro.NON_MESURABLES[("USD", 253)] and "clé" in ro.NON_MESURABLES[("NZD", 30)]
     assert not set(ro.NON_MESURABLES) & set(ro.SERIES)
+
+
+# ------------------------------------------------------------------ partie 2.5 : reconstitution depuis le 03/12
+def test_taux_apres_reunion_passee():
+    brut = {"devise": "CAD", "officiel": {"points": [("2026-12-08", 2.5), ("2026-12-09", 2.5), ("2026-12-10", 2.75)], "source": "Valet"}}
+    assert to.taux_apres_reunion(brut, "2026-12-09") == (2.75, "Valet")
+    bce = {"devise": "EUR", "officiel": {"points": [("2026-09-16", 2.5), ("2026-12-23", 2.75)], "changements_seuls": True, "frais": "2026-12-21",
+                                         "points_mrr": [("2026-09-16", 2.65), ("2026-12-23", 2.9)], "source": "BCE"}}
+    assert to.taux_apres_reunion(bce, "2026-12-17", "points_mrr")[0] == 2.9
+    assert to.taux_apres_reunion(bce, "2026-10-29")[0] == 2.5           # maintien confirmé par une donnée quotidienne postérieure
+    boj = {"devise": "JPY", "officiel": {"points": [("2026-09-24", 1.25), ("2026-12-20", 1.25)]}, "bri": {"points": [("2026-12-15", 1.25)]}}
+    assert to.taux_apres_reunion(boj, "2026-12-18") == (None, None)      # décision non lue
+
+
+def test_reels_vers_registre_et_archive_revisee_sans_surprise():
+    from core import registre_macro as rm
+    faits = {"1": {"valeur": "0.2%", "source": "BLS via FRED (CPI…)", "date": "2026-12-10", "devise": "USD", "nom": "CPI m/m", "ebase": 78,
+                   "consensus": "-0.1%", "precedent": "0.3%", "impact": "fort", "iso_utc": "2026-12-10T13:30:00+00:00"},
+             "2": {"valeur": "0.1%", "source": "ONS", "date": "2026-12-16", "devise": "GBP", "nom": "CPI y/y", "ebase": 82, "consensus": "3.7%",
+                   "iso_utc": "2026-12-16T07:00:00+00:00", "revisee": True},
+             "3": {"valeur": "4.00%", "decision": True, "date": "2026-12-17", "devise": "GBP", "iso_utc": "2026-12-17T12:00:00+00:00"}}
+    ev = ro.evenements_registre(faits)
+    assert [e["ebase_id"] for e in ev] == [78, 82] and ev[1]["prevision"] is None            # révisée : aucune surprise
+    tm = {"correspondances": {"cpi": {"USD": {"ff": [{"id": 78}]}}}}
+    reg = {"cases": {}}
+    rm._case(reg, "cpi", "USD")["actuel"] = {"valeur": "0.3%", "dateline": 1764000000, "date_pub": "2026-11-13", "consensus": "0.2%"}
+    assert rm.integrer_reels_officiels(reg, ev, tm) == 1
+    a = reg["cases"]["USD|cpi"]["actuel"]
+    assert (a["valeur"], a["consensus"], a["origine"]) == ("0.2%", "-0.1%", "reel_officiel") and "FRED" in a["source"]
+    assert reg["cases"]["USD|cpi"]["historique"][-1]["valeur"] == "0.3%"
+    assert rm.integrer_reels_officiels(reg, ev, tm) == 0                                     # déjà intégrée
+    arch = ro.entrees_archive(faits)
+    assert {a["evenement_en"]: a["consensus"] for a in arch if a["devise"] == "GBP" and a["type"] == "Chiffre"} == {"CPI y/y": None}
+
+
+def test_reconstitution_n_ecrase_pas_un_reel_lu_en_direct(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("reconstituer_reels", RACINE / "outils" / "reconstituer_reels.py")
+    rr = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rr)
+    (tmp_path / "data" / "cache").mkdir(parents=True)
+    (tmp_path / ro.MEMOIRE).write_text(json.dumps({"faits": {"7": {"valeur": "1.0%", "le": "2026-12-10T13:40+00:00"}}}), encoding="utf-8")
+    res = [{"ff_id": 7, "valeur": "9.9%", "source": "x", "date": "2026-12-10", "devise": "USD", "nom": "CPI", "type": "Chiffre", "revisee": False, "fiche": {}},
+           {"ff_id": 8, "valeur": "0.5%", "source": "y", "date": "2026-12-11", "devise": "USD", "nom": "PPI", "type": "Chiffre", "revisee": False, "fiche": {}},
+           {"ff_id": 9, "valeur": None, "raison": "PMI privé", "date": "2026-12-16", "devise": "EUR", "nom": "PMI", "type": "Chiffre", "fiche": {}}]
+    b = rr.enregistrer(res, tmp_path, datetime(2026, 12, 22, 23, tzinfo=UTC))
+    m = ro.lire_memoire(tmp_path)["faits"]
+    assert m["7"]["valeur"] == "1.0%" and m["8"]["reconstitue"] is True and b["ajoutes"] == 1
+    assert b["nd"] == [{"date": "2026-12-16", "devise": "EUR", "nom": "PMI", "impact": None, "raison": "PMI privé"}]
