@@ -276,7 +276,7 @@ def test_candidates_delai_impact_et_essais():
         {"ff_id": 3, "devise": "NZD", "ff_ebase": 173, "impact": "fort", "iso_utc": "2026-12-10T13:30:00+00:00"}]}]}
     assert ro.candidates(ag, datetime(2026, 12, 10, 13, 31, tzinfo=UTC), {}) == []                      # moins de 3 min
     assert [c["evenement"]["ff_id"] for c in ro.candidates(ag, datetime(2026, 12, 10, 13, 40, tzinfo=UTC), {})] == [1]
-    assert ro.candidates(ag, datetime(2026, 12, 10, 13, 40, tzinfo=UTC), {}, {"1": ro.ESSAIS_MAX}) == []
+    assert ro.candidates(ag, datetime(2026, 12, 10, 13, 40, tzinfo=UTC), {}, {"1": ro.ESSAIS_MAX_AUTRES}) == []   # V19 : FRED, 24 essais
 
 
 # ------------------------------------------------------------------ 3.3 run léger

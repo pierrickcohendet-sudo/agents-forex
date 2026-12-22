@@ -192,3 +192,41 @@ def test_decision_dans_l_agenda_bce_refinancement_avec_refinancement():
     assert [(e["evenement_en"], v) for e, v, _ in d] == [("Main Refinancing Rate", "2.90%"), ("Deposit Facility Rate", "2.75%")]
     t2 = {**t, "secondaire": {"valeur": 2.65, "date_effet": "2026-09-16"}}   # refinancement pas encore mis à jour
     assert [e["evenement_en"] for e, _, _ in ro.decisions(ag, {"EUR": t2}, datetime(2026, 12, 18, tzinfo=UTC))] == ["Deposit Facility Rate"]
+
+
+# ------------------------------------------------------------------ partie 2.3 : autres publications, même définition
+def test_bls_jamais_lu_series_par_fred():
+    """api.bls.gov : robots.txt « Disallow: / » : aucune série n'y est lue ; les mêmes séries passent par FRED."""
+    assert not [k for k, s in ro.SERIES.items() if s.get("api") == "bls"]
+    assert ro.SERIES[("USD", 884)]["serie"] == "CPIAUCNS" and ro.SERIES[("USD", 884)]["mode"] == "aa"   # sur un an : non corrigé
+    assert ro.SERIES[("USD", 78)]["serie"] == "CPIAUCSL" and ro.SERIES[("USD", 78)]["mode"] == "mm"     # sur un mois : corrigé
+
+
+def test_lecteurs_fred_sur_un_an_variation_et_hebdomadaire():
+    obs = [{"date": f"2025-{m:02d}-01", "value": str(300 + m)} for m in range(10, 13)] + \
+          [{"date": f"2026-{m:02d}-01", "value": str(310 + m)} for m in range(1, 12)]
+    lec = ro.lire_fred({"observations": obs}, "aa", False, ["2026-12-10"], "2026-12-10")
+    assert lec["valeur"] == round((321 / 311 - 1) * 100, 1) and lec["periode"] == "2026-11"
+    nfp = ro.lire_fred({"observations": [{"date": "2026-10-01", "value": "159215"}, {"date": "2026-11-01", "value": "159209"}]}, "diff_k", False, ["2026-12-04"], "2026-12-04")
+    assert ro.formater(nfp["valeur"], "diff_k") == "-6K"
+    icsa = ro.lire_fred({"observations": [{"date": "2026-12-05", "value": "193000"}]}, "k", False, ["2026-12-10"], "2026-12-10")
+    assert ro.formater(icsa["valeur"], "k") == "193K"
+    assert ro.valide(icsa, datetime(2026, 12, 10).date(), ro.SERIES[("USD", 11)])[0] is True       # hebdomadaire : pas de période attendue
+    philly = {"valeur": 2.3, "periode": "2026-12", "publie_le": "2026-12-17", "verifier_periode": True}
+    assert ro.valide(philly, datetime(2026, 12, 17).date(), ro.SERIES[("USD", 325)])[0] is True    # enquête du mois en cours
+
+
+def test_lecteurs_ons_statcan_abs():
+    ons = {"months": [{"year": "2026", "month": "October", "value": "103.3"}, {"year": "2026", "month": "November", "value": "103.6"}],
+           "description": {"releaseDate": "2026-12-18T00:00:00.000Z"}}
+    assert ro.lire_ons(ons, "mm") == {"valeur": 0.3, "periode": "2026-11", "publie_le": "2026-12-18"}
+    sc = [{"object": {"vectorDataPoint": [{"refPer": "2026-10-01", "value": 21100.1}, {"refPer": "2026-11-01", "value": 21124.0, "releaseTime": "2026-12-04T08:30"}]}}]
+    assert ro.lire_statcan(sc, "diff_k1") == {"valeur": 23.9, "periode": "2026-11", "publie_le": "2026-12-04"}
+    assert ro.formater(23.9, "diff_k1") == "23.9K"
+    abs_csv = "DATAFLOW,MEASURE,TIME_PERIOD,OBS_VALUE\nX,M3,2026-10,14713.17275221\nX,M3,2026-11,14731.06854569\n"
+    assert ro.lire_abs_csv(abs_csv, "diff_k1") == {"valeur": 17.9, "periode": "2026-11"}
+
+
+def test_non_mesurables_avec_raison():
+    assert "privé" in ro.NON_MESURABLES[("USD", 253)] and "clé" in ro.NON_MESURABLES[("NZD", 30)]
+    assert not set(ro.NON_MESURABLES) & set(ro.SERIES)
