@@ -673,7 +673,8 @@ def calculer(racine: Path, maintenant: datetime | None = None, h5=None, config: 
             chapitres[str(n)] = {"numero": n, "nom": nm.nom(n), "erreur": f"chapitre indisponible : {str(exc)[:200]}",
                                  "comprendre": nm.COMPRENDRE[n], "etat": {"etat": "n/d", "code": "nd"}}
     try:
-        final = chapitre_final(agenda, dos, sem, chapitres, docs)
+        final = chapitre_final(agenda, dos, sem, chapitres, docs,
+                               {"USD/JPY": list(h5.serie("FX_JPY"))} if h5 is not None and hasattr(h5, "serie") else None)
     except Exception as exc:  # noqa: BLE001
         log.exception("chapitre final du documentaire en échec")
         final = {"erreur": f"chapitre indisponible : {str(exc)[:200]}"}
@@ -725,7 +726,8 @@ def temps_lecture(d: dict) -> int:
     return max(1, round(total / MOTS_PAR_MINUTE))
 
 
-def chapitre_final(agenda: dict, dos: dict, sem: dict, chapitres: dict, docs: Path | None = None) -> dict:
+def chapitre_final(agenda: dict, dos: dict, sem: dict, chapitres: dict, docs: Path | None = None,
+                   series: dict[str, list] | None = None) -> dict:
     """Ce qui peut bouger la semaine prochaine : 5 jours ouvrés, publications moyennes et fortes à l'heure de Paris, jours
     fériés, risque principal (seuil le plus proche d'être franchi + rendez-vous fort le plus proche)."""
     jours = [(date.fromisoformat(sem["suivante_du"]) + timedelta(days=i)).isoformat() for i in range(5)]
@@ -751,9 +753,12 @@ def chapitre_final(agenda: dict, dos: dict, sem: dict, chapitres: dict, docs: Pa
         cours = {p: (f.get("cours_jour") or {}).get("cours") for p, f in (pj.get("fiches") or {}).items()}
     except Exception:  # noqa: BLE001
         pass
-    for s in seuils_mod.distances({k: v for k, v in cours.items() if v}):
-        cands.append({"pct": abs(s["distance_pct"]) * 10, "texte": f"{s['paire']} à {fr(s['distance_pct'], 2)} % de {fr(s['niveau'], 0)} ({s['nature']}) : "
-                                                                    f"{s['explication']}", "moteur": 2, "officiel": True, "source": s["source"]})
+    for s in seuils_mod.distances({k: v for k, v in cours.items() if v}, series):
+        # lot V19 : phrase de position calculée en Python (« au-dessus de 160 depuis le JJ/MM » ou « à X % sous 160 »)
+        cands.append({"pct": 0.0 if s["franchi"] else abs(s["distance_pct"]) * 10,
+                      "texte": f"{s['position']} (cours {fr(s['cours'], 2)}, {s['nature']}) : {s['explication']}",
+                      "moteur": 2, "officiel": True, "source": s["source"], "franchi": s["franchi"], "paire": s["paire"],
+                      "niveau": s["niveau"], "depuis": s["depuis"]})
     seuil = min(cands, key=lambda c: c["pct"]) if cands else None
     forts = [dict(e, date=c["date"]) for c in calendrier for e in c["evenements"] if e["impact"] == "fort"]
     lies = []
@@ -796,6 +801,12 @@ def _poser(d: dict, k: str, recit: dict | None) -> None:
         d["chapitres"][k]["recit"] = recit
 
 
+def seuils_franchis(d: dict) -> list[dict]:
+    """Lot V19 : seuils officiels déjà franchis (risque principal calculé en Python), transmis au contrôle des récits."""
+    s = ((d.get("final") or {}).get("risque_principal") or {}).get("seuil") or {}
+    return [{"paire": s["paire"], "niveau": s["niveau"], "depuis": s.get("depuis")}] if s.get("franchi") and s.get("paire") else []
+
+
 def rediger(d: dict, racine: Path, maintenant: datetime, llm=None, secours=None, fabrique=None) -> dict:
     """Lot V15. Deux groupes (chapitres 0 à 4 ; 5 à 8 et final), rédigés une fois par jour après 08:15 UTC (nouvelle
     tentative si un fait fort nouveau arrive ; version « semaine complète » le samedi) : Gemini (gemini-3.5-flash puis
@@ -814,7 +825,8 @@ def rediger(d: dict, racine: Path, maintenant: datetime, llm=None, secours=None,
     journal = {}
     gemini, groq, cree = llm, secours, False
     contexte = {"humeurs": d.get("humeur_jours") or [], "alignes": (d.get("theme") or {}).get("alignes"),
-                "evaluables": (d.get("theme") or {}).get("evaluables")}
+                "evaluables": (d.get("theme") or {}).get("evaluables"), "statut": d.get("statut"),   # lot V19
+                "seuils_franchis": seuils_franchis(d)}
     for g, ids in rd.GROUPES.items():
         entree = (cache.get("groupes") or {}).get(g)
         forts = sorted(x for k in ids for x in _forts(d, k))
@@ -822,6 +834,12 @@ def rediger(d: dict, racine: Path, maintenant: datetime, llm=None, secours=None,
         deja = (entree or {}).get("thermos") or {}
         changes = [k for k in ids if thermo_change(deja.get(k), thermos.get(k))]
         faire, motif = doit_rediger_recit(entree, sem, maintenant, forts, thermos_changes=changes)
+        # lot V19 : un récit gardé que le contrôle refuse désormais est réécrit au prochain run (l'appel du groupe, une fois par jour)
+        refuses = [k for k in ids if (ia := (cache.get("ia") or {}).get(k)) and ia.get("semaine") == sem
+                   and ia.get("paragraphes") and vocabulaire_interdit(ia, contexte)]
+        if not faire and refuses and (entree or {}).get("refus_retente") != u.date().isoformat() \
+                and u.strftime("%H:%M") >= REMISE_A_ZERO_UTC:
+            faire, motif = True, f"récit refusé par le contrôle (chapitre {', '.join(refuses)}) : réécrit"
         if not faire:
             journal[g] = {"motif": motif}
             continue
@@ -842,7 +860,8 @@ def rediger(d: dict, racine: Path, maintenant: datetime, llm=None, secours=None,
             cache.setdefault("ia", {})[k] = {**r, "semaine": sem, "redige_le": u.strftime("%Y-%m-%dT%H:%M+00:00"), "thermo": thermos.get(k)}
         meme = bool(entree and entree.get("semaine") == sem)
         cache.setdefault("groupes", {})[g] = {"semaine": sem, "jour": u.date().isoformat(), "forts": forts, "thermos": thermos,
-                                              "complet": (meme and entree.get("complet", False)) or maintenant.astimezone(PARIS).weekday() >= 5}
+                                              "complet": (meme and entree.get("complet", False)) or maintenant.astimezone(PARIS).weekday() >= 5,
+                                              "refus_retente": u.date().isoformat() if refuses else (entree or {}).get("refus_retente")}
     try:   # le quota réservé au documentaire est rendu aux autres tâches une fois les tentatives du jour faites
         reg = getattr(gemini, "registre", None)
         if reg is not None and all((cache.get("groupes") or {}).get(g, {}).get("jour") == u.date().isoformat() for g in rd.GROUPES):

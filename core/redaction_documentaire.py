@@ -209,8 +209,24 @@ def niveau_simple(p) -> str | None:
 
 
 # ------------------------------------------------------------------ 2. faits pré-mâchés
-def _fait(texte: str, sens: str, poids: float, date_=None, source=None) -> dict:
-    return {"texte": texte, "sens": sens, "poids": round(poids, 2), "date": date_, "source": source}
+def _fait(texte: str, sens: str, poids: float, date_=None, source=None, nature: str | None = None, unite: str | None = None) -> dict:
+    f = {"texte": texte, "sens": sens, "poids": round(poids, 2), "date": date_, "source": source}
+    if nature:
+        f["nature"] = nature
+    if unite:
+        f["unite"] = unite
+    return f
+
+
+def unite_niveau(libelle: str, u: str) -> str | None:
+    """Lot V19 : unité des niveaux d'une série : un indice n'a pas d'unité de prix."""
+    if re.search(r"\bindice\b|\bproxy\b", libelle, re.I):
+        return "points d'indice"
+    if "$/baril" in libelle:
+        return "dollars le baril"
+    if u == "pb":
+        return "%"
+    return None
 
 
 def _mouvement(libelle: str, v: dict, texte_fin: str | None, source=None) -> dict | None:
@@ -229,14 +245,16 @@ def _mouvement(libelle: str, v: dict, texte_fin: str | None, source=None) -> dic
         verbe = "a monté" if hausse else "a baissé"
         quantite = f"{fr(abs(val), 2)}{(' ' + u) if u else ''}"
     de_a = ""
+    un = unite_niveau(libelle, u)
     if v.get("debut") is not None and v.get("fin") is not None:
-        de_a = f" (de {fr(v['debut'], 2)} à {fr(v['fin'], 2)})"
+        de_a = f" (de {fr(v['debut'], 2)} à {fr(v['fin'], 2)}{' ' + un if un else ''})"
     t = f"{libelle_clair(libelle)} {verbe} {quantite} entre le {ddm(v.get('du'))} et le {ddm(v.get('au'))}{de_a} : {expl}."
     if texte_fin:
         t += f" {texte_fin}"
     if val == 0:
         sens, t = "stable", f"{libelle_clair(libelle)} est stable entre le {ddm(v.get('du'))} et le {ddm(v.get('au'))}."
-    return _fait(t, sens, 1.0, v.get("au"), source)
+    return _fait(t, sens, 1.0, v.get("au"), source, nature=f"variation entre le {ddm(v.get('du'))} et le {ddm(v.get('au'))}",
+                 unite=(f"variation en {'points de base' if u == 'pb' else u or 'unités'}" + (f" ; niveaux en {un}" if un else "")))
 
 
 def faits_chapitre(ch: dict, sem: dict, theme_jours: list[dict]) -> list[dict]:
@@ -253,7 +271,8 @@ def faits_chapitre(ch: dict, sem: dict, theme_jours: list[dict]) -> list[dict]:
                    .replace("Dollar neutre", "pas d'effet net sur le dollar").replace("Risk off", "peur sur les marchés")
                    .replace("Risk on", "prise de risque").replace("Risque neutre", "humeur neutre").replace(" · ", ", ")) if d else ""
         sortie.append(_fait(f"Le thermomètre de ce moteur ({e.get('libelle')}) est à {e.get('valeur')} au {ddm(e.get('date'))} : {etat}"
-                            + (f" ; {dir_txt}" if dir_txt else "") + ".", sens.strip(" ;") or "état du moteur", 3.0, e.get("date"), e.get("source")))
+                            + (f" ; {dir_txt}" if dir_txt else "") + ".", sens.strip(" ;") or "état du moteur", 3.0, e.get("date"), e.get("source"),
+                            nature="niveau du thermomètre du moteur à une date"))
     if n == 1 and len(theme_jours) > 1:
         def _jour(t):   # correctif V16.1 : un titre « aversion » un jour où la peur recule est corrigé par l'humeur calculée
             h = t.get("humeur") or {}
@@ -311,7 +330,7 @@ def faits_chapitre(ch: dict, sem: dict, theme_jours: list[dict]) -> list[dict]:
             poids = 1.2 + min(2.0, abs(p.get("z") or 0) / 1.5) + (0.5 if p.get("impact") == "fort" else 0)
         else:
             t, sens, poids = f"{jour_long(p['date']).capitalize()}, {PAYS.get(dev, dev)} : {p['evenement']} à {frtxt(p['reel'])} (pas de prévision publiée).", f"publication {dev}", 0.6
-        sortie.append(_fait(t, sens, poids, p.get("date"), p.get("source")))
+        sortie.append(_fait(t, sens, poids, p.get("date"), p.get("source"), nature="chiffre publié (réel comparé à la prévision)"))
     barres = (ch.get("surprises") or {}).get("barres") or []
     if len(barres) > 1:
         h, b = barres[0], barres[-1]
@@ -327,7 +346,8 @@ def faits_chapitre(ch: dict, sem: dict, theme_jours: list[dict]) -> list[dict]:
             sortie.append(_fait(d["pourquoi_phrase"], f"{d['devise']} {'soutenu' if d['effet'] == 'soutien' else 'sous pression'}", 1.4, d.get("date")))
     for r in ((ch.get("risques") or {}).get("rendez_vous") or [])[:4]:
         sortie.append(_fait(f"À venir : {jour_long(r.get('date'))} à {r.get('heure') or 'heure n/d'}, {r.get('evenement')} ({r.get('devise')})"
-                            + (f", attendu {frtxt(r['consensus'])}" if r.get("consensus") else "") + ".", "à surveiller", 1.0, r.get("date")))
+                            + (f", attendu {frtxt(r['consensus'])}" if r.get("consensus") else "") + ".", "à surveiller", 1.0, r.get("date"),
+                            nature="rendez-vous à venir (pas encore publié)"))
     s = (ch.get("risques") or {}).get("scenario_si")
     if s:
         sortie.append(_fait(s, "scénario conditionnel", 1.1))
@@ -352,7 +372,7 @@ def faits_final(d: dict) -> list[dict]:
     sortie = []
     rp = (f.get("risque_principal") or {}).get("texte")
     if rp:
-        sortie.append(_fait(rp, "risque principal", 3))
+        sortie.append(_fait(rp, "risque principal", 3, nature="seuil et rendez-vous calculés en Python (position du cours à la date du jour)"))
     for c in f.get("calendrier") or []:
         if c.get("ferie"):
             sortie.append(_fait(f"{jour_long(c['date']).capitalize()} : {'; '.join(c['ferie'])}.", "jour férié", 1.5))
@@ -507,12 +527,23 @@ def _jours_cites(phrase: str, humeurs: list[dict]) -> list[dict]:
     return cites
 
 
+SEMAINE_TERMINEE = re.compile(r"\b(la|cette) semaine (s'est|s'était|est) (termin|achev|clos|clôtur|fini)\w*|\bla semaine (se termine|s'achève) sur\b", re.I)
+PRES_DU_SEUIL = re.compile(r"\bapproch\w*|\bproximité\b|\btout près\b|\bà (seulement )?[−-]?\d+(,\d+)? ?% (du|de)\b|"
+                           r"\bsi\b[^.;]{0,80}\b(franchi\w*|dépass\w*|passe au-dessus|crève)\b", re.I)
+INDICE_OR = re.compile(r"\bindice\b[^.;]{0,60}\bl?'?or\b|\bl'or\b[^.;]{0,60}\bindice\b|\bor \(indice", re.I)
+UNITE_PRIX = re.compile(r"\bdollars?\b|\bonces?\b|\bl'once\b|\$", re.I)
+
+
 def controle_contexte(morceaux: list[str], contexte: dict | None) -> list[str]:
     """Correctif V16.1. « peur », « prudence » ou « aversion » refusés pour un jour où la peur recule (humeur calculée en
     Python) ; « majorité » refusé si les moteurs alignés sont au plus la moitié des moteurs évaluables."""
-    if not contexte:
-        return []
     voc = []
+    for m in morceaux:   # lot V19 : l'indice or n'est pas un prix : ni « dollars » ni « once »
+        for phrase in re.split(r"(?<=[.!?])\s+", m):
+            if INDICE_OR.search(phrase) and UNITE_PRIX.search(phrase):
+                voc.append(f"« {UNITE_PRIX.search(phrase).group()} » pour l'indice or (un indice n'a pas d'unité de prix)")
+    if not contexte:
+        return list(dict.fromkeys(voc))
     humeurs = contexte.get("humeurs") or []
     alignes, evaluables = contexte.get("alignes"), contexte.get("evaluables")
     for m in morceaux:
@@ -522,6 +553,14 @@ def controle_contexte(morceaux: list[str], contexte: dict | None) -> list[str]:
                     if h.get("code") == "recule":
                         voc.append(f"« {MOTS_PEUR.search(phrase).group()} » le {ddm(h['date'])} alors que la peur recule ce jour-là "
                                    f"(VIX {fr(h['vix'], 2)}, {'+' if h['variation'] > 0 else '−'}{fr(abs(h['variation']), 2)})")
+            if contexte.get("statut") == "en cours" and SEMAINE_TERMINEE.search(phrase):   # lot V19
+                voc.append(f"« {SEMAINE_TERMINEE.search(phrase).group()} » alors que la semaine est en cours")
+            for s in contexte.get("seuils_franchis") or []:   # lot V19 : seuil déjà franchi : ni « approche » ni « si … franchit »
+                base = s["paire"].split("/")[1] if "/" in s["paire"] else ""
+                if (s["paire"] in phrase or re.search(r"\byen", phrase, re.I) and base == "JPY") and re.search(rf"\b{s['niveau']:g}\b", phrase) \
+                        and PRES_DU_SEUIL.search(phrase):
+                    voc.append(f"« {PRES_DU_SEUIL.search(phrase).group()[:40]} » : {s['paire']} est déjà au-dessus de {s['niveau']:g}"
+                               + (f" depuis le {s['depuis'][8:10]}/{s['depuis'][5:7]}" if s.get("depuis") else ""))
             if MAJORITE.search(phrase) and alignes is not None and evaluables and alignes * 2 <= evaluables:
                 voc.append(f"« {MAJORITE.search(phrase).group()} » alors que {alignes} moteurs seulement sont alignés sur {evaluables}")
     return list(dict.fromkeys(voc))
@@ -554,7 +593,11 @@ def controler(r: dict, faits: list[dict], dates_semaine: list[str] | None = None
 def prompt_groupe(faits_par_ch: dict[str, dict], contexte: dict | None = None) -> str:
     """faits_par_ch : {numéro: {"nom": …, "question": …, "faits": [ {texte, sens}, … ]}}. Correctif V16.1 : le tableau jour
     par jour (humeur calculée en Python) et l'alignement des moteurs accompagnent les faits."""
-    demandes = {k: {"moteur": v["nom"], "question": v.get("question"), "faits": [{"texte": f["texte"], "sens": f["sens"]} for f in v["faits"][:22]]}
+    # lot V19 : chaque fait porte sa date, sa nature et l'unité de ses nombres
+    demandes = {k: {"moteur": v["nom"], "question": v.get("question"),
+                    "faits": [{"texte": f["texte"], "sens": f["sens"], **({"date": f["date"]} if f.get("date") else {}),
+                               **({"nature": f["nature"]} if f.get("nature") else {}), **({"unite": f["unite"]} if f.get("unite") else {})}
+                              for f in v["faits"][:22]]}
                 for k, v in faits_par_ch.items()}
     jours = ""
     if contexte and contexte.get("humeurs"):
@@ -562,6 +605,12 @@ def prompt_groupe(faits_par_ch: dict[str, dict], contexte: dict | None = None) -
                    for h in contexte["humeurs"]]
         jours = ("\nHUMEUR JOUR PAR JOUR (calculée, à respecter) : n'emploie « peur », « prudence » ou « aversion » pour un jour que si "
                  "l'humeur de ce jour-là n'est pas « la peur recule ».\n" + json.dumps(tableau, ensure_ascii=False))
+    if contexte and contexte.get("statut") == "en cours":
+        jours += "\nSEMAINE EN COURS : n'écris pas que la semaine est terminée."
+    for s in (contexte or {}).get("seuils_franchis") or []:
+        jours += (f"\nSEUIL DÉJÀ FRANCHI : {s['paire']} est au-dessus de {s['niveau']:g}"
+                  + (f" depuis le {s['depuis'][8:10]}/{s['depuis'][5:7]}" if s.get("depuis") else "")
+                  + " : n'écris ni qu'il s'en approche, ni « si … franchit ».")
     if contexte and contexte.get("evaluables"):
         jours += (f"\nALIGNEMENT : {contexte.get('alignes')} moteurs alignés sur {contexte['evaluables']} évaluables"
                   + (" : n'écris pas « majorité »." if (contexte.get("alignes") or 0) * 2 <= contexte["evaluables"] else "."))

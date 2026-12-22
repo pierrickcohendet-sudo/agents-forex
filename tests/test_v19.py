@@ -403,3 +403,66 @@ def test_publication_passee_sans_reel_non_lu_avec_raison():
     assert b["raison_reel"].startswith("indice privé (Conference Board)") and "raison_reel" not in c
     js = (RACINE / "docs" / "site" / "ecran_agenda.js").read_text(encoding="utf-8")
     assert ">non lu</span>" in js and "en attente" not in js and "date à confirmer" in js
+
+
+# ------------------------------------------------------------------ partie 5 : documentaire
+def test_position_usdjpy_160_calculee_en_python():
+    from core import seuils
+    s = seuils.SEUILS[0]
+    serie = [("2026-12-04", 159.6), ("2026-12-05", 160.4), ("2026-12-08", 159.9), ("2026-12-09", 161.12), ("2026-12-18", 161.67)]
+    p = seuils.position(s, 161.68, serie)
+    assert p == {"franchi": True, "depuis": "2026-12-09", "texte": "au-dessus de 160 depuis le 09/12"}
+    assert seuils.position(s, 158.4, serie)["texte"] == "à 1,01 % sous 160"
+    assert seuils.position(s, 161.0, [("2026-12-01", 161.5)])["texte"] == "au-dessus de 160 depuis au moins le 01/12"
+    d = seuils.distances({"USD/JPY": 161.68}, {"USD/JPY": serie})[0]
+    assert d["position"] == "USD/JPY au-dessus de 160 depuis le 09/12" and d["franchi"]
+
+
+def test_controle_refuse_approche_si_franchit_indice_or_et_semaine_terminee():
+    from core import redaction_documentaire as rd
+    ctx = {"statut": "en cours", "seuils_franchis": [{"paire": "USD/JPY", "niveau": 160.0, "depuis": "2026-12-09"}]}
+    def voc(t, c=ctx):
+        return rd.controle_contexte([t], c)
+    assert voc("La paire USD/JPY évolue à seulement −0,96 % du seuil critique de 160.")
+    assert voc("Si le cours USD/JPY franchit le seuil de 160 yens, une intervention pourrait suivre.")
+    assert voc("USD/JPY approche de 160.")
+    assert not voc("USD/JPY est au-dessus de 160 depuis le 09/12, zone où le Japon est déjà intervenu.")
+    assert not voc("USD/JPY approche de 160.", {"statut": "en cours", "seuils_franchis": []})   # seuil pas franchi : permis
+    assert voc("L'indice représentant l'or a reculé de 0,60 %, glissant de 2 215,29 dollars à 2 201,94 dollars l'once.", None)
+    assert not voc("L'indice représentant l'or a reculé de 0,60 % (de 2 215,29 à 2 201,94 points).", None)
+    assert voc("La semaine s'est terminée sans grand fracas, mais avec une direction claire.")
+    assert not voc("La semaine s'est terminée sans grand fracas.", {"statut": "complète"})
+    p = rd.prompt_groupe({"final": {"nom": "x", "faits": [{"texte": "t", "sens": "s", "date": "2026-12-21", "nature": "n", "unite": "u"}]}}, ctx)
+    assert '"date": "2026-12-21"' in p and '"nature": "n"' in p and '"unite": "u"' in p
+    assert "SEUIL DÉJÀ FRANCHI : USD/JPY est au-dessus de 160 depuis le 09/12" in p and "SEMAINE EN COURS" in p
+
+
+def test_faits_portent_unite_date_nature():
+    from core import redaction_documentaire as rd
+    f = rd._mouvement("Or (indice proxy)", {"valeur": -0.6, "unite": "%", "du": "2026-12-18", "au": "2026-12-21", "debut": 2215.29, "fin": 2201.94}, None)
+    assert "2 201,94 points d'indice)" in f["texte"] and "dollar" not in f["texte"] and f["date"] == "2026-12-21"
+    assert f["nature"] == "variation entre le 18/12 et le 21/12" and f["unite"].startswith("variation en %")
+
+
+def test_recit_refuse_reecrit_au_prochain_run_sans_appel_en_plus(tmp_path):
+    from core import documentaire as doc
+    sem = "2026-S52"
+    mauvais = {"paragraphes": ["La semaine s'est terminée sans grand fracas. " + "mot " * 150], "semaine": sem, "redige_par": "gemini"}
+    cache = {"ia": {k: dict(mauvais) for k in ["0", "1", "2", "3", "4", "5", "6", "7", "8", "final"]},
+             "groupes": {g: {"semaine": sem, "jour": "2026-12-22", "forts": [], "thermos": {}} for g in ("g1", "g2")}}
+    (tmp_path / "data" / "cache").mkdir(parents=True)
+    (tmp_path / doc.CACHE_RECITS).write_text(json.dumps(cache), encoding="utf-8")
+    d = {"semaine": sem, "statut": "en cours", "chapitres": {str(i): {"numero": i, "nom": f"m{i}", "faits": [{"texte": "f", "sens": "s"}],
+                                                                       "publications": [], "etat": {}} for i in range(1, 9)},
+         "bref_faits": [{"texte": "b", "sens": "s"}], "final": {"faits": [{"texte": "f", "sens": "s"}]}, "jours_couverts": []}
+    appels = []
+    class Faux:
+        def generer(self, *a, **k):
+            appels.append(1)
+            raise RuntimeError("pas de réseau")
+    out = doc.rediger(d, tmp_path, datetime(2026, 12, 22, 21, tzinfo=UTC), llm=Faux(), secours=None)
+    assert all("réécrit" in out["redaction"]["journal"][g]["motif"] for g in ("g1", "g2"))
+    assert out["bref_recit"] is None                                           # texte refusé non affiché : encadré de faits
+    # au run suivant le même jour : pas de nouvelle tentative
+    out2 = doc.rediger(d, tmp_path, datetime(2026, 12, 22, 22, tzinfo=UTC), llm=Faux(), secours=None)
+    assert all("réécrit" not in out2["redaction"]["journal"][g]["motif"] for g in ("g1", "g2"))
