@@ -4,24 +4,122 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-22T01:37:41+00:00",
-  "appels_llm": [],
+  "genere_le": "2026-12-22T08:33:05+00:00",
+  "appels_llm": [
+   {
+    "heure": "08:22",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 4319,
+    "tokens_total": 4319,
+    "ok": true,
+    "etiquette": "documentaire:g1"
+   },
+   {
+    "heure": "08:23",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 3261,
+    "tokens_total": 3261,
+    "ok": true,
+    "etiquette": "documentaire:g2"
+   },
+   {
+    "heure": "08:25",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 768,
+    "tokens_message": 6818,
+    "tokens_total": 7586,
+    "ok": false,
+    "etiquette": "engrenages",
+    "echec": "503"
+   },
+   {
+    "heure": "08:26",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 20632,
+    "tokens_total": 25670,
+    "ok": false,
+    "etiquette": "analyses:USD-EUR-GBP",
+    "echec": "503"
+   },
+   {
+    "heure": "08:27",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 18264,
+    "tokens_total": 23302,
+    "ok": false,
+    "etiquette": "analyses:JPY-CHF-CAD",
+    "echec": "503"
+   },
+   {
+    "heure": "08:28",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 17743,
+    "tokens_total": 22781,
+    "ok": false,
+    "etiquette": "analyses:AUD-NZD-CNY",
+    "echec": "503"
+   },
+   {
+    "heure": "08:35",
+    "modele": "gemini-3.8-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 24094,
+    "tokens_total": 24094,
+    "ok": true,
+    "etiquette": "critique"
+   },
+   {
+    "heure": "08:37",
+    "modele": "gemini-3.8-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 2090,
+    "tokens_total": 2090,
+    "ok": false,
+    "etiquette": "paires:synthese",
+    "echec": "503"
+   },
+   {
+    "heure": "08:47",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 4640,
+    "tokens_total": 4640,
+    "ok": false,
+    "etiquette": "documentaire:g1",
+    "echec": "503"
+   },
+   {
+    "heure": "08:47",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 4640,
+    "tokens_total": 4640,
+    "ok": false,
+    "etiquette": "documentaire:g1",
+    "echec": "503"
+   }
+  ],
   "quota_llm": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "ordre": [
     "gemini-3.5-flash",
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite"
    ],
-   "appels_aujourdhui": 9,
+   "appels_aujourdhui": 3,
    "plafond_jour": 60,
-   "engrenages_faits": true,
+   "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 14,
+   "refus_budget_ce_run": 18,
    "budget": {
-    "plafond": 45,
-    "mode": "complet",
+    "plafond": 60,
+    "mode": "complément",
     "lundi": false,
     "max_appels_par_analyse": 2,
     "prevu_analyses": {
@@ -37,78 +135,72 @@
      "devises": 6
     },
     "consomme_jour": {
-     "documentaire": 3,
-     "engrenages": 1,
+     "documentaire": 2,
+     "engrenages": 0,
      "rapport": 0,
-     "devises": 2,
-     "reste": 3
+     "devises": 0,
+     "reste": 1
     },
     "consomme_run": {
      "documentaire": 0,
      "engrenages": 0,
      "rapport": 0,
      "devises": 0,
-     "reste": 0
+     "reste": 1
     },
-    "total_jour": 9,
+    "total_jour": 3,
     "plafond_run": 45,
-    "recues_run": 0,
-    "pannes_jour": 20,
-    "pannes_run": 0,
+    "recues_run": 1,
+    "pannes_jour": 15,
+    "pannes_run": 15,
     "plafond_pannes": 20,
     "mode_panne": false,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
-     "503": 21,
+     "503": 13,
      "delai": 2
     },
-    "echecs_run": {},
+    "echecs_run": {
+     "503": 13,
+     "delai": 2
+    },
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "503": 2
+      },
+      "appels": 0
      },
      "analyses:JPY-CHF-CAD": {
       "statut": "à rejouer",
-      "echec": "delai",
+      "echec": "503",
       "types": {
-       "503": 1,
-       "delai": 1
+       "503": 2
       },
       "appels": 0
      },
      "analyses:USD-EUR-GBP": {
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "503": 2
+      },
+      "appels": 0
+     },
+     "critique": {
       "statut": "faite",
       "echec": null,
       "types": {},
       "appels": 1
      },
-     "auto_evaluation": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
      "documentaire:g1": {
       "statut": "faite",
       "echec": null,
-      "types": {
-       "503": 2
-      },
-      "appels": 2
-     },
-     "documentaire:g1:correction": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 4
-      },
-      "appels": 0
+      "types": {},
+      "appels": 1
      },
      "documentaire:g2": {
       "statut": "faite",
@@ -117,78 +209,43 @@
       "appels": 1
      },
      "engrenages": {
-      "statut": "faite",
-      "echec": null,
+      "statut": "à rejouer",
+      "echec": "503",
       "types": {
-       "503": 1
+       "503": 2
       },
-      "appels": 1
+      "appels": 0
      },
      "etat_du_monde": {
-      "statut": "faite",
-      "echec": null,
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "delai": 1,
+       "503": 1
+      },
+      "appels": 0
+     },
+     "paires:synthese": {
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "503": 2
+      },
+      "appels": 0
+     },
+     "rapport:analyse": {
+      "statut": "à rejouer",
+      "echec": "503",
       "types": {
        "503": 1
       },
-      "appels": 1
+      "appels": 0
      },
      "rapport:redaction": {
       "statut": "à rejouer",
       "echec": "503",
       "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "synthese:AUD": {
-      "statut": "à rejouer",
-      "echec": "delai",
-      "types": {
-       "503": 1,
-       "delai": 1
-      },
-      "appels": 0
-     },
-     "synthese:CNY": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "synthese:EUR": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "synthese:GBP": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "synthese:NZD": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "synthese:USD": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "weekly:USD": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
+       "delai": 1,
        "503": 1
       },
       "appels": 0
@@ -197,33 +254,46 @@
    },
    "modeles": {
     "gemini-3.5-flash": {
-     "appels_aujourdhui": 7,
+     "appels_aujourdhui": 2,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-19T07:59:59+00:00",
-     "appels_ce_run": 14,
+     "appels_ce_run": 12,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 0
+     "sauts_ce_run": 4
     },
     "gemini-3.8-flash": {
-     "appels_aujourdhui": 0,
+     "appels_aujourdhui": 1,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-19T07:59:59+00:00",
-     "appels_ce_run": 0,
-     "reussites_ce_run": 0,
+     "appels_ce_run": 8,
+     "reussites_ce_run": 1,
      "sauts_ce_run": 0
     },
     "gemini-3.5-flash-lite": {
-     "appels_aujourdhui": 2,
+     "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 0,
+     "appels_ce_run": 1,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 9/60, engrenages : en attente (quota du jour atteint ; directions et titre en calcul Python) — Budget (run complet, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 19 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 9/45) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD à rejouer (delai), analyses:USD-EUR-GBP faite, auto_evaluation à rejouer (503), documentaire:g1 faite, documentaire:g1:correction à rejouer (503), documentaire:g2 faite, engrenages faite, etat_du_monde faite, rapport:redaction à rejouer (503), synthese:AUD à rejouer (delai), synthese:CNY faite, synthese:EUR à rejouer (503), synthese:GBP à rejouer (503), synthese:NZD à rejouer (503), synthese:USD faite, weekly:USD à rejouer (503)",
-  "appels_par_modele": {},
+  "resume_quota": "Gemini : 3/60, engrenages : en attente — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 1 (jour : 3/60) ; échecs ce run : 503 × 13, delai × 2 ; tentatives en panne (hors budget) : 15 ce run, 15/20 aujourd'hui ; réponses reçues ce run : 1/45 ; analyses : analyses:AUD-NZD-CNY à rejouer (503), analyses:JPY-CHF-CAD à rejouer (503), analyses:USD-EUR-GBP à rejouer (503), critique faite, documentaire:g1 faite, documentaire:g2 faite, engrenages à rejouer (503), etat_du_monde à rejouer (503), paires:synthese à rejouer (503), rapport:analyse à rejouer (503), rapport:redaction à rejouer (503)",
+  "appels_par_modele": {
+   "gemini-3.5-flash": {
+    "appels": 7,
+    "echecs": 5
+   },
+   "gemini-3.8-flash": {
+    "appels": 2,
+    "echecs": 1
+   },
+   "gemini-3.5-flash-lite": {
+    "appels": 1,
+    "echecs": 1
+   }
+  },
   "disjoncteur": [
    {
     "heure": "01:42",
@@ -258,6 +328,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "08:51",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": true,
+    "appels_total": 16,
+    "replis_json_modele_suivant": 4,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": true,
+      "cause": "3 échecs consécutifs — 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:",
+      "ouvert_a_l_appel": 3,
+      "echecs_consecutifs": 4,
+      "ignores": 4
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 1,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -267,10 +371,9 @@
   "etat_du_monde": null,
   "engrenages": {
    "statut": "indisponible",
-   "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-   "quota_atteint": true,
+   "raison": "engrenages : 2 appels déjà faits pendant ce run (repli Python)",
    "tentatives": 0,
-   "genere_le": "2026-12-22T01:37:01+00:00",
+   "genere_le": "2026-12-22T08:23:04+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -311,7 +414,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 2,
@@ -347,15 +450,15 @@
       "justification": ""
      },
      "source_ids": [
-      "src_133",
+      "src_183",
       "src_134",
       "src_135",
       "src_136"
      ],
      "donnees_calculees": [
       {
-       "texte": "USD taux directeur 4.14% le 2026-12-17 (hausse, précédent 4.00%)",
-       "source_id": "src_133"
+       "texte": "USD taux directeur 4.14% le 2026-12-18 (hausse, précédent 4.00%)",
+       "source_id": "src_183"
       },
       {
        "texte": "EUR taux directeur 2.65% le 2026-10-29 (statu quo, précédent 2.65%)",
@@ -407,7 +510,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 3,
@@ -463,7 +566,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 4,
@@ -541,7 +644,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 5,
@@ -575,7 +678,7 @@
       "src_010",
       "src_153",
       "src_013",
-      "src_154"
+      "src_184"
      ],
      "donnees_calculees": [
       {
@@ -600,8 +703,8 @@
        "date": "2026-12-18"
       },
       {
-       "texte": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot : 2215.29 le 2026-12-18 (-1.78 % sur 7 j)",
-       "source_id": "src_154"
+       "texte": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot : 2201.94 le 2026-12-21 (-0.63 % sur 7 j)",
+       "source_id": "src_184"
       },
       {
        "texte": "Courbe US 10 ans - 2 ans : +0.17 pt le 2026-12-18 (aplatissement : compression du spread — momentum de cycle en question)",
@@ -621,7 +724,7 @@
       "si_bas": "Risk on",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 6,
@@ -657,9 +760,9 @@
      },
      "source_ids": [
       "src_155",
-      "src_156",
-      "src_157",
-      "src_158"
+      "src_185",
+      "src_158",
+      "src_157"
      ],
      "donnees_calculees": [
       {
@@ -667,21 +770,21 @@
        "source_id": "src_155"
       },
       {
-       "texte": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout — canal commerce (CNY, AUD, CAD, EUR)",
-       "source_id": "src_156"
-      },
-      {
-       "texte": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_157"
+       "texte": "ASML shares fall around 3% after House passes bill tightening AI export controls — canal commerce (CNY, AUD, CAD, EUR)",
+       "source_id": "src_185"
       },
       {
        "texte": "This e-commerce software stock is emerging as an unlikely AI winner — canal refuge (USD, JPY, CHF)",
        "source_id": "src_158"
+      },
+      {
+       "texte": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_157"
       }
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 7,
@@ -750,7 +853,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 8,
@@ -848,7 +951,7 @@
       "stocks de pétrole EIA : EIA : 403 Client Error: Forbidden for url: https://api.eia.gov/v2/petroleum/stoc/wstk/data/?api_key=***&frequency=weekly&data%5B0%5D=value&facets%5Bseries%5D%5B%5D=WCESTUS1&sort%5B0%5D%5Bcolumn%5D=per"
      ],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     }
    ],
    "chaines": [],
@@ -890,8 +993,8 @@
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "repli_python": true,
-   "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-22T01:37:41+00:00"
+   "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
+   "rafraichi_le": "2026-12-22T08:33:05+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -912,12 +1015,12 @@
    "risk_on_off": "off",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -1073,12 +1176,12 @@
    "risk_on_off": "neutre",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -1234,12 +1337,12 @@
    "risk_on_off": "neutre",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -1395,12 +1498,12 @@
    "risk_on_off": "off",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -1552,12 +1655,12 @@
    "risk_on_off": "off",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -1709,12 +1812,12 @@
    "risk_on_off": "on",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -1877,12 +1980,12 @@
    "risk_on_off": "on",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -2038,12 +2141,12 @@
    "risk_on_off": "on",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -2199,12 +2302,12 @@
    "risk_on_off": "neutre",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h)",
     "source_id": null
    },
    "detail_score": [],
@@ -3549,6 +3652,118 @@
    "detail": "directions des engrenages 2 à 8 (règles Python et matrice d'impact)",
    "date": "2026-12-22",
    "url": null
+  },
+  {
+   "id": "src_170",
+   "source": "RSS cnbc_world",
+   "detail": "Nvidia CEO Jensen Huang vows to work ‘tirelessly’ to regain trust. Here's his holiday letter to employees",
+   "date": "2026-12-21T20:09:14+00:00",
+   "url": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html"
+  },
+  {
+   "id": "src_171",
+   "source": "RSS cnbc_world",
+   "detail": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
+   "date": "2026-12-22T06:00:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html"
+  },
+  {
+   "id": "src_172",
+   "source": "RSS cnbc_world",
+   "detail": "ASML shares fall around 3% after House passes bill tightening AI export controls",
+   "date": "2026-12-22T08:16:30+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html"
+  },
+  {
+   "id": "src_173",
+   "source": "RSS cnbc_world",
+   "detail": "Stock futures mixed as investors assess the tech rally's staying power: Live updates",
+   "date": "2026-12-22T08:15:06+00:00",
+   "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_174",
+   "source": "RSS cnbc_world",
+   "detail": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
+   "date": "2026-12-22T04:04:18+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html"
+  },
+  {
+   "id": "src_175",
+   "source": "RSS cnbc_world",
+   "detail": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+   "date": "2026-12-22T02:48:32+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html"
+  },
+  {
+   "id": "src_176",
+   "source": "RSS cnbc_world",
+   "detail": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
+   "date": "2026-12-22T05:53:00+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html"
+  },
+  {
+   "id": "src_177",
+   "source": "RSS cnbc_world",
+   "detail": "Kevin Durant 'shocked and saddened' after Nike terminates lifetime deal",
+   "date": "2026-12-22T03:10:35+00:00",
+   "url": "https://www.cnbc.com/2026/12/21/nike-ends-lifetime-deal-with-kevin-durant-.html"
+  },
+  {
+   "id": "src_178",
+   "source": "RSS investinglive",
+   "detail": "UK Q3 GDP revised lower but services resilience keeps growth on track",
+   "date": "2026-12-22T07:00:10+00:00",
+   "url": "https://investinglive.com/news/uk-q3-gdp-revised-lower-but-services-resilience-keeps-growth-on-track/"
+  },
+  {
+   "id": "src_179",
+   "source": "RSS investinglive",
+   "detail": "Intel eyes a major breakthrough in China's AI chip market as Nvidia stumbles",
+   "date": "2026-12-22T06:46:22+00:00",
+   "url": "https://investinglive.com/news/intel-eyes-a-major-breakthrough-in-china-s-ai-chip-market-as-nvidia-stumbles/"
+  },
+  {
+   "id": "src_180",
+   "source": "RSS investinglive",
+   "detail": "UK GDP the only item on the menu today as European markets wind down for Christmas",
+   "date": "2026-12-22T05:08:28+00:00",
+   "url": "https://investinglive.com/news/uk-gdp-the-only-item-on-the-menu-today-as-european-markets-wind-down-for-christmas/"
+  },
+  {
+   "id": "src_181",
+   "source": "RSS investinglive",
+   "detail": "investingLive Asia-Pacific market news: Korean chip shares slide",
+   "date": "2026-12-22T04:32:24+00:00",
+   "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-korean-chip-shares-slide/"
+  },
+  {
+   "id": "src_182",
+   "source": "RSS investinglive",
+   "detail": "South Korea lifts 2027 growth forecast to 3.9% on AI chip boom, targets inequality",
+   "date": "2026-12-22T02:08:02+00:00",
+   "url": "https://investinglive.com/news/south-korea-lifts-2027-growth-forecast-to-3-9-on-ai-chip-boom-targets-inequality/"
+  },
+  {
+   "id": "src_183",
+   "source": "FRED (DFF, taux effectif) (registre macro)",
+   "detail": "USD — Taux directeur",
+   "date": "2026-12-18",
+   "url": null
+  },
+  {
+   "id": "src_184",
+   "source": "FRED",
+   "detail": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot (NASDAQQGLDI)",
+   "date": "2026-12-21",
+   "url": null
+  },
+  {
+   "id": "src_185",
+   "source": "cnbc_world",
+   "detail": "ASML shares fall around 3% after House passes bill tightening AI export controls",
+   "date": "2026-12-22",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -6500,18 +6715,18 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 22,
+  "nb_anomalies": 23,
   "anomalies": [
-   "USD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "EUR : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "GBP : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "JPY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "CHF : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "CAD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "AUD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "NZD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "CNY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "8 engrenages : indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "USD : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "EUR : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "GBP : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "JPY : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "CHF : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "CAD : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "AUD : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "NZD : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "CNY : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h) — exclue du classement",
+   "8 engrenages : indisponible (engrenages : 2 appels déjà faits pendant ce run (repli Python))",
    "état du monde absent de la synthèse globale",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : publication manquée (prévue le 17/12, aucun « réel » reçu)",
@@ -6523,15 +6738,33 @@
    "tableau macro : NZD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : USD/CPI annuel : publication manquée (prévue le 10/11, aucun « réel » reçu)",
    "tableau macro : EUR/CPI annuel : publication manquée (prévue le 17/12, aucun « réel » reçu)",
-   "tableau macro : … +20 autres anomalies"
+   "tableau macro : … +20 autres anomalies",
+   "prompt LLM volumineux : 4 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 25670 à 08:26 UTC, modèle gemini-3.5-flash) — le contexte envoyé au LLM a regrossi"
   ]
  },
  "critique": {
-  "incoherences": [],
+  "incoherences": [
+   "Échec critique de l'analyse qualitative : 100 % des devises (9 sur 9) ont 'analyse_indisponible: true' et un 'score_confluence' nul en raison d'erreurs d'API (503), entraînant l'absence totale de classement ('classement_devises': []) et de thèses de trading.",
+   "Le champ 'etat_du_monde' est null dans la synthèse globale alors qu'un biais macro global 'neutre' est renseigné.",
+   "Incohérence du flux de données sur les taux directeurs : le tableau macro relève des publications manquées pour l'ensemble des banques centrales (USD, EUR, GBP, JPY, CHF, CAD, AUD, NZD) alors que des valeurs effectives récentes sont partiellement injectées via FRED ou d'autres séries."
+  ],
   "affirmations_non_sourcees": [],
-  "suggestions_connaissances": [],
-  "validation": "non_evalue",
-  "indisponible": true,
-  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
+  "suggestions_connaissances": [
+   {
+    "theme": "Procédure de non-publication en cas de panne totale du modèle (HTTP 503)",
+    "suggestion": "Définir un seuil de blocage de diffusion de la note lorsque plus de la moitié des devises ou le moteur d'engrenages tombent en repli Python strict pour indisponibilité du modèle LLM, afin d'éviter la génération d'un rapport coquille vide.",
+    "fichier_cible": "cas_particuliers.md"
+   },
+   {
+    "theme": "Gestion des alertes de calendrier 'publication manquée' sur les taux directeurs",
+    "suggestion": "Neutraliser les anomalies de 'publication manquée' du calendrier macro si une mise à jour équivalente du taux directeur ou du taux effectif a déjà été confirmée via les flux directs des banques centrales ou FRED sur la même quinzaine.",
+    "fichier_cible": "cas_particuliers.md"
+   }
+  ],
+  "validation": "a_revoir",
+  "redige_par": {
+   "modele": "gemini-3.8-flash",
+   "libelle": "Flash 3.8"
+  }
  }
 }
