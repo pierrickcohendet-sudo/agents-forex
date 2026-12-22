@@ -178,7 +178,7 @@ def test_affichage_badges_decimales_correlations_pip_et_accords():
     assert "badgeEcart(x.ecart)" in js and "matriceCorrelations(" in js and "quasi la même exposition" in js
     assert "pipCompte = v.valeur_pip_usd_lot / usd" in js and "l.decimales" in js and "varTxt(" in js
     assert "badgeEcart(e.ecart)" in (RACINE / "docs/site/agenda.js").read_text(encoding="utf-8")
-    for page in ("accueil", "agenda", "sante", "journal", "archives", "rapport", "tableau", "commun"):
+    for page in ("agenda", "sante", "journal", "archives", "rapport", "tableau", "commun"):   # lot V18 : accueil.js retiré
         texte = (RACINE / f"docs/site/{page}.js").read_text(encoding="utf-8")
         import re as _re
         assert not _re.search(r"\b[a-zàâéèêëîïôûç]{3,}\(s\)(?= [a-zàâéèêç]|`)", texte.replace("« source(s) »", "")), page

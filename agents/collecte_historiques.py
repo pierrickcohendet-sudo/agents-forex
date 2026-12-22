@@ -340,6 +340,14 @@ def collecter(config: dict) -> dict:
                 # Source absente : UNE requête par jour pour savoir si elle répond depuis le runner (jamais de
                 # contournement d'un 403) ; le résultat daté complète la raison « n/d » affichée sur le site.
                 resultat.setdefault("sondes_sources", {})[f"{devise}_{maturite}"] = _sonder(spec["verifier"])
+    try:   # lot V18 : cours de référence de la BCE (une lecture par jour) ; relais de la Fed H.10 si elle a plus de 2 jours de retard
+        from pathlib import Path as _P
+        from core import registre_chiffres
+        bce = registre_chiffres.collecter_bce(_P(__file__).resolve().parent.parent / "data" / "cache", aujourdhui)
+        resultat["bce"] = {"dernier": (bce.get("dernier") or {}).get("date"), "raison": bce.get("raison"),
+                           "relais_h10": registre_chiffres.relayer_h10(resultat["series"], bce, aujourdhui)}
+    except Exception as exc:  # noqa: BLE001
+        resultat["erreurs"].append(masquer_secrets(f"BCE (cours de référence) : {exc}")[:200])
     try:   # historique quotidien 5 ans (fenêtre glissante, taille stable) : RSI, volatilité, corrélations…
         resultat["historique_5ans"] = historique_5ans.enregistrer(bruts)
     except Exception as exc:  # noqa: BLE001 — n'affecte que les calculs longs

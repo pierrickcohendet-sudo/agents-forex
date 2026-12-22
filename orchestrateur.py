@@ -111,6 +111,26 @@ def etape(nom: str, fonction, *args, fatal: bool = False, defaut=None, **kwargs)
         return defaut
 
 
+def _noter_run(mode: str) -> None:
+    """Lot V18 : heure du dernier run complet ou complément (data/cache/derniers_runs.json), lue par le décideur pour que
+    les passages légers rattrapent un complément perdu."""
+    chemin = RACINE / "data" / "cache" / "derniers_runs.json"
+    try:
+        d = json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    d[mode] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    chemin.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+
+
+def _registre_chiffres() -> dict:
+    """Lot V18 : registre des chiffres clés (docs/data/chiffres.json) puis harmonisation des fichiers publiés."""
+    from core import registre_chiffres
+    r = registre_chiffres.publier(RACINE)
+    log.info("Registre des chiffres : %s", r)
+    return r
+
+
 def type_de_rapport(force: str | None) -> str:
     if force and force != "auto":
         return force
@@ -225,6 +245,9 @@ def main() -> int:
     parseur.add_argument("--moteurs", action="store_true",
                          help="Régénère seulement les dossiers des 8 moteurs (introductions du jour encore en Python), "
                               "par exemple au premier passage après la remise à zéro du quota, week-end compris.")
+    parseur.add_argument("--leger", action="store_true",
+                         help="Lot V18 : run léger (toutes les 15 min en semaine) : cotations, réels officiels, alertes, fraîcheur, "
+                              "registre des chiffres ; aucun appel au modèle, un commit au plus et seulement si quelque chose a changé")
     parseur.add_argument("--lecture", action="store_true",
                          help="Lot V14 : lecture ForexFactory planifiée (5 à 10 min après une publication forte), puis "
                               "agenda, thermomètres et séance recalculés ; aucun appel au modèle.")
@@ -243,6 +266,8 @@ def main() -> int:
         return mode_moteurs(config)
     if arguments.lecture:
         return mode_lecture(config)
+    if arguments.leger:
+        return mode_leger(config)
 
     type_rapport = type_de_rapport(arguments.type)
     log.info("=== Pipeline FX — rapport %s du %s%s ===", type_rapport, date.today().isoformat(),
@@ -306,6 +331,8 @@ def main() -> int:
                         etape("site web (site.json)", site_donnees.ecrire, RACINE, config)
                     etape("archive du contexte (Journal)", _contexte, config, defaut={})
                     etape("noms des moteurs (contrôle)", _noms_moteurs, config, defaut={})
+                    _noter_run("completer")
+                    etape("registre des chiffres (une valeur par chiffre)", _registre_chiffres)   # lot V18
                     etape("git push (séance)", publication_web.pousser_git,
                           config["publication_web"], RACINE, "séance : cours, agenda et thermomètres")
                 return 0
@@ -612,10 +639,12 @@ def main() -> int:
     if not arguments.sans_web and config.get("publication_web", {}).get("actif", True):
         from core import chrono
         etape("durées des étapes", chrono.ecrire, RACINE, "completer" if arguments.completer else "complet")
+        _noter_run("completer" if arguments.completer else "complet")
         etape("publication web (docs/)", publication_web.ecrire_donnees,
               rapport, RACINE / config["publication_web"]["dossier_docs"])
         etape("archive du contexte (Journal)", _contexte, config, defaut={})
         etape("noms des moteurs (contrôle)", _noms_moteurs, config, defaut={})
+        etape("registre des chiffres (une valeur par chiffre)", _registre_chiffres)   # lot V18
         etape("git push (GitHub Pages)", publication_web.pousser_git,
               config["publication_web"], RACINE)
 
@@ -830,6 +859,7 @@ def mode_moteurs(config: dict) -> int:
     d = etape("dossiers des 8 moteurs (moteurs_dossiers.json)", _dossiers_moteurs, config, None, defaut=None)
     doc = etape("documentaire hebdomadaire (documentaire.json)", _documentaire, config, None, defaut=None)
     if (d or doc or lu) and config.get("publication_web", {}).get("actif", True):
+        etape("registre des chiffres (une valeur par chiffre)", _registre_chiffres)   # lot V18
         etape("git push (dossiers des moteurs)", publication_web.pousser_git, config["publication_web"], RACINE,
               "dossiers des 8 moteurs et documentaire de la semaine")
     return 0
@@ -871,6 +901,59 @@ def _lecture_ff(config: dict) -> bool:
     return True
 
 
+INTERVALLE_COTATIONS_MIN = 30   # lot V18 : cotations relues au plus toutes les 30 min par le run léger
+BUDGET_LEGER_TWELVE = 200        # crédits Twelve Data par jour réservés au run léger (plafond gratuit : 800)
+
+
+def cotations_dues(seance_maj: str | None, credits_leger: int, maintenant: datetime | None = None) -> tuple[bool, str]:
+    """Fonction pure (lot V18) : relire les 8 cotations (8 crédits) seulement si la dernière lecture a plus de 30 min et si
+    le budget du run léger le permet."""
+    maintenant = maintenant or datetime.now(timezone.utc)
+    if credits_leger + 8 > BUDGET_LEGER_TWELVE:
+        return False, f"budget Twelve Data du run léger atteint ({credits_leger}/{BUDGET_LEGER_TWELVE})"
+    try:
+        age = (maintenant - datetime.fromisoformat(str(seance_maj))).total_seconds() / 60
+    except (TypeError, ValueError):
+        return True, "aucune cotation lue"
+    if age < INTERVALLE_COTATIONS_MIN:
+        return False, f"cotations lues il y a {age:.0f} min"
+    return True, f"cotations lues il y a {age:.0f} min"
+
+
+def mode_leger(config: dict) -> int:
+    """Lot V18 : run léger (du lundi au vendredi, 06:00-21:00 UTC, toutes les 15 min). Cotations (Twelve Data, quota
+    respecté), réels officiels des publications du jour, séries FRED du jour, alertes existantes, fraîcheur, registre des
+    chiffres. Aucun appel au modèle ; un commit au plus, seulement si un fichier publié a changé."""
+    log.info("=== Run léger (--leger) ===")
+    from core import quota_twelve, reels_officiels, seance as sc
+    docs = RACINE / config.get("publication_web", {}).get("dossier_docs", "docs") / "data"
+    try:
+        maj = json.loads((docs / "seance.json").read_text(encoding="utf-8")).get("maj")
+    except (OSError, ValueError):
+        maj = None
+    credits = int(((quota_twelve.etat() or {}).get("par_module") or {}).get("leger", 0)) if hasattr(quota_twelve, "etat") else 0
+    dues, raison = cotations_dues(maj, credits)
+    resume = {"cotations": raison}
+    if dues:
+        def _cotations():
+            s = sc.cotations(os.environ.get("TWELVE_DATA_API_KEY", "").strip(), module="leger")
+            if not s.get("raison"):
+                (docs / "seance.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+            return s
+        s = etape("cotations (run léger)", _cotations, defaut={})
+        resume["cotations"] = (s or {}).get("raison") or f"{len((s or {}).get('cotations') or {})} cotations"
+    resume["reels"] = etape("réels officiels de l'agenda", reels_officiels.rafraichir, RACINE, config, defaut={})
+    resume["fred"] = etape("séries FRED du jour", sc.rafraichir_fred, RACINE, os.environ.get("FRED_API_KEY", "").strip(), defaut={})
+    etape("alertes sur le téléphone (ntfy)", _alertes_telephone, RACINE, config, defaut=None)
+    etape("fraîcheur des blocs (fraicheur.json)", fraicheur_blocs.ecrire, RACINE, config, defaut=None)
+    _ecrire_resume_run(f"cotations : {resume['cotations']} ; réels officiels : {resume['reels']}", titre="Run léger")
+    if config.get("publication_web", {}).get("actif", True):
+        etape("registre des chiffres (une valeur par chiffre)", _registre_chiffres)
+        etape("git push (run léger)", publication_web.pousser_git, config["publication_web"], RACINE,
+              "run léger : cours, réels et fraîcheur")
+    return 0
+
+
 def mode_lecture(config: dict) -> int:
     """Passage « --lecture » (lot V14, A1.5) : la lecture ForexFactory planifiée 5 à 10 min après les publications fortes
     du jour (data/cache/ff_planning.json), puis le réel de l'agenda, les thermomètres et la séance recalculés, et publication.
@@ -879,6 +962,7 @@ def mode_lecture(config: dict) -> int:
     if not _lecture_ff(config):
         return 0
     if config.get("publication_web", {}).get("actif", True):
+        etape("registre des chiffres (une valeur par chiffre)", _registre_chiffres)   # lot V18
         etape("git push (lecture ForexFactory)", publication_web.pousser_git, config["publication_web"], RACINE,
               "lecture ForexFactory : réels de l'agenda")
     return 0

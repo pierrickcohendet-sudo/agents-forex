@@ -196,6 +196,10 @@ async function initialiser() {
   });
   window.addEventListener("resize", deplacerSoulignement);
   if (document.fonts) document.fonts.ready.then(deplacerSoulignement);
+  // Lot V18 : l'écran s'affiche d'abord ; le pied de page (version, heure de génération, lien Notion) suit dès que
+  // site.json arrive (56 Ko qui retardaient le premier affichage ; rendu final identique).
+  afficher().finally(() => document.body.classList.add("ecran-pret"));   // lot V18 : le pied de page apparaît ensuite (pas de décalage)
+  setTimeout(() => document.body.classList.add("ecran-pret"), 8000);       // garde-fou : jamais masqué plus de 8 s
   const site = await chargerJson("data/site.json");
   if (!enErreur(site)) {
     const r = site.regime || {};
@@ -205,7 +209,6 @@ async function initialiser() {
     const quand = g && !isNaN(g) ? `${g.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })} ${g.toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })}` : "n/d";
     $("#pied-meta").textContent = `version ${VERSION} · généré le ${quand} · rapport du ${r.date_rapport || "—"}`;
   } else $("#pied-meta").textContent = `version ${VERSION}`;
-  afficher();
 }
 
 initialiser();

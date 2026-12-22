@@ -53,13 +53,13 @@ def lire_quotes(brut: dict, paires: list[str]) -> dict:
     return sortie
 
 
-def cotations(cle: str, paires: list[str] | None = None) -> dict:
+def cotations(cle: str, paires: list[str] | None = None, module: str = "seance") -> dict:
     paires = paires or PAIRES
     maintenant = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if not cle:
         return {"maj": maintenant, "cotations": {}, "raison": "TWELVE_DATA_API_KEY absente"}
     try:
-        quota_twelve.consommer(len(paires), "seance")
+        quota_twelve.consommer(len(paires), module)
         rep = requests.get(URL_QUOTE, params={"symbol": ",".join(paires), "apikey": cle}, timeout=30)
         rep.raise_for_status()
         return {"maj": maintenant, "cotations": lire_quotes(rep.json(), paires), "raison": None}

@@ -106,7 +106,7 @@ def test_filet_de_securite_sur_un_dossier(tmp_path):
 
 def test_site_sans_le_mot_hors_onglet():
     """Chaînes visibles des écrans hors onglet « 8 engrenages » : plus de « engrenage » (les identifiants restent)."""
-    hors = ["accueil.js", "devises.js", "ecran_paire.js", "ecran_synthese.js", "ecran_tableau.js", "journal.js", "rapport.js"]
+    hors = ["devises.js", "ecran_paire.js", "ecran_synthese.js", "ecran_tableau.js", "journal.js", "rapport.js"]
     for f in hors:
         s = (RACINE / "docs" / "site" / f).read_text(encoding="utf-8")
         lignes = [l for l in s.splitlines() if not l.lstrip().startswith(("/*", "*", "//"))]

@@ -101,5 +101,5 @@ def test_orchestrateur_seance_avant_rien_a_completer_et_alertes():
     assert i_seance < i_rien and 'etape("git push (séance)"' in o and o.count('etape("alertes de fin de run"') == 2
     wf = (RACINE / ".github/workflows/rapport.yml").read_text(encoding="utf-8")
     assert "if: failure()" in wf and "issues: write" in wf and "GITHUB_TOKEN: ${{ github.token }}" in wf
-    js = (RACINE / "docs/site/accueil.js").read_text(encoding="utf-8")
-    assert "data/alertes.json" in js and "ac-bandeau" in js
+    # lot V18 : docs/site/accueil.js retiré (jamais chargé depuis le lot V8 : #accueil ouvre le Briefing, aucun import)
+    assert not (RACINE / "docs/site/accueil.js").exists()

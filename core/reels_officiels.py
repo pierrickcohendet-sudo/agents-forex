@@ -1,0 +1,245 @@
+"""Lot V18 : réels de l'agenda pris à la source officielle, quelques minutes après l'heure de publication.
+
+Publications d'impact fort et moyen dont l'heure est passée depuis au moins DELAI_MIN minutes (et au plus 36 h) et pour
+lesquelles une API gratuite existe : BLS (API v1 sans clé), BEA via FRED (le PIB américain, repris le jour même ; l'API de
+la BEA exige une clé), ONS, Statistique Canada, Eurostat, ABS. Stats NZ exige une clé : non couvert (dit). ForexFactory
+reste le secours. Le réel s'affiche dans la colonne existante ; sa source va dans l'infobulle existante (ecart.texte) et
+dans « Sources et liens » (publie_releve). Une valeur officielle n'est retenue que si elle porte sur la période publiée ce
+jour-là (date de publication de l'institut, sinon période attendue). Une lecture par publication (mémoire du jour).
+"""
+from __future__ import annotations
+
+import json
+import logging
+import re
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+log = logging.getLogger(__name__)
+
+DELAI_MIN = 3
+ESSAIS_MAX = 6   # par publication (API v1 du BLS : 25 requêtes par jour sans clé)
+FENETRE_H = 36
+MEMOIRE = Path("data") / "cache" / "reels_officiels.json"
+UA = {"User-Agent": "agents-forex/1.0 (rapport FX personnel; reels officiels)", "Accept": "*/*"}
+
+# (devise, ebase ForexFactory) -> source officielle. mode : aa (sur un an, %), mm (sur un mois, %), niveau (%), diff_k (variation, milliers)
+SERIES = {
+    ("USD", 884): {"api": "bls", "serie": "CUUR0000SA0", "mode": "aa", "libelle": "BLS (CPI, CUUR0000SA0, sur un an)"},
+    ("USD", 933): {"api": "bls", "serie": "CUUR0000SA0L1E", "mode": "aa", "libelle": "BLS (CPI hors alimentation et énergie, sur un an)"},
+    ("USD", 78): {"api": "bls", "serie": "CUSR0000SA0", "mode": "mm", "libelle": "BLS (CPI, CUSR0000SA0, sur un mois)"},
+    ("USD", 79): {"api": "bls", "serie": "CUSR0000SA0L1E", "mode": "mm", "libelle": "BLS (CPI hors alimentation et énergie, sur un mois)"},
+    ("USD", 56): {"api": "bls", "serie": "LNS14000000", "mode": "niveau", "libelle": "BLS (taux de chômage, LNS14000000)"},
+    ("USD", 66): {"api": "bls", "serie": "CES0000000001", "mode": "diff_k", "libelle": "BLS (emplois non agricoles, CES0000000001)"},
+    ("USD", 2): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
+    ("USD", 27): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
+    ("USD", 28): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
+    ("GBP", 82): {"api": "officielle", "cle": "GBP|cpi"},
+    ("GBP", 83): {"api": "officielle", "cle": "GBP|cpi_core"},
+    ("GBP", 58): {"api": "officielle", "cle": "GBP|chomage"},
+    ("GBP", 33): {"api": "officielle", "cle": "GBP|pib"},
+    ("GBP", 35): {"api": "officielle", "cle": "GBP|pib"},
+    ("CAD", 80): {"api": "officielle", "cle": "CAD|cpi"},
+    ("CAD", 57): {"api": "officielle", "cle": "CAD|chomage"},
+    ("CAD", 29): {"api": "officielle", "cle": "CAD|pib"},
+    ("EUR", 166): {"api": "officielle", "cle": "EUR|cpi"},
+    ("EUR", 59): {"api": "officielle", "cle": "EUR|chomage"},
+    ("EUR", 42): {"api": "officielle", "cle": "EUR|pib"},
+    ("AUD", 64): {"api": "abs", "requete": "ABS,LF,1.0.0/M13.3.1599.20.AUS.M", "mode": "niveau", "libelle": "ABS (enquête sur la population active, taux de chômage)"},
+}
+NON_COUVERTS = {"NZD": "Stats NZ exige une clé d'API", "JPY": "e-Stat exige une clé d'API", "CHF": "pas d'API simple de l'OFS",
+                "CNY": "pas d'API officielle du NBS"}
+
+
+def _mois_avant(d: date, n: int = 1) -> str:
+    m = d.month - n
+    a = d.year + (m - 1) // 12
+    return f"{a:04d}-{(m - 1) % 12 + 1:02d}"
+
+
+def periode_attendue(e_date: date, trimestriel: bool = False) -> str:
+    """Période publiée un jour donné : le mois précédent (mensuel) ; le trimestre précédent (trimestriel)."""
+    if trimestriel:
+        t = (e_date.month - 1) // 3   # trimestre courant 0..3 -> précédent
+        a, q = (e_date.year, t) if t else (e_date.year - 1, 4)
+        return f"{a}-Q{q}"
+    return _mois_avant(e_date)
+
+
+def formater(valeur: float, mode: str) -> str:
+    """Même forme que ForexFactory : « 3.7% », « 165K »."""
+    if mode == "diff_k":
+        return f"{round(valeur):d}K"
+    return f"{valeur:.1f}%"
+
+
+# ------------------------------------------------------------------ lecteurs (réponses déjà décodées : testés sans réseau)
+def lire_bls(reponse: dict, serie: str, mode: str) -> dict | None:
+    """Réponse JSON de l'API v1 du BLS -> {valeur, periode} du dernier mois publié."""
+    for s in ((reponse or {}).get("Results") or {}).get("series") or []:
+        if s.get("seriesID") != serie:
+            continue
+        pts = sorted(((f"{x['year']}-{x['period'][1:]}", float(x["value"])) for x in s.get("data") or []
+                      if str(x.get("period", "")).startswith("M") and x.get("period") != "M13" and x.get("value") not in ("-", "")))
+        if not pts:
+            return None
+        per, v = pts[-1]
+        par = dict(pts)
+        if mode == "niveau":
+            return {"valeur": v, "periode": per}
+        a, m = int(per[:4]), int(per[5:7])
+        prec = par.get(f"{a - 1:04d}-{m:02d}") if mode == "aa" else par.get(_mois_avant(date(a, m, 1)))
+        if prec is None:
+            return None
+        return {"valeur": round((v / prec - 1) * 100, 1) if mode in ("aa", "mm") else round(v - prec, 0), "periode": per}
+    return None
+
+
+def lire_fred(reponse: dict) -> dict | None:
+    obs = [o for o in (reponse or {}).get("observations") or [] if o.get("value") not in (".", None)]
+    if not obs:
+        return None
+    o = sorted(obs, key=lambda x: x["date"])[-1]
+    mois = int(o["date"][5:7])
+    return {"valeur": float(o["value"]), "periode": f"{o['date'][:4]}-Q{(mois - 1) // 3 + 1}", "publie_le": o.get("realtime_start")}
+
+
+def lire_abs_csv(texte: str) -> dict | None:
+    from core.sources_officielles import lire_ocde_csv   # même format SDMX CSV (REF_AREA, FREQ, TIME_PERIOD, OBS_VALUE)
+    import csv
+    import io
+    lignes = [l for l in csv.DictReader(io.StringIO(texte.lstrip("﻿"))) if l.get("OBS_VALUE")]
+    if not lignes:
+        return None
+    l = sorted(lignes, key=lambda x: x["TIME_PERIOD"])[-1]
+    return {"valeur": round(float(l["OBS_VALUE"]), 1), "periode": l["TIME_PERIOD"]}
+
+
+# ------------------------------------------------------------------ décision
+def candidates(agenda: dict, maintenant: datetime, faits: dict, essais: dict | None = None) -> list[dict]:
+    """Publications fortes et moyennes passées depuis DELAI_MIN minutes (au plus FENETRE_H heures), couvertes par une API,
+    pas encore lues pour ce réel."""
+    sortie = []
+    for j in agenda.get("jours") or []:
+        for e in j.get("evenements") or []:
+            if str(e.get("impact")).lower() not in ("fort", "moyen", "high", "medium") or not e.get("iso_utc"):
+                continue
+            t = datetime.fromisoformat(str(e["iso_utc"]).replace("Z", "+00:00"))
+            if not (timedelta(minutes=DELAI_MIN) <= maintenant - t <= timedelta(hours=FENETRE_H)):
+                continue
+            spec = SERIES.get((e.get("devise"), e.get("ff_ebase")))
+            if not spec or str(e.get("ff_id")) in faits or (essais or {}).get(str(e.get("ff_id")), 0) >= ESSAIS_MAX:
+                continue
+            sortie.append({"evenement": e, "spec": spec, "heure": t})
+    return sortie
+
+
+def valide(lecture: dict | None, e_date: date, spec: dict) -> tuple[bool, str]:
+    """La valeur officielle porte-t-elle sur la publication du jour ?"""
+    if not lecture:
+        return False, "aucune valeur lue"
+    if lecture.get("publie_le"):
+        ok = str(lecture["publie_le"])[:10] >= e_date.isoformat()
+        return ok, "date de publication de l'institut" if ok else f"dernière publication de l'institut : {lecture['publie_le']}"
+    attendu = periode_attendue(e_date, bool(spec.get("trimestriel")))
+    ok = str(lecture.get("periode")) == attendu
+    return ok, f"période {lecture.get('periode')}" + ("" if ok else f" (attendue : {attendu})")
+
+
+def appliquer(e: dict, valeur: str, libelle: str, maintenant: datetime, cfg_tm: dict) -> None:
+    """Réel officiel dans la colonne existante : publie (s'il manque), source dans l'infobulle et dans « Sources et liens »."""
+    from core import agenda as ag
+    ff = e.get("publie")
+    if not ff:
+        e["publie"] = valeur
+        e["publie_releve"] = {"source": libelle, "le": maintenant.isoformat(timespec="minutes")}
+        if e.get("consensus"):
+            e["ecart"] = ag.ecart(valeur, e["consensus"], ag._indicateur(e, cfg_tm), cfg_tm, e.get("type"), None, e.get("devise"),
+                                  e.get("evenement_en"), e.get("date_paris"))
+    e["sources"] = list(dict.fromkeys((e.get("sources") or []) + [libelle]))
+    note = (f"source : {libelle}" if not ff else
+            f"confirmé par {libelle}" if ag.nombre(ff)[0] == ag.nombre(valeur)[0] else f"{libelle} : {valeur} (ForexFactory : {ff})")
+    e["ecart"] = {**(e.get("ecart") or {}), "texte": ((e.get("ecart") or {}).get("texte", "") + " · " if (e.get("ecart") or {}).get("texte") else "") + note}
+
+
+# ------------------------------------------------------------------ passage (réseau)
+def rafraichir(racine: str | Path, config: dict, maintenant: datetime | None = None, session=None) -> dict:
+    """Lit les réels officiels dus et met à jour docs/data/agenda.json. -> bilan."""
+    import os
+    import requests
+    from core import sources_officielles as so
+    session = session or requests
+    maintenant = maintenant or datetime.now(timezone.utc)
+    racine = Path(racine)
+    chemin_ag = racine / "docs" / "data" / "agenda.json"
+    try:
+        agenda = json.loads(chemin_ag.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"raison": "agenda.json absent"}
+    mem_chemin = racine / MEMOIRE
+    try:
+        memoire = json.loads(mem_chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        memoire = {}
+    limite = (maintenant - timedelta(hours=FENETRE_H + 24)).isoformat()
+    faits = {k: v for k, v in (memoire.get("faits") or {}).items() if str(v.get("le")) >= limite}
+    essais = {k: n for k, n in (memoire.get("essais") or {}).items() if k not in faits}
+    cands = candidates(agenda, maintenant, faits, essais)
+    if not cands:
+        return {"dus": 0}
+    cfg_tm = config.get("tableau_macro") or {}
+    bilan = {"dus": len(cands), "appliques": [], "attente": [], "erreurs": []}
+    cache_bls, cache_off = {}, None
+    for c in cands:
+        e, spec = c["evenement"], c["spec"]
+        essais[str(e.get("ff_id"))] = essais.get(str(e.get("ff_id")), 0) + 1
+        try:
+            lecture, libelle, mode = None, spec.get("libelle"), spec.get("mode", "niveau")
+            if spec["api"] == "bls":
+                if "rep" not in cache_bls:
+                    ok, pourquoi = so.robots_autorise("https://api.bls.gov/publicAPI/v1/timeseries/data/", session, {})
+                    if not ok:
+                        raise so.SourceRefusee(pourquoi)
+                    series = sorted({s["serie"] for s in SERIES.values() if s.get("api") == "bls"})
+                    cache_bls["rep"] = session.post("https://api.bls.gov/publicAPI/v1/timeseries/data/", json={"seriesid": series},
+                                                    headers={**UA, "Content-Type": "application/json"}, timeout=40).json()
+                lecture = lire_bls(cache_bls["rep"], spec["serie"], mode)
+            elif spec["api"] == "fred":
+                cle = os.environ.get("FRED_API_KEY", "").strip()
+                if not cle:
+                    raise so.SourceRefusee("FRED_API_KEY absente")
+                rep = session.get("https://api.stlouisfed.org/fred/series/observations", timeout=30,
+                                  params={"series_id": spec["serie"], "api_key": cle, "file_type": "json", "sort_order": "desc", "limit": 2})
+                lecture = lire_fred(rep.json())
+            elif spec["api"] == "abs":
+                url = f"https://data.api.abs.gov.au/rest/data/{spec['requete']}"
+                ok, pourquoi = so.robots_autorise(url, session, {})
+                if not ok:
+                    raise so.SourceRefusee(pourquoi)
+                rep = session.get(url, params={"lastNObservations": 2}, timeout=40,
+                                  headers={**UA, "Accept": "application/vnd.sdmx.data+csv"})
+                lecture = lire_abs_csv(rep.content.decode("utf-8", "replace"))
+            else:   # instituts déjà lus par agents/collecte_officielles (ONS, Statistique Canada, Eurostat), lecture fraîche
+                if cache_off is None:
+                    from agents import collecte_officielles
+                    cache_off = collecte_officielles.collecter(config, session)
+                v = (cache_off.get("valeurs") or {}).get(spec["cle"])
+                lecture = {"valeur": v["valeur"], "periode": v.get("periode"), "publie_le": v.get("publie_le")} if v else None
+                libelle, mode = (v or {}).get("source"), "niveau"
+            ok, pourquoi = valide(lecture, date.fromisoformat(e["date_paris"]), spec)
+            if not ok:
+                bilan["attente"].append(f"{e['devise']} {e.get('evenement_en')} : {pourquoi}")
+                continue
+            valeur = formater(lecture["valeur"], mode)
+            appliquer(e, valeur, libelle, maintenant, cfg_tm)
+            faits[str(e.get("ff_id"))] = {"le": maintenant.isoformat(timespec="minutes"), "valeur": valeur, "source": libelle,
+                                          "heure_officielle": c["heure"].isoformat(timespec="minutes"),
+                                          "delai_min": round((maintenant - c["heure"]).total_seconds() / 60)}
+            bilan["appliques"].append(f"{e['devise']} {e.get('evenement_en')} : {valeur} ({libelle})")
+        except Exception as exc:  # noqa: BLE001 — une source en échec : ForexFactory reste le secours
+            bilan["erreurs"].append(f"{e.get('devise')} {e.get('evenement_en')} : {str(exc)[:120]}")
+    if bilan["appliques"]:
+        chemin_ag.write_text(json.dumps(agenda, ensure_ascii=False, indent=1), encoding="utf-8")
+    mem_chemin.parent.mkdir(parents=True, exist_ok=True)
+    mem_chemin.write_text(json.dumps({"faits": faits, "essais": essais}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return bilan

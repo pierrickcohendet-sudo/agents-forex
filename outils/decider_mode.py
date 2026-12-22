@@ -103,6 +103,9 @@ def dernier_commit_git() -> datetime | None:
 
 
 CRON_MOTEURS = "15 8 * * 0,6"   # samedi et dimanche, après la remise à zéro du quota Gemini
+# Lot V18 : run léger toutes les 15 min en semaine, 06:00-21:00 UTC (cron GitHub en secours de cron-job.org « leger »)
+CRONS_LEGER = ("0,15,30,45 6-20 * * 1-5", "0 21 * * 1-5")
+COMPLEMENT_DU_MIN = 65   # un passage léger fait le complément horaire si le dernier a plus de 65 min (passage perdu dans la file)
 CRON_LECTURES = "7,37 * * * *"   # lot V14 : lectures ForexFactory planifiées (ne fait rien si aucune n'est due)
 
 
@@ -127,9 +130,26 @@ def lecture_due(planning: dict | None, budget: dict | None, maintenant: datetime
     return ff_planning.lecture_due(jours.get(j), jours.get(v), faites, faites_veille, maintenant, plafond)
 
 
+def decider_leger(rapport_existe: bool, derniers: dict | None, maintenant: datetime) -> tuple[str, str]:
+    """Lot V18 (fonction pure). Passage léger : rattrapage complet sans rapport du jour après 08:15 UTC ; complément si le
+    dernier complément (ou run complet) a plus de 65 min entre 09:00 et 22:00 UTC (un passage horaire remplacé dans la file
+    de concurrence n'est jamais perdu) ; sinon run léger."""
+    ouvre = maintenant.weekday() < 5
+    if ouvre and not rapport_existe and maintenant.strftime("%H:%M") >= "08:15":
+        return "complet", "passage léger sans rapport du jour : run complet (rattrapage)"
+    dernier = max((d for d in (_date((derniers or {}).get("completer")), _date((derniers or {}).get("complet"))) if d), default=None)
+    if ouvre and rapport_existe and 9 <= maintenant.hour < 22 and (dernier is None or maintenant - dernier > timedelta(minutes=COMPLEMENT_DU_MIN)):
+        return "completer", f"passage léger : dernier complément {dernier.strftime('%H:%M') if dernier else 'n/d'} UTC, plus de {COMPLEMENT_DU_MIN} min"
+    return "leger", "run léger : cotations, réels officiels, alertes, fraîcheur"
+
+
 def decider(evt: str, cron: str, entrees: dict, rapport_existe: bool, runs: list[dict] | None = None,
-            run_id: str | None = None, maintenant: datetime | None = None, lecture: tuple[bool, str] | None = None) -> tuple[str, str]:
+            run_id: str | None = None, maintenant: datetime | None = None, lecture: tuple[bool, str] | None = None,
+            derniers: dict | None = None) -> tuple[str, str]:
     maintenant = maintenant or datetime.now(timezone.utc)
+    if (evt == "schedule" and cron in CRONS_LEGER) or (evt == "workflow_dispatch" and entrees.get("declencheur") == "externe"
+                                                      and (entrees.get("creneau") or "") == "leger"):
+        return decider_leger(rapport_existe, derniers, maintenant)
     if (evt == "schedule" and cron == CRON_LECTURES) or (evt == "workflow_dispatch" and entrees.get("declencheur") == "externe"
                                                          and (entrees.get("creneau") or "") == "lecture"):
         ok, raison = lecture or (False, "planning des lectures non lu")
@@ -174,7 +194,7 @@ def main() -> int:
             return None
     lecture = lecture_due(lire("data/cache/ff_planning.json"), lire("data/cache/forexfactory_requetes.json"), maintenant)
     mode, raison = decider(env.get("EVT", ""), env.get("CRON", ""), entrees, rapport.exists(), runs, env.get("RUN_ID"), maintenant,
-                           lecture)
+                           lecture, lire("data/cache/derniers_runs.json"))
     print(f"Événement : {env.get('EVT')} {env.get('CRON')} {entrees} -> mode : {mode} ({raison})")
     # Lot V18 : alerte « aucune donnée depuis plus de 2 h », envoyée par les passages horaires seulement (une fois par heure)
     horaire = (entrees.get("creneau") in ("heure", "matin")) or str(env.get("CRON", "")).startswith(("15 9-21", "15 8"))

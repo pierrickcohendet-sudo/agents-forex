@@ -22,6 +22,13 @@ const EN_LIGNE = "https://pierrickcohendet-sudo.github.io/agents-forex/";
 const base = process.argv.slice(2).find(a => !a.startsWith("--")) || (enLigne ? EN_LIGNE : "http://localhost:4173/");
 const mobile = process.argv.includes("--mobile");
 let echecsFichiers = 0;
+// Lot V18 : publication ouverte par #agenda/e=… prise dans l'agenda publié (un identifiant écrit en dur sort de la semaine)
+let FF_ID_AGENDA = "152602";
+try {
+  const ag = await (await fetch(new URL("data/agenda.json", base), { cache: "no-store" })).json();
+  const e = (ag.jours || []).flatMap(j => j.evenements || []).find(x => x.ff_id && ["fort", "moyen", "high", "medium"].includes(String(x.impact).toLowerCase()));
+  if (e) FF_ID_AGENDA = String(e.ff_id);
+} catch (e) { /* agenda illisible : identifiant de secours */ }
 if (enLigne) {
   // Passe HTTP sur les fichiers publiés : code de chaque adresse (sans cache), sans navigateur
   // Erreur RÉSEAU (« fetch failed ») : deux nouveaux essais espacés ; un code HTTP (404…) est noté tel quel, sans nouvel essai
@@ -104,7 +111,7 @@ const adresses = [
   ["agenda/jour", `document.querySelector('#s-agenda.on #agPer [data-p="jour"]')?.getAttribute("aria-pressed") === "true"`],
   ["agenda/suiv", `document.querySelector('#s-agenda.on #agPer [data-p="suiv"]')?.getAttribute("aria-pressed") === "true" && document.querySelectorAll("#s-agenda.on tr.ag-ev").length > 0`],
   ["agenda/USD", `[...document.querySelectorAll("#s-agenda.on tr.ag-ev:not(.ag-glob) .ag-cur")].every(c => c.textContent === "USD") && document.querySelectorAll("#s-agenda.on tr.ag-ev").length > 0`],
-  ["agenda/e=" + (process.env.FF_ID || "152602"), `!!document.querySelector("#s-agenda.on tr.ag-ev.open + tr.ag-det .ag-dg")`],
+  ["agenda/e=" + (process.env.FF_ID || FF_ID_AGENDA), `!!document.querySelector("#s-agenda.on tr.ag-ev.open + tr.ag-det .ag-dg")`],
   // Lot V13 : documentaire par défaut, chapitre, vue tableau, semaine archivée (les adresses V12 ci-dessus ouvrent la vue tableau)
   ["engrenages", `!document.querySelector("#s-engrenages.on #dzDoc").hidden && document.querySelectorAll("#s-engrenages.on #dzDoc .chap").length >= 9`],
   ["engrenages/c3", `document.querySelector("#s-engrenages.on .toc a.on")?.textContent.includes("Chiffres") && Math.abs(document.querySelector("#s-engrenages.on #c3").getBoundingClientRect().top) < 140`],

@@ -98,4 +98,4 @@ def test_accueil_leger_24h_et_au_bord():
     assert a["banques"][0]["court"] == "Fed" and a["fraicheur"] == {"sources": 1, "vertes": 1, "alertes": [], "calcule_le": None}
     app = (RACINE / "docs/site/app.js").read_text(encoding="utf-8")
     assert 'accueil: "briefing"' in app   # lot V8 : l'ancienne adresse Accueil ouvre le Briefing (page d'accueil)
-    assert "dossiers.json" not in (RACINE / "docs/site/accueil.js").read_text(encoding="utf-8")   # page légère
+    assert not (RACINE / "docs/site/accueil.js").exists()   # lot V18 : page retirée, jamais chargée (redirection vers le Briefing)

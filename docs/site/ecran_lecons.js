@@ -23,7 +23,7 @@ function sparkSvg(v) {
   const p = v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(hh - 2 - (y - mn) / (mx - mn || 1) * (hh - 4)).toFixed(1)}`).join(" ");
   return `<svg viewBox="0 0 ${w} ${hh}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${p}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
 }
-const LIBELLES_TUILES = { us2: "US 2 ans", us10: "US 10 ans", reel_site: "Taux réel US (site)", tips_10a: "Rendement réel 10 ans (TIPS)", or: "Or (indice)",
+const LIBELLES_TUILES = { us2: "US 2 ans", us10: "US 10 ans", reel_site: "Taux réel US (site)", tips_10a: "Rendement réel 10 ans (TIPS)", or: "Indice or (proxy Nasdaq)",
   us_de: "US 2Y − Allemagne 2Y", us_jp: "US 2Y − Japon 2Y", us_uk: "US 2Y − Royaume-Uni 2Y", us_ca: "US 2Y − Canada 2Y", us_au: "US 2Y − Australie 2Y",
   us_nz: "US 2Y − Nouvelle-Zélande 2Y", usdjpy: "USD/JPY", pente: "Pente 10Y − 2Y", mouvement: "Mouvement de la semaine", brent: "Brent", wti: "WTI",
   usdcad: "USD/CAD", correlation: "Corrélation Brent / USD/CAD (60 séances)", vix: "VIX", audjpy: "AUD/JPY (baromètre du risque)", dollar_large: "Indice dollar large (Fed)" };

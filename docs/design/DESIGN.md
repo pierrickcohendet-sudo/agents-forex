@@ -232,3 +232,15 @@ horizontal. Comparer côte à côte avec `docs/design/reference/` et lister les 
   modifiée, « Revenir à la version d'origine » masqué, jamais « La version de base a changé ».
 - `node outils/verifier_adresses.mjs --en-ligne` : passe HTTP sur les fichiers publiés, puis les adresses ; à lancer
   après chaque push qui ajoute un type de fichier.
+
+## Lot V18 — fiabilité, sans changement visuel
+
+- Aucun nouveau bloc. Seules les valeurs changent : registre `docs/data/chiffres.json` (`core/registre_chiffres.py`),
+  harmonisation des valeurs courantes de chaque fichier publié avant chaque publication (structure inchangée).
+- Pied de page masqué (`body:not(.ecran-pret)`) jusqu'au premier écran construit : il s'affichait en haut puis descendait
+  (CLS 0,21 -> 0,004). L'écran s'affiche avant la lecture de `site.json` (pied de page rempli ensuite).
+- Graphiques dessinés à l'approche de l'écran : seulement dans le documentaire (déjà le cas). Essayé sur la Synthèse et
+  les Devises puis retiré : une capture pleine page ou une impression les montrait vides.
+- Retirés (jamais chargés) : `docs/site/accueil.js` (l'adresse #accueil ouvre le Briefing depuis le lot V8) et
+  `docs/site/synthese.js` (remplacé par `synthese_v9.js`).
+- Outils : `outils/mesure_perf.mjs` (méthode Lighthouse mobile reproduite), `outils/comparer_captures.mjs` (pixels).

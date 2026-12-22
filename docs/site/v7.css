@@ -435,6 +435,8 @@ dialog.detail::backdrop{background:rgba(6,8,12,.45)}
 
 /* Pied de page */
 footer.pied-v7{max-width:1320px;margin:0 auto}
+/* Lot V18 : pied de page masqué jusqu'au premier écran construit (il apparaissait en haut puis descendait : CLS 0,2) */
+body:not(.ecran-pret) footer.pied-v7{visibility:hidden}
 
 /* Pas de débordement horizontal à 390 px : les tableaux larges défilent dans leur propre cadre */
 .scroll{max-width:100%;-webkit-overflow-scrolling:touch}

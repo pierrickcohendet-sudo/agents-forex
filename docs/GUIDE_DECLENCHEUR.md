@@ -33,7 +33,7 @@ Le jeton est une clé qui permet seulement de **lancer le workflow** de ce dép�
 
 ---
 
-## Étape 2 : créer les trois tâches dans cron-job.org (10 minutes)
+## Étape 2 : créer les quatre tâches dans cron-job.org (10 minutes)
 
 1. Créez un compte gratuit sur https://cron-job.org et connectez-vous.
 2. Dans **Settings** (votre compte), réglez le **fuseau horaire sur UTC**. Les heures ci-dessous sont en UTC.
@@ -41,7 +41,7 @@ Le jeton est une clé qui permet seulement de **lancer le workflow** de ce dép�
 
 Les trois tâches ont **les mêmes réglages**, sauf le titre, l'horaire et un mot dans le corps de la requête.
 
-### Réglages communs aux trois tâches
+### Réglages communs aux quatre tâches
 
 - **URL** (sur une seule ligne) :
 
@@ -67,6 +67,7 @@ Les trois tâches ont **les mêmes réglages**, sauf le titre, l'horaire et un m
 | `rapport-fx matin` | 08:15, du lundi au vendredi | `{"ref":"master","inputs":{"declencheur":"externe","creneau":"matin"}}` |
 | `rapport-fx heures` | à la minute 15, de 9 h à 21 h, du lundi au vendredi | `{"ref":"master","inputs":{"declencheur":"externe","creneau":"heure"}}` |
 | `rapport-fx dimanche` | 07:15, le dimanche | `{"ref":"master","inputs":{"declencheur":"externe","creneau":"dimanche"}}` |
+| `rapport-fx léger` (lot V18) | toutes les 15 minutes (minutes 0, 15, 30, 45), de 6 h à 21 h, du lundi au vendredi | `{"ref":"master","inputs":{"declencheur":"externe","creneau":"leger"}}` |
 
 Pour l'horaire, choisissez **Custom** dans cron-job.org, puis cochez :
 
@@ -91,6 +92,8 @@ Pour l'horaire, choisissez **Custom** dans cron-job.org, puis cochez :
 | 422 | Corps de la requête mal recopié (guillemets, accolades) | Recopiez le corps depuis le tableau |
 
 ---
+
+> **Tâche « léger » (lot V18)** : le run léger relit les cours (toutes les 30 minutes au plus, quota Twelve Data respecté), les réels officiels des publications du jour, les alertes et la fraîcheur, sans appel au modèle. Il ne publie que si quelque chose a changé. Un passage léger fait aussi le complément horaire si celui-ci a été perdu, et le run complet si le rapport du jour manque après 08:15.
 
 ## Ce qui se passe ensuite
 

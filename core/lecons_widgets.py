@@ -113,13 +113,29 @@ def correlation(a: list, b: list, n: int = 60) -> float | None:
 
 
 # ------------------------------------------------------------------ calcul
-def calculer(series: dict, paires: dict, dossiers: dict, latest: dict, agenda: dict, maintenant: datetime) -> dict:
+def calculer(series: dict, paires: dict, dossiers: dict, latest: dict, agenda: dict, maintenant: datetime, registre: dict | None = None) -> dict:
     """series : {nom: {"points": [[date, valeur]], "source"}} ; fonction pure (testée sans disque)."""
+    # lot V18 : registre des chiffres (docs/data/chiffres.json) : la valeur courante de chaque série est celle du registre
+    from core import registre_chiffres as rc
+    par_serie = {d["serie"]: (registre or {}).get("chiffres", {}).get(k) for k, d in rc.DEFINITIONS.items() if d.get("serie")}
+
     def pts(nom):
         s = series.get(nom) or {}
-        return [(str(d)[:10], float(v)) for d, v in s.get("points") or [] if v is not None]
+        p = [(str(d)[:10], float(v)) for d, v in s.get("points") or [] if v is not None]
+        e = par_serie.get(nom) or {}
+        if e.get("valeur") is not None and len(str(e.get("date"))) >= 10:
+            j = str(e["date"])[:10]
+            if p and p[-1][0] == j:
+                p[-1] = (j, float(e["valeur"]))
+            elif not p or p[-1][0] < j:
+                p.append((j, float(e["valeur"])))
+        return p
 
     def src(nom):
+        e = par_serie.get(nom) or {}
+        p = [x for x in (series.get(nom) or {}).get("points") or [] if x and x[1] is not None]
+        if e.get("source") and (not p or str(p[-1][0])[:10] <= str(e.get("date"))[:10]):
+            return e["source"]
         return (series.get(nom) or {}).get("source")
 
     def dernier(nom, d=2, u=""):
@@ -270,7 +286,7 @@ def calculer(series: dict, paires: dict, dossiers: dict, latest: dict, agenda: d
 TE_CHIFFRES = {"us2": ("rendement_2a", "USD"), "us10": ("rendement_10a", "USD"), "reel_site": ("cpi_core", "USD"),
                "us_de": ("rendement_2a", "EUR"), "us_jp": ("rendement_2a", "JPY"), "us_uk": ("rendement_2a", "GBP"),
                "us_ca": ("rendement_2a", "CAD"), "us_au": ("rendement_2a", "AUD"), "us_nz": ("rendement_2a", "NZD")}
-TE_MARCHES = {"brent": "brent", "wti": "wti", "or": "or", "dollar_large": "dollar"}
+TE_MARCHES = {"brent": "brent", "wti": "wti", "dollar_large": "dollar"}   # lot V18 : pas de lien pour l'indice or (proxy), différent de l'or au comptant
 
 
 def ajouter_liens_te(w: dict) -> None:
@@ -290,7 +306,7 @@ def ecrire(racine: Path, maintenant: datetime | None = None) -> dict | None:
         docs = racine / "docs" / "data"
         series = (_lire(racine / "data" / "cache" / "collecte_historiques.json").get("donnees") or {}).get("series") or {}
         d = calculer(series, _lire(docs / "paires.json"), _lire(docs / "dossiers.json"), _lire(docs / "latest.json"),
-                     _lire(docs / "agenda.json"), maintenant)
+                     _lire(docs / "agenda.json"), maintenant, _lire(docs / "chiffres.json"))
         (docs / "lecons_widgets.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         return d
     except Exception as exc:  # noqa: BLE001 — l'onglet Leçons garde son texte sans les encadrés
