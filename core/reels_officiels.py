@@ -406,6 +406,66 @@ def lire_spec(spec: dict, e: dict, config: dict, session, cache: dict) -> tuple[
     return lecture, libelle, mode
 
 
+# ------------------------------------------------------------------ suivi : part des réels affichés (lot V19, partie 4)
+DELAI_SUIVI_H = 3
+JOURS_OUVRES_SUIVI = 5
+
+
+def raison_sans_source(devise: str | None, ebase) -> str | None:
+    """Raison pour laquelle une publication n'a pas de source officielle gratuite, sinon None (couverte)."""
+    if (devise, ebase) in SERIES:
+        return None
+    return NON_MESURABLES.get((devise, ebase)) or NON_COUVERTS.get(devise) or "pas de source officielle gratuite dans la table"
+
+
+def suivre(suivi: dict, agenda: dict, faits: dict, maintenant: datetime) -> dict:
+    """Publications chiffrées fortes et moyennes sorties depuis plus de 3 h : réel affiché ou non, couverte ou non."""
+    for j in agenda.get("jours") or []:
+        for e in j.get("evenements") or []:
+            if e.get("type") != "Chiffre" or e.get("impact") not in ("fort", "moyen") or not e.get("ff_id") or not e.get("iso_utc"):
+                continue
+            if not (e.get("consensus") or e.get("precedent")):
+                continue
+            t = datetime.fromisoformat(str(e["iso_utc"]).replace("Z", "+00:00"))
+            if maintenant - t < timedelta(hours=DELAI_SUIVI_H):
+                continue
+            k = str(e["ff_id"])
+            suivi[k] = {"date": e.get("date_paris"), "iso_utc": e["iso_utc"], "devise": e.get("devise"), "nom": e.get("evenement_en"),
+                        "evenement": e.get("evenement"), "impact": e.get("impact"),
+                        "affiche": bool(e.get("publie") or k in faits or (suivi.get(k) or {}).get("affiche")),
+                        "sans_source": raison_sans_source(e.get("devise"), e.get("ff_ebase"))}
+    limite = (maintenant - timedelta(days=RETENTION_J)).date().isoformat()
+    return {k: v for k, v in suivi.items() if str(v.get("date")) >= limite}
+
+
+def jours_ouvres(fin: date, n: int) -> list[str]:
+    sortie, d = [], fin
+    while len(sortie) < n:
+        if d.weekday() < 5:
+            sortie.append(d.isoformat())
+        d -= timedelta(days=1)
+    return sortie
+
+
+def indicateur_reels(suivi: dict, maintenant: datetime) -> dict:
+    """Part des publications fortes et moyennes des 5 derniers jours ouvrés, sorties depuis plus de 3 h, dont le réel est
+    affiché ; vert ≥ 80 %, orange 50-79 %, rouge en dessous. Les mesures sans source gratuite sont comptées à part."""
+    jours = set(jours_ouvres(maintenant.date(), JOURS_OUVRES_SUIVI))
+    dans = [v for v in (suivi or {}).values() if v.get("date") in jours]
+    couvertes = [v for v in dans if not v.get("sans_source")]
+    sans = [v for v in dans if v.get("sans_source")]
+    affiches = [v for v in couvertes if v.get("affiche")]
+    part = round(100 * len(affiches) / len(couvertes)) if couvertes else None
+    etat = "nd" if part is None else "vert" if part >= 80 else "orange" if part >= 50 else "rouge"
+    fmt = lambda v: f"{v['date'][8:10]}/{v['date'][5:7]} {v['devise']} {v.get('evenement') or v.get('nom')}"   # noqa: E731
+    return {"part": part, "etat": etat, "couvertes": len(couvertes), "affichees": len(affiches),
+            "jours": sorted(jours), "manquantes": [fmt(v) for v in couvertes if not v.get("affiche")],
+            "sans_source": [f"{fmt(v)} : {v['sans_source']}" for v in sans],
+            "texte": (f"Réels : {len(affiches)} sur {len(couvertes)} publications fortes et moyennes couvertes ({part} %) sur les "
+                      f"5 derniers jours ouvrés ; {len(sans)} sans source gratuite, comptées à part") if part is not None
+                     else f"Réels : aucune publication couverte sur les 5 derniers jours ouvrés ; {len(sans)} sans source gratuite"}
+
+
 def completer(agenda: dict, racine: str | Path, config: dict, maintenant: datetime | None = None, session=None) -> dict:
     """Lot V19 : réels officiels dans un agenda déjà calculé (dictionnaire) : mémoire réappliquée, puis lectures dues.
     Appelé par agenda.ecrire (tous les modes qui publient l'agenda) et par rafraichir (run léger, lecture). -> bilan."""
@@ -455,9 +515,10 @@ def completer(agenda: dict, racine: str | Path, config: dict, maintenant: dateti
             bilan["appliques"].append(f"{e['devise']} {e.get('evenement_en')} : {valeur} ({libelle})")
         except Exception as exc:  # noqa: BLE001 — une source en échec : ForexFactory reste le secours
             bilan["erreurs"].append(f"{e.get('devise')} {e.get('evenement_en')} : {str(exc)[:120]}")
-    if cands or not mem_chemin.exists():
+    suivi = suivre(dict(memoire.get("suivi") or {}), agenda, faits, maintenant)
+    if cands or bilan["appliques"] or not mem_chemin.exists() or suivi != (memoire.get("suivi") or {}):
         mem_chemin.parent.mkdir(parents=True, exist_ok=True)
-        mem_chemin.write_text(json.dumps({"faits": faits, "essais": essais}, ensure_ascii=False, indent=1), encoding="utf-8")
+        mem_chemin.write_text(json.dumps({"faits": faits, "essais": essais, "suivi": suivi}, ensure_ascii=False, indent=1), encoding="utf-8")
     return bilan
 
 

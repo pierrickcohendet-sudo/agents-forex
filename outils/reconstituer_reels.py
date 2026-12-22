@@ -131,8 +131,16 @@ def enregistrer(resultats: list[dict], racine: Path, maintenant: datetime) -> di
                                   "date": r["date"], "devise": r["devise"], "nom": r["nom"], **r["fiche"],
                                   "reconstitue": True, "revisee": r["revisee"], "decision": r["type"] == "Réunion BC" or None}
         ajoutes += 1
+    suivi = m.get("suivi") or {}
+    for r in resultats:   # suivi des réels affichés (indicateur « réels », partie 4) : chiffres seulement
+        if r.get("type") == "Chiffre" and r.get("ff_id"):
+            suivi[str(r["ff_id"])] = {"date": r["date"], "iso_utc": (r.get("fiche") or {}).get("iso_utc"), "devise": r["devise"], "nom": r["nom"],
+                                      "evenement": (r.get("fiche") or {}).get("evenement"), "impact": r.get("impact"),
+                                      "affiche": bool(r.get("valeur")) or bool((suivi.get(str(r["ff_id"])) or {}).get("affiche")),
+                                      "sans_source": None if r.get("valeur") or (r["devise"], (r.get("fiche") or {}).get("ebase")) in ro.SERIES
+                                      else r.get("raison")}
     chemin.parent.mkdir(parents=True, exist_ok=True)
-    chemin.write_text(json.dumps({"faits": faits, "essais": m.get("essais") or {}}, ensure_ascii=False, indent=1), encoding="utf-8")
+    chemin.write_text(json.dumps({"faits": faits, "essais": m.get("essais") or {}, "suivi": suivi}, ensure_ascii=False, indent=1), encoding="utf-8")
     bilan = {"genere_le": maintenant.isoformat(timespec="minutes"), "publications": len(resultats),
              "retrouves": sum(1 for r in resultats if r.get("valeur")), "revisees": sum(1 for r in resultats if r.get("revisee")),
              "nd": [{k: r.get(k) for k in ("date", "devise", "nom", "impact", "raison")} for r in resultats if not r.get("valeur")],

@@ -17,7 +17,7 @@ import json
 import logging
 import random
 import time
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib import robotparser
 from urllib.parse import urlparse
@@ -99,7 +99,7 @@ class ClientScraping:
 
     def _ecrire_cache(self, site: str, jour: str, contenu: str) -> None:
         self._chemin_cache(site).write_text(
-            json.dumps({"date": jour, "contenu": contenu}), encoding="utf-8"
+            json.dumps({"date": jour, "lu_le": datetime.now(timezone.utc).isoformat(timespec="minutes"), "contenu": contenu}), encoding="utf-8"
         )
 
     # -------------------------------------------------------------- requête

@@ -486,6 +486,34 @@ def fraicheur_previsions(maj: str | None, maintenant: datetime) -> dict:
             "texte": f"Prévisions mises à jour le {p:%d/%m} à {p:%H:%M}" + (f" : plus de {RETARD_PREVISIONS_H} h sans lecture" if h > RETARD_PREVISIONS_H else "")}
 
 
+def page_mois_fermee(dossier_cache: str | Path, seuil: int = 2) -> str | None:
+    """Lot V19 (2.6) : date depuis laquelle la page « mois » ForexFactory est fermée par le site (403, liste persistante de
+    core/scraping), sinon None. Jamais contournée."""
+    try:
+        b = json.loads((Path(dossier_cache) / "blacklist_403.json").read_text(encoding="utf-8")).get("forexfactory_mois") or {}
+    except (OSError, ValueError):
+        return None
+    return b.get("derniere") if int(b.get("compteur") or 0) >= seuil else None
+
+
+def fraicheur_sources_agenda(semaine_lu: str | None, ferme_depuis: str, maintenant: datetime) -> dict:
+    """Lot V19 (2.6) : la page « mois » est fermée ; phrase exacte du bandeau : prévisions de la semaine lues dans le flux
+    public (date et heure), réels lus aux sources officielles. Alerte si le flux de la semaine a plus de 24 h."""
+    ferme = f"page « mois » fermée par le site (403) depuis le {ferme_depuis[8:10]}/{ferme_depuis[5:7]}"
+    try:
+        t = datetime.fromisoformat(str(semaine_lu))
+        t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return {"maj": None, "retard_h": None, "alerte": True, "page_mois": ferme,
+                "texte": f"Prévisions de la semaine : flux public ForexFactory non lu ; réels lus aux sources officielles ; {ferme}"}
+    h = round((maintenant - t).total_seconds() / 3600, 1)
+    p = t.astimezone(fuseau_paris())
+    heure = f" à {p:%H:%M}" if "T" in str(semaine_lu) else ""
+    return {"maj": t.isoformat(timespec="minutes"), "retard_h": h, "alerte": h > RETARD_PREVISIONS_H, "page_mois": ferme,
+            "texte": f"Prévisions de la semaine lues dans le flux public ForexFactory le {p:%d/%m}{heure}, réels lus aux sources officielles"
+                     + (f" ; plus de {RETARD_PREVISIONS_H} h sans lecture du flux" if h > RETARD_PREVISIONS_H else "")}
+
+
 def texte_precedent(precedent, revision) -> str | None:
     """« précédent 49,3, révisé 49,5 » : ForexFactory donne dans « previous » la valeur publiée à l'origine et dans
     « revision » la valeur révisée (vérifié sur 22 cas sur 23 du calendrier du 25/11 : « previous » = réel publié le mois
@@ -1003,7 +1031,7 @@ def calculer(ff_brut: str | None, glissants: list[dict] | None, registre: dict |
              impact: dict | None = None, archive: dict | None = None, series: dict | None = None,
              macro: dict | None = None, verifs: dict | None = None, tresor: dict | None = None,
              revisions: dict | None = None, archive_surprises: dict | None = None,
-             historique_ff: dict | None = None, taux_off: dict | None = None) -> dict:
+             historique_ff: dict | None = None, taux_off: dict | None = None, mois_ferme: str | None = None) -> dict:
     maintenant = maintenant or datetime.now(timezone.utc)
     ag = Agenda(config, maintenant)
     cfg = ag.cfg
@@ -1072,7 +1100,8 @@ def calculer(ff_brut: str | None, glissants: list[dict] | None, registre: dict |
                                       for d, c in (cfg.get("reunions") or {}).items()}},
             "raison_vide": None if evts else "aucune source de calendrier disponible",
             "rapprochements_ff": rapprochements,
-            "previsions": fraicheur_previsions(verifs.get("mois"), maintenant),
+            "previsions": (fraicheur_sources_agenda(verifs.get("semaine"), mois_ferme, maintenant) if mois_ferme
+                           else fraicheur_previsions(verifs.get("mois"), maintenant)),
             "ff": {"avec_lien": sum(1 for e in evts if e.get("ff_url")), "sans_lien": sum(1 for e in evts if not e.get("ff_url")),
                    "format_lien": "https://www.forexfactory.com/calendar?day=<mois><jour>.<année>#detail=<identifiant>",
                    "historique": ff_historique.etat(historique_ff or {}, maintenant.date())},
@@ -1283,7 +1312,8 @@ def ecrire(racine: str | Path, registre: dict | None, config: dict, h5=None, tec
                            impact=_lire_json(docs / "impact.json"),
                            archive=_lire_json(racine / "data" / "archives" / "publications.json"),
                            series=_series_principales(h5, technique) if h5 is not None else {}, macro=macro,
-                           verifs={"mois": mois.get("maj") or None, "semaine": semaine.get("date")},
+                           verifs={"mois": mois.get("maj") or None, "semaine": semaine.get("lu_le") or semaine.get("date")},
+                           mois_ferme=page_mois_fermee(cache),
                            tresor=tresor, revisions=revisions,
                            archive_surprises=ff_historique.fusionner_archives(_lire_json(cache / "publications_archive.json") or {},
                                                                               ff_historique.lire(cache)),
@@ -1298,10 +1328,14 @@ def ecrire(racine: str | Path, registre: dict | None, config: dict, h5=None, tec
         (docs / "agenda.json").write_text(json.dumps(donnees, ensure_ascii=False, indent=1), encoding="utf-8")
         try:   # lot V14 (A1.5) : lectures ForexFactory de demain, 7 min après les publications fortes
             from core import ff_planning
+            if page_mois_fermee(cache):   # lot V19 : page fermée (403) : aucune lecture planifiée qui ne partirait pas
+                raise StopIteration("page « mois » fermée (403)")
             reste = not ff_historique.etat(ff_historique.lire(cache), aujourd)["termine"]
             ff_planning.mettre_a_jour(cache, donnees, plafond=int(((config.get("tableau_macro") or {}).get("forexfactory") or {})
                                                                   .get("plafond_requetes_par_jour", 6)),
                                       reserve=ff_planning.RESERVE_HISTORIQUE if reste else 0)
+        except StopIteration:
+            pass
         except Exception as exc:  # noqa: BLE001
             log.warning("planning des lectures ForexFactory non écrit : %s", exc)
         from core import publications_archive   # lot V9 : chaque « publié » archivé dès sa sortie
@@ -1309,4 +1343,6 @@ def ecrire(racine: str | Path, registre: dict | None, config: dict, h5=None, tec
         return donnees
     except Exception as exc:  # noqa: BLE001
         log.error("agenda.json non écrit : %s", exc)
+        from core import ecritures   # lot V19 : plus d'échec silencieux
+        ecritures.noter(racine, "agenda.json", "agenda (dans les dossiers des engrenages)", f"{type(exc).__name__}: {str(exc)[:120]}")
         return None

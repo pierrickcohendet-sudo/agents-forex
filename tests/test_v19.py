@@ -279,3 +279,83 @@ def test_reconstitution_n_ecrase_pas_un_reel_lu_en_direct(tmp_path):
     m = ro.lire_memoire(tmp_path)["faits"]
     assert m["7"]["valeur"] == "1.0%" and m["8"]["reconstitue"] is True and b["ajoutes"] == 1
     assert b["nd"] == [{"date": "2026-12-16", "devise": "EUR", "nom": "PMI", "impact": None, "raison": "PMI privé"}]
+
+
+# ------------------------------------------------------------------ partie 2.6 et 4 : page « mois » fermée, fraîcheur honnête
+def test_page_mois_fermee_bandeau_exact(tmp_path):
+    from core import agenda as agm
+    (tmp_path / "blacklist_403.json").write_text(json.dumps({"forexfactory_mois": {"compteur": 2, "derniere": "2026-12-03"}}), encoding="utf-8")
+    assert agm.page_mois_fermee(tmp_path) == "2026-12-03"
+    p = agm.fraicheur_sources_agenda("2026-12-22T21:15+00:00", "2026-12-03", datetime(2026, 12, 22, 22, tzinfo=UTC))
+    assert p["texte"] == "Prévisions de la semaine lues dans le flux public ForexFactory le 22/12 à 22:15, réels lus aux sources officielles"
+    assert p["alerte"] is False and p["page_mois"] == "page « mois » fermée par le site (403) depuis le 03/12"
+    assert agm.fraicheur_sources_agenda("2026-12-20T08:00+00:00", "2026-12-03", datetime(2026, 12, 22, 22, tzinfo=UTC))["alerte"] is True
+
+
+def test_source_ff_mois_derniere_lecture_reussie_pas_une_tentative(tmp_path):
+    from core import sources
+    (tmp_path / "forexfactory_requetes.json").write_text(json.dumps({"date": "2026-12-22", "horodatages": ["2026-12-22T08:00:00+00:00"]}), encoding="utf-8")
+    (tmp_path / "calendrier_mois.json").write_text(json.dumps({"maj": "2026-12-02T09:16:00+00:00", "evenements": []}), encoding="utf-8")
+    (tmp_path / "blacklist_403.json").write_text(json.dumps({"forexfactory_mois": {"compteur": 2, "derniere": "2026-12-03"}}), encoding="utf-8")
+    ctx = {"cache": tmp_path, "historiques": {}, "config": {}}
+    assert sources.derniere_donnee({"budget_ff": True}, ctx)[0] == "2026-12-02"
+    cfg = {"sources": [{"id": "ff_mois", "nom": "ForexFactory · page mois", "mesure": {"budget_ff": True}, "frequence": "quotidienne"}]}
+    s = sources.registre(cfg, ctx, datetime(2026, 12, 22).date())[0]
+    assert s["fraicheur"]["etat"] == "rouge" and "fermée par le site (403) depuis le 03/12/2026" in s["fraicheur"]["texte"]
+
+
+def test_decideur_ne_planifie_plus_de_lecture_ff():
+    src = (RACINE / "outils" / "decider_mode.py").read_text(encoding="utf-8")
+    assert "page_mois_fermee" in src and src.index("page_mois_fermee") < src.index("reels_officiels.dus(")
+
+
+# ------------------------------------------------------------------ partie 1 : plus d'échec silencieux
+def test_fichier_non_reecrit_resume_pastille_et_alerte(tmp_path, monkeypatch):
+    import orchestrateur as orch
+    from core import alertes_telephone, ecritures, fraicheur_blocs
+    (tmp_path / "docs" / "data").mkdir(parents=True)
+    (tmp_path / "docs" / "data" / "briefing.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(orch, "RACINE", tmp_path)
+    monkeypatch.setattr(orch, "NON_REECRITS", [])
+    assert orch.etape("briefing du jour (briefing.json)", lambda: None) is None        # erreur attrapée par l'écrivain : None
+    assert orch.NON_REECRITS == ["briefing.json"]
+    echecs = ecritures.du_jour(tmp_path)
+    assert echecs["briefing.json"]["etape"] == "briefing du jour (briefing.json)"
+    assert "briefing.json (étape « briefing du jour (briefing.json) »" in ecritures.ligne_resume(echecs)
+    blocs = fraicheur_blocs.calculer({"briefing": {}}, {}, datetime.now(UTC), echecs)
+    rouge = [b for b in blocs.values() if "briefing.json non réécrit" in b.get("texte", "")]
+    assert rouge and rouge[0]["etat"] == "rouge"
+    m = alertes_telephone.messages({}, {"jours": []}, datetime.now(UTC), echecs)
+    assert [x["titre"] for x in m] == ["Site : briefing.json non réécrit"] and m[0]["cles"][0].startswith("ecriture:")
+    # le fichier réécrit ensuite : l'échec du jour disparaît
+    def ecrit():
+        (tmp_path / "docs" / "data" / "briefing.json").write_text('{"ok": 1}', encoding="utf-8")
+        return {"ok": 1}
+    import os
+    import time
+    time.sleep(0.01)
+    orch.etape("briefing du jour (briefing.json)", ecrit)
+    p = tmp_path / "docs" / "data" / "briefing.json"
+    os.utime(p, (time.time() + 120, time.time() + 120))
+    assert ecritures.du_jour(tmp_path) == {}
+
+
+def test_indicateur_reels_et_alerte_reel_absent():
+    m = datetime(2026, 12, 22, 21, tzinfo=UTC)
+    ag = {"jours": [{"evenements": [
+        {"ff_id": 1, "type": "Chiffre", "impact": "fort", "devise": "USD", "ff_ebase": 78, "evenement_en": "CPI m/m", "evenement": "IPC", "consensus": "0.2%",
+         "iso_utc": "2026-12-22T13:30:00+00:00", "date_paris": "2026-12-22", "heure_paris": "14:30", "publie": None},
+        {"ff_id": 2, "type": "Chiffre", "impact": "moyen", "devise": "USD", "ff_ebase": 208, "evenement_en": "CB Consumer Confidence", "consensus": "101.6",
+         "iso_utc": "2026-12-22T15:00:00+00:00", "date_paris": "2026-12-22"},
+        {"ff_id": 3, "type": "Chiffre", "impact": "fort", "devise": "USD", "ff_ebase": 102, "evenement_en": "Retail Sales m/m", "consensus": "0.1%",
+         "iso_utc": "2026-12-22T13:30:00+00:00", "date_paris": "2026-12-22", "publie": "0.3%"},
+        {"ff_id": 4, "type": "Chiffre", "impact": "fort", "devise": "USD", "ff_ebase": 79, "evenement_en": "Core CPI m/m", "consensus": "0.2%",
+         "iso_utc": "2026-12-22T19:30:00+00:00", "date_paris": "2026-12-22"}]}]}   # sortie depuis moins de 3 h : pas encore suivie
+    s = ro.suivre({}, ag, {}, m)
+    assert set(s) == {"1", "2", "3"} and s["2"]["sans_source"].startswith("indice privé")
+    i = ro.indicateur_reels(s, m)
+    assert (i["part"], i["etat"], i["couvertes"], i["affichees"]) == (50, "orange", 2, 1)
+    assert i["manquantes"] == ["22/12 USD IPC"] and i["sans_source"][0].startswith("22/12 USD CB Consumer Confidence : indice privé")
+    from core import alertes_telephone
+    msg = alertes_telephone.messages({}, ag, m)
+    assert [x["titre"] for x in msg if x["cles"][0].startswith("reel_absent")] == ["USD : réel non lu après 3 h"]

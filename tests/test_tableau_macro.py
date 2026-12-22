@@ -574,11 +574,21 @@ class IndiceSurprise(unittest.TestCase):
         rm.integrer_evenements(reg, [ev("EUR", 168, "CPI Flash Estimate y/y", d(20), "3.8%", "3.6%", "3.3%"),
                                      ev("EUR", 59, "Unemployment Rate", d(25), "6.5%", "6.4%", "6.4%")], CFG_TM)
         i = cm.indice_surprise(reg, CFG_TM, self.AUJ)["EUR"]
-        # poids CPI 3, chômage 2 : (3*2 + 2*(-1)) / 5 = 0.8
-        self.assertEqual(i["indice"], 0.8)
+        # poids CPI 3, chômage 2 : (3*2 + 2*(-1)) / 5 = 0.8 ; lot V19 : moins de 3 publications -> n/d (moteur 3 non évaluable)
+        self.assertEqual(i["indice_brut"], 0.8)
+        self.assertIsNone(i["indice"])
         self.assertEqual(i["n"], 2)
-        self.assertEqual(i["tendance"], "n/d")  # aucune publication dans la fenêtre précédente
-        self.assertEqual(cm.texte_indice(i), "+0,8 (n=2)")
+        self.assertEqual(i["tendance"], "n/d")
+        self.assertEqual(cm.texte_indice(i), "n/d (2 publications avec consensus sur 30 j (moins de 3))")
+        # une troisième publication : l'indice est donné, avec le nombre et la date de la dernière
+        rm.integrer_evenements(reg, [ev("EUR", 42, "GDP q/q", d(28), "0.3%", "0.2%", "0.1%")], CFG_TM)
+        i = cm.indice_surprise(reg, CFG_TM, self.AUJ)["EUR"]
+        self.assertEqual(i["n"], 3)
+        self.assertEqual(cm.texte_indice(i), "+0,7 (3 publications, dernière le 28/09)")
+        # aucune publication depuis 10 jours ouvrés : n/d
+        i = cm.indice_surprise(reg, CFG_TM, date(2026, 10, 14))["EUR"]
+        self.assertIsNone(i["indice"])
+        self.assertIn("aucune publication depuis 10 jours ouvrés (dernière le 28/09)", cm.texte_indice(i))
 
     def test_aucune_publication_avec_consensus(self):
         reg = rm.charger("inexistant.json")

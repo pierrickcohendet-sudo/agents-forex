@@ -193,6 +193,12 @@ def main() -> int:
         except (OSError, ValueError):
             return None
     lecture = lecture_due(lire("data/cache/ff_planning.json"), lire("data/cache/forexfactory_requetes.json"), maintenant)
+    try:   # lot V19 (2.6) : page « mois » fermée par le site (403) : aucune lecture ForexFactory qui ne partirait pas
+        from core.agenda import page_mois_fermee
+        if page_mois_fermee(Path("data/cache")):
+            lecture = (False, "page « mois » ForexFactory fermée (403)")
+    except Exception as exc:  # noqa: BLE001
+        print(f"Page « mois » : état non lu ({exc})")
     if not lecture[0]:   # lot V19 : la page « mois » est fermée (403) ; le passage « lecture » lit aussi les réels officiels dus
         try:
             from core import reels_officiels

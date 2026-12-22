@@ -148,11 +148,19 @@ def _horodatage(v) -> datetime | None:
         return None
 
 
-def calculer(docs: dict, sources: dict, maintenant: datetime) -> dict:
-    """docs : {nom de fichier: contenu} ; sources : {id: source}. Pur : testé sans disque."""
+def calculer(docs: dict, sources: dict, maintenant: datetime, non_reecrits: dict | None = None) -> dict:
+    """docs : {nom de fichier: contenu} ; sources : {id: source}. Pur : testé sans disque. Lot V19 : un fichier que son
+    étape n'a pas réécrit (non_reecrits, core/ecritures) passe son bloc au rouge."""
     aujourd = maintenant.date()
     blocs = {}
     for bloc, (fichier, champ, extracteurs, ids) in BLOCS.items():
+        echec = (non_reecrits or {}).get(f"{fichier}.json")
+        if echec:
+            h = datetime.fromisoformat(echec["heure"])
+            blocs[bloc] = {"etat": "rouge", "maj": None, "series": [],
+                           "texte": f"{fichier}.json non réécrit au run de {h:%H:%M} UTC (étape « {echec['etape']} » : {echec['raison']}) ; "
+                                    f"le fichier affiché est l'ancien"}
+            continue
         if fichier not in docs:
             blocs[bloc] = {"etat": "rouge", "texte": f"{fichier}.json absent", "maj": None, "series": []}
             continue
@@ -169,6 +177,15 @@ def calculer(docs: dict, sources: dict, maintenant: datetime) -> dict:
     return blocs
 
 
+def _reels(racine, maintenant: datetime) -> dict:
+    """Lot V19 (partie 4) : part des réels affichés (core/reels_officiels.indicateur_reels), sur la mémoire du dépôt."""
+    try:
+        from core import reels_officiels as ro
+        return ro.indicateur_reels(ro.lire_memoire(racine).get("suivi") or {}, maintenant)
+    except Exception as exc:  # noqa: BLE001
+        return {"etat": "nd", "texte": f"Réels : indicateur n/d ({type(exc).__name__})"}
+
+
 def ecrire(racine: str | Path, config: dict, maintenant: datetime | None = None) -> dict | None:
     try:
         maintenant = maintenant or datetime.now(timezone.utc)
@@ -180,6 +197,8 @@ def ecrire(racine: str | Path, config: dict, maintenant: datetime | None = None)
             except (OSError, ValueError):
                 pass
         sources = {s["id"]: s for s in (docs.get("sources") or {}).get("sources") or [] if not s.get("retiree")}
+        # lot V19 : page « mois » fermée (403) : elle n'alimente plus rien ; les blocs sont jugés sur leurs vraies sources
+        sources = {i: s for i, s in sources.items() if "fermée par le site" not in str((s.get("fraicheur") or {}).get("texte"))}
         if not sources:
             try:
                 sources = {s["id"]: s for s in json.loads((dossier / "sources.json").read_text(encoding="utf-8")).get("sources") or []
@@ -187,9 +206,12 @@ def ecrire(racine: str | Path, config: dict, maintenant: datetime | None = None)
             except (OSError, ValueError):
                 sources = {}
         prev = (docs.get("agenda") or {}).get("previsions") or {}
-        donnees = {"genere_le": maintenant.isoformat(timespec="seconds"), "blocs": calculer(docs, sources, maintenant),
+        from core import ecritures
+        donnees = {"genere_le": maintenant.isoformat(timespec="seconds"),
+                   "blocs": calculer(docs, sources, maintenant, ecritures.du_jour(racine, maintenant)),
                    # lot V16.2 : prévisions de l'agenda (page « mois » ForexFactory) ; rouge au-delà de 24 h sans lecture
                    "previsions_forexfactory": {**prev, "etat": "rouge" if prev.get("alerte") else "vert"},
+                   "reels": _reels(racine, maintenant),
                    "regle": "chaque série est jugée sur la date de sa dernière observation et sa fréquence normale (jours "
                             "ouvrés) ; vert : dans la fréquence ; orange : au-delà ; rouge : plus de 5 jours ouvrés au-delà. "
                             "Un bloc prend la couleur de sa série la plus en retard."}

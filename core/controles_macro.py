@@ -133,6 +133,7 @@ def indice_surprise(registre: dict, cfg_tm: dict, aujourdhui: date | None = None
     debut0 = (aujourdhui - timedelta(days=2 * fenetre)).isoformat()
     fin = aujourdhui.isoformat()
     resultat = {}
+    dates_actuelles: dict[str, list[str]] = {}
     for devise in cfg_tm["ordre_devises"]:
         fenetres = {"actuelle": [], "precedente": []}
         for indicateur, cfg_ind in cfg_tm["indicateurs"].items():
@@ -143,6 +144,7 @@ def indice_surprise(registre: dict, cfg_tm: dict, aujourdhui: date | None = None
             for d, s in _surprises(case, cfg_ind, plafond):
                 if debut1 < d <= fin:
                     fenetres["actuelle"].append((poids, s))
+                    dates_actuelles.setdefault(devise, []).append(d)
                 elif debut0 < d <= debut1:
                     fenetres["precedente"].append((poids, s))
 
@@ -159,13 +161,33 @@ def indice_surprise(registre: dict, cfg_tm: dict, aujourdhui: date | None = None
             tendance = "baisse"
         else:
             tendance = "stable"
-        resultat[devise] = {"indice": indice, "precedent": avant, "tendance": tendance,
-                            "n": len(fenetres["actuelle"])}
+        n = len(fenetres["actuelle"])
+        derniere = max(dates_actuelles[devise]) if dates_actuelles.get(devise) else None
+        resultat[devise] = {"indice": indice, "precedent": avant, "tendance": tendance, "n": n, "derniere": derniere}
+        # lot V19 (partie 4) : moins de 3 publications, ou aucune depuis 10 jours ouvrés : n/d (moteur 3 non évaluable)
+        recent = bool(derniere) and derniere >= _jours_ouvres_avant(aujourdhui, MIN_JOURS_OUVRES).isoformat()
+        if indice is not None and (n < MIN_PUBLICATIONS or not recent):
+            resultat[devise].update(indice=None, tendance="n/d", indice_brut=indice,
+                                    raison=(f"{n} publication{'s' if n > 1 else ''} avec consensus sur 30 j (moins de {MIN_PUBLICATIONS})" if n < MIN_PUBLICATIONS
+                                            else f"aucune publication depuis 10 jours ouvrés (dernière le {derniere[8:10]}/{derniere[5:7]})"))
     return resultat
+
+
+MIN_PUBLICATIONS = 3
+MIN_JOURS_OUVRES = 10
+
+
+def _jours_ouvres_avant(d: date, n: int) -> date:
+    while n > 0:
+        d -= timedelta(days=1)
+        if d.weekday() < 5:
+            n -= 1
+    return d
 
 
 def texte_indice(i: dict) -> str:
     if i.get("indice") is None:
-        return "n/d (aucune publication avec consensus sur 30 j)"
+        return f"n/d ({i['raison']})" if i.get("raison") else "n/d (aucune publication avec consensus sur 30 j)"
     fleche = {"hausse": "▲", "baisse": "▼", "stable": "=", "n/d": ""}[i["tendance"]]
-    return f"{i['indice']:+.1f}".replace(".", ",") + (f" {fleche}" if fleche else "") + f" (n={i['n']})"
+    der = f", dernière le {i['derniere'][8:10]}/{i['derniere'][5:7]}" if i.get("derniere") else ""
+    return f"{i['indice']:+.1f}".replace(".", ",") + (f" {fleche}" if fleche else "") + f" ({i['n']} publications{der})"

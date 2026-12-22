@@ -133,10 +133,10 @@ def derniere_donnee(mesure: dict, ctx: dict) -> tuple[str | None, str | None]:
         brut = _lire(cache / "collecte_news.json") or {}
         arts = [a.get("date") for a in (brut.get("donnees") or {}).get("articles") or [] if a.get("date")]
         return (max(arts)[:10] if arts else None), brut.get("date")
-    if mesure.get("budget_ff"):
-        brut = _lire(cache / "forexfactory_requetes.json") or {}
-        h = brut.get("horodatages") or []
-        return (h[-1][:10] if h else brut.get("date")), (h[-1] if h else None)
+    if mesure.get("budget_ff"):   # lot V19 (4) : dernière lecture RÉUSSIE de la page « mois », jamais une tentative
+        mois = _lire(cache / "calendrier_mois.json") or {}
+        maj = mois.get("maj")
+        return (str(maj)[:10] if maj else None), maj
     return None, recup
 
 
@@ -147,6 +147,11 @@ def registre(config: dict, ctx: dict, aujourdhui: date) -> list[dict]:
         f = fraicheur(derniere, s.get("frequence", "quotidienne"), s.get("retard_jours", 0), aujourdhui)
         if s.get("retiree"):
             f = {"etat": "retiree", "age_jours": None, "normal_jours": None, "texte": f"retirée le {s.get('retiree_le') or '24/10/2026'}"}
+        elif (s.get("mesure") or {}).get("budget_ff"):
+            from core.agenda import page_mois_fermee
+            ferme = page_mois_fermee(ctx["cache"]) if ctx.get("cache") else None
+            if ferme:
+                f = {**f, "etat": "rouge", "texte": f"fermée par le site (403) depuis le {ferme[8:10]}/{ferme[5:7]}/{ferme[:4]}, jamais contournée"}
         sortie.append({"id": s["id"], "nom": s["nom"], "alimente": s.get("alimente"), "statut": s.get("statut"),
                        "statut_libelle": STATUTS.get(s.get("statut"), s.get("statut")),
                        "frequence": LIBELLES_FREQ.get(s.get("frequence"), s.get("frequence")), "retard_jours": s.get("retard_jours", 0),

@@ -35,7 +35,7 @@ def _ts(iso) -> datetime | None:
         return None
 
 
-def messages(dossiers: dict | None, agenda: dict | None, maintenant: datetime) -> list[dict]:
+def messages(dossiers: dict | None, agenda: dict | None, maintenant: datetime, non_reecrits: dict | None = None) -> list[dict]:
     """Messages candidats {cle(s), titre, texte, priorite, tags} — fonction pure (testée), sans dédoublonnage."""
     sortie = []
     jour = maintenant.date().isoformat()
@@ -54,6 +54,20 @@ def messages(dossiers: dict | None, agenda: dict | None, maintenant: datetime) -
                            "lignes": {cle: f"{e.get('evenement')} : publié {e.get('publie')} contre {e.get('consensus')} attendu "
                                            f"({(e.get('ecart') or {}).get('texte') or ''})"},
                            "priorite": "high", "tags": "warning"})
+    for fichier, info in sorted((non_reecrits or {}).items()):   # lot V19 : plus d'échec silencieux (une par fichier et par jour)
+        cle = f"ecriture:{jour}:{fichier}"
+        sortie.append({"cles": [cle], "titre": f"Site : {fichier} non réécrit",
+                       "lignes": {cle: f"Étape « {info.get('etape')} » : {info.get('raison')}. Le site affiche l'ancien fichier."},
+                       "priorite": "high", "tags": "rotating_light"})
+    from core import reels_officiels as ro   # lot V19 (partie 4) : réel absent 3 h après la sortie d'une publication forte couverte
+    for e in evts:
+        t = _ts(e.get("iso_utc"))
+        if (e.get("impact") == "fort" and e.get("type") == "Chiffre" and not e.get("publie") and t
+                and timedelta(hours=3) <= maintenant - t <= timedelta(hours=36) and (e.get("devise"), e.get("ff_ebase")) in ro.SERIES):
+            cle = f"reel_absent:{e.get('ff_id')}"
+            sortie.append({"cles": [cle], "titre": f"{e.get('devise')} : réel non lu après 3 h",
+                           "lignes": {cle: f"{e.get('evenement')} ({e.get('heure_paris')}) : source officielle pas encore lue"},
+                           "priorite": "default", "tags": "mag"})
     prev = (agenda or {}).get("previsions") or {}
     if prev.get("alerte"):   # lot V16.2 : page « mois » ForexFactory non lue depuis plus de 24 h
         cle = f"previsions:{jour}"
@@ -121,7 +135,8 @@ def executer(racine: str | Path, config: dict, maintenant: datetime | None = Non
     except (OSError, ValueError) as exc:
         return {"envoyes": 0, "ligne": f"Alertes téléphone : données absentes ({type(exc).__name__})"}
     deja = _lire_memoire(racine)
-    liste = a_envoyer(messages(dossiers, agenda, maintenant), deja)
+    from core import ecritures
+    liste = a_envoyer(messages(dossiers, agenda, maintenant, ecritures.du_jour(racine, maintenant)), deja)
     if not liste:
         return {"envoyes": 0, "ligne": None}
     if not sujet:

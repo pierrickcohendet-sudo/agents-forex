@@ -89,22 +89,31 @@ def initialiser_logs(dossier: Path) -> None:
 
 
 ECHECS: list[str] = []   # étapes en échec de ce run (alertes de fin de run)
+NON_REECRITS: list[str] = []   # lot V19 : fichiers publiés que leur étape n'a pas réécrits (échec silencieux)
+FICHIER_ETAPE = re.compile(r"\(([a-z0-9_]+\.json)\)")
 
 
 def etape(nom: str, fonction, *args, fatal: bool = False, defaut=None, **kwargs):
     """Exécute une étape ; loggue et notifie l'échec. fatal=True arrête le pipeline."""
     from core import chrono
     t0 = time.monotonic()
+    m = FICHIER_ETAPE.search(nom)
+    cible = RACINE / "docs" / "data" / m.group(1) if m else None
+    avant = cible.stat().st_mtime if cible is not None and cible.exists() else None
     try:
         resultat = fonction(*args, **kwargs)
         log.info("Étape « %s » : OK", nom)
         chrono.noter(nom, time.monotonic() - t0)   # lot V18 : durée de chaque étape (runs trop longs)
+        if cible is not None and resultat is None and (cible.stat().st_mtime if cible.exists() else None) == avant:
+            _non_reecrit(cible.name, nom, "l'étape a tourné sans réécrire le fichier (erreur attrapée, voir le journal)")
         return resultat
     except Exception as exc:  # noqa: BLE001
         # Trace COMPLÈTE (fichier + ligne) dans data/logs/ ; la notification
         # Slack/email ne reçoit que le résumé.
         log.exception("Étape « %s » en échec", nom)
         ECHECS.append(f"{nom} ({type(exc).__name__})")
+        if cible is not None:
+            _non_reecrit(cible.name, nom, f"{type(exc).__name__}: {str(exc)[:120]}")
         notifier_echec(nom, f"{type(exc).__name__}: {exc}")
         if fatal:
             raise
@@ -123,9 +132,33 @@ def _noter_run(mode: str) -> None:
     chemin.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
 
 
+def _non_reecrit(fichier: str, nom: str, raison: str) -> None:
+    from core import ecritures
+    ecritures.noter(RACINE, fichier, nom, raison)
+    NON_REECRITS.append(fichier)
+
+
+def _signaler_non_reecrits() -> None:
+    """Lot V19 (partie 1) : avant chaque git push, les fichiers non réécrits de ce run : résumé du run, pastille rouge
+    (fraicheur.json recalculé) et alerte ntfy (une par fichier et par jour)."""
+    if not NON_REECRITS:
+        return
+    from core import ecritures
+    ligne = ecritures.ligne_resume(ecritures.du_jour(RACINE))
+    if ligne:
+        _ecrire_resume_run(ligne, titre="Échecs silencieux")
+    try:
+        cfg = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
+        fraicheur_blocs.ecrire(RACINE, cfg)
+        _alertes_telephone(RACINE, cfg)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("signalement des fichiers non réécrits : %s", exc)
+
+
 def _registre_chiffres() -> dict:
     """Lot V18 : registre des chiffres clés (docs/data/chiffres.json) puis harmonisation des fichiers publiés."""
     from core import registre_chiffres
+    _signaler_non_reecrits()   # lot V19
     r = registre_chiffres.publier(RACINE)
     log.info("Registre des chiffres : %s", r)
     return r

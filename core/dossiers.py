@@ -296,10 +296,12 @@ def engrenage_3(historiques: dict, registre: dict, config: dict) -> dict:
     for devise in DEVISES:
         c: dict = {}
         ind = indices.get(devise) or {}
-        c["indice_surprise"] = ({**absent(None), "valeur": ind["indice"], "unite": "écarts", "date": date.today().isoformat(),
-                                 "tendance": ind.get("tendance"), "n": ind.get("n"), "source": "calcul Python (registre macro, 30 j)",
+        c["indice_surprise"] = ({**absent(None), "valeur": ind["indice"], "unite": "écarts", "date": ind.get("derniere") or date.today().isoformat(),
+                                 "tendance": ind.get("tendance"), "n": ind.get("n"), "derniere_publication": ind.get("derniere"),
+                                 "source": f"calcul Python (registre macro, 30 j : {ind.get('n')} publications, dernière le "
+                                           f"{str(ind.get('derniere'))[8:10]}/{str(ind.get('derniere'))[5:7]})",
                                  "raison_percentile": "indice calculé depuis 2026 seulement (pas 5 ans d'historique)"}
-                                if ind.get("indice") is not None else absent("aucune publication avec consensus sur 30 jours"))
+                                if ind.get("indice") is not None else absent(ind.get("raison") or "aucune publication avec consensus sur 30 jours"))
         surprises, publications = [], []
         for indicateur, cfg_ind in (cfg_tm.get("indicateurs") or {}).items():
             if cfg_ind.get("marche"):
