@@ -256,10 +256,17 @@ def dans_les_prix(agenda: dict | None, registre: dict | None, config: dict | Non
                              "rendement à 2 ans et le taux directeur"),
               "sources": "Agenda (ForexFactory) ; registre des chiffres (docs/data/chiffres.json)"}
     if not lignes:
-        prochaines = sorted((b["prochaine"], b) for b in banques.values() if b.get("prochaine") and b["prochaine"] >= aujourd.isoformat())
+        # lot V19 : tri sur la date seule (deux banques le même jour : la comparaison des dictionnaires plantait l'écriture) ;
+        # toutes les banques du même jour sont nommées ; le LPR de la PBoC (fixing mensuel) seulement s'il n'y a rien d'autre
+        connues = [(b["prochaine"], b) for b in banques.values() if b.get("prochaine") and b["prochaine"] >= aujourd.isoformat()]
+        hors_lpr = [x for x in connues if x[1].get("devise") != "CNY"]
+        prochaines = sorted(hors_lpr or connues, key=lambda x: x[0])
         if prochaines:
-            p, b = prochaines[0]
-            sortie["aucune"] = f"Aucune décision de banque centrale cette semaine. Prochaine réunion connue : {b.get('banque')}, le {p[8:10]}/{p[5:7]}/{p[:4]}."
+            p = prochaines[0][0]
+            noms = [b.get("banque") or b.get("devise") for d, b in prochaines if d == p]
+            liste = noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " et " + noms[-1]
+            sortie["aucune"] = (f"Aucune décision de banque centrale cette semaine. Prochaine{'s' if len(noms) > 1 else ''} réunion"
+                                f"{'s' if len(noms) > 1 else ''} connue{'s' if len(noms) > 1 else ''} : {liste}, le {p[8:10]}/{p[5:7]}/{p[:4]}.")
         else:
             sortie["aucune"] = "Aucune décision de banque centrale cette semaine ; prochaine réunion n/d (aucune date au calendrier collecté)."
     return sortie
