@@ -41,7 +41,7 @@ async function passage(i) {
   await cdp("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
   await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
     window.__m = { lcp: 0, cls: 0, longues: [] };
-    new PerformanceObserver(l => { for (const e of l.getEntries()) window.__m.lcp = e.startTime; }).observe({ type: "largest-contentful-paint", buffered: true });
+    new PerformanceObserver(l => { for (const e of l.getEntries()) { window.__m.lcp = e.startTime; window.__m.lcpEl = (e.element?.tagName || "") + "." + String(e.element?.className || "").split(" ")[0] + " " + String(e.element?.textContent || "").slice(0, 40); } }).observe({ type: "largest-contentful-paint", buffered: true });
     new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__m.cls += e.value; }).observe({ type: "layout-shift", buffered: true });
     new PerformanceObserver(l => { for (const e of l.getEntries()) window.__m.longues.push([e.startTime, e.duration]); }).observe({ type: "longtask", buffered: true });` });
   await cdp("Page.navigate", { url });
@@ -49,7 +49,7 @@ async function passage(i) {
   const r = await cdp("Runtime.evaluate", { returnByValue: true, expression: `(() => { const fcp = performance.getEntriesByName("first-contentful-paint")[0]?.startTime || null;
     const tbt = window.__m.longues.filter(([t]) => fcp && t >= fcp && t <= fcp + 10000).reduce((s, [, d]) => s + Math.max(0, d - 50), 0);
     return { fcp, lcp: window.__m.lcp || fcp, cls: Math.round(window.__m.cls * 1000) / 1000, tbt: Math.round(tbt),
-             ecran: document.querySelector(".screen.on")?.id || null }; })()` });
+             ecran: document.querySelector(".screen.on")?.id || null, lcp_element: window.__m.lcpEl || null }; })()` });
   ws.close(); edge.kill();
   return { ...r.result.result.value, octets, requetes, ...(process.env.PERF_DETAIL ? { liste } : {}) };
 }
