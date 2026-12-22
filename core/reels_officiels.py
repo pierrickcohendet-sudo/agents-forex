@@ -438,6 +438,27 @@ def suivre(suivi: dict, agenda: dict, faits: dict, maintenant: datetime) -> dict
     return {k: v for k, v in suivi.items() if str(v.get("date")) >= limite}
 
 
+def raisons_non_lus(agenda: dict, essais: dict | None, maintenant: datetime) -> None:
+    """Lot V19 (partie 3) : publication chiffrée passée sans réel : « non lu », avec la raison (survol), et non « en attente »."""
+    for j in agenda.get("jours") or []:
+        for e in j.get("evenements") or []:
+            if e.get("type") != "Chiffre" or e.get("publie") or not e.get("iso_utc"):
+                e.pop("raison_reel", None)
+                continue
+            t = datetime.fromisoformat(str(e["iso_utc"]).replace("Z", "+00:00"))
+            if t > maintenant:
+                e.pop("raison_reel", None)
+                continue
+            spec = SERIES.get((e.get("devise"), e.get("ff_ebase")))
+            if spec:
+                n = int(((essais or {}).get(str(e.get("ff_id"))) or {}).get("n") or 0)
+                e["raison_reel"] = (f"{spec['libelle']} : réel pas encore publié à la source"
+                                    + (f" ({n} lecture{'s' if n > 1 else ''} sans la valeur du jour)" if n else " (lecture au prochain run)"))
+            else:
+                e["raison_reel"] = raison_sans_source(e.get("devise"), e.get("ff_ebase")) if e.get("ff_ebase") is not None \
+                    else "pas de source officielle gratuite reliée à cette publication"
+
+
 def jours_ouvres(fin: date, n: int) -> list[str]:
     sortie, d = [], fin
     while len(sortie) < n:
@@ -515,6 +536,7 @@ def completer(agenda: dict, racine: str | Path, config: dict, maintenant: dateti
             bilan["appliques"].append(f"{e['devise']} {e.get('evenement_en')} : {valeur} ({libelle})")
         except Exception as exc:  # noqa: BLE001 — une source en échec : ForexFactory reste le secours
             bilan["erreurs"].append(f"{e.get('devise')} {e.get('evenement_en')} : {str(exc)[:120]}")
+    raisons_non_lus(agenda, essais, maintenant)
     suivi = suivre(dict(memoire.get("suivi") or {}), agenda, faits, maintenant)
     if cands or bilan["appliques"] or not mem_chemin.exists() or suivi != (memoire.get("suivi") or {}):
         mem_chemin.parent.mkdir(parents=True, exist_ok=True)

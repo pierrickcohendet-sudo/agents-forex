@@ -341,7 +341,7 @@ def test_salaires_britanniques_ont_un_ecart_habituel():
 # ------------------------------------------------------------------ site
 def test_site_agenda_v14():
     js = (RACINE / "docs" / "site" / "ecran_agenda.js").read_text(encoding="utf-8")
-    for x in ("Afficher les publications passées", "Prochaine publication", "en attente", "Ouvrir sur ForexFactory ↗",
+    for x in ("Afficher les publications passées", "Prochaine publication", ">non lu</span>", "Ouvrir sur ForexFactory ↗",
               "Voir dans le documentaire", "échantillon trop petit", "fxdesk-agenda-filtres", "localStorage", "e=(\\d+)", "FF ↗"):
         assert x in js, x
     assert "Source : ForexFactory, complétée par les instituts officiels." in js

@@ -359,3 +359,47 @@ def test_indicateur_reels_et_alerte_reel_absent():
     from core import alertes_telephone
     msg = alertes_telephone.messages({}, ag, m)
     assert [x["titre"] for x in msg if x["cles"][0].startswith("reel_absent")] == ["USD : réel non lu après 3 h"]
+
+
+# ------------------------------------------------------------------ partie 3 : agenda, page gelée, pertinence, « non lu »
+def test_page_gelee_retiree_dans_la_semaine_du_flux_et_date_a_confirmer_apres():
+    from core import agenda as agm
+    m = datetime(2026, 12, 22, 21, tzinfo=UTC)
+    flux = json.dumps([{"title": "Final GDP q/q", "country": "USD", "date": "2026-12-23T08:30:00-05:00", "impact": "High", "forecast": "4.3%"}])
+    mois = [{"id": 1, "dateline": int(datetime(2026, 12, 21, 7, tzinfo=UTC).timestamp()), "nom": "CPI y/y", "devise": "GBP", "impact": "High", "prevision": "3.5%"},
+            {"id": 2, "dateline": int(datetime(2026, 12, 23, 13, 30, tzinfo=UTC).timestamp()), "nom": "Final GDP q/q", "devise": "USD", "impact": "High"},
+            {"id": 3, "dateline": int(datetime(2026, 12, 30, 13, 30, tzinfo=UTC).timestamp()), "nom": "Unemployment Claims", "devise": "USD", "impact": "High", "prevision": "225K"}]
+    d = agm.calculer(flux, [], None, {}, maintenant=m, mois=mois, mois_ferme="2026-12-03", verifs={"semaine": "2026-12-22T21:00+00:00"})
+    evts = {(e["devise"], e["evenement_en"]): e for j in d["jours"] for e in j["evenements"]}
+    assert ("GBP", "CPI y/y") not in evts                                      # page gelée seule, semaine couverte : retirée
+    assert any(r["action"] == "retirée" and "GBP CPI y/y" in r["evenement"] for r in d["rapprochements_ff"])
+    assert not evts[("USD", "Final GDP q/q")].get("date_a_confirmer")          # confirmée par le flux
+    ic = evts[("USD", "Unemployment Claims")]
+    assert ic["date_a_confirmer"] and "pertinence" not in ic and "à confirmer" in ic["raison_date"]
+    # page « mois » ouverte : comportement inchangé
+    d2 = agm.calculer(flux, [], None, {}, maintenant=m, mois=mois)
+    assert any(e["evenement_en"] == "CPI y/y" for j in d2["jours"] for e in j["evenements"])
+
+
+def test_pertinence_reaction_a_partir_de_5_cas_et_references():
+    from core import agenda as agm
+    e = {"impact": "fort", "type": "Chiffre", "evenement_en": "Retail Sales m/m",
+         "reaction": {"cote": {"au_dessus": {"n": 4, "mediane": 0.4}}}}
+    assert agm.pertinence(e, None)["note"] == 55 and "réaction" not in agm.pertinence(e, None)["pourquoi"]
+    e["reaction"]["cote"]["au_dessus"]["n"] = 5
+    assert agm.pertinence(e, None)["note"] == 55 + 25
+
+
+def test_publication_passee_sans_reel_non_lu_avec_raison():
+    m = datetime(2026, 12, 23, 18, tzinfo=UTC)
+    ag = {"jours": [{"evenements": [
+        {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 9, "iso_utc": "2026-12-23T13:30+00:00"},
+        {"type": "Chiffre", "devise": "USD", "ff_ebase": 208, "ff_id": 8, "iso_utc": "2026-12-23T15:00+00:00"},
+        {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 7, "iso_utc": "2026-12-24T13:30+00:00"}]}]}
+    ro.raisons_non_lus(ag, {"9": {"n": 2}}, m)
+    a, b, c = ag["jours"][0]["evenements"]
+    assert a["raison_reel"].startswith("BEA via FRED") or "FRED" in a["raison_reel"]
+    assert "2 lectures sans la valeur du jour" in a["raison_reel"]
+    assert b["raison_reel"].startswith("indice privé (Conference Board)") and "raison_reel" not in c
+    js = (RACINE / "docs" / "site" / "ecran_agenda.js").read_text(encoding="utf-8")
+    assert ">non lu</span>" in js and "en attente" not in js and "date à confirmer" in js

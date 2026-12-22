@@ -448,6 +448,42 @@ def rapprocher_ff(ag: Agenda, mois: list[dict] | None) -> list[dict]:
     return journal
 
 
+SOURCES_GELEES = {SOURCE_MOIS, SOURCE_REGISTRE}   # dates lues sur la page « mois », fermée (403) depuis le 03/12
+
+
+def semaine_du_flux(ff_brut: str | None, paris) -> tuple[str, str] | None:
+    """Lundi et dimanche (Paris) de la semaine couverte par le flux public JSON, sinon None."""
+    try:
+        items = json.loads(ff_brut) if ff_brut else []
+    except ValueError:
+        return None
+    jours = sorted(q.astimezone(paris).date() for q in (_quand_ff(it.get("date")) for it in items) if q)
+    if not jours:
+        return None
+    lundi = jours[-1] - timedelta(days=jours[-1].weekday())
+    return lundi.isoformat(), (lundi + timedelta(days=6)).isoformat()
+
+
+def trier_page_gelee(ag: Agenda, ff_brut: str | None) -> list[dict]:
+    """Lot V19 (partie 3), page « mois » fermée : le flux JSON fait foi pour la semaine qu'il couvre ; une ligne venue
+    seulement de la page gelée y est retirée (aucune confirmation par un calendrier officiel). Les semaines suivantes,
+    une date venue seulement de la page gelée porte « date à confirmer ». -> journal des retraits."""
+    couverte = semaine_du_flux(ff_brut, ag.paris)
+    journal = []
+    for cle, e in list(ag.lignes.items()):
+        if not set(e.get("sources") or []) <= SOURCES_GELEES:
+            continue
+        if couverte and couverte[0] <= e["date_paris"] <= couverte[1]:
+            del ag.lignes[cle]
+            journal.append({"evenement": f"{e['devise']} {e.get('evenement_en')}", "date": e["date_paris"], "action": "retirée",
+                            "raison": "date lue seulement sur la page « mois » gelée (403 depuis le 03/12), absente du flux de la "
+                                      "semaine et d'un calendrier officiel"})
+        else:
+            e["date_a_confirmer"] = True
+            e["raison_date"] = "date lue sur la page « mois » ForexFactory avant sa fermeture (403, 03/12) ; à confirmer par le flux de la semaine"
+    return journal
+
+
 def nommer_feries(ag: Agenda) -> None:
     """« Jour férié » (ForexFactory : Bank Holiday) -> nom du jour férié quand il est connu (Thanksgiving le 26/11)."""
     try:
@@ -824,6 +860,9 @@ MOTS_CLES = re.compile(r"\b(cpi|pce|inflation|gdp|non-farm|payrolls|employment c
 MOTS_DECISION = re.compile(r"\b(funds rate|policy rate|cash rate|bank rate|overnight rate|refinancing rate|loan prime rate|interest rate decision)\b", re.I)
 
 
+MIN_CAS_REACTION = 5
+
+
 def pertinence(e: dict, indicateur: str | None) -> dict | None:
     """Score de 0 à 99 (fonction pure, testée) pour les publications d'impact moyen et fort : base 55 (fort) ou 30
     (moyen) ; +20 pour une décision de taux, une inflation, un PIB ou un emploi ; + min(25, |réaction médiane| × 120 +
@@ -841,7 +880,8 @@ def pertinence(e: dict, indicateur: str | None) -> dict | None:
     cote = ((e.get("reaction") or {}).get("cote")) or {}
     meilleur = None
     for c in cote.values():
-        if c and c.get("n") and c.get("mediane") is not None:
+        # lot V19 (partie 3) : la réaction passée ne compte qu'à partir de 5 cas
+        if c and (c.get("n") or 0) >= MIN_CAS_REACTION and c.get("mediane") is not None:
             bonus = min(25.0, abs(c["mediane"]) * 120 + min(10.0, c["n"] / 4))
             if meilleur is None or bonus > meilleur[0]:
                 meilleur = (bonus, c)
@@ -1045,10 +1085,15 @@ def calculer(ff_brut: str | None, glissants: list[dict] | None, registre: dict |
     _depuis_tresor(ag, tresor)
     grands = _depuis_grands(ag, cfg.get("grands_rendez_vous"))
     rapprochements = rapprocher_ff(ag, mois)
+    retires_gele = trier_page_gelee(ag, ff_brut) if mois_ferme else []   # lot V19 (partie 3)
     refs = _references_taux(registre, macro, taux_off)
     badges(ag, refs)
     reactions(ag, impact, archive, series or {})
     pertinences(ag, (config or {}).get("tableau_macro") or {})   # lot V18b
+    for e in ag.lignes.values():   # lot V19 : date venue seulement de la page gelée : pas de pertinence
+        if e.get("date_a_confirmer"):
+            e.pop("pertinence", None)
+            e.pop("scenarios", None)
     statuts(ag, revisions)
     ecarts(ag, (config or {}).get("tableau_macro") or {}, archive_surprises)
     pourquoi(ag, config or {})
@@ -1099,7 +1144,7 @@ def calculer(ff_brut: str | None, glissants: list[dict] | None, registre: dict |
                         "officiels": {d: {k: c.get(k) for k in ("source", "verifie_le", "statut")}
                                       for d, c in (cfg.get("reunions") or {}).items()}},
             "raison_vide": None if evts else "aucune source de calendrier disponible",
-            "rapprochements_ff": rapprochements,
+            "rapprochements_ff": rapprochements + retires_gele,
             "previsions": (fraicheur_sources_agenda(verifs.get("semaine"), mois_ferme, maintenant) if mois_ferme
                            else fraicheur_previsions(verifs.get("mois"), maintenant)),
             "ff": {"avec_lien": sum(1 for e in evts if e.get("ff_url")), "sans_lien": sum(1 for e in evts if not e.get("ff_url")),

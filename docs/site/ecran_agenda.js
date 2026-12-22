@@ -147,8 +147,10 @@ export async function ecranAgenda(section, parametre) {
       }
       const attendu = !e.glob && !e.publie && t < maintenant && e.type === "Chiffre";
       const tag = e.glob ? `<span class="ag-tag vac">${esc(e.type)}</span>` : e.type && e.type !== "Chiffre" ? `<span class="ag-tag">${esc(e.type)}</span>` : "";
-      const rel = e.impact_releve ? `<span class="ag-tag" title="${esc(e.impact_releve)}">importance relevée</span>` : "";
-      const reel = e.publie ? esc(frTxt(e.publie)) : attendu ? '<span class="muted">en attente</span>' : "";
+      const rel = (e.impact_releve ? `<span class="ag-tag" title="${esc(e.impact_releve)}">importance relevée</span>` : "")
+        + (e.date_a_confirmer ? `<span class="ag-tag" title="${esc(e.raison_date || "")}">date à confirmer</span>` : "");
+      // lot V19 (partie 3) : publication passée sans réel : « non lu », la raison au survol (Python)
+      const reel = e.publie ? esc(frTxt(e.publie)) : attendu ? `<span class="muted" title="${esc(e.raison_reel || "réel non lu")}">non lu</span>` : "";
       const prec = e.precedent ? esc(frTxt(e.precedent)) + (e.revision && String(e.revision) !== String(e.precedent) ? `<span class="ag-rev" title="valeur révisée">révisé ${esc(frTxt(e.revision))}</span>` : "") : "";
       html += `<tr class="ag-ev ${e.publie ? "past" : ""} ${e.glob ? "ag-glob" : ""} ${st.ouvert === e.cle ? "open" : ""}" data-k="${esc(e.cle)}" tabindex="0" aria-expanded="${st.ouvert === e.cle}">
         <td class="ag-t">${e.heure_connue === false || e.heure_paris === "journée" ? "Journée" : esc(e.heure_paris)}</td><td><span class="ag-cur">${esc(e.devise)}</span></td><td>${imp(e.impact)}</td>
