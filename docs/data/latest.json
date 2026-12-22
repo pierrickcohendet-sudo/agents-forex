@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-22T17:20:12+00:00",
+  "genere_le": "2026-12-22T18:20:29+00:00",
   "appels_llm": [
    {
     "heure": "08:22",
@@ -321,40 +321,6 @@
    }
   },
   "disjoncteur": [
-   {
-    "heure": "08:51",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": true,
-    "appels_total": 16,
-    "replis_json_modele_suivant": 4,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": true,
-      "cause": "3 échecs consécutifs — 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:",
-      "ouvert_a_l_appel": 3,
-      "echecs_consecutifs": 4,
-      "ignores": 4
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 1,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
    {
     "heure": "09:31",
     "actif": true,
@@ -728,6 +694,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "18:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-22-quotidien-43e65bc646618188b153dea5f42dba3c"
@@ -741,7 +741,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-22T17:19:32+00:00",
+   "genere_le": "2026-12-22T18:19:49+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1128,8 +1128,8 @@
      },
      "source_ids": [
       "src_155",
+      "src_238",
       "src_193",
-      "src_229",
       "src_225"
      ],
      "donnees_calculees": [
@@ -1138,12 +1138,12 @@
        "source_id": "src_155"
       },
       {
-       "texte": "Chip stocks fall after House passes bill tightening AI export controls — canal commerce (CNY, AUD, CAD, EUR)",
-       "source_id": "src_193"
+       "texte": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight — canal commerce (CNY, AUD, CAD, EUR)",
+       "source_id": "src_238"
       },
       {
-       "texte": "Nvidia credit rating cut by S&P because of ‘potential export-control violations’ and ‘executive oversight’ — canal commerce (CNY, AUD, CAD, EUR)",
-       "source_id": "src_229"
+       "texte": "Chip stocks fall after House passes bill tightening AI export controls — canal commerce (CNY, AUD, CAD, EUR)",
+       "source_id": "src_193"
       },
       {
        "texte": "Senate Democrat calls Hegseth to testify before Congress on Iran war — canal refuge (USD, JPY, CHF)",
@@ -1362,7 +1362,7 @@
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-22T17:20:12+00:00"
+   "rafraichi_le": "2026-12-22T18:20:29+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -4438,6 +4438,69 @@
    "id": "src_229",
    "source": "cnbc_world",
    "detail": "Nvidia credit rating cut by S&P because of ‘potential export-control violations’",
+   "date": "2026-12-22",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"
+  },
+  {
+   "id": "src_230",
+   "source": "RSS cnbc_world",
+   "detail": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
+   "date": "2026-12-22T18:06:12+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"
+  },
+  {
+   "id": "src_231",
+   "source": "RSS cnbc_world",
+   "detail": "Chip stocks fall after House passes bill tightening AI export controls",
+   "date": "2026-12-22T17:41:51+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html"
+  },
+  {
+   "id": "src_232",
+   "source": "RSS cnbc_world",
+   "detail": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
+   "date": "2026-12-22T17:22:19+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html"
+  },
+  {
+   "id": "src_233",
+   "source": "RSS cnbc_world",
+   "detail": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+   "date": "2026-12-22T17:58:58+00:00",
+   "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_234",
+   "source": "RSS cnbc_world",
+   "detail": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
+   "date": "2026-12-22T17:55:44+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html"
+  },
+  {
+   "id": "src_235",
+   "source": "RSS cnbc_world",
+   "detail": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
+   "date": "2026-12-22T18:06:17+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-is-trading-at-a-steep-discount-im-not-passing-up-this-opportunity.html"
+  },
+  {
+   "id": "src_236",
+   "source": "RSS cnbc_world",
+   "detail": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
+   "date": "2026-12-22T17:30:01+00:00",
+   "url": "https://www.cnbc.com/make-it/2026/12/22/why-the-us-condo-market-favors-buyers.html"
+  },
+  {
+   "id": "src_237",
+   "source": "RSS cnbc_world",
+   "detail": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "date": "2026-12-22T17:44:30+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html"
+  },
+  {
+   "id": "src_238",
+   "source": "cnbc_world",
+   "detail": "Nvidia credit rating cut by S&P on potential export violations and lack of execu",
    "date": "2026-12-22",
    "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"
   }
