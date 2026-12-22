@@ -193,6 +193,14 @@ def main() -> int:
         except (OSError, ValueError):
             return None
     lecture = lecture_due(lire("data/cache/ff_planning.json"), lire("data/cache/forexfactory_requetes.json"), maintenant)
+    if not lecture[0]:   # lot V19 : la page « mois » est fermée (403) ; le passage « lecture » lit aussi les réels officiels dus
+        try:
+            from core import reels_officiels
+            n = reels_officiels.dus(lire("docs/data/agenda.json") or {}, Path("."), maintenant)
+            if n:
+                lecture = (True, f"{n} réel(s) officiel(s) à lire")
+        except Exception as exc:  # noqa: BLE001
+            print(f"Réels officiels dus : non évalués ({exc})")
     mode, raison = decider(env.get("EVT", ""), env.get("CRON", ""), entrees, rapport.exists(), runs, env.get("RUN_ID"), maintenant,
                            lecture, lire("data/cache/derniers_runs.json"))
     print(f"Événement : {env.get('EVT')} {env.get('CRON')} {entrees} -> mode : {mode} ({raison})")

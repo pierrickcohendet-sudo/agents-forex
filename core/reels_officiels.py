@@ -19,8 +19,10 @@ log = logging.getLogger(__name__)
 
 DELAI_MIN = 3
 ESSAIS_MAX = 6   # par publication (API v1 du BLS : 25 requêtes par jour sans clé)
+ESSAIS_MAX_AUTRES = 24   # lot V19 : FRED reprend parfois la valeur 1 à 2 h après l'heure officielle (runs toutes les 15 min)
 FENETRE_H = 36
-MEMOIRE = Path("data") / "cache" / "reels_officiels.json"
+MEMOIRE = Path("data") / "cache" / "reels_officiels.json"   # committé (data/cache) : GitHub Actions est sans état
+RETENTION_J = 45   # lot V19 : réels gardés 45 jours et réappliqués à chaque reconstruction de l'agenda
 UA = {"User-Agent": "agents-forex/1.0 (rapport FX personnel; reels officiels)", "Accept": "*/*"}
 
 # (devise, ebase ForexFactory) -> source officielle. mode : aa (sur un an, %), mm (sur un mois, %), niveau (%), diff_k (variation, milliers)
@@ -34,6 +36,9 @@ SERIES = {
     ("USD", 2): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
     ("USD", 27): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
     ("USD", 28): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
+    # lot V19 : PCE sous-jacent (sur un mois, à partir de l'indice) et indice des prix du PIB (annualisé)
+    ("USD", 85): {"api": "fred", "serie": "PCEPILFE", "mode": "mm", "libelle": "BEA via FRED (PCE hors alimentation et énergie, PCEPILFE, sur un mois)"},
+    ("USD", 46): {"api": "fred", "serie": "A191RI1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (indice des prix du PIB, A191RI1Q225SBEA, annualisé)"},
     ("GBP", 82): {"api": "officielle", "cle": "GBP|cpi"},
     ("GBP", 83): {"api": "officielle", "cle": "GBP|cpi_core"},
     ("GBP", 58): {"api": "officielle", "cle": "GBP|chomage"},
@@ -95,13 +100,24 @@ def lire_bls(reponse: dict, serie: str, mode: str) -> dict | None:
     return None
 
 
-def lire_fred(reponse: dict) -> dict | None:
-    obs = [o for o in (reponse or {}).get("observations") or [] if o.get("value") not in (".", None)]
+def lire_fred(reponse: dict, mode: str = "niveau", trimestriel: bool = True, vintages: list[str] | None = None,
+              e_date: str | None = None) -> dict | None:
+    """Observations FRED -> {valeur, periode, publie_le}. publie_le = premier millésime FRED créé à partir du jour de la
+    publication (series/vintagedates) : sans lui, la valeur peut être l'estimation précédente (realtime_start de la réponse
+    vaut toujours le jour de la requête). mode « mm » : variation sur un mois d'un indice."""
+    obs = sorted((o for o in (reponse or {}).get("observations") or [] if o.get("value") not in (".", None)), key=lambda x: x["date"])
     if not obs:
         return None
-    o = sorted(obs, key=lambda x: x["date"])[-1]
+    o = obs[-1]
+    v = float(o["value"])
+    if mode == "mm":
+        if len(obs) < 2:
+            return None
+        v = round((v / float(obs[-2]["value"]) - 1) * 100, 1)
     mois = int(o["date"][5:7])
-    return {"valeur": float(o["value"]), "periode": f"{o['date'][:4]}-Q{(mois - 1) // 3 + 1}", "publie_le": o.get("realtime_start")}
+    periode = f"{o['date'][:4]}-Q{(mois - 1) // 3 + 1}" if trimestriel else o["date"][:7]
+    publie = next((d for d in sorted(vintages or []) if not e_date or d >= e_date), None)
+    return {"valeur": v, "periode": periode, "publie_le": publie, "verifier_periode": True}
 
 
 def lire_abs_csv(texte: str) -> dict | None:
@@ -128,7 +144,8 @@ def candidates(agenda: dict, maintenant: datetime, faits: dict, essais: dict | N
             if not (timedelta(minutes=DELAI_MIN) <= maintenant - t <= timedelta(hours=FENETRE_H)):
                 continue
             spec = SERIES.get((e.get("devise"), e.get("ff_ebase")))
-            if not spec or str(e.get("ff_id")) in faits or (essais or {}).get(str(e.get("ff_id")), 0) >= ESSAIS_MAX:
+            plafond = ESSAIS_MAX if spec and spec.get("api") == "bls" else ESSAIS_MAX_AUTRES
+            if not spec or str(e.get("ff_id")) in faits or (essais or {}).get(str(e.get("ff_id")), 0) >= plafond:
                 continue
             sortie.append({"evenement": e, "spec": spec, "heure": t})
     return sortie
@@ -138,8 +155,14 @@ def valide(lecture: dict | None, e_date: date, spec: dict) -> tuple[bool, str]:
     """La valeur officielle porte-t-elle sur la publication du jour ?"""
     if not lecture:
         return False, "aucune valeur lue"
+    if lecture.get("verifier_periode") and not lecture.get("publie_le"):
+        return False, f"aucun millésime FRED depuis le {e_date.strftime('%d/%m')} (valeur du jour pas encore reprise)"
     if lecture.get("publie_le"):
         ok = str(lecture["publie_le"])[:10] >= e_date.isoformat()
+        if ok and lecture.get("verifier_periode"):
+            attendu = periode_attendue(e_date, bool(spec.get("trimestriel")))
+            if str(lecture.get("periode")) != attendu:
+                return False, f"période {lecture.get('periode')} (attendue : {attendu})"
         return ok, "date de publication de l'institut" if ok else f"dernière publication de l'institut : {lecture['publie_le']}"
     attendu = periode_attendue(e_date, bool(spec.get("trimestriel")))
     ok = str(lecture.get("periode")) == attendu
@@ -162,33 +185,46 @@ def appliquer(e: dict, valeur: str, libelle: str, maintenant: datetime, cfg_tm: 
     e["ecart"] = {**(e.get("ecart") or {}), "texte": ((e.get("ecart") or {}).get("texte", "") + " · " if (e.get("ecart") or {}).get("texte") else "") + note}
 
 
-# ------------------------------------------------------------------ passage (réseau)
-def rafraichir(racine: str | Path, config: dict, maintenant: datetime | None = None, session=None) -> dict:
-    """Lit les réels officiels dus et met à jour docs/data/agenda.json. -> bilan."""
+# ------------------------------------------------------------------ mémoire (réappliquée à chaque reconstruction)
+def lire_memoire(racine: str | Path) -> dict:
+    try:
+        return json.loads((Path(racine) / MEMOIRE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def reappliquer(agenda: dict, faits: dict, cfg_tm: dict) -> int:
+    """Lot V19 : l'agenda est reconstruit à chaque run depuis les caches ForexFactory ; les réels officiels déjà lus
+    (mémoire du dépôt) y sont remis, avec leur source et leur heure de relevé d'origine. -> nombre de réels remis."""
+    n = 0
+    for j in agenda.get("jours") or []:
+        for e in j.get("evenements") or []:
+            f = faits.get(str(e.get("ff_id")))
+            if not f or e.get("publie") or f.get("date") not in (None, e.get("date_paris")):
+                continue
+            appliquer(e, f["valeur"], f.get("source") or "source officielle", datetime.fromisoformat(f["le"]), cfg_tm)
+            n += 1
+    return n
+
+
+def completer(agenda: dict, racine: str | Path, config: dict, maintenant: datetime | None = None, session=None) -> dict:
+    """Lot V19 : réels officiels dans un agenda déjà calculé (dictionnaire) : mémoire réappliquée, puis lectures dues.
+    Appelé par agenda.ecrire (tous les modes qui publient l'agenda) et par rafraichir (run léger, lecture). -> bilan."""
     import os
     import requests
     from core import sources_officielles as so
     session = session or requests
     maintenant = maintenant or datetime.now(timezone.utc)
     racine = Path(racine)
-    chemin_ag = racine / "docs" / "data" / "agenda.json"
-    try:
-        agenda = json.loads(chemin_ag.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {"raison": "agenda.json absent"}
     mem_chemin = racine / MEMOIRE
-    try:
-        memoire = json.loads(mem_chemin.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        memoire = {}
-    limite = (maintenant - timedelta(hours=FENETRE_H + 24)).isoformat()
+    memoire = lire_memoire(racine)
+    limite = (maintenant - timedelta(days=RETENTION_J)).isoformat()
     faits = {k: v for k, v in (memoire.get("faits") or {}).items() if str(v.get("le")) >= limite}
     essais = {k: n for k, n in (memoire.get("essais") or {}).items() if k not in faits}
-    cands = candidates(agenda, maintenant, faits, essais)
-    if not cands:
-        return {"dus": 0}
     cfg_tm = config.get("tableau_macro") or {}
-    bilan = {"dus": len(cands), "appliques": [], "attente": [], "erreurs": []}
+    remis = reappliquer(agenda, faits, cfg_tm)
+    cands = candidates(agenda, maintenant, faits, essais)
+    bilan = {"dus": len(cands), "remis": remis, "appliques": [], "attente": [], "erreurs": []}
     cache_bls, cache_off = {}, None
     for c in cands:
         e, spec = c["evenement"], c["spec"]
@@ -209,8 +245,10 @@ def rafraichir(racine: str | Path, config: dict, maintenant: datetime | None = N
                 if not cle:
                     raise so.SourceRefusee("FRED_API_KEY absente")
                 rep = session.get("https://api.stlouisfed.org/fred/series/observations", timeout=30,
-                                  params={"series_id": spec["serie"], "api_key": cle, "file_type": "json", "sort_order": "desc", "limit": 2})
-                lecture = lire_fred(rep.json())
+                                  params={"series_id": spec["serie"], "api_key": cle, "file_type": "json", "sort_order": "desc", "limit": 3})
+                vint = session.get("https://api.stlouisfed.org/fred/series/vintagedates", timeout=30,
+                                   params={"series_id": spec["serie"], "api_key": cle, "file_type": "json", "realtime_start": e["date_paris"]})
+                lecture = lire_fred(rep.json(), mode, bool(spec.get("trimestriel")), (vint.json() or {}).get("vintage_dates") or [], e["date_paris"])
             elif spec["api"] == "abs":
                 url = f"https://data.api.abs.gov.au/rest/data/{spec['requete']}"
                 ok, pourquoi = so.robots_autorise(url, session, {})
@@ -233,13 +271,34 @@ def rafraichir(racine: str | Path, config: dict, maintenant: datetime | None = N
             valeur = formater(lecture["valeur"], mode)
             appliquer(e, valeur, libelle, maintenant, cfg_tm)
             faits[str(e.get("ff_id"))] = {"le": maintenant.isoformat(timespec="minutes"), "valeur": valeur, "source": libelle,
+                                          "date": e.get("date_paris"), "devise": e.get("devise"), "nom": e.get("evenement_en"),
                                           "heure_officielle": c["heure"].isoformat(timespec="minutes"),
                                           "delai_min": round((maintenant - c["heure"]).total_seconds() / 60)}
             bilan["appliques"].append(f"{e['devise']} {e.get('evenement_en')} : {valeur} ({libelle})")
         except Exception as exc:  # noqa: BLE001 — une source en échec : ForexFactory reste le secours
             bilan["erreurs"].append(f"{e.get('devise')} {e.get('evenement_en')} : {str(exc)[:120]}")
-    if bilan["appliques"]:
-        chemin_ag.write_text(json.dumps(agenda, ensure_ascii=False, indent=1), encoding="utf-8")
-    mem_chemin.parent.mkdir(parents=True, exist_ok=True)
-    mem_chemin.write_text(json.dumps({"faits": faits, "essais": essais}, ensure_ascii=False, indent=1), encoding="utf-8")
+    if cands or not mem_chemin.exists():
+        mem_chemin.parent.mkdir(parents=True, exist_ok=True)
+        mem_chemin.write_text(json.dumps({"faits": faits, "essais": essais}, ensure_ascii=False, indent=1), encoding="utf-8")
     return bilan
+
+
+def rafraichir(racine: str | Path, config: dict, maintenant: datetime | None = None, session=None) -> dict:
+    """Lit les réels officiels dus et met à jour docs/data/agenda.json. -> bilan."""
+    chemin_ag = Path(racine) / "docs" / "data" / "agenda.json"
+    try:
+        agenda = json.loads(chemin_ag.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"raison": "agenda.json absent"}
+    bilan = completer(agenda, racine, config, maintenant, session)
+    if bilan["appliques"] or bilan["remis"]:
+        chemin_ag.write_text(json.dumps(agenda, ensure_ascii=False, indent=1), encoding="utf-8")
+    return bilan
+
+
+def dus(agenda: dict, racine: str | Path, maintenant: datetime | None = None) -> int:
+    """Lot V19 (décideur) : nombre de réels officiels à lire maintenant (sans réseau)."""
+    maintenant = maintenant or datetime.now(timezone.utc)
+    m = lire_memoire(racine)
+    faits = m.get("faits") or {}
+    return len(candidates(agenda, maintenant, faits, {k: n for k, n in (m.get("essais") or {}).items() if k not in faits}))

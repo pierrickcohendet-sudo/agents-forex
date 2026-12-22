@@ -959,7 +959,12 @@ def mode_lecture(config: dict) -> int:
     du jour (data/cache/ff_planning.json), puis le réel de l'agenda, les thermomètres et la séance recalculés, et publication.
     Aucun appel au modèle ; si aucune lecture n'est due, rien n'est publié."""
     log.info("=== Lecture ForexFactory planifiée (--lecture) ===")
-    if not _lecture_ff(config):
+    from core import reels_officiels
+    lu = _lecture_ff(config)
+    # lot V19 : la page « mois » est fermée (403) ; les réels officiels sont lus même sans lecture ForexFactory
+    bilan = etape("réels officiels de l'agenda", reels_officiels.rafraichir, RACINE, config, defaut={}) or {}
+    _ecrire_resume_run(f"réels officiels : {bilan}", titre="Réels officiels")
+    if not lu and not bilan.get("appliques"):
         return 0
     if config.get("publication_web", {}).get("actif", True):
         etape("registre des chiffres (une valeur par chiffre)", _registre_chiffres)   # lot V18

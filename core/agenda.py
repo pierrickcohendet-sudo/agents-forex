@@ -1238,6 +1238,12 @@ def ecrire(racine: str | Path, registre: dict | None, config: dict, h5=None, tec
                            archive_surprises=ff_historique.fusionner_archives(_lire_json(cache / "publications_archive.json") or {},
                                                                               ff_historique.lire(cache)),
                            historique_ff=ff_historique.lire(cache))
+        try:   # lot V19 : réels officiels (mémoire du dépôt réappliquée, puis lectures dues), dans tous les modes
+            from core import reels_officiels
+            donnees["reels_officiels"] = {k: v for k, v in reels_officiels.completer(donnees, racine, config).items()
+                                          if k in ("dus", "remis", "appliques", "attente", "erreurs")}
+        except Exception as exc:  # noqa: BLE001 — une source en échec ne casse pas l'agenda
+            log.warning("réels officiels non lus : %s", exc)
         ajouter_liens_te(donnees, config)
         (docs / "agenda.json").write_text(json.dumps(donnees, ensure_ascii=False, indent=1), encoding="utf-8")
         try:   # lot V14 (A1.5) : lectures ForexFactory de demain, 7 min après les publications fortes
