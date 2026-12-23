@@ -1,6 +1,6 @@
 {
- "genere_le": "2026-12-22T21:59:19+00:00",
- "date_rapport": "2026-12-22",
+ "genere_le": "2026-12-23T08:58:43+00:00",
+ "date_rapport": "2026-12-23",
  "theme": {
   "titre": "Pas de régime de risque net, dollar soutenu",
   "titre_impose": false,
@@ -8,11 +8,11 @@
    "libelle": "Dollar haussier · Risque neutre",
    "classe": "up"
   },
-  "conviction": "eleve",
-  "alignes": 4,
+  "conviction": "moyen",
+  "alignes": 3,
   "evaluables": 7,
-  "compte_matrice": "24 actives, 4 n/d, 21 sans règle",
-  "explication": "Moteurs orientés : Banques centrales et taux (Dollar haussier) ; Chiffres économiques (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar neutre · Risk on). Les autres restent dans leur couloir neutre.",
+  "compte_matrice": "20 actives, 9 n/d, 21 sans règle",
+  "explication": "Moteurs orientés : Banques centrales et taux (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off). Les autres restent dans leur couloir neutre.",
   "texte": null,
   "texte_source": "calcul Python"
  },
@@ -30,31 +30,31 @@
    "source": "FRED (DTWEXBGS, indice dollar large de la Fed)"
   },
   {
-   "id": "cot_percentile_52s-CHF",
-   "engrenage": 7,
-   "devise": "CHF",
-   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF",
-   "texte_valeur": "83e pct",
-   "distance_texte": "7 pts",
-   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — CHF à 83e pct : 7 points du seuil haut (90e pct), soit 8,8 % du couloir neutre",
+   "id": "surprise_30j-CAD",
+   "engrenage": 3,
+   "devise": "CAD",
+   "libelle": "indice de surprise macro 30 jours — CAD",
+   "texte_valeur": "−0,44",
+   "distance_texte": "0,06",
+   "phrase": "indice de surprise macro 30 jours — CAD à −0,44 : 0,06 du seuil bas (−0,50), soit 6,0 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-16",
-   "source": "CFTC (COT legacy, positions nettes non commerciales)"
+   "date": "2026-12-14",
+   "source": "calcul Python (registre macro, 30 j : 3 publications, dernière le 14/12)"
   },
   {
-   "id": "cot_percentile_52s-EUR",
-   "engrenage": 7,
-   "devise": "EUR",
-   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR",
-   "texte_valeur": "21e pct",
-   "distance_texte": "11 pts",
-   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — EUR à 21e pct : 11 points du seuil bas (10e pct), soit 13,8 % du couloir neutre",
+   "id": "ecart_2a_us_var_4s-JPY",
+   "engrenage": 2,
+   "devise": "JPY",
+   "libelle": "écart de taux 2 ans face aux États-Unis, variation sur 4 semaines — JPY",
+   "texte_valeur": "−13 pb",
+   "distance_texte": "2 pb",
+   "phrase": "écart de taux 2 ans face aux États-Unis, variation sur 4 semaines — JPY à −13 pb : 2 pb du seuil bas (−15 pb), soit 6,3 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-16",
-   "source": "CFTC (COT legacy, positions nettes non commerciales)"
+   "date": "2026-12-22",
+   "source": "calcul : 2 ans local − 2 ans US (DGS2)"
   }
  ],
- "franchis": 24,
+ "franchis": 19,
  "evenements": [
   {
    "iso_utc": "2026-12-23T13:30+00:00",
@@ -145,6 +145,21 @@
    "publie": null,
    "badge": null,
    "engrenage": 3
+  },
+  {
+   "iso_utc": "2026-12-24T23:30+00:00",
+   "date_paris": "2026-12-25",
+   "heure_paris": "00:30",
+   "devise": "JPY",
+   "evenement": "IPC sous-jacent de Tokyo A/A",
+   "type": "Chiffre",
+   "impact": "moyen",
+   "points": "●●○",
+   "precedent": "2.9%",
+   "consensus": "3.2%",
+   "publie": null,
+   "badge": null,
+   "engrenage": 3
   }
  ],
  "raison_evenements": null,
@@ -170,7 +185,7 @@
    ],
    "cette_semaine": false,
    "prochaine": "2027-02-04",
-   "taux_texte": "2.50%",
+   "taux_texte": "2.75%",
    "badge": null
   },
   {
@@ -194,7 +209,7 @@
    ],
    "cette_semaine": false,
    "prochaine": "2027-01-22",
-   "taux_texte": "<1.25%",
+   "taux_texte": "1.50%",
    "badge": null
   },
   {
@@ -218,7 +233,7 @@
    ],
    "cette_semaine": false,
    "prochaine": "2027-01-27",
-   "taux_texte": "2.50%",
+   "taux_texte": "2.75%",
    "badge": null
   },
   {
@@ -242,7 +257,7 @@
    ],
    "cette_semaine": false,
    "prochaine": null,
-   "taux_texte": "2.75%",
+   "taux_texte": "3.00%",
    "badge": null
   },
   {
@@ -254,21 +269,26 @@
    ],
    "cette_semaine": false,
    "prochaine": "2027-01-20",
-   "taux_texte": "3.00%",
+   "taux_texte": "décision du 21/12 non lue",
    "badge": null
   }
  ],
  "fraicheur": {
   "sources": 22,
-  "vertes": 21,
+  "vertes": 20,
   "alertes": [
    {
     "id": "eia",
     "nom": "EIA (département de l'Énergie)",
     "texte": "aucune date de donnée"
+   },
+   {
+    "id": "ff_mois",
+    "nom": "ForexFactory · page « mois »",
+    "texte": "fermée par le site (403) depuis le 03/12/2026, jamais contournée"
    }
   ],
-  "calcule_le": "2026-12-22T21:59:19+00:00"
+  "calcule_le": "2026-12-23T08:58:43+00:00"
  },
  "note": "Tableau de bord du jour : faits datés et lectures historiques, jamais un ordre d'achat ou de vente."
 }
