@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-23T12:31:50+00:00",
+  "genere_le": "2026-12-23T13:22:39+00:00",
   "appels_llm": [
    {
     "heure": "08:34",
@@ -484,6 +484,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "13:23",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-23-quotidien-43f65bc6466181a3bd92df29050899dd"
@@ -497,7 +531,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-23T12:31:10+00:00",
+   "genere_le": "2026-12-23T13:21:59+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -602,7 +636,7 @@
       },
       {
        "texte": "AUD taux directeur 4.85% le 2026-12-08 (hausse, précédent 4.60%)",
-       "source_id": "src_181"
+       "source_id": "src_138"
       },
       {
        "texte": "NZD taux directeur 3.00% le 2026-12-09 (hausse, précédent 2.75%)",
@@ -1097,7 +1131,7 @@
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-23T12:31:50+00:00"
+   "rafraichi_le": "2026-12-23T13:22:39+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -1287,17 +1321,17 @@
    "detail_score": [],
    "opportunites": [],
    "menaces": [],
-   "synthese_une_phrase": "EUR : RSI 14 à 32,2 (momentum baissier, percentile 5 ans 8) ; cours en dessous de sa moyenne mobile 200 jours (−6,41 %) ; positions nettes des spéculateurs (COT) -80 294 contrats, percentile 52 semaines 21 ; taux directeur 2,50 % (−0,50 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −180 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "synthese_une_phrase": "EUR : RSI 14 à 32,2 (momentum baissier, percentile 5 ans 8) ; cours en dessous de sa moyenne mobile 200 jours (−6,41 %) ; positions nettes des spéculateurs (COT) -80 294 contrats, percentile 52 semaines 21 ; taux directeur 2,75 % (−0,25 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −180 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
      "nom": "Taux directeur",
-     "valeur": "2.5 %",
+     "valeur": "2.75 %",
      "prevision": null,
      "precedent": null,
      "source": "FRED (ECBDFR, taux de la facilité de dépôt de la BCE)",
-     "date": "2026-12-22",
-     "anciennete_jours": 1,
+     "date": "2026-12-23",
+     "anciennete_jours": 0,
      "note": ""
     },
     {
@@ -1358,7 +1392,7 @@
     {
      "indicateur": "differentiel_taux",
      "nom": "Différentiel vs médiane G8",
-     "valeur": "-0.50 pt · spread 2 ans vs US -180 pb",
+     "valeur": "-0.25 pt · spread 2 ans vs US -180 pb",
      "prevision": null,
      "precedent": null,
      "source": "calcul (FRED + config + marché obligataire)",
@@ -1400,11 +1434,11 @@
    "texte_automatique_sources": [
     "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-23",
     "COT : CFTC, au 2026-12-16",
-    "taux : FRED (ECBDFR, taux de la facilité de dépôt de la BCE), au 2026-12-22"
+    "taux : FRED (ECBDFR, taux de la facilité de dépôt de la BCE), au 2026-12-23"
    ],
    "carry": {
-    "taux_directeur": 2.5,
-    "differentiel_vs_mediane_g8": -0.5,
+    "taux_directeur": 2.75,
+    "differentiel_vs_mediane_g8": -0.25,
     "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
    },
    "indice_surprise_30j": {
@@ -3822,6 +3856,27 @@
    "detail": "AUD — Taux directeur",
    "date": "2026-12-08",
    "url": null
+  },
+  {
+   "id": "src_182",
+   "source": "RSS cnbc_world",
+   "detail": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
+   "date": "2026-12-23T12:00:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html"
+  },
+  {
+   "id": "src_183",
+   "source": "RSS cnbc_world",
+   "detail": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
+   "date": "2026-12-23T12:00:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html"
+  },
+  {
+   "id": "src_184",
+   "source": "RSS investinglive",
+   "detail": "investingLive European session wrap: All eyes on the final US inflation test before Christmas",
+   "date": "2026-12-23T12:37:12+00:00",
+   "url": "https://investinglive.com/news/investinglive-european-session-wrap-all-eyes-on-the-final-us-inflation-test-before-christmas/"
   }
  ],
  "donnees_non_rafraichies": [

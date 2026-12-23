@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-23T12:31:51+00:00",
+ "genere_le": "2026-12-23T13:22:39+00:00",
  "debut_historique": "2021-10-22",
  "erreurs_collecte": [
   "EIA : 403 Client Error: Forbidden for url: https://api.eia.gov/v2/petroleum/sum/sndw/data/?api_key=***&frequency=weekly&data%5B0%5D=value&facets%5Bseries%5D%5B%5D=WCESTUS1&facets%5Bseries%5D%5B%5D=WCR"
@@ -1890,15 +1890,15 @@
      "devise": "EUR",
      "cellules": {
       "taux_directeur": {
-       "valeur": 2.5,
+       "valeur": 2.75,
        "unite": "%",
-       "date": "2026-12-22",
+       "date": "2026-12-23",
        "source": "FRED (ECBDFR, taux de la facilité de dépôt de la BCE)",
        "frequence": "quotidien",
        "raison": null,
-       "var_1s": 0.0,
-       "var_4s": 0.0,
-       "percentile_5a": 61,
+       "var_1s": 25.0,
+       "var_4s": 25.0,
+       "percentile_5a": 63,
        "n_5a": 262,
        "raison_percentile": null,
        "note": null
@@ -1917,7 +1917,7 @@
        "raison_percentile": null
       },
       "ecart_2a_directeur": {
-       "valeur": 57.0,
+       "valeur": 32.0,
        "raison": null,
        "source": "calcul : taux 2 ans − taux directeur du registre",
        "percentile_5a": null,
@@ -1929,7 +1929,7 @@
        "lecture": "le marché intègre des hausses"
       },
       "taux_reel": {
-       "valeur": 0.1,
+       "valeur": 0.35,
        "raison": null,
        "source": "calcul : taux directeur − CPI core a/a (registre)",
        "percentile_5a": null,
@@ -7963,7 +7963,7 @@
       },
       {
        "nom": "EUR",
-       "valeur": 2.5
+       "valeur": 2.75
       },
       {
        "nom": "GBP",
@@ -8822,30 +8822,26 @@
     {
      "id": "bce",
      "libelle": "BCE, taux de dépôt",
-     "valeur": 2.5,
-     "texte": "2,50 %",
+     "valeur": 2.75,
+     "texte": "2,75 %",
      "unite": "%",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "frequence": "quotidien",
-     "age_jours": 1,
+     "age_jours": 0,
      "source": "FRED (ECBDFR, taux de la facilité de dépôt de la BCE)",
      "raison": null,
      "variation": {
-      "valeur": 0.0,
+      "valeur": 25.0,
       "unite": "pb",
       "periode": "4 semaines",
-      "texte": "0 pb sur 4 semaines"
+      "texte": "+25 pb sur 4 semaines"
      },
-     "percentile_5a": 61,
+     "percentile_5a": 63,
      "n_5a": 262,
      "percentile_autre": null,
      "raison_percentile": null,
      "courbe": {
       "points": [
-       [
-        "2026-11-22",
-        2.5
-       ],
        [
         "2026-11-23",
         2.5
@@ -8965,6 +8961,10 @@
        [
         "2026-12-22",
         2.5
+       ],
+       [
+        "2026-12-23",
+        2.75
        ]
       ],
       "periode": "30 jours",
@@ -14454,8 +14454,8 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-23T12:31+00:00",
-   "actualites_nb_titres_lus": 82,
+   "actualites_maj": "2026-12-23T13:22+00:00",
+   "actualites_nb_titres_lus": 81,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
     "Prime de terme : modèle Kim-Wright (Fed, via FRED), États-Unis seulement.",
@@ -23865,10 +23865,10 @@
     {
      "id": "reaction_fx_jpy",
      "libelle": "Réaction USD/JPY",
-     "valeur": 161.772,
-     "texte": "161,772",
+     "valeur": 161.799,
+     "texte": "161,799",
      "unite": "niveau",
-     "date": "2026-12-23T12:28",
+     "date": "2026-12-23T13:19",
      "frequence": "quotidien",
      "age_jours": 0,
      "source": "Twelve Data (/quote)",
@@ -23986,10 +23986,10 @@
     {
      "id": "reaction_fx_chf",
      "libelle": "Réaction du CHF (force)",
-     "valeur": 1.154,
-     "texte": "1,1540",
+     "valeur": 1.1547,
+     "texte": "1,1547",
      "unite": "niveau",
-     "date": "2026-12-23T12:28",
+     "date": "2026-12-23T13:19",
      "frequence": "quotidien",
      "age_jours": 0,
      "source": "Twelve Data (/quote) (inversé : dollars pour 1 unité)",
