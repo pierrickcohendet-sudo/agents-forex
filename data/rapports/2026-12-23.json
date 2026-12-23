@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-23T21:21:17+00:00",
+  "genere_le": "2026-12-23T21:59:07+00:00",
   "appels_llm": [
    {
     "heure": "08:34",
@@ -315,40 +315,6 @@
    }
   },
   "disjoncteur": [
-   {
-    "heure": "11:22",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": false,
-    "appels_total": 4,
-    "replis_json_modele_suivant": 0,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
    {
     "heure": "12:32",
     "actif": true,
@@ -722,6 +688,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "21:59",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -734,7 +734,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-23T21:20:37+00:00",
+   "genere_le": "2026-12-23T21:58:27+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1113,22 +1113,22 @@
      },
      "source_ids": [
       "src_153",
+      "src_238",
       "src_204",
-      "src_214",
       "src_209"
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 3, Sanctions 3, Refuge (conflits) 5",
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 4, Sanctions 3, Refuge (conflits) 4",
        "source_id": "src_153"
+      },
+      {
+       "texte": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill — canal commerce (CNY, AUD, CAD, EUR)",
+       "source_id": "src_238"
       },
       {
        "texte": "Trump leaves open whether he’ll sign AI chip export control bill — canal commerce (CNY, AUD, CAD, EUR)",
        "source_id": "src_204"
-      },
-      {
-       "texte": "SpaceX just took a big step toward reusable rockets with historic double catch. Here's what analysts are saying — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_214"
       },
       {
        "texte": "China weighs rare earth export curbs as US-China chip war threatens to escalate — canal commerce (CNY, AUD, CAD, EUR)",
@@ -1334,7 +1334,7 @@
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-23T21:21:17+00:00"
+   "rafraichi_le": "2026-12-23T21:59:07+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -4423,6 +4423,41 @@
    "detail": "positions nettes non commerciales (spéculateurs)",
    "date": "2026-12-21",
    "url": null
+  },
+  {
+   "id": "src_234",
+   "source": "RSS cnbc_world",
+   "detail": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+   "date": "2026-12-23T21:47:50+00:00",
+   "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+  },
+  {
+   "id": "src_235",
+   "source": "RSS cnbc_world",
+   "detail": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
+   "date": "2026-12-23T21:37:12+00:00",
+   "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html"
+  },
+  {
+   "id": "src_236",
+   "source": "RSS cnbc_world",
+   "detail": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+   "date": "2026-12-23T21:55:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html"
+  },
+  {
+   "id": "src_237",
+   "source": "RSS cnbc_world",
+   "detail": "Why the S&P 500 and Nvidia could be headed for new lows",
+   "date": "2026-12-23T19:00:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/23/why-the-sp-500-and-nvidia-could-be-headed-for-new-lows.html"
+  },
+  {
+   "id": "src_238",
+   "source": "cnbc_world",
+   "detail": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+   "date": "2026-12-23",
+   "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
   }
  ],
  "donnees_non_rafraichies": [
