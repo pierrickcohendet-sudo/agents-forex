@@ -478,3 +478,17 @@ def test_pib_us_repli_gdpc1_meme_definition():
     ambigu = {"observations": [{"date": "2026-07-01", "value": "101.05"}, {"date": "2026-04-01", "value": "100"}]}   # 4,24 à 4,29
     assert ro.lire_fred(ambigu, "taa", True, ["2026-12-23"], "2026-12-23") is None
     assert ro.SERIES[("USD", 28)]["repli"]["serie"] == "GDPC1"
+
+
+def test_page_mois_fermee_ne_rougit_pas_les_blocs(tmp_path):
+    from core import fraicheur_blocs as fb
+    dd = tmp_path / "docs" / "data"
+    dd.mkdir(parents=True)
+    m = datetime(2026, 12, 23, 22, tzinfo=UTC)
+    (dd / "agenda.json").write_text(json.dumps({"genere_le": m.isoformat()}), encoding="utf-8")
+    src = [{"id": "ff_mois", "nom": "ForexFactory · page « mois »", "derniere_donnee": "2026-12-02",
+            "fraicheur": {"etat": "rouge", "texte": "fermée par le site (403) depuis le 03/12/2026, jamais contournée"}},
+           {"id": "ff_flux", "nom": "ForexFactory · flux", "derniere_donnee": "2026-12-23", "fraicheur": {"etat": "vert", "texte": "0 jour"}}]
+    (dd / "sources.json").write_text(json.dumps({"sources": src}), encoding="utf-8")   # lu par la branche de repli
+    d = fb.ecrire(tmp_path, {}, m)
+    assert d["blocs"]["agenda"]["etat"] == "vert" and "page « mois »" not in d["blocs"]["agenda"]["texte"]

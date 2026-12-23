@@ -197,14 +197,15 @@ def ecrire(racine: str | Path, config: dict, maintenant: datetime | None = None)
             except (OSError, ValueError):
                 pass
         sources = {s["id"]: s for s in (docs.get("sources") or {}).get("sources") or [] if not s.get("retiree")}
-        # lot V19 : page « mois » fermée (403) : elle n'alimente plus rien ; les blocs sont jugés sur leurs vraies sources
-        sources = {i: s for i, s in sources.items() if "fermée par le site" not in str((s.get("fraicheur") or {}).get("texte"))}
         if not sources:
             try:
                 sources = {s["id"]: s for s in json.loads((dossier / "sources.json").read_text(encoding="utf-8")).get("sources") or []
                            if not s.get("retiree")}
             except (OSError, ValueError):
                 sources = {}
+        # lot V19 : page « mois » fermée (403) : elle n'alimente plus rien ; les blocs sont jugés sur leurs vraies sources
+        # (la source reste rouge, avec sa raison, dans la page Sources)
+        sources = {i: s for i, s in sources.items() if "fermée par le site" not in str((s.get("fraicheur") or {}).get("texte"))}
         prev = (docs.get("agenda") or {}).get("previsions") or {}
         from core import ecritures
         donnees = {"genere_le": maintenant.isoformat(timespec="seconds"),
