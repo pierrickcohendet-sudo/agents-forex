@@ -35,9 +35,9 @@ SERIES = {
     ("USD", 79): {"api": "fred", "serie": "CPILFESL", "mode": "mm", "libelle": "BLS via FRED (CPI hors alimentation et énergie, CPILFESL, sur un mois)"},
     ("USD", 56): {"api": "fred", "serie": "UNRATE", "mode": "niveau", "libelle": "BLS via FRED (taux de chômage, UNRATE)"},
     ("USD", 66): {"api": "fred", "serie": "PAYEMS", "mode": "diff_k", "libelle": "BLS via FRED (emplois non agricoles, PAYEMS)"},
-    ("USD", 2): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
-    ("USD", 27): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
-    ("USD", 28): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)"},
+    ("USD", 2): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)", "repli": {"serie": "GDPC1", "mode": "taa", "libelle": "BEA via FRED (PIB réel GDPC1, variation trimestrielle annualisée calculée en Python, même définition que A191RL1Q225SBEA)"}},
+    ("USD", 27): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)", "repli": {"serie": "GDPC1", "mode": "taa", "libelle": "BEA via FRED (PIB réel GDPC1, variation trimestrielle annualisée calculée en Python, même définition que A191RL1Q225SBEA)"}},
+    ("USD", 28): {"api": "fred", "serie": "A191RL1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (PIB, A191RL1Q225SBEA, annualisé)", "repli": {"serie": "GDPC1", "mode": "taa", "libelle": "BEA via FRED (PIB réel GDPC1, variation trimestrielle annualisée calculée en Python, même définition que A191RL1Q225SBEA)"}},
     # lot V19 : PCE sous-jacent (sur un mois, à partir de l'indice) et indice des prix du PIB (annualisé)
     ("USD", 85): {"api": "fred", "serie": "PCEPILFE", "mode": "mm", "libelle": "BEA via FRED (PCE hors alimentation et énergie, PCEPILFE, sur un mois)"},
     ("USD", 46): {"api": "fred", "serie": "A191RI1Q225SBEA", "mode": "niveau", "trimestriel": True, "libelle": "BEA via FRED (indice des prix du PIB, A191RI1Q225SBEA, annualisé)"},
@@ -188,6 +188,17 @@ def lire_fred(reponse: dict, mode: str = "niveau", trimestriel: bool = True, vin
         if len(obs) < 2:
             return None
         v = round((v / float(obs[-2]["value"]) - 1) * 100, 1) if mode == "mm" else round(v - float(obs[-2]["value"]), 0)
+    elif mode == "taa":   # variation trimestrielle annualisée depuis les niveaux (définition du BEA)
+        if len(obs) < 2:
+            return None
+        def bornes(txt):   # niveau publié arrondi à sa dernière décimale : intervalle de la vraie valeur
+            demi = 0.5 * 10 ** -(len(txt.split(".")[1]) if "." in txt else 0)
+            return float(txt) - demi, float(txt) + demi
+        (c0, c1), (p0, p1) = bornes(o["value"]), bornes(obs[-2]["value"])
+        bas, haut = (((c0 / p1) ** 4 - 1) * 100), (((c1 / p0) ** 4 - 1) * 100)
+        if round(bas, 1) != round(haut, 1):   # l'arrondi au dixième dépend de décimales non publiées : pas de chiffre douteux
+            return None
+        v = round(((v / float(obs[-2]["value"])) ** 4 - 1) * 100, 1)
     elif mode == "aa":
         an = {x["date"]: float(x["value"]) for x in obs}.get(f"{int(o['date'][:4]) - 1:04d}{o['date'][4:]}")
         if an is None:
@@ -366,14 +377,22 @@ def lire_spec(spec: dict, e: dict, config: dict, session, cache: dict) -> tuple[
         if not cle:
             raise so.SourceRefusee("FRED_API_KEY absente")
         # millésime du jour de publication (ALFRED) : premier millésime FRED à partir de ce jour, valeurs telles qu'à ce jour-là
-        vint = (session.get("https://api.stlouisfed.org/fred/series/vintagedates", timeout=30,
-                            params={"series_id": spec["serie"], "api_key": cle, "file_type": "json",
-                                    "realtime_start": e["date_paris"]}).json() or {}).get("vintage_dates") or []
-        v0 = next((d for d in sorted(vint) if d >= e["date_paris"]), None)
+        def millesime(serie):
+            vint = (session.get("https://api.stlouisfed.org/fred/series/vintagedates", timeout=30,
+                                params={"series_id": serie, "api_key": cle, "file_type": "json",
+                                        "realtime_start": e["date_paris"]}).json() or {}).get("vintage_dates") or []
+            return next((d for d in sorted(vint) if d >= e["date_paris"]), None)
+        serie = spec["serie"]
+        v0 = millesime(serie)
+        if v0 is None and spec.get("repli"):   # lot V19 : même définition calculée depuis une série déjà mise à jour
+            r = spec["repli"]
+            v0 = millesime(r["serie"])
+            if v0 is not None:
+                serie, mode, libelle = r["serie"], r["mode"], r["libelle"]
         if v0 is None:
             return {"valeur": 0.0, "periode": None, "publie_le": None, "verifier_periode": True}, libelle, mode
         rep = session.get("https://api.stlouisfed.org/fred/series/observations", timeout=30,
-                          params={"series_id": spec["serie"], "api_key": cle, "file_type": "json", "sort_order": "desc", "limit": 14,
+                          params={"series_id": serie, "api_key": cle, "file_type": "json", "sort_order": "desc", "limit": 14,
                                   "realtime_start": v0, "realtime_end": v0})
         lecture = lire_fred(rep.json(), mode, bool(spec.get("trimestriel")), [v0], e["date_paris"])
     elif spec["api"] == "abs":
@@ -451,8 +470,10 @@ def raisons_non_lus(agenda: dict, essais: dict | None, maintenant: datetime) -> 
                 continue
             spec = SERIES.get((e.get("devise"), e.get("ff_ebase")))
             if spec:
-                n = int(((essais or {}).get(str(e.get("ff_id"))) or {}).get("n") or 0)
-                e["raison_reel"] = (f"{spec['libelle']} : réel pas encore publié à la source"
+                x = (essais or {}).get(str(e.get("ff_id")))
+                n = int((x.get("n") if isinstance(x, dict) else x) or 0)
+                nom_source = spec.get("libelle") or f"source officielle ({spec.get('cle') or spec.get('api')})"
+                e["raison_reel"] = (f"{nom_source} : réel pas encore publié à la source"
                                     + (f" ({n} lecture{'s' if n > 1 else ''} sans la valeur du jour)" if n else " (lecture au prochain run)"))
             else:
                 e["raison_reel"] = raison_sans_source(e.get("devise"), e.get("ff_ebase")) if e.get("ff_ebase") is not None \
@@ -536,8 +557,15 @@ def completer(agenda: dict, racine: str | Path, config: dict, maintenant: dateti
             bilan["appliques"].append(f"{e['devise']} {e.get('evenement_en')} : {valeur} ({libelle})")
         except Exception as exc:  # noqa: BLE001 — une source en échec : ForexFactory reste le secours
             bilan["erreurs"].append(f"{e.get('devise')} {e.get('evenement_en')} : {str(exc)[:120]}")
-    raisons_non_lus(agenda, essais, maintenant)
-    suivi = suivre(dict(memoire.get("suivi") or {}), agenda, faits, maintenant)
+    try:   # annotations seulement : une erreur ici ne doit jamais empêcher d'enregistrer la mémoire
+        raisons_non_lus(agenda, essais, maintenant)
+    except Exception as exc:  # noqa: BLE001
+        bilan["erreurs"].append(f"raisons « non lu » : {type(exc).__name__}: {exc}")
+    try:
+        suivi = suivre(dict(memoire.get("suivi") or {}), agenda, faits, maintenant)
+    except Exception as exc:  # noqa: BLE001
+        bilan["erreurs"].append(f"suivi des réels : {type(exc).__name__}: {exc}")
+        suivi = memoire.get("suivi") or {}
     if cands or bilan["appliques"] or not mem_chemin.exists() or suivi != (memoire.get("suivi") or {}):
         mem_chemin.parent.mkdir(parents=True, exist_ok=True)
         mem_chemin.write_text(json.dumps({"faits": faits, "essais": essais, "suivi": suivi}, ensure_ascii=False, indent=1), encoding="utf-8")

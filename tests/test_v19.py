@@ -395,9 +395,12 @@ def test_publication_passee_sans_reel_non_lu_avec_raison():
     ag = {"jours": [{"evenements": [
         {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 9, "iso_utc": "2026-12-23T13:30+00:00"},
         {"type": "Chiffre", "devise": "USD", "ff_ebase": 208, "ff_id": 8, "iso_utc": "2026-12-23T15:00+00:00"},
-        {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 7, "iso_utc": "2026-12-24T13:30+00:00"}]}]}
-    ro.raisons_non_lus(ag, {"9": {"n": 2}}, m)
-    a, b, c = ag["jours"][0]["evenements"]
+        {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 7, "iso_utc": "2026-12-24T13:30+00:00"},
+        # entrée « officielle » de SERIES sans libellé (bug du 23/12 : KeyError, mémoire non enregistrée)
+        {"type": "Chiffre", "devise": "GBP", "ff_ebase": 82, "ff_id": 6, "iso_utc": "2026-12-23T07:00+00:00"}]}]}
+    ro.raisons_non_lus(ag, {"9": 2}, m)   # la mémoire garde le nombre d'essais (entier)
+    a, b, c, g = ag["jours"][0]["evenements"]
+    assert g["raison_reel"].startswith("source officielle (GBP|cpi)")
     assert a["raison_reel"].startswith("BEA via FRED") or "FRED" in a["raison_reel"]
     assert "2 lectures sans la valeur du jour" in a["raison_reel"]
     assert b["raison_reel"].startswith("indice privé (Conference Board)") and "raison_reel" not in c
@@ -466,3 +469,12 @@ def test_recit_refuse_reecrit_au_prochain_run_sans_appel_en_plus(tmp_path):
     # au run suivant le même jour : pas de nouvelle tentative
     out2 = doc.rediger(d, tmp_path, datetime(2026, 12, 22, 22, tzinfo=UTC), llm=Faux(), secours=None)
     assert all("réécrit" not in out2["redaction"]["journal"][g]["motif"] for g in ("g1", "g2"))
+
+
+def test_pib_us_repli_gdpc1_meme_definition():
+    obs = {"observations": [{"date": "2026-07-01", "value": "24663.36"}, {"date": "2026-04-01", "value": "24408.011"}]}
+    l = ro.lire_fred(obs, "taa", True, ["2026-12-23"], "2026-12-23")
+    assert l["valeur"] == 4.3 and l["periode"] == "2026-Q3" and l["publie_le"] == "2026-12-23"   # 4,2508 ± 0,0001
+    ambigu = {"observations": [{"date": "2026-07-01", "value": "101.05"}, {"date": "2026-04-01", "value": "100"}]}   # 4,24 à 4,29
+    assert ro.lire_fred(ambigu, "taa", True, ["2026-12-23"], "2026-12-23") is None
+    assert ro.SERIES[("USD", 28)]["repli"]["serie"] == "GDPC1"
