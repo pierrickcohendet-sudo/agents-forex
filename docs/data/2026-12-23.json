@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-23T18:20:47+00:00",
+  "genere_le": "2026-12-23T19:20:39+00:00",
   "appels_llm": [
    {
     "heure": "08:34",
@@ -315,40 +315,6 @@
    }
   },
   "disjoncteur": [
-   {
-    "heure": "08:58",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": true,
-    "appels_total": 17,
-    "replis_json_modele_suivant": 0,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": true,
-      "cause": "3 échecs consécutifs — 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:",
-      "ouvert_a_l_appel": 3,
-      "echecs_consecutifs": 5,
-      "ignores": 4
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
    {
     "heure": "09:32",
     "actif": true,
@@ -722,6 +688,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "19:21",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-23-quotidien-43f65bc6466181a3bd92df29050899dd"
@@ -735,7 +735,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-23T18:20:07+00:00",
+   "genere_le": "2026-12-23T19:19:59+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1240,27 +1240,27 @@
       "justification": ""
      },
      "source_ids": [
-      "src_011",
-      "src_012",
+      "src_215",
+      "src_216",
       "src_158",
       "src_159"
      ],
      "donnees_calculees": [
       {
-       "texte": "WTI 77.73 $ le 2026-12-15 (-7.7 % sur 7 j)",
-       "source_id": "src_011",
+       "texte": "WTI 86.64 $ le 2026-12-22 (+11.5 % sur 7 j)",
+       "source_id": "src_215",
        "indicateur": "wti",
-       "valeur": 77.73,
-       "date": "2026-12-15",
+       "valeur": 86.64,
+       "date": "2026-12-22",
        "neutralise": false
       },
       {
-       "texte": "Brent 83.33 $ le 2026-12-15 (-17.8 % sur 7 j)",
-       "source_id": "src_012",
+       "texte": "Brent 93.05 $ le 2026-12-22 (+11.7 % sur 7 j) — au-delà du seuil mais neutralisé : série heurtée (+8,4 % le 17/12 en une séance, chiffres EIA/FRED officiels)",
+       "source_id": "src_216",
        "indicateur": "brent",
-       "valeur": 83.33,
-       "date": "2026-12-15",
-       "neutralise": false
+       "valeur": 93.05,
+       "date": "2026-12-22",
+       "neutralise": true
       },
       {
        "texte": "USD balance commerciale -105.0B (2026-11-04)",
@@ -1335,7 +1335,7 @@
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
-   "rafraichi_le": "2026-12-23T18:20:47+00:00"
+   "rafraichi_le": "2026-12-23T19:20:39+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -2261,12 +2261,12 @@
     {
      "indicateur": "petrole_contexte",
      "nom": "Pétrole WTI (contexte)",
-     "valeur": 77.73,
+     "valeur": 86.64,
      "prevision": null,
      "precedent": 79.19,
      "source": "FRED",
-     "date": "2026-12-15",
-     "anciennete_jours": 8,
+     "date": "2026-12-22",
+     "anciennete_jours": 1,
      "note": ""
     }
    ],
@@ -4291,6 +4291,48 @@
    "detail": "SpaceX just took a big step toward reusable rockets with historic double catch. ",
    "date": "2026-12-23",
    "url": "https://www.cnbc.com/2026/12/23/spacex-historic-double-catch-analyst-reaction.html"
+  },
+  {
+   "id": "src_215",
+   "source": "FRED",
+   "detail": "petrole_wti (DCOILWTICO)",
+   "date": "2026-12-22",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+   "id": "src_216",
+   "source": "FRED",
+   "detail": "petrole_brent (DCOILBRENTEU)",
+   "date": "2026-12-22",
+   "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+  },
+  {
+   "id": "src_217",
+   "source": "RSS cnbc_world",
+   "detail": "S&P 500 gains, shaking off a hot inflation report, as markets look to continue year-end rebound: Live updates",
+   "date": "2026-12-23T19:08:35+00:00",
+   "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_218",
+   "source": "RSS cnbc_world",
+   "detail": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
+   "date": "2026-12-23T18:50:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html"
+  },
+  {
+   "id": "src_219",
+   "source": "RSS cnbc_world",
+   "detail": "Stocks making the biggest moves midday: Hub Group, Disney, Anthropic, FTAI Aviation & more",
+   "date": "2026-12-23T18:21:09+00:00",
+   "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html"
+  },
+  {
+   "id": "src_220",
+   "source": "RSS investinglive",
+   "detail": "US Treasury sells $24 billion of 5-year TIPS at a high yield of 2.712%",
+   "date": "2026-12-23T18:13:09+00:00",
+   "url": "https://investinglive.com/news/us-treasury-sells-24-billion-of-5-year-tips-at-a-high-yield-of-2-712/"
   }
  ],
  "donnees_non_rafraichies": [
@@ -5988,7 +6030,6 @@
  "graphiques_marche": {
   "wti": {
    "dates": [
-    "2026-01-02",
     "2026-01-09",
     "2026-01-16",
     "2026-01-23",
@@ -6018,10 +6059,6 @@
     "2026-07-10",
     "2026-07-17",
     "2026-07-24",
-    "2026-07-27",
-    "2026-07-28",
-    "2026-07-29",
-    "2026-07-30",
     "2026-07-31",
     "2026-08-03",
     "2026-08-04",
@@ -6117,10 +6154,14 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22"
    ],
    "valeurs": [
-    57.21,
     58.96,
     59.4,
     60.7,
@@ -6150,10 +6191,6 @@
     72.45,
     83.43,
     91.74,
-    84.25,
-    80.91,
-    86.08,
-    85.15,
     86.16,
     81.96,
     77.33,
@@ -6249,13 +6286,17 @@
     83.75,
     79.0,
     79.19,
-    77.73
+    77.73,
+    80.1,
+    83.67,
+    83.67,
+    84.47,
+    86.64
    ],
    "source_canonique": "wti"
   },
   "brent": {
    "dates": [
-    "2026-01-09",
     "2026-01-16",
     "2026-01-23",
     "2026-01-30",
@@ -6284,10 +6325,6 @@
     "2026-07-10",
     "2026-07-17",
     "2026-07-24",
-    "2026-07-27",
-    "2026-07-28",
-    "2026-07-29",
-    "2026-07-30",
     "2026-07-31",
     "2026-08-03",
     "2026-08-04",
@@ -6384,10 +6421,14 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22"
    ],
    "valeurs": [
-    65.11,
     66.97,
     68.16,
     72.25,
@@ -6416,10 +6457,6 @@
     74.34,
     85.01,
     100.31,
-    91.82,
-    85.51,
-    91.95,
-    91.91,
     96.95,
     88.9,
     86.47,
@@ -6516,7 +6553,12 @@
     90.83,
     84.37,
     84.28,
-    83.33
+    83.33,
+    85.39,
+    92.59,
+    90.39,
+    92.01,
+    93.05
    ],
    "source_canonique": "brent"
   },
@@ -7113,6 +7155,7 @@
    "tableau macro : EUR/CPI core annuel : publication manquée (prévue le 17/12, aucun « réel » reçu)",
    "tableau macro : GBP/CPI core annuel : publication manquée (prévue le 16/12, aucun « réel » reçu)",
    "tableau macro : EUR/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
+   "tableau macro : GBP/PIB trimestriel : publication manquée (prévue le 22/12, aucun « réel » reçu)",
    "tableau macro : JPY/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
    "tableau macro : NZD/PIB trimestriel : publication manquée (prévue le 16/12, aucun « réel » reçu)",
    "tableau macro : EUR/PMI manufacturier : publication manquée (prévue le 16/12, aucun « réel » reçu)",
@@ -7124,8 +7167,7 @@
    "tableau macro : GBP/PMI services : publication manquée (prévue le 03/12, aucun « réel » reçu)",
    "tableau macro : CAD/PMI services : publication manquée (prévue le 04/12, aucun « réel » reçu)",
    "tableau macro : AUD/PMI services : publication manquée (prévue le 15/12, aucun « réel » reçu)",
-   "tableau macro : EUR/Taux de chômage : publication manquée (prévue le 02/12, aucun « réel » reçu)",
-   "tableau macro : GBP/Taux de chômage : publication manquée (prévue le 15/12, aucun « réel » reçu)"
+   "tableau macro : EUR/Taux de chômage : publication manquée (prévue le 02/12, aucun « réel » reçu)"
   ],
   "indice_surprise_30j": {
    "USD": {
