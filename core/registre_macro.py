@@ -96,9 +96,16 @@ def _case(registre: dict, indicateur: str, devise: str) -> dict:
 def _archiver(case: dict, ancien: dict | None) -> None:
     if not ancien or ancien.get("origine") == "precedent_ff" and not ancien.get("date_pub"):
         return
-    case["historique"].append({k: ancien.get(k) for k in
-                               ("valeur", "date_pub", "consensus", "surprise", "source")})
-    del case["historique"][:-MAX_HISTORIQUE]
+    entree = {k: ancien.get(k) for k in ("valeur", "date_pub", "consensus", "surprise", "source")}
+    # lot V19 : jamais deux fois la même publication (même date, même valeur) ; celle qui a un consensus est gardée
+    h = case["historique"]
+    meme = [x for x in h if x.get("date_pub") == entree["date_pub"] and x.get("valeur") == entree["valeur"]]
+    if meme:
+        if entree.get("consensus") and not any(x.get("consensus") for x in meme):
+            h[h.index(meme[0])] = entree
+        return
+    h.append(entree)
+    del h[:-MAX_HISTORIQUE]
 
 
 def integrer_evenements(registre: dict, evenements: list[dict], cfg_tm: dict,
@@ -201,6 +208,14 @@ def integrer_reels_officiels(registre: dict, evenements: list[dict], cfg_tm: dic
     comme une publication ForexFactory (même correspondance de cases) ; la source officielle est gardée. Une publication
     plus ancienne que la case est ignorée (_integrer_publication). -> publications intégrées."""
     n = 0
+    for case in (registre.get("cases") or {}).values():   # lot V19 : doublons laissés par la boucle du 16 au 23/12
+        h, vus = case.get("historique") or [], {}
+        for x in h:
+            k = (x.get("date_pub"), x.get("valeur"))
+            if k not in vus or (x.get("consensus") and not vus[k].get("consensus")):
+                vus[k] = x
+        if len(vus) < len(h):
+            case["historique"] = sorted(vus.values(), key=lambda x: str(x.get("date_pub")))
     for indicateur, par_devise in (cfg_tm.get("correspondances") or {}).items():
         if indicateur == "taux_directeur":
             continue
@@ -466,7 +481,9 @@ def integrer_officielles(registre: dict, collecte: dict, tolerance: float = 0.05
         publie_off = str(v.get("publie_le") or "")
         if a.get("valeur_num") is not None and publie_ff and publie_off and _jours_entre(publie_off, publie_ff) > 3:
             continue   # ForexFactory a déjà une publication plus récente que la dernière mise à jour officielle
-        if a.get("valeur_num") is not None and not a.get("origine"):
+        # lot V19 : un réel lu à la source officielle avec son consensus (origine « reel_officiel ») est confirmé, pas
+        # remplacé par la lecture mensuelle sans consensus (sinon sa surprise disparaît et l'historique se remplit de doublons)
+        if a.get("valeur_num") is not None and a.get("origine") in (None, "reel_officiel"):
             if abs(float(a["valeur_num"]) - float(v["valeur"])) <= tolerance:
                 a["statut_valeur"] = "confirmé"
                 a["source_officielle"] = v["source"]

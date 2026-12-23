@@ -492,3 +492,24 @@ def test_page_mois_fermee_ne_rougit_pas_les_blocs(tmp_path):
     (dd / "sources.json").write_text(json.dumps({"sources": src}), encoding="utf-8")   # lu par la branche de repli
     d = fb.ecrire(tmp_path, {}, m)
     assert d["blocs"]["agenda"]["etat"] == "vert" and "page « mois »" not in d["blocs"]["agenda"]["texte"]
+
+
+def test_lecture_mensuelle_officielle_confirme_le_reel_officiel_sans_effacer_sa_surprise():
+    """Bug vu en ligne le 23/12 : l'IPC GBP du 17/12 (consensus 3,5 %) remplacé par la lecture ONS du mois, sans
+    consensus, puis réintégré à chaque run : surprise perdue (GBP « n/d ») et historique rempli de doublons."""
+    from core import registre_macro as rm, controles_macro as cm
+    tm = {"correspondances": {"cpi": {"GBP": {"ff": [{"id": 82}]}}}, "ordre_devises": ["GBP"],
+          "indicateurs": {"cpi": {"poids_surprise": 3, "echelle_surprise": 0.1}}}
+    reg = {"cases": {}}
+    rm._case(reg, "cpi", "GBP")["historique"] = [{"valeur": "3.6%", "date_pub": "2026-12-16", "consensus": None, "source": "ONS"}] * 3
+    ev = ro.evenements_registre({"9": {"valeur": "3.6%", "source": "ONS (D7G7)", "date": "2026-12-17", "devise": "GBP", "nom": "CPI y/y",
+                                       "ebase": 82, "consensus": "3.5%", "impact": "fort", "iso_utc": "2026-12-17T07:00:00+00:00"}})
+    collecte = {"valeurs": {"GBP|cpi": {"valeur": 3.6, "periode": "2026-11", "publie_le": "2026-12-16", "source": "ONS (D7G7, IPC sur un an)"}}}
+    for _ in range(3):   # trois runs
+        rm.integrer_reels_officiels(reg, ev, tm)
+        rm.integrer_officielles(reg, collecte)
+    c = reg["cases"]["GBP|cpi"]
+    assert c["actuel"]["consensus"] == "3.5%" and c["actuel"]["statut_valeur"] == "confirmé"
+    assert len([x for x in c["historique"] if x["date_pub"] == "2026-12-16"]) == 1
+    i = cm.indice_surprise(reg, tm, datetime(2026, 12, 23).date())["GBP"]
+    assert i["n"] == 1 and i.get("indice_brut") is not None                  # la surprise compte (n/d : moins de 3)
