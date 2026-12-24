@@ -1,14 +1,14 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-23T21:59:58+00:00",
+ "genere_le": "2026-12-24T09:00:15+00:00",
  "sources": {
-  "rapport": "2026-12-23T21:59:07+00:00",
-  "tableau_macro": "2026-12-23T21:55:09+00:00"
+  "rapport": "2026-12-24T08:50:10+00:00",
+  "tableau_macro": "2026-12-24T08:16:48+00:00"
  },
  "regime": {
-  "biais": "neutre",
-  "libelle": "Neutre",
-  "ecart_points": null,
+  "biais": "risk_off",
+  "libelle": "Risk Off",
+  "ecart_points": -12.0,
   "seuil_points": 5.0,
   "devises_risque": [
    "AUD",
@@ -21,14 +21,14 @@
    "USD"
   ],
   "explication": "Écart entre le score de confluence moyen des devises « risque » et celui des devises « refuge » (calcul Python) : au-delà du seuil, Risk On ; en deçà de son opposé, Risk Off ; sinon Neutre.",
-  "driver": "Régime de risque global : neutre (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
-  "relecture": "non_evalue",
-  "date_rapport": "2026-12-23",
-  "maj": "2026-12-23T21:59:07+00:00",
+  "driver": "Régime de risque global : aversion au risque (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
+  "relecture": "a_revoir",
+  "date_rapport": "2026-12-24",
+  "maj": "2026-12-24T08:50:10+00:00",
   "type_rapport": "quotidien",
   "nb_devises": 9,
-  "nb_devises_disponibles": 0,
-  "notion_url": "https://app.notion.com/p/FX-2026-12-23-quotidien-43f65bc6466181a3bd92df29050899dd",
+  "nb_devises_disponibles": 9,
+  "notion_url": "https://app.notion.com/p/Rapport-du-jour-2026-12-24-courte-44065bc6466181318178ef041db37ae1",
   "notion_page_du_jour": true
  },
  "colonnes_cles": [
@@ -127,38 +127,43 @@
      "raison": null
     },
     "rendement_2a": {
-     "texte": "4,86 %",
-     "valeur_num": 4.86,
-     "date": "2026-12-21",
+     "texte": "4,85 %",
+     "valeur_num": 4.85,
+     "date": "2026-12-22",
      "source": "FRED (DGS2)",
      "consensus": null,
      "surprise": null,
-     "precedent": "4,72 %",
+     "precedent": "4,67 %",
      "manuel": false,
      "etat": "valeur",
      "raison": null
     },
     "indice_surprise": {
      "texte": "+0,2",
-     "valeur_num": 0.2,
+     "valeur_num": 0.18,
      "tendance": "baisse",
-     "n": 7,
+     "n": 8,
      "etat": "valeur",
      "source": "calcul Python (registre macro, 30 j)",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "raison": null
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "92",
+     "valeur_num": 92,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Haussier",
+     "valeur_num": 92,
+     "code": "haussier",
+     "etat": "valeur",
+     "profil": "off",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -215,13 +220,13 @@
      "raison": null
     },
     "rendement_2a": {
-     "texte": "3,06 %",
-     "valeur_num": 3.06,
-     "date": "2026-12-22",
+     "texte": "3,07 %",
+     "valeur_num": 3.07,
+     "date": "2026-12-23",
      "source": "Bundesbank (Allemagne 2 ans)",
      "consensus": null,
      "surprise": null,
-     "precedent": "2,95 %",
+     "precedent": "2,93 %",
      "manuel": false,
      "etat": "valeur",
      "raison": null
@@ -233,16 +238,21 @@
      "raison": "aucune publication avec consensus sur 30 jours"
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "18",
+     "valeur_num": 18,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 18,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "neutre",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -267,8 +277,8 @@
      "valeur_num": 3.6,
      "date": "2026-12-16",
      "source": "ONS (D7G7, IPC sur un an)",
-     "consensus": null,
-     "surprise": null,
+     "consensus": "3,7 %",
+     "surprise": "▼",
      "precedent": "3,6 %",
      "manuel": false,
      "etat": "valeur",
@@ -279,8 +289,8 @@
      "valeur_num": 4.7,
      "date": "2026-12-15",
      "source": "ONS (MGSX, taux de chômage)",
-     "consensus": null,
-     "surprise": null,
+     "consensus": "4,6 %",
+     "surprise": "▲",
      "precedent": "4,6 %",
      "manuel": false,
      "etat": "valeur",
@@ -311,22 +321,31 @@
      "raison": null
     },
     "indice_surprise": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "aucune publication avec consensus sur 30 jours"
+     "texte": "-0,2",
+     "valeur_num": -0.19,
+     "tendance": "baisse",
+     "n": 4,
+     "etat": "valeur",
+     "source": "calcul Python (registre macro, 30 j)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "38",
+     "valeur_num": 38,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 38,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "neutre",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -383,9 +402,9 @@
      "raison": null
     },
     "rendement_2a": {
-     "texte": "1,87 %",
-     "valeur_num": 1.87,
-     "date": "2026-12-22",
+     "texte": "1,88 %",
+     "valeur_num": 1.88,
+     "date": "2026-12-23",
      "source": "Ministère des Finances du Japon (JGB 2 ans)",
      "consensus": null,
      "surprise": null,
@@ -401,16 +420,21 @@
      "raison": "aucune publication avec consensus sur 30 jours"
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "28",
+     "valeur_num": 28,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 28,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "off",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -476,7 +500,7 @@
      "precedent": null,
      "manuel": false,
      "etat": "absent",
-     "raison": "BNS (rendements de la Confédération, 2 ans, mensuel) : série arrêtée au 07/2025 (510 jours), jamais présentée comme fraîche ; dernière publication du cube : 01/09/2025"
+     "raison": "BNS (rendements de la Confédération, 2 ans, mensuel) : série arrêtée au 07/2025 (511 jours), jamais présentée comme fraîche ; dernière publication du cube : 01/09/2025"
     },
     "indice_surprise": {
      "texte": "n/d",
@@ -485,16 +509,21 @@
      "raison": "aucune publication avec consensus sur 30 jours"
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "28",
+     "valeur_num": 28,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 28,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "off",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -519,8 +548,8 @@
      "valeur_num": -0.6,
      "date": "2026-12-14",
      "source": "Statistique Canada (IPC, vecteur 41690973, M/M)",
-     "consensus": null,
-     "surprise": null,
+     "consensus": "-0,4 %",
+     "surprise": "▼",
      "precedent": "0,2 % [m/m]",
      "manuel": false,
      "etat": "valeur",
@@ -531,8 +560,8 @@
      "valeur_num": 6.4,
      "date": "2026-12-04",
      "source": "Statistique Canada (EPA, taux de chômage, vecteur 2062815)",
-     "consensus": null,
-     "surprise": null,
+     "consensus": "6,7 %",
+     "surprise": "▼",
      "precedent": "6,7 %",
      "manuel": false,
      "etat": "valeur",
@@ -551,38 +580,43 @@
      "raison": null
     },
     "rendement_2a": {
-     "texte": "3,29 %",
-     "valeur_num": 3.29,
-     "date": "2026-12-21",
+     "texte": "3,28 %",
+     "valeur_num": 3.28,
+     "date": "2026-12-22",
      "source": "Banque du Canada (Valet, 2 ans)",
      "consensus": null,
      "surprise": null,
-     "precedent": "3,14 %",
+     "precedent": "3,13 %",
      "manuel": false,
      "etat": "valeur",
      "raison": null
     },
     "indice_surprise": {
-     "texte": "-0,4",
-     "valeur_num": -0.44,
-     "tendance": "stable",
-     "n": 3,
+     "texte": "-0,2",
+     "valeur_num": -0.22,
+     "tendance": "hausse",
+     "n": 6,
      "etat": "valeur",
      "source": "calcul Python (registre macro, 30 j)",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "raison": null
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "38",
+     "valeur_num": 38,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 38,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "on",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -657,20 +691,25 @@
      "n": 6,
      "etat": "valeur",
      "source": "calcul Python (registre macro, 30 j)",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "raison": null
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "44",
+     "valeur_num": 44,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Neutre",
+     "valeur_num": 44,
+     "code": "neutre",
+     "etat": "valeur",
+     "profil": "on",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -736,7 +775,7 @@
      "precedent": null,
      "manuel": false,
      "etat": "absent",
-     "raison": "RBNZ (tableau B2) : accès automatisé refusé (403) le 23/12/2026, jamais contourné"
+     "raison": "RBNZ (tableau B2) : accès automatisé refusé (403) le 24/12/2026, jamais contourné"
     },
     "indice_surprise": {
      "texte": "n/d",
@@ -745,16 +784,21 @@
      "raison": "aucune publication avec consensus sur 30 jours"
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "30",
+     "valeur_num": 30,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 30,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "on",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -829,16 +873,21 @@
      "raison": "aucune publication avec consensus sur 30 jours"
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "51",
+     "valeur_num": 51,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-24",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Neutre",
+     "valeur_num": 51,
+     "code": "neutre",
+     "etat": "valeur",
+     "profil": "neutre",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   }
@@ -943,15 +992,15 @@
      "pib": {
       "texte": "4,3 %",
       "valeur_num": 4.3,
-      "date": "2026-11-25",
-      "source": "ForexFactory",
-      "consensus": "3,5 %",
-      "surprise": "▲",
-      "precedent": "3,4 %",
+      "date": "2026-12-23",
+      "source": "BEA via FRED (PIB réel GDPC1, variation trimestrielle annualisée calculée en Python, même définition que A191RL1Q225SBEA)",
+      "consensus": "4,3 %",
+      "surprise": "=",
+      "precedent": "4,3 %",
       "manuel": false,
       "etat": "valeur",
       "raison": null,
-      "z": 2.67
+      "z": 0.0
      },
      "pmi_manufacturier": {
       "texte": "55,4",
@@ -1033,12 +1082,12 @@
      }
     },
     "indice_30j": {
-     "indice": 0.2,
+     "indice": 0.18,
      "precedent": 0.87,
      "tendance": "baisse",
-     "n": 7,
-     "derniere": "2026-12-16",
-     "texte": "+0,2 ▼ (7 publications, dernière le 16/12)",
+     "n": 8,
+     "derniere": "2026-12-23",
+     "texte": "+0,2 ▼ (8 publications, dernière le 23/12)",
      "rang": 2
     }
    },
@@ -1185,7 +1234,7 @@
      "indice_brut": -1.05,
      "raison": "aucune publication depuis 10 jours ouvrés (dernière le 01/12)",
      "texte": "n/d (aucune publication depuis 10 jours ouvrés (dernière le 01/12))",
-     "rang": 4
+     "rang": 5
     }
    },
    {
@@ -1209,13 +1258,13 @@
       "valeur_num": 3.6,
       "date": "2026-12-16",
       "source": "ONS (D7G7, IPC sur un an)",
-      "consensus": null,
-      "surprise": null,
+      "consensus": "3,7 %",
+      "surprise": "▼",
       "precedent": "3,6 %",
       "manuel": false,
       "etat": "valeur",
-      "raison": "pas de consensus publié pour cette publication",
-      "z": null
+      "raison": null,
+      "z": -1.0
      },
      "cpi_core": {
       "texte": "2,8 %",
@@ -1274,13 +1323,13 @@
       "valeur_num": 4.7,
       "date": "2026-12-15",
       "source": "ONS (MGSX, taux de chômage)",
-      "consensus": null,
-      "surprise": null,
+      "consensus": "4,6 %",
+      "surprise": "▲",
       "precedent": "4,6 %",
       "manuel": false,
       "etat": "valeur",
-      "raison": "pas de consensus publié pour cette publication",
-      "z": null
+      "raison": null,
+      "z": -1.0
      },
      "emploi": {
       "texte": "33,2K [équiv. claimants]",
@@ -1323,15 +1372,13 @@
      }
     },
     "indice_30j": {
-     "indice": null,
+     "indice": -0.19,
      "precedent": 0.1,
-     "tendance": "n/d",
-     "n": 2,
+     "tendance": "baisse",
+     "n": 4,
      "derniere": "2026-12-18",
-     "indice_brut": 1.15,
-     "raison": "2 publications avec consensus sur 30 j (moins de 3)",
-     "texte": "n/d (2 publications avec consensus sur 30 j (moins de 3))",
-     "rang": 5
+     "texte": "-0,2 ▼ (4 publications, dernière le 18/12)",
+     "rang": 3
     }
    },
    {
@@ -1472,11 +1519,11 @@
      "indice": null,
      "precedent": 0.22,
      "tendance": "n/d",
-     "n": 3,
+     "n": 2,
      "derniere": "2026-11-29",
-     "indice_brut": 0.16,
-     "raison": "aucune publication depuis 10 jours ouvrés (dernière le 29/11)",
-     "texte": "n/d (aucune publication depuis 10 jours ouvrés (dernière le 29/11))",
+     "indice_brut": 0.14,
+     "raison": "2 publications avec consensus sur 30 j (moins de 3)",
+     "texte": "n/d (2 publications avec consensus sur 30 j (moins de 3))",
      "rang": 6
     }
    },
@@ -1647,13 +1694,13 @@
       "valeur_num": -0.6,
       "date": "2026-12-14",
       "source": "Statistique Canada (IPC, vecteur 41690973, M/M)",
-      "consensus": null,
-      "surprise": null,
+      "consensus": "-0,4 %",
+      "surprise": "▼",
       "precedent": "0,2 % [m/m]",
       "manuel": false,
       "etat": "valeur",
-      "raison": "pas de consensus publié pour cette publication",
-      "z": null
+      "raison": null,
+      "z": -2.0
      },
      "cpi_core": {
       "texte": "2,0 % [médian]",
@@ -1669,17 +1716,17 @@
       "z": -1.0
      },
      "pib": {
-      "texte": "-0,3 % [m/m]",
-      "valeur_num": -0.3,
-      "date": "2026-11-30",
-      "source": "ForexFactory",
-      "consensus": "-0,1 %",
-      "surprise": "▼",
-      "precedent": "0,0 % [m/m]",
+      "texte": "0,2 % [m/m]",
+      "valeur_num": 0.2,
+      "date": "2026-12-23",
+      "source": "Statistique Canada (PIB mensuel, vecteur 65201210, M/M)",
+      "consensus": "0,2 %",
+      "surprise": "=",
+      "precedent": "-0,3 % [m/m]",
       "manuel": false,
       "etat": "valeur",
       "raison": null,
-      "z": -0.67
+      "z": 0.0
      },
      "pmi_manufacturier": {
       "texte": "50,1",
@@ -1712,13 +1759,13 @@
       "valeur_num": 6.4,
       "date": "2026-12-04",
       "source": "Statistique Canada (EPA, taux de chômage, vecteur 2062815)",
-      "consensus": null,
-      "surprise": null,
+      "consensus": "6,7 %",
+      "surprise": "▼",
       "precedent": "6,7 %",
       "manuel": false,
       "etat": "valeur",
-      "raison": "pas de consensus publié pour cette publication",
-      "z": null
+      "raison": null,
+      "z": 3.0
      },
      "emploi": {
       "texte": "23,9K",
@@ -1761,13 +1808,13 @@
      }
     },
     "indice_30j": {
-     "indice": -0.44,
+     "indice": -0.22,
      "precedent": -0.41,
-     "tendance": "stable",
-     "n": 3,
-     "derniere": "2026-12-14",
-     "texte": "-0,4 = (3 publications, dernière le 14/12)",
-     "rang": 3
+     "tendance": "hausse",
+     "n": 6,
+     "derniere": "2026-12-23",
+     "texte": "-0,2 ▲ (6 publications, dernière le 23/12)",
+     "rang": 4
     }
    },
    {

@@ -1,6 +1,6 @@
 {
- "genere_le": "2026-12-23T21:59:30+00:00",
- "date_rapport": "2026-12-23",
+ "genere_le": "2026-12-24T08:59:10+00:00",
+ "date_rapport": "2026-12-24",
  "theme": {
   "titre": "Pas de régime de risque net, dollar soutenu",
   "titre_impose": false,
@@ -11,10 +11,10 @@
   "conviction": "moyen",
   "alignes": 3,
   "evaluables": 7,
-  "compte_matrice": "18 actives, 9 n/d, 21 sans règle",
-  "explication": "Moteurs orientés : Banques centrales et taux (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off). Les autres restent dans leur couloir neutre.",
-  "texte": null,
-  "texte_source": "calcul Python"
+  "compte_matrice": "18 actives, 8 n/d, 21 sans règle",
+  "explication": "Moteurs orientés : Banques centrales et taux (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
+  "texte": "Les signaux penchent vers un soutien du dollar porté par la hausse des rendements obligataires et la géopolitique, malgré des prises de bénéfices de court terme (src_155). La dynamique de taux américaine reste le pilote dominant.",
+  "texte_source": "modèle"
  },
  "au_bord": [
   {
@@ -30,62 +30,32 @@
    "source": "FRED (DTWEXBGS, indice dollar large de la Fed)"
   },
   {
-   "id": "surprise_30j-CAD",
-   "engrenage": 3,
-   "devise": "CAD",
-   "libelle": "indice de surprise macro 30 jours — CAD",
-   "texte_valeur": "−0,44",
-   "distance_texte": "0,06",
-   "phrase": "indice de surprise macro 30 jours — CAD à −0,44 : 0,06 du seuil bas (−0,50), soit 6,0 % du couloir neutre",
+   "id": "cot_percentile_52s-AUD",
+   "engrenage": 7,
+   "devise": "AUD",
+   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — AUD",
+   "texte_valeur": "17e pct",
+   "distance_texte": "7 pts",
+   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — AUD à 17e pct : 7 points du seuil bas (10e pct), soit 8,8 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-14",
-   "source": "calcul Python (registre macro, 30 j : 3 publications, dernière le 14/12)"
+   "date": "2026-12-21",
+   "source": "CFTC (COT legacy, positions nettes non commerciales)"
   },
   {
-   "id": "ecart_2a_us_var_4s-JPY",
-   "engrenage": 2,
-   "devise": "JPY",
-   "libelle": "écart de taux 2 ans face aux États-Unis, variation sur 4 semaines — JPY",
-   "texte_valeur": "−13 pb",
-   "distance_texte": "2 pb",
-   "phrase": "écart de taux 2 ans face aux États-Unis, variation sur 4 semaines — JPY à −13 pb : 2 pb du seuil bas (−15 pb), soit 6,3 % du couloir neutre",
+   "id": "couverture-or",
+   "engrenage": 6,
+   "devise": null,
+   "libelle": "indice or (proxy), variation sur 4 semaines",
+   "texte_valeur": "+2,02 %",
+   "distance_texte": "0,71 %",
+   "phrase": "indice or (proxy), variation sur 4 semaines à +2,02 % : 0,71 % du seuil haut (+2,73 %), soit 9,4 % du couloir neutre",
    "etat": "proche",
-   "date": "2026-12-22",
-   "source": "calcul : 2 ans local − 2 ans US (DGS2)"
+   "date": "2026-12-23",
+   "source": "FRED (NASDAQQGLDI) — indice or (proxy)"
   }
  ],
- "franchis": 17,
+ "franchis": 18,
  "evenements": [
-  {
-   "iso_utc": "2026-12-24T01:05+00:00",
-   "date_paris": "2026-12-24",
-   "heure_paris": "02:05",
-   "devise": "JPY",
-   "evenement": "Discours de Ueda, gouverneur de la BoJ",
-   "type": "Discours",
-   "impact": "fort",
-   "points": "●●●",
-   "precedent": null,
-   "consensus": null,
-   "publie": null,
-   "badge": null,
-   "engrenage": 2
-  },
-  {
-   "iso_utc": "2026-12-24T13:30+00:00",
-   "date_paris": "2026-12-24",
-   "heure_paris": "14:30",
-   "devise": "USD",
-   "evenement": "Inscriptions hebdomadaires au chômage",
-   "type": "Chiffre",
-   "impact": "moyen",
-   "points": "●●○",
-   "precedent": "181K",
-   "consensus": "190K",
-   "publie": null,
-   "badge": null,
-   "engrenage": 3
-  },
   {
    "iso_utc": "2026-12-24T23:30+00:00",
    "date_paris": "2026-12-25",
@@ -228,7 +198,7 @@
     "texte": "fermée par le site (403) depuis le 03/12/2026, jamais contournée"
    }
   ],
-  "calcule_le": "2026-12-23T21:59:30+00:00"
+  "calcule_le": "2026-12-24T08:59:10+00:00"
  },
  "note": "Tableau de bord du jour : faits datés et lectures historiques, jamais un ordre d'achat ou de vente."
 }
