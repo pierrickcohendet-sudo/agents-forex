@@ -15,13 +15,13 @@
   "du": "2026-12-28",
   "au": "2027-01-01"
  },
- "genere_le": "2026-12-24T19:21:13+00:00",
+ "genere_le": "2026-12-24T20:20:17+00:00",
  "titre_semaine": "Semaine du 21 au 25 décembre 2026",
  "theme": {
-  "titre": "Pas de régime de risque net, dollar soutenu",
-  "alignes": 3,
+  "titre": "Signaux mixtes",
+  "alignes": 2,
   "evaluables": 7,
-  "explication": "Moteurs orientés : Banques centrales et taux (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
+  "explication": "Moteurs orientés : Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
   "jour_par_jour": [
    {
     "date": "2026-12-21",
@@ -82,10 +82,10 @@
    "numero": 1,
    "nom": "Thème dominant",
    "importance": 5,
-   "etat": "seuil franchi",
-   "code": "franchi",
+   "etat": "calme",
+   "code": "non",
    "libelle": "moteurs alignés sur 7",
-   "valeur": "3",
+   "valeur": "2",
    "plus_bouge": {
     "libelle": "Surprise globale (moyenne 9 devises)",
     "texte": "+0,12",
@@ -96,10 +96,10 @@
    "numero": 2,
    "nom": "Banques centrales et taux",
    "importance": 5,
-   "etat": "seuil franchi",
-   "code": "franchi",
+   "etat": "calme",
+   "code": "non",
    "libelle": "2 ans US sur 7 j",
-   "valeur": "+15 pb",
+   "valeur": "+4 pb",
    "plus_bouge": {
     "libelle": "BCE, taux de dépôt",
     "texte": "2,75 %",
@@ -213,15 +213,15 @@
     "piege": "L'humeur peut changer en une journée. Un thème dit « où souffle le vent aujourd'hui », pas « où il soufflera dans un mois »."
    },
    "etat": {
-    "etat": "seuil franchi",
-    "code": "franchi",
+    "etat": "calme",
+    "code": "non",
     "libelle": "moteurs alignés sur 7",
-    "valeur": "3",
+    "valeur": "2",
     "date": "2026-12-24",
     "source": "règles Python des 8 moteurs du marché",
     "direction": "Dollar haussier · Risque neutre",
     "classe": "up",
-    "note": "Seuil de thème établi : 3 alignés.",
+    "note": "Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes ».",
     "raison": null
    },
    "erreurs": [],
@@ -424,20 +424,20 @@
     },
     {
      "libelle": "Moteurs alignés sur le thème",
-     "texte": "3 sur 7 évaluables",
+     "texte": "2 sur 7 évaluables",
      "date": "2026-12-24",
      "source": "règles Python des 8 moteurs du marché",
      "raison": null,
      "variation_4s": null,
      "variation_semaine": {
-      "valeur": 0,
+      "valeur": -1,
       "unite": "",
       "du": "2026-12-18",
       "au": "2026-12-24",
       "debut": 3,
-      "fin": 3,
-      "texte": "0,00 sur la semaine (ven. 18/12 → jeu. 24/12)",
-      "court": "0,00 sur la semaine",
+      "fin": 2,
+      "texte": "−1,00 sur la semaine (ven. 18/12 → jeu. 24/12)",
+      "court": "−1,00 sur la semaine",
       "raison": null
      },
      "percentile_5a": null,
@@ -501,12 +501,12 @@
       4,
       4,
       3,
-      3
+      2
      ],
      "ce_que_cest": "Le nombre de moteurs qui poussent dans le même sens que l'humeur du marché : à partir de 3, cette humeur est bien installée.",
      "lecture_niveau": null,
-     "lecture_jour": "3 sur 7 évaluables",
-     "ampleur": 0.0,
+     "lecture_jour": "2 sur 7 évaluables",
+     "ampleur": 0.83,
      "te": null
     },
     {
@@ -1941,12 +1941,12 @@
    "devises": [
     {
      "devise": "USD",
-     "effet": "soutien",
-     "valeur": 1,
-     "pourquoi": "direction du dollar dans le thème global = haussier (soutien de USD))",
+     "effet": "neutre",
+     "valeur": 0,
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
-     "pourquoi_phrase": "La plupart des moteurs poussent le dollar à la hausse cette semaine : l'humeur générale le soutient.",
-     "date": "2026-12-24",
+     "pourquoi_phrase": null,
+     "date": null,
      "comment": "Monnaie de réserve : la demande de dollars monte avec le stress (financements, couvertures).",
      "reactions": [
       {
@@ -1974,10 +1974,73 @@
      }
     },
     {
+     "devise": "EUR",
+     "effet": "neutre",
+     "valeur": 0,
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
+     "raison_non_mesure": null,
+     "pourquoi_phrase": null,
+     "date": null,
+     "comment": "Le régime de risque déplace les capitaux : vers USD, JPY et CHF quand le marché a peur, vers AUD, NZD et CAD quand il a confiance.",
+     "reactions": [
+      {
+       "acteur": "BCE",
+       "levier": "taux directeur et ton du communiqué",
+       "declencheur": "si l'inflation reste au-dessus de la cible (3,7 % pour 2,0 %)",
+       "date": "prochaine décision le 04/02",
+       "source": "ForexFactory (archive des publications)",
+       "lien": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+      }
+     ],
+     "prochain_rdv": {
+      "date": "2026-12-28",
+      "heure": "08:29",
+      "evenement": "Allemagne : IPC M/M, prélim.",
+      "impact": "moyen"
+     },
+     "changement": {
+      "debut": "neutre",
+      "fin": "neutre",
+      "jour_debut": "2026-12-21",
+      "jour_fin": "2026-12-24",
+      "change": false,
+      "texte": "EUR : neutre, inchangé depuis lundi"
+     }
+    },
+    {
+     "devise": "GBP",
+     "effet": "neutre",
+     "valeur": 0,
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
+     "raison_non_mesure": null,
+     "pourquoi_phrase": null,
+     "date": null,
+     "comment": "Le régime de risque déplace les capitaux : vers USD, JPY et CHF quand le marché a peur, vers AUD, NZD et CAD quand il a confiance.",
+     "reactions": [
+      {
+       "acteur": "BoE",
+       "levier": "taux directeur et ton du communiqué",
+       "declencheur": "si l'inflation reste au-dessus de la cible (3,6 % pour 2,0 %)",
+       "date": "prochaine décision le 04/02",
+       "source": "ForexFactory (archive des publications)",
+       "lien": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+      }
+     ],
+     "prochain_rdv": null,
+     "changement": {
+      "debut": "neutre",
+      "fin": "neutre",
+      "jour_debut": "2026-12-21",
+      "jour_fin": "2026-12-24",
+      "change": false,
+      "texte": "GBP : neutre, inchangé depuis lundi"
+     }
+    },
+    {
      "devise": "JPY",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : neutre, aucun effet sur JPY",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -1986,7 +2049,7 @@
       {
        "acteur": "ministère des Finances du Japon",
        "levier": "intervention sur le change (achat de yens)",
-       "declencheur": "USD/JPY au-dessus de 160 (cours 161,90)",
+       "declencheur": "USD/JPY au-dessus de 160 (cours 161,92)",
        "date": "à tout moment, sans calendrier publié",
        "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
        "lien": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html"
@@ -2019,7 +2082,7 @@
      "devise": "CHF",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : neutre, aucun effet sur CHF",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -2048,7 +2111,7 @@
      "devise": "CAD",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : neutre, aucun effet sur CAD",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -2077,7 +2140,7 @@
      "devise": "AUD",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : neutre, aucun effet sur AUD",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -2106,7 +2169,7 @@
      "devise": "NZD",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : neutre, aucun effet sur NZD",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -2132,70 +2195,13 @@
      }
     },
     {
-     "devise": "EUR",
-     "effet": "non mesuré",
-     "valeur": null,
-     "pourquoi": "aucune règle de ce moteur ne concerne EUR",
-     "raison_non_mesure": "aucune règle de la matrice ne relie ce moteur à cette devise",
-     "comment": "Le régime de risque déplace les capitaux : vers USD, JPY et CHF quand le marché a peur, vers AUD, NZD et CAD quand il a confiance.",
-     "reactions": [
-      {
-       "acteur": "BCE",
-       "levier": "taux directeur et ton du communiqué",
-       "declencheur": "si l'inflation reste au-dessus de la cible (3,7 % pour 2,0 %)",
-       "date": "prochaine décision le 04/02",
-       "source": "ForexFactory (archive des publications)",
-       "lien": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
-      }
-     ],
-     "prochain_rdv": {
-      "date": "2026-12-28",
-      "heure": "08:29",
-      "evenement": "Allemagne : IPC M/M, prélim.",
-      "impact": "moyen"
-     },
-     "changement": {
-      "debut": "neutre",
-      "fin": "neutre",
-      "jour_debut": "2026-12-21",
-      "jour_fin": "2026-12-24",
-      "change": false,
-      "texte": "EUR : neutre, inchangé depuis lundi"
-     }
-    },
-    {
-     "devise": "GBP",
-     "effet": "non mesuré",
-     "valeur": null,
-     "pourquoi": "aucune règle de ce moteur ne concerne GBP",
-     "raison_non_mesure": "aucune règle de la matrice ne relie ce moteur à cette devise",
-     "comment": "Le régime de risque déplace les capitaux : vers USD, JPY et CHF quand le marché a peur, vers AUD, NZD et CAD quand il a confiance.",
-     "reactions": [
-      {
-       "acteur": "BoE",
-       "levier": "taux directeur et ton du communiqué",
-       "declencheur": "si l'inflation reste au-dessus de la cible (3,6 % pour 2,0 %)",
-       "date": "prochaine décision le 04/02",
-       "source": "ForexFactory (archive des publications)",
-       "lien": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
-      }
-     ],
-     "prochain_rdv": null,
-     "changement": {
-      "debut": "neutre",
-      "fin": "neutre",
-      "jour_debut": "2026-12-21",
-      "jour_fin": "2026-12-24",
-      "change": false,
-      "texte": "GBP : neutre, inchangé depuis lundi"
-     }
-    },
-    {
      "devise": "CNY",
-     "effet": "non mesuré",
-     "valeur": null,
-     "pourquoi": "aucune règle de ce moteur ne concerne CNY",
-     "raison_non_mesure": "aucune règle de la matrice ne relie ce moteur à cette devise",
+     "effet": "neutre",
+     "valeur": 0,
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
+     "raison_non_mesure": null,
+     "pourquoi_phrase": null,
+     "date": null,
      "comment": "Le régime de risque déplace les capitaux : vers USD, JPY et CHF quand le marché a peur, vers AUD, NZD et CAD quand il a confiance.",
      "reactions": [
       {
@@ -2221,13 +2227,13 @@
    "risques": {
     "seuil": {
      "libelle": "moteurs alignés sur 7",
-     "valeur": "3",
+     "valeur": "2",
      "date": "2026-12-24",
-     "etat": "franchi",
-     "note": "Seuil de thème établi : 3 alignés.",
-     "distance": 0.0,
-     "distance_texte": "seuil franchi",
-     "texte": "moteurs alignés sur 7 : 3 au 24/12, seuil franchi. Seuil de thème établi : 3 alignés."
+     "etat": "non",
+     "note": "Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes ».",
+     "distance": 33.3,
+     "distance_texte": "à 1,00 du seuil haut (3,00), soit 33 % du couloir neutre",
+     "texte": "moteurs alignés sur 7 : 2 au 24/12, à 1,00 du seuil haut (3,00), soit 33 % du couloir neutre. Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes »."
     },
     "rendez_vous": [
      {
@@ -2255,7 +2261,7 @@
      "Lundi 21 décembre, le marché respirait. L'indice de volatilité, le VIX, est tombé à 17. La peur reculait. Les investisseurs prenaient des risques. Le S&P 500 a gagné 1,06 % sur la semaine. Cette reprise d'appétit pour le risque a profité aux actifs risqués. Mardi 22 décembre, l'humeur a changé. Le VIX est remonté à 17,35. La peur montait légèrement. Mais ce mouvement n'a pas suffi à inverser la tendance du dollar. La devise américaine a conservé son élan.",
      "Une surprise notable concerne le dollar canadien. Sa note de force a bondi de 30 points. Elle est passée de 8 à 38 en une semaine. C'est une progression spectaculaire. Les huit moteurs d'analyse s'accordent à dire que le CAD gagne en force. Cette hausse contraste avec la stabilité du dollar américain. Le marché semble chercher des alternatives. Le dollar canadien attire l'attention des investisseurs cette semaine.",
      "Les chiffres publiés ont déçu les attentes. L'indice de surprise moyen des neuf devises a baissé de 0,30 écart. Il est passé de 0,42 à 0,12. Les données économiques ne surprennent plus en bien. Elles déçoivent davantage les prévisions. Cette déception générale pèse sur les devises. Elle renforce la position du dollar, perçu comme un refuge. L'écart entre la meilleure et la moins bonne devise a aussi diminué. Il est passé de 76 à 74 points. La dispersion des forces se réduit.",
-     "Le scénario futur dépend de la volatilité. Si le VIX repasse sous 20, la peur reculerait. Les devises cycliques comme l'AUD, le NZD et le CAD seraient moins pénalisées. Le dollar pourrait perdre un peu de son attrait. À l'inverse, si le VIX dépasse 35, la peur s'installerait. Le refuge serait alors plus recherché. Le dollar, le yen et le franc suisse en bénéficieraient. Le marché attend des signaux clairs pour trancher."
+     "Le scénario futur dépend de la volatilité. Si le VIX repasse sous 20, la peur reculerait. Les devises cycliques comme l'AUD, le NZD et le CAD seraient moins pénalisées. Le dollar pourrait perdre un peu de son attrait. À l'inverse, si le VIX dépasse 35, la peur s'installerait. Le refuge serait alors plus recherché. Le dollar, le yen et le franc suisse en bénéficieraient. Le marché attend des signaux clairs pour trancher. Depuis ce récit : le thermomètre « moteurs alignés sur 7 » est passé de « seuil franchi » à « calme » (au 24/12, 2)."
     ],
     "exergue": "Le dollar domine, mais le dollar canadien surprend par sa force.",
     "a_surveiller": [
@@ -2264,12 +2270,12 @@
     ],
     "redige_par": "secours groq/qwen/qwen3.8-27b",
     "redige_le": "2026-12-24T10:33+00:00",
-    "mots": 382,
+    "mots": 402,
     "repris": false
    },
    "faits": [
     {
-     "texte": "Le thermomètre de ce moteur (moteurs alignés sur 7) est à 3 au 24/12 : le seuil d'alerte est franchi ; le dollar est poussé à la hausse, humeur neutre.",
+     "texte": "Le thermomètre de ce moteur (moteurs alignés sur 7) est à 2 au 24/12 : il reste calme ; le dollar est poussé à la hausse, humeur neutre.",
      "sens": "dollar soutenu",
      "poids": 3.0,
      "date": "2026-12-24",
@@ -2325,11 +2331,13 @@
      "unite": "variation en pts"
     },
     {
-     "texte": "La plupart des moteurs poussent le dollar à la hausse cette semaine : l'humeur générale le soutient.",
-     "sens": "USD soutenu",
-     "poids": 1.4,
+     "texte": "Moteurs alignés sur le thème a baissé 1,00 entre le 18/12 et le 24/12 (de 3,00 à 2,00) : l'indicateur baisse.",
+     "sens": "baisse",
+     "poids": 1.415,
      "date": "2026-12-24",
-     "source": null
+     "source": "règles Python des 8 moteurs du marché",
+     "nature": "variation entre le 18/12 et le 24/12",
+     "unite": "variation en unités"
     },
     {
      "texte": "Si le VIX (à 15,68 le 23/12) repasse sous 20, la peur reculerait et les devises cycliques (AUD, NZD, CAD) seraient moins pénalisées ; s'il dépasse 35, le refuge (USD, JPY, CHF) serait encore plus recherché.",
@@ -2337,15 +2345,6 @@
      "poids": 1.1,
      "date": null,
      "source": null
-    },
-    {
-     "texte": "Écart meilleur − moins bon score a baissé 2,00 pts entre le 18/12 et le 24/12 (de 76 à 74) : l'indicateur baisse.",
-     "sens": "baisse",
-     "poids": 1.04,
-     "date": "2026-12-24",
-     "source": "calcul Python (USD − EUR)",
-     "nature": "variation entre le 18/12 et le 24/12",
-     "unite": "variation en pts"
     },
     {
      "texte": "À venir : mercredi 30/12 à 20:00, Compte rendu du FOMC (USD).",
@@ -2399,13 +2398,13 @@
     }
    ],
    "faits_semaine": [
-    "Le thermomètre de ce moteur (moteurs alignés sur 7) est à 3 au 24/12 : le seuil d'alerte est franchi ; le dollar est poussé à la hausse, humeur neutre.",
+    "Le thermomètre de ce moteur (moteurs alignés sur 7) est à 2 au 24/12 : il reste calme ; le dollar est poussé à la hausse, humeur neutre.",
     "Le S&P 500 a gagné 1,06 % entre le 18/12 et le 23/12 : les investisseurs reprennent du risque, la peur recule (VIX de 17,39 à 15,68).",
     "L'humeur du marché jour par jour : lundi 21/12 : Pas de régime de risque net, dollar soutenu (4 moteurs alignés); mardi 22/12 : Pas de régime de risque net, dollar soutenu (4 moteurs alignés); mercredi 23/12 : Pas de régime de risque net, dollar soutenu (3 moteurs alignés); jeudi 24/12 : Pas de régime de risque net, dollar soutenu (3 moteurs alignés).",
     "L'indice de surprise moyen des 9 devises a baissé 0,30 écarts entre le 18/12 et le 24/12 (de 0,42 à 0,12) : les chiffres publiés déçoivent davantage les prévisions.",
     "La note de force du CAD (0 à 100) a monté 30 pts entre le 18/12 et le 24/12 (de 8,00 à 38) : la devise gagne en force selon les 8 moteurs.",
     "La note de force du américainD (0 à 100) a monté 8,00 pts entre le 18/12 et le 24/12 (de 84 à 92) : la devise gagne en force selon les 8 moteurs.",
-    "La plupart des moteurs poussent le dollar à la hausse cette semaine : l'humeur générale le soutient.",
+    "Moteurs alignés sur le thème a baissé 1,00 entre le 18/12 et le 24/12 (de 3,00 à 2,00) : l'indicateur baisse.",
     "Si le VIX (à 15,68 le 23/12) repasse sous 20, la peur reculerait et les devises cycliques (AUD, NZD, CAD) seraient moins pénalisées ; s'il dépasse 35, le refuge (USD, JPY, CHF) serait encore plus recherché."
    ],
    "plus_bouge": {
@@ -2436,15 +2435,15 @@
     "piege": "Une hausse de taux déjà attendue ne fait pas monter la devise, car elle est « dans les prix ». Exemple : la hausse de la banque centrale australienne du 03/11/2026 n'a pas soutenu l'AUD. Ce qui fait bouger, c'est la surprise."
    },
    "etat": {
-    "etat": "seuil franchi",
-    "code": "franchi",
+    "etat": "calme",
+    "code": "non",
     "libelle": "2 ans US sur 7 j",
-    "valeur": "+15 pb",
-    "date": "2026-12-23",
+    "valeur": "+4 pb",
+    "date": "2026-12-24",
     "source": "FRED (DGS2), série quotidienne du cache 5 ans",
-    "direction": "Dollar haussier",
-    "classe": "up",
-    "note": "seuils ±10 pb. Fed à 4,14 % effectif, 2 ans +15 pb sur 7 jours.",
+    "direction": "Dollar neutre",
+    "classe": "nd",
+    "note": "seuils ±10 pb. Fed à 4,14 % effectif, 2 ans +4 pb sur 7 jours.",
     "raison": null
    },
    "erreurs": [],
@@ -2509,25 +2508,24 @@
     },
     {
      "libelle": "Rendement 2 ans US",
-     "texte": "4,86 %",
-     "date": "2026-12-23",
+     "texte": "4,85 %",
+     "date": "2026-12-24",
      "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS2) en secours",
      "raison": null,
-     "variation_4s": "+25 pb sur 4 semaines",
+     "variation_4s": "+24 pb sur 4 semaines",
      "variation_semaine": {
-      "valeur": 5,
+      "valeur": 4,
       "unite": "pb",
       "du": "2026-12-18",
-      "au": "2026-12-23",
+      "au": "2026-12-24",
       "debut": 4.81,
-      "fin": 4.86,
-      "texte": "+5 pb sur la semaine (ven. 18/12 → mer. 23/12)",
-      "court": "+5 pb sur la semaine",
+      "fin": 4.85,
+      "texte": "+4 pb sur la semaine (ven. 18/12 → jeu. 24/12)",
+      "court": "+4 pb sur la semaine",
       "raison": null
      },
      "percentile_5a": 90,
      "points": [
-      4.63,
       4.63,
       4.61,
       4.69,
@@ -2548,35 +2546,35 @@
       4.81,
       4.86,
       4.85,
-      4.86
+      4.86,
+      4.85
      ],
      "ce_que_cest": "Le taux auquel l'État américain emprunte sur 2 ans : il résume ce que le marché attend de la Fed, c'est le meilleur thermomètre du dollar.",
      "lecture_niveau": "Un niveau élevé pour ces cinq dernières années.",
      "lecture_jour": null,
-     "ampleur": 0.41,
+     "ampleur": 0.34,
      "te": "https://tradingeconomics.com/united-states/2-year-note-yield"
     },
     {
      "libelle": "2 ans US − taux effectif",
-     "texte": "+72 pb",
-     "date": "2026-12-23",
+     "texte": "+71 pb",
+     "date": "2026-12-24",
      "source": "calcul : DGS2 − DFF",
      "raison": null,
-     "variation_4s": "−1 pb sur 4 semaines",
+     "variation_4s": "−2 pb sur 4 semaines",
      "variation_semaine": {
-      "valeur": 5.0,
+      "valeur": 4.0,
       "unite": "pb",
       "du": "2026-12-18",
-      "au": "2026-12-23",
+      "au": "2026-12-24",
       "debut": 67.0,
-      "fin": 72.0,
-      "texte": "+5 pb sur la semaine (ven. 18/12 → mer. 23/12)",
-      "court": "+5 pb sur la semaine",
+      "fin": 71.0,
+      "texte": "+4 pb sur la semaine (ven. 18/12 → jeu. 24/12)",
+      "court": "+4 pb sur la semaine",
       "raison": null
      },
      "percentile_5a": 79,
      "points": [
-      75.0,
       75.0,
       73.0,
       81.0,
@@ -2597,12 +2595,13 @@
       67.0,
       72.0,
       71.0,
-      72.0
+      72.0,
+      71.0
      ],
      "ce_que_cest": "Si le taux à 2 ans est au-dessus du taux de la Fed, le marché attend des hausses de taux ; en dessous, il attend des baisses.",
      "lecture_niveau": null,
      "lecture_jour": "le marché intègre des hausses",
-     "ampleur": 0.23,
+     "ampleur": 0.19,
      "te": null
     },
     {
@@ -2644,25 +2643,24 @@
     },
     {
      "libelle": "Courbe 2-10 ans US",
-     "texte": "+17 pb",
-     "date": "2026-12-23",
+     "texte": "+19 pb",
+     "date": "2026-12-24",
      "source": "calcul : 10 ans − 2 ans",
      "raison": null,
-     "variation_4s": "−7 pb sur 4 semaines",
+     "variation_4s": "−5 pb sur 4 semaines",
      "variation_semaine": {
-      "valeur": 0.0,
+      "valeur": 2.0,
       "unite": "pb",
       "du": "2026-12-18",
-      "au": "2026-12-23",
+      "au": "2026-12-24",
       "debut": 17.0,
-      "fin": 17.0,
-      "texte": "0 pb sur la semaine (ven. 18/12 → mer. 23/12)",
-      "court": "0 pb sur la semaine",
+      "fin": 19.0,
+      "texte": "+2 pb sur la semaine (ven. 18/12 → jeu. 24/12)",
+      "court": "+2 pb sur la semaine",
       "raison": null
      },
-     "percentile_5a": 52,
+     "percentile_5a": 54,
      "points": [
-      29.0,
       28.0,
       24.0,
       25.0,
@@ -2683,12 +2681,13 @@
       17.0,
       16.0,
       17.0,
-      17.0
+      17.0,
+      19.0
      ],
      "ce_que_cest": "L'écart entre le taux à 10 ans et le taux à 2 ans : quand il est négatif, le marché craint un ralentissement de l'économie.",
      "lecture_niveau": null,
      "lecture_jour": null,
-     "ampleur": 0.0,
+     "ampleur": 0.47,
      "te": null
     },
     {
@@ -3475,21 +3474,25 @@
       [
        "2026-12-23",
        4.86
+      ],
+      [
+       "2026-12-24",
+       4.85
       ]
      ],
      "derniere": [
-      "2026-12-23",
-      4.86
+      "2026-12-24",
+      4.85
      ],
      "variation_semaine": {
-      "valeur": 5,
+      "valeur": 4,
       "unite": "pb",
       "du": "2026-12-18",
-      "au": "2026-12-23",
+      "au": "2026-12-24",
       "debut": 4.81,
-      "fin": 4.86,
-      "texte": "+5 pb sur la semaine (ven. 18/12 → mer. 23/12)",
-      "court": "+5 pb sur la semaine",
+      "fin": 4.85,
+      "texte": "+4 pb sur la semaine (ven. 18/12 → jeu. 24/12)",
+      "court": "+4 pb sur la semaine",
       "raison": null
      },
      "source": "FRED (DGS2)",
@@ -4370,8 +4373,8 @@
      "valeur": 1,
      "pourquoi": "rendement 2 ans US, variation sur 4 semaines ≥ 15 pb (soutien de USD))",
      "raison_non_mesure": null,
-     "pourquoi_phrase": "Le taux à 2 ans américain a monté de 25 pb en 4 semaines : le marché attend une Fed plus sévère, ce qui rend le dollar plus attractif, et soutient le dollar américain.",
-     "date": "2026-12-23",
+     "pourquoi_phrase": "Le taux à 2 ans américain a monté de 24 pb en 4 semaines : le marché attend une Fed plus sévère, ce qui rend le dollar plus attractif, et soutient le dollar américain.",
+     "date": "2026-12-24",
      "comment": "Écart de taux : des taux américains plus hauts que ceux des autres attirent les capitaux vers le dollar.",
      "reactions": [
       {
@@ -4503,7 +4506,7 @@
       {
        "acteur": "ministère des Finances du Japon",
        "levier": "intervention sur le change (achat de yens)",
-       "declencheur": "USD/JPY au-dessus de 160 (cours 161,90)",
+       "declencheur": "USD/JPY au-dessus de 160 (cours 161,92)",
        "date": "à tout moment, sans calendrier publié",
        "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
        "lien": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html"
@@ -4617,13 +4620,13 @@
    "risques": {
     "seuil": {
      "libelle": "2 ans US sur 7 j",
-     "valeur": "+15 pb",
-     "date": "2026-12-23",
-     "etat": "franchi",
-     "note": "seuils ±10 pb. Fed à 4,14 % effectif, 2 ans +15 pb sur 7 jours.",
-     "distance": 0.0,
-     "distance_texte": "seuil franchi",
-     "texte": "2 ans US sur 7 j : +15 pb au 23/12, seuil franchi. seuils ±10 pb. Fed à 4,14 % effectif, 2 ans +15 pb sur 7 jours."
+     "valeur": "+4 pb",
+     "date": "2026-12-24",
+     "etat": "non",
+     "note": "seuils ±10 pb. Fed à 4,14 % effectif, 2 ans +4 pb sur 7 jours.",
+     "distance": 30.0,
+     "distance_texte": "à 6,00 pb du seuil haut (10 pb), soit 30 % du couloir neutre",
+     "texte": "2 ans US sur 7 j : +4 pb au 24/12, à 6,00 pb du seuil haut (10 pb), soit 30 % du couloir neutre. seuils ±10 pb. Fed à 4,14 % effectif, 2 ans +4 pb sur 7 jours."
     },
     "rendez_vous": [
      {
@@ -4652,7 +4655,7 @@
      "La Banque centrale européenne, la BCE, a agi cette semaine. Son taux de dépôt est monté de 25 points de base. Il est passé de 2,50 % à 2,75 % entre le 18 et le 23 décembre. Cette hausse soutient l'euro. Mais l'effet est limité. L'écart de taux à 2 ans entre la zone euro et les États-Unis se réduit. Il a baissé de 21 points de base en quatre semaines. Placer en euro rapporte moins qu'avant par rapport au dollar. L'euro perd donc un soutien. La même logique s'applique à la livre sterling. L'écart avec les États-Unis a chuté de 30 points de base. La livre est sous pression.",
      "Côté yen, la Banque du Japon, la BoJ, a surpris. Son taux directeur a bondi de 25 points de base. Il est passé de 1,23 % à 1,48 % entre le 18 et le 22 décembre. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années. On attendait une hausse, mais pas si forte. Pourtant, le yen n'a pas gagné de terrain. Le taux à 2 ans américain monte plus vite que celui du Japon. L'écart de rendement reste favorable au dollar. USD/JPY a gagné 0,18 % entre le 18 et le 24 décembre. Le yen s'affaiblit face au dollar. Il est passé de 161,66 à 161,94.",
      "D'autres devises subissent la même pression. L'écart de taux à 2 ans entre le Canada et les États-Unis se réduit. Il a baissé de 18 points de base en quatre semaines. Le dollar canadien perd de son attrait. Même constat pour l'Australie. L'écart avec les États-Unis a diminué de 26 points de base. Le dollar australien est sous pression. Le taux à 2 ans allemand a aussi monté de 4 points de base. Il atteint 3,07 %, un niveau élevé. Mais cela ne compense pas la force du dollar américain. Le marché privilégie la sécurité et les rendements élevés. Le dollar reste la valeur refuge de choix.",
-     "À surveiller : le compte rendu du FOMC, le comité de politique monétaire de la Fed, prévu le mercredi 30 décembre à 20h00. Ce document détaille les discussions des banquiers centraux. Si le texte confirme une Fed sévère, le taux à 2 ans devrait rester haut. Le dollar gagnerait encore en force. Si le ton est plus doux, le dollar pourrait reculer. Les investisseurs surveilleront chaque mot. Cette réunion est le prochain grand rendez-vous pour le marché des changes."
+     "À surveiller : le compte rendu du FOMC, le comité de politique monétaire de la Fed, prévu le mercredi 30 décembre à 20h00. Ce document détaille les discussions des banquiers centraux. Si le texte confirme une Fed sévère, le taux à 2 ans devrait rester haut. Le dollar gagnerait encore en force. Si le ton est plus doux, le dollar pourrait reculer. Les investisseurs surveilleront chaque mot. Cette réunion est le prochain grand rendez-vous pour le marché des changes. Depuis ce récit : le thermomètre « 2 ans US sur 7 j » est passé de « seuil franchi » à « calme » ; son sens : « Dollar haussier » devient « Dollar neutre » (au 24/12, +4 pb)."
     ],
     "exergue": "Les taux montent partout, mais le dollar reste le roi incontesté de la semaine.",
     "a_surveiller": [
@@ -4661,15 +4664,15 @@
     ],
     "redige_par": "secours groq/qwen/qwen3.8-27b, corrigé",
     "redige_le": "2026-12-24T10:21+00:00",
-    "mots": 611,
+    "mots": 641,
     "repris": false
    },
    "faits": [
     {
-     "texte": "Le thermomètre de ce moteur (2 ans US sur 7 j) est à +15 pb au 23/12 : le seuil d'alerte est franchi ; le dollar est poussé à la hausse.",
-     "sens": "dollar soutenu",
+     "texte": "Le thermomètre de ce moteur (2 ans US sur 7 j) est à +4 pb au 24/12 : il reste calme ; pas d'effet net sur le dollar.",
+     "sens": "état du moteur",
      "poids": 3.0,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "FRED (DGS2), série quotidienne du cache 5 ans",
      "nature": "niveau du thermomètre du moteur à une date"
     },
@@ -4708,10 +4711,10 @@
      "source": null
     },
     {
-     "texte": "Le taux à 2 ans américain a monté de 25 pb en 4 semaines : le marché attend une Fed plus sévère, ce qui rend le dollar plus attractif, et soutient le dollar américain.",
+     "texte": "Le taux à 2 ans américain a monté de 24 pb en 4 semaines : le marché attend une Fed plus sévère, ce qui rend le dollar plus attractif, et soutient le dollar américain.",
      "sens": "USD soutenu",
      "poids": 1.4,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": null
     },
     {
@@ -4745,21 +4748,21 @@
      "unite": "variation en points de base ; niveaux en %"
     },
     {
-     "texte": "Le taux à 2 ans américain a monté 5 points de base (pb) entre le 18/12 et le 23/12 (de 4,81 à 4,86 %) : le marché attend une Fed plus sévère, ce qui soutient le dollar. C'est un niveau élevé pour ces cinq dernières années.",
-     "sens": "taux en hausse",
-     "poids": 1.205,
-     "date": "2026-12-23",
-     "source": "FRED (DGS2)",
-     "nature": "variation entre le 18/12 et le 23/12",
+     "texte": "L'écart entre les taux américains à 10 ans et à 2 ans a monté 2 points de base (pb) entre le 18/12 et le 24/12 (de 17 à 19 %) : l'écart entre taux longs et taux courts s'élargit : le marché craint moins un ralentissement.",
+     "sens": "courbe plus pentue",
+     "poids": 1.2349999999999999,
+     "date": "2026-12-24",
+     "source": "calcul : 10 ans − 2 ans",
+     "nature": "variation entre le 18/12 et le 24/12",
      "unite": "variation en points de base ; niveaux en %"
     },
     {
-     "texte": "L'écart entre le taux à 2 ans américain et le taux de la Fed a monté 5 points de base (pb) entre le 18/12 et le 23/12 (de 67 à 72 %) : le marché attend une Fed plus sévère, ce qui soutient le dollar.",
+     "texte": "Le taux à 2 ans américain a monté 4 points de base (pb) entre le 18/12 et le 24/12 (de 4,81 à 4,85 %) : le marché attend une Fed plus sévère, ce qui soutient le dollar. C'est un niveau élevé pour ces cinq dernières années.",
      "sens": "taux en hausse",
-     "poids": 1.115,
-     "date": "2026-12-23",
-     "source": "calcul : DGS2 − DFF",
-     "nature": "variation entre le 18/12 et le 23/12",
+     "poids": 1.17,
+     "date": "2026-12-24",
+     "source": "FRED (DGS2)",
+     "nature": "variation entre le 18/12 et le 24/12",
      "unite": "variation en points de base ; niveaux en %"
     },
     {
@@ -4793,12 +4796,12 @@
     }
    ],
    "faits_semaine": [
-    "Le thermomètre de ce moteur (2 ans US sur 7 j) est à +15 pb au 23/12 : le seuil d'alerte est franchi ; le dollar est poussé à la hausse.",
+    "Le thermomètre de ce moteur (2 ans US sur 7 j) est à +4 pb au 24/12 : il reste calme ; pas d'effet net sur le dollar.",
     "BCE, taux de dépôt a monté 25 points de base (pb) entre le 18/12 et le 23/12 (de 2,50 à 2,75 %) : l'indicateur monte.",
     "BoJ, jour le jour a monté 25 points de base (pb) entre le 18/12 et le 22/12 (de 1,23 à 1,48 %) : l'indicateur monte. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
     "USD/JPY a gagné 0,18 % entre le 18/12 et le 24/12 (de 161,66 à 161,94) : le yen s'affaiblit face au dollar.",
     "L'écart de taux à 2 ans entre le Royaume-Uni et les États-Unis s'est réduit de 30 pb en 4 semaines : placer en livre sterling rapporte un peu moins par rapport au dollar, ce qui lui retire un soutien.",
-    "Le taux à 2 ans américain a monté de 25 pb en 4 semaines : le marché attend une Fed plus sévère, ce qui rend le dollar plus attractif, et soutient le dollar américain.",
+    "Le taux à 2 ans américain a monté de 24 pb en 4 semaines : le marché attend une Fed plus sévère, ce qui rend le dollar plus attractif, et soutient le dollar américain.",
     "L'écart de taux à 2 ans entre la zone euro et les États-Unis s'est réduit de 21 pb en 4 semaines : placer en l'euro rapporte un peu moins par rapport au dollar, ce qui lui retire un soutien.",
     "L'écart de taux à 2 ans entre le Canada et les États-Unis s'est réduit de 22 pb en 4 semaines : placer en dollar canadien rapporte un peu moins par rapport au dollar, ce qui lui retire un soutien."
    ],
@@ -6035,7 +6038,7 @@
     "source": "FRED (THREEFYTP10, prime de terme 10 ans, Kim-Wright)",
     "direction": "Dollar neutre",
     "classe": "nd",
-    "note": "seuils haut 20 pb. 10 ans US 5,03 %, dette fédérale / PIB 121,5 % (2026-07).",
+    "note": "seuils haut 20 pb. 10 ans US 5,04 %, dette fédérale / PIB 121,5 % (2026-07).",
     "raison": null
    },
    "erreurs": [],
@@ -6112,25 +6115,24 @@
     },
     {
      "libelle": "10 ans US",
-     "texte": "5,03 %",
-     "date": "2026-12-23",
+     "texte": "5,04 %",
+     "date": "2026-12-24",
      "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
      "raison": null,
-     "variation_4s": "+18 pb sur 4 semaines",
+     "variation_4s": "+19 pb sur 4 semaines",
      "variation_semaine": {
-      "valeur": 5,
+      "valeur": 6,
       "unite": "pb",
       "du": "2026-12-18",
-      "au": "2026-12-23",
+      "au": "2026-12-24",
       "debut": 4.98,
-      "fin": 5.03,
-      "texte": "+5 pb sur la semaine (ven. 18/12 → mer. 23/12)",
-      "court": "+5 pb sur la semaine",
+      "fin": 5.04,
+      "texte": "+6 pb sur la semaine (ven. 18/12 → jeu. 24/12)",
+      "court": "+6 pb sur la semaine",
       "raison": null
      },
      "percentile_5a": 98,
      "points": [
-      4.92,
       4.91,
       4.85,
       4.94,
@@ -6151,12 +6153,13 @@
       4.98,
       5.02,
       5.02,
-      5.03
+      5.03,
+      5.04
      ],
      "ce_que_cest": "Le taux auquel l'État emprunte sur 10 ans : il mêle les attentes de croissance, d'inflation et la confiance dans les finances publiques.",
      "lecture_niveau": "Un niveau rare, parmi les plus hauts de ces cinq dernières années.",
      "lecture_jour": null,
-     "ampleur": 0.38,
+     "ampleur": 0.46,
      "te": null
     },
     {
@@ -6899,21 +6902,25 @@
       [
        "2026-12-23",
        5.03
+      ],
+      [
+       "2026-12-24",
+       5.04
       ]
      ],
      "derniere": [
-      "2026-12-23",
-      5.03
+      "2026-12-24",
+      5.04
      ],
      "variation_semaine": {
-      "valeur": 5,
+      "valeur": 6,
       "unite": "pb",
       "du": "2026-12-18",
-      "au": "2026-12-23",
+      "au": "2026-12-24",
       "debut": 4.98,
-      "fin": 5.03,
-      "texte": "+5 pb sur la semaine (ven. 18/12 → mer. 23/12)",
-      "court": "+5 pb sur la semaine",
+      "fin": 5.04,
+      "texte": "+6 pb sur la semaine (ven. 18/12 → jeu. 24/12)",
+      "court": "+6 pb sur la semaine",
       "raison": null
      },
      "source": "FRED (DGS10)",
@@ -7962,10 +7969,10 @@
      "valeur": "−1 pb",
      "date": "2026-12-18",
      "etat": "non",
-     "note": "seuils haut 20 pb. 10 ans US 5,03 %, dette fédérale / PIB 121,5 % (2026-07).",
+     "note": "seuils haut 20 pb. 10 ans US 5,04 %, dette fédérale / PIB 121,5 % (2026-07).",
      "distance": 105.5,
      "distance_texte": "à 21 pb du seuil haut (20 pb), soit 106 % du couloir neutre",
-     "texte": "prime de terme 10 ans US, 4 sem. : −1 pb au 18/12, à 21 pb du seuil haut (20 pb), soit 106 % du couloir neutre. seuils haut 20 pb. 10 ans US 5,03 %, dette fédérale / PIB 121,5 % (2026-07)."
+     "texte": "prime de terme 10 ans US, 4 sem. : −1 pb au 18/12, à 21 pb du seuil haut (20 pb), soit 106 % du couloir neutre. seuils haut 20 pb. 10 ans US 5,04 %, dette fédérale / PIB 121,5 % (2026-07)."
     },
     "rendez_vous": [
      {
@@ -8017,7 +8024,7 @@
       "passe": false
      }
     ],
-    "scenario_si": "Si le 10 ans US (à 5,03 % le 23/12) monte sans que le dollar suive, le signal deviendrait budgétaire : la prime de risque pèserait sur la devise au lieu de la soutenir."
+    "scenario_si": "Si le 10 ans US (à 5,04 % le 24/12) monte sans que le dollar suive, le signal deviendrait budgétaire : la prime de risque pèserait sur la devise au lieu de la soutenir."
    },
    "recit": {
     "paragraphes": [
@@ -8049,12 +8056,12 @@
      "nature": "niveau du thermomètre du moteur à une date"
     },
     {
-     "texte": "Le taux à 10 ans américain a monté 5 points de base (pb) entre le 18/12 et le 23/12 (de 4,98 à 5,03 %) : emprunter sur 10 ans coûte plus cher.",
+     "texte": "Le taux à 10 ans américain a monté 6 points de base (pb) entre le 18/12 et le 24/12 (de 4,98 à 5,04 %) : emprunter sur 10 ans coûte plus cher.",
      "sens": "taux longs en hausse",
      "poids": 1.5,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "FRED (DGS10)",
-     "nature": "variation entre le 18/12 et le 23/12",
+     "nature": "variation entre le 18/12 et le 24/12",
      "unite": "variation en points de base ; niveaux en %"
     },
     {
@@ -8074,12 +8081,12 @@
      "unite": "variation en points de base ; niveaux en %"
     },
     {
-     "texte": "Le taux à 10 ans américain a monté 5 points de base (pb) entre le 18/12 et le 23/12 (de 4,98 à 5,03 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
+     "texte": "Le taux à 10 ans américain a monté 6 points de base (pb) entre le 18/12 et le 24/12 (de 4,98 à 5,04 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
      "sens": "taux longs en hausse",
-     "poids": 1.19,
-     "date": "2026-12-23",
+     "poids": 1.23,
+     "date": "2026-12-24",
      "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
-     "nature": "variation entre le 18/12 et le 23/12",
+     "nature": "variation entre le 18/12 et le 24/12",
      "unite": "variation en points de base ; niveaux en %"
     },
     {
@@ -8092,7 +8099,7 @@
      "unite": "variation en points de base ; niveaux en %"
     },
     {
-     "texte": "Si le 10 ans US (à 5,03 % le 23/12) monte sans que le dollar suive, le signal deviendrait budgétaire : la prime de risque pèserait sur la devise au lieu de la soutenir.",
+     "texte": "Si le 10 ans US (à 5,04 % le 24/12) monte sans que le dollar suive, le signal deviendrait budgétaire : la prime de risque pèserait sur la devise au lieu de la soutenir.",
      "sens": "scénario conditionnel",
      "poids": 1.1,
      "date": null,
@@ -8160,12 +8167,12 @@
    ],
    "faits_semaine": [
     "Le thermomètre de ce moteur (prime de terme 10 ans US, 4 sem.) est à −1 pb au 18/12 : il reste calme ; pas d'effet net sur le dollar.",
-    "Le taux à 10 ans américain a monté 5 points de base (pb) entre le 18/12 et le 23/12 (de 4,98 à 5,03 %) : emprunter sur 10 ans coûte plus cher.",
+    "Le taux à 10 ans américain a monté 6 points de base (pb) entre le 18/12 et le 24/12 (de 4,98 à 5,04 %) : emprunter sur 10 ans coûte plus cher.",
     "L'écart de taux entre l'Italie et l'Allemagne s'est creusé de 45 pb en 3 mois : les investisseurs doutent davantage des finances italiennes, ce qui pèse sur l'euro.",
     "Le taux à 10 ans Allemagne a monté 7 points de base (pb) entre le 18/12 et le 23/12 (de 3,25 à 3,32 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
-    "Le taux à 10 ans américain a monté 5 points de base (pb) entre le 18/12 et le 23/12 (de 4,98 à 5,03 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
+    "Le taux à 10 ans américain a monté 6 points de base (pb) entre le 18/12 et le 24/12 (de 4,98 à 5,04 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
     "Le taux à 10 ans Japon a monté 4 points de base (pb) entre le 18/12 et le 23/12 (de 2,73 à 2,77 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau élevé pour ces cinq dernières années.",
-    "Si le 10 ans US (à 5,03 % le 23/12) monte sans que le dollar suive, le signal deviendrait budgétaire : la prime de risque pèserait sur la devise au lieu de la soutenir.",
+    "Si le 10 ans US (à 5,04 % le 24/12) monte sans que le dollar suive, le signal deviendrait budgétaire : la prime de risque pèserait sur la devise au lieu de la soutenir.",
     "À venir : lundi 28/12 à 17:30, Adjudication du Trésor US : note 2 ans (USD)."
    ],
    "plus_bouge": {
@@ -8360,25 +8367,24 @@
     },
     {
      "libelle": "Rendement 10 ans US",
-     "texte": "5,03 %",
-     "date": "2026-12-23",
+     "texte": "5,04 %",
+     "date": "2026-12-24",
      "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
      "raison": null,
-     "variation_4s": "+18 pb sur 4 semaines",
+     "variation_4s": "+19 pb sur 4 semaines",
      "variation_semaine": {
-      "valeur": 5,
+      "valeur": 6,
       "unite": "pb",
       "du": "2026-12-18",
-      "au": "2026-12-23",
+      "au": "2026-12-24",
       "debut": 4.98,
-      "fin": 5.03,
-      "texte": "+5 pb sur la semaine (ven. 18/12 → mer. 23/12)",
-      "court": "+5 pb sur la semaine",
+      "fin": 5.04,
+      "texte": "+6 pb sur la semaine (ven. 18/12 → jeu. 24/12)",
+      "court": "+6 pb sur la semaine",
       "raison": null
      },
      "percentile_5a": 98,
      "points": [
-      4.92,
       4.91,
       4.85,
       4.94,
@@ -8399,12 +8405,13 @@
       4.98,
       5.02,
       5.02,
-      5.03
+      5.03,
+      5.04
      ],
      "ce_que_cest": "Le taux auquel l'État américain emprunte sur 10 ans, la référence mondiale : quand il monte, il attire les capitaux vers le dollar.",
      "lecture_niveau": "Un niveau rare, parmi les plus hauts de ces cinq dernières années.",
      "lecture_jour": null,
-     "ampleur": 0.38,
+     "ampleur": 0.46,
      "te": null
     },
     {
@@ -10148,7 +10155,7 @@
       {
        "acteur": "ministère des Finances du Japon",
        "levier": "intervention sur le change (achat de yens)",
-       "declencheur": "USD/JPY au-dessus de 160 (cours 161,90)",
+       "declencheur": "USD/JPY au-dessus de 160 (cours 161,92)",
        "date": "à tout moment, sans calendrier publié",
        "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
        "lien": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html"
@@ -10355,6 +10362,15 @@
      "unite": "variation en %"
     },
     {
+     "texte": "Le taux à 10 ans américain a monté 6 points de base (pb) entre le 18/12 et le 24/12 (de 4,98 à 5,04 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
+     "sens": "taux longs en hausse",
+     "poids": 1.23,
+     "date": "2026-12-24",
+     "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
+     "nature": "variation entre le 18/12 et le 24/12",
+     "unite": "variation en points de base ; niveaux en %"
+    },
+    {
      "texte": "VIX a perdu 9,83 % entre le 18/12 et le 23/12 (de 17,39 à 15,68) : la peur recule sur les marchés.",
      "sens": "calme",
      "poids": 1.215,
@@ -10362,15 +10378,6 @@
      "source": "FRED (VIXCLS)",
      "nature": "variation entre le 18/12 et le 23/12",
      "unite": "variation en %"
-    },
-    {
-     "texte": "Le taux à 10 ans américain a monté 5 points de base (pb) entre le 18/12 et le 23/12 (de 4,98 à 5,03 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
-     "sens": "taux longs en hausse",
-     "poids": 1.19,
-     "date": "2026-12-23",
-     "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
-     "nature": "variation entre le 18/12 et le 23/12",
-     "unite": "variation en points de base ; niveaux en %"
     },
     {
      "texte": "Pétrole Brent a gagné 2,94 % entre le 18/12 et le 22/12 (de 90,39 à 93,05) : un pétrole plus cher soutient le dollar canadien et pèse sur le yen et l'euro.",
@@ -10430,8 +10437,8 @@
     "Or a perdu 0,53 % entre le 18/12 et le 23/12 (de 2 215,29 à 2 203,58) : l'indicateur baisse.",
     "Brent a gagné 2,94 % entre le 18/12 et le 22/12 (de 90,39 à 93,05) : un pétrole plus cher soutient le dollar canadien et pèse sur le yen et l'euro.",
     "Pétrole WTI a gagné 3,55 % entre le 18/12 et le 22/12 (de 83,67 à 86,64) : un pétrole plus cher soutient le dollar canadien et pèse sur le yen et l'euro.",
+    "Le taux à 10 ans américain a monté 6 points de base (pb) entre le 18/12 et le 24/12 (de 4,98 à 5,04 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
     "VIX a perdu 9,83 % entre le 18/12 et le 23/12 (de 17,39 à 15,68) : la peur recule sur les marchés.",
-    "Le taux à 10 ans américain a monté 5 points de base (pb) entre le 18/12 et le 23/12 (de 4,98 à 5,03 %) : emprunter sur 10 ans coûte plus cher. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
     "Pétrole Brent a gagné 2,94 % entre le 18/12 et le 22/12 (de 90,39 à 93,05) : un pétrole plus cher soutient le dollar canadien et pèse sur le yen et l'euro."
    ],
    "plus_bouge": {
@@ -14615,7 +14622,7 @@
       {
        "acteur": "ministère des Finances du Japon",
        "levier": "intervention sur le change (achat de yens)",
-       "declencheur": "USD/JPY au-dessus de 160 (cours 161,90)",
+       "declencheur": "USD/JPY au-dessus de 160 (cours 161,92)",
        "date": "à tout moment, sans calendrier publié",
        "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
        "lien": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html"
@@ -16900,7 +16907,7 @@
   "risque_principal": {
    "seuil": {
     "pct": 0.0,
-    "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,90, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160",
+    "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,92, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160",
     "moteur": 2,
     "officiel": true,
     "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
@@ -16919,13 +16926,13 @@
     "moteur": 2,
     "date": "2026-12-30"
    },
-   "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,90, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Compte rendu du FOMC (USD), mercredi 30/12 à 20:00.",
+   "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,92, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Compte rendu du FOMC (USD), mercredi 30/12 à 20:00.",
    "redige_par": "python",
-   "secours_python": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,90, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Compte rendu du FOMC (USD), mercredi 30/12 à 20:00."
+   "secours_python": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,92, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Compte rendu du FOMC (USD), mercredi 30/12 à 20:00."
   },
   "faits": [
    {
-    "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,90, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Compte rendu du FOMC (USD), mercredi 30/12 à 20:00.",
+    "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,92, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Compte rendu du FOMC (USD), mercredi 30/12 à 20:00.",
     "sens": "risque principal",
     "poids": 3,
     "date": null,
@@ -16948,7 +16955,7 @@
    }
   ],
   "faits_semaine": [
-   "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,90, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Compte rendu du FOMC (USD), mercredi 30/12 à 20:00.",
+   "USD/JPY au-dessus de 160 depuis le 01/12 (cours 161,92, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Compte rendu du FOMC (USD), mercredi 30/12 à 20:00.",
    "Mercredi 30/12 à 20:00 : Compte rendu du FOMC (USD).",
    "Vendredi 01/01 : Nouvel an (la plupart des marchés fermés)."
   ],
@@ -17024,7 +17031,7 @@
  },
  "bref_faits": [
   {
-   "texte": "Humeur du marché : Pas de régime de risque net, dollar soutenu (3 moteurs alignés sur 7).",
+   "texte": "Humeur du marché : Signaux mixtes (2 moteurs alignés sur 7).",
    "sens": "thème",
    "poids": 3,
    "date": null,
@@ -17038,21 +17045,21 @@
    "source": null
   },
   {
-   "texte": "Moteurs orientés : Banques centrales et taux (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
+   "texte": "Moteurs orientés : Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
    "sens": "thème",
    "poids": 2,
    "date": null,
    "source": null
   },
   {
-   "texte": "Thème dominant : seuil franchi (moteurs alignés sur 7 à 3) ; ce qui a le plus bougé : Surprise globale (moyenne 9 devises), +0,12 (−0,30 écarts sur la semaine (ven. 18/12 → jeu. 24/12)).",
+   "texte": "Thème dominant : calme (moteurs alignés sur 7 à 2) ; ce qui a le plus bougé : Surprise globale (moyenne 9 devises), +0,12 (−0,30 écarts sur la semaine (ven. 18/12 → jeu. 24/12)).",
    "sens": "résumé du moteur",
    "poids": 1.5,
    "date": null,
    "source": null
   },
   {
-   "texte": "Banques centrales et taux : seuil franchi (2 ans US sur 7 j à +15 pb) ; ce qui a le plus bougé : BCE, taux de dépôt, 2,75 % (+25 pb sur la semaine (ven. 18/12 → mer. 23/12)).",
+   "texte": "Banques centrales et taux : calme (2 ans US sur 7 j à +4 pb) ; ce qui a le plus bougé : BCE, taux de dépôt, 2,75 % (+25 pb sur la semaine (ven. 18/12 → mer. 23/12)).",
    "sens": "résumé du moteur",
    "poids": 1.5,
    "date": null,
@@ -17102,10 +17109,10 @@
   }
  ],
  "bref_faits_semaine": [
-  "Humeur du marché : Pas de régime de risque net, dollar soutenu (3 moteurs alignés sur 7).",
-  "Moteurs orientés : Banques centrales et taux (Dollar haussier) ; Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
-  "Thème dominant : seuil franchi (moteurs alignés sur 7 à 3) ; ce qui a le plus bougé : Surprise globale (moyenne 9 devises), +0,12 (−0,30 écarts sur la semaine (ven. 18/12 → jeu. 24/12)).",
-  "Banques centrales et taux : seuil franchi (2 ans US sur 7 j à +15 pb) ; ce qui a le plus bougé : BCE, taux de dépôt, 2,75 % (+25 pb sur la semaine (ven. 18/12 → mer. 23/12)).",
+  "Humeur du marché : Signaux mixtes (2 moteurs alignés sur 7).",
+  "Moteurs orientés : Liens entre marchés (Dollar haussier · Risque neutre) ; Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar baissier · Risk on). Les autres restent dans leur couloir neutre.",
+  "Thème dominant : calme (moteurs alignés sur 7 à 2) ; ce qui a le plus bougé : Surprise globale (moyenne 9 devises), +0,12 (−0,30 écarts sur la semaine (ven. 18/12 → jeu. 24/12)).",
+  "Banques centrales et taux : calme (2 ans US sur 7 j à +4 pb) ; ce qui a le plus bougé : BCE, taux de dépôt, 2,75 % (+25 pb sur la semaine (ven. 18/12 → mer. 23/12)).",
   "Chiffres économiques : calme (surprise USD 30 j à +0,18) ; ce qui a le plus bougé : Déflateur du PIB T/T, définitif (USD), 2,0 % contre 1,9 % attendu (+0,3 écart habituel, mer. 23/12).",
   "Budgets et dette publique : calme (prime de terme 10 ans US, 4 sem. à −1 pb) ; ce qui a le plus bougé : 10 ans Allemagne, 3,32 % (+7 pb sur la semaine (ven. 18/12 → mer. 23/12)).",
   "Liens entre marchés : calme (VIX à 15,68) ; ce qui a le plus bougé : Corrélation JPY / VIX, +0,30 (+0,12 corrélation sur la semaine (ven. 18/12 → mer. 23/12)).",
@@ -17114,7 +17121,7 @@
  "bref_recit": {
   "paragraphes": [
    "La semaine a été marquée par une absence de régime de risque net, tandis que le dollar est resté solidement soutenu par 3 moteurs alignés sur 7. L'humeur du marché a varié au fil des jours : lundi 21/12, le VIX, c'est-à-dire l'indice de la volatilité qui mesure la nervosité des investisseurs, a atteint 17 en reculant de 0,39, montrant que la peur recule. Mardi 22/12, le VIX est remonté à 17,35 avec une hausse de 0,35, ce qui indique que la peur monte. Parmi les moteurs orientés, les banques centrales et les taux ainsi que la géopolitique poussent le dollar à la hausse, tandis que les prix et positionnements pèsent sur lui.",
-   "Du côté des évolutions notables, le moteur de la surprise globale a bougé de +0,12, avec une variation de −0,30 écarts sur la semaine. Le rendement à 2 ans des États-Unis a progressé de 15 points de base, ce qui constitue le seuil franchi de ce moteur. La Banque centrale européenne a monté son taux de dépôt à 2,75 %, soit une hausse de 25 points de base sur la période. Enfin, le taux à 10 ans en Allemagne a atteint 3,32 % après une hausse de 7 points de base, et le pétrole WTI s'est établi à 86,64 en progressant de 3,55 %."
+   "Du côté des évolutions notables, le moteur de la surprise globale a bougé de +0,12, avec une variation de −0,30 écarts sur la semaine. Le rendement à 2 ans des États-Unis a progressé de 15 points de base, ce qui constitue le seuil franchi de ce moteur. La Banque centrale européenne a monté son taux de dépôt à 2,75 %, soit une hausse de 25 points de base sur la période. Enfin, le taux à 10 ans en Allemagne a atteint 3,32 % après une hausse de 7 points de base, et le pétrole WTI s'est établi à 86,64 en progressant de 3,55 %. Depuis ce récit : le thème du marché est passé de « Pas de régime de risque net, dollar soutenu » à « Signaux mixtes » (au 24/12, 2 moteurs alignés sur 7)."
   ],
   "exergue": "Le dollar conserve son attrait alors que les taux d'intérêt mondiaux poursuivent leur progression.",
   "a_surveiller": [
@@ -17123,7 +17130,7 @@
   ],
   "redige_par": "Flash-Lite 3.5",
   "redige_le": "2026-12-24T09:26+00:00",
-  "mots": 224,
+  "mots": 253,
   "repris": false
  },
  "lecture_min": 24,
@@ -17146,7 +17153,7 @@
   "faits": [],
   "journal": {
    "g1": {
-    "motif": "thermomètre changé d'état ou de sens depuis le récit : chapitre 0",
+    "motif": "thermomètre changé d'état ou de sens depuis le récit : chapitre 0, 1, 2",
     "tentatives": [
      {
       "par": "gemini",

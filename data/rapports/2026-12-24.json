@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-24T19:20:47+00:00",
+  "genere_le": "2026-12-24T20:19:52+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -551,40 +551,6 @@
   },
   "disjoncteur": [
    {
-    "heure": "09:29",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": false,
-    "appels_total": 9,
-    "replis_json_modele_suivant": 0,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 9
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
-   {
     "heure": "10:34",
     "actif": true,
     "seuil_echecs": 3,
@@ -957,6 +923,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "20:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -978,7 +978,7 @@
       "calculee": {
        "dollar": "haussier",
        "risque": "neutre",
-       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (2 accords, 1 désaccord)"
+       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord)"
       },
       "origine": {
        "dollar": "calcul Python",
@@ -990,7 +990,7 @@
      "comprendre": "Le thème macro agrège l'ensemble des forces de marché. Lorsque les taux obligataires et les risques géopolitiques tirent dans le même sens, ils définissent la tendance de fond du dollar.",
      "desk": "L'alignement entre les taux 2 ans US et le dollar large pour valider la poursuite de la tendance.",
      "conviction": {
-      "niveau": "moyen",
+      "niveau": "faible",
       "origine": "calcul Python",
       "justification": "Trois engrenages haussiers sur le dollar contre un seul baissier."
      },
@@ -1003,7 +1003,7 @@
        "source_id": "src_120"
       },
       {
-       "texte": "Directions dollar des engrenages 2 à 8 : 3 haussières, 1 baissière, 3 neutres ; risque de l'engrenage 5 : neutre",
+       "texte": "Directions dollar des engrenages 2 à 8 : 2 haussières, 1 baissière, 4 neutres ; risque de l'engrenage 5 : neutre",
        "source_id": "src_155"
       }
      ],
@@ -1018,10 +1018,10 @@
      "diagnostic": "Le rendement US 2 ans atteint 4,86 % avec une progression de +15 pb sur 7 jours (src_128). La Fed a porté son taux directeur à 4,25 % le 9 décembre (src_121).",
      "donnees_insuffisantes": false,
      "direction": {
-      "dollar": "haussier",
+      "dollar": "neutre",
       "risque": null,
       "calculee": {
-       "dollar": "haussier",
+       "dollar": "neutre",
        "risque": null,
        "regle": "dollar : variation hebdomadaire du 2 ans US (≥ +10 pb haussier, ≤ -10 pb baissier)"
       },
@@ -1040,7 +1040,7 @@
      "comprendre": "Le taux obligataire à 2 ans mesure directement les anticipations des traders sur les décisions de la banque centrale. Une hausse de 15 pb signale un resserrement perçu comme plus durable.",
      "desk": "Le rendement à 2 ans américain (4,86 %) pour mesurer le différentiel de taux favorable à l'USD.",
      "conviction": {
-      "niveau": "moyen",
+      "niveau": "faible",
       "origine": "calcul Python",
       "justification": "Hausse hebdomadaire du taux 2 ans US supérieure au seuil de +10 pb."
      },
@@ -1078,24 +1078,25 @@
        "source_id": "src_127"
       },
       {
-       "texte": "Rendement US 2 ans 4,86 % le 23/12 contre 4,71 % le 16/12 (+15 pb sur 7 jours)",
-       "source_id": "src_128"
+       "texte": "Rendement US 2 ans 4,85 % le 24/12 contre 4,81 % le 17/12 (+4 pb sur 7 jours)",
+       "source_id": "src_258"
       }
      ],
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "2 ans US sur 7 j",
-      "valeur": 15.0,
+      "valeur": 4.0,
       "unite": "pb",
       "seuil_bas": -10,
       "seuil_haut": 10,
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "source": "FRED (DGS2), série quotidienne du cache 5 ans",
       "si_haut": "Dollar haussier",
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 3,
@@ -1189,8 +1190,8 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "USD : 10 ans 5.03 % (+18 pb sur 4 semaines), prime de terme 10 ans 0.88 %, dette / PIB 121.5 % (2026-07)",
-       "source_id": "src_130"
+       "texte": "USD : 10 ans 5.04 % (+19 pb sur 4 semaines), prime de terme 10 ans 0.88 %, dette / PIB 121.5 % (2026-07)",
+       "source_id": "src_259"
       },
       {
        "texte": "EUR : 10 ans 3.32 % (+2 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
@@ -1640,13 +1641,14 @@
     "cycle": 3,
     "pertinence": 0
    },
-   "controles": [],
+   "controles": [
+    "direction recalculée après le texte du modèle pour l'engrenage 2 : le texte décrit les chiffres du moment de sa rédaction"
+   ],
    "coherence": {
-    "alignes": 3,
+    "alignes": 2,
     "evaluables": 7,
     "sur": 7,
     "engrenages_alignes": [
-     2,
      5,
      6
     ],
@@ -1659,9 +1661,9 @@
      7,
      8
     ],
-    "theme_fort": true,
+    "theme_fort": false,
     "theme_neutre": false,
-    "libelle": "3 sur 7 évaluables",
+    "libelle": "2 sur 7 évaluables",
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "statut": "ok",
@@ -1672,7 +1674,8 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-24T19:20:47+00:00"
+   "rafraichi_le": "2026-12-24T20:19:52+00:00",
+   "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
    {
@@ -6442,6 +6445,34 @@
    "detail": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end",
    "date": "2026-12-24T18:39:51+00:00",
    "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_256",
+   "source": "FRED",
+   "detail": "rendement_10y (DGS10)",
+   "date": "2026-12-24",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "src_257",
+   "source": "FRED",
+   "detail": "rendement_2y (DGS2)",
+   "date": "2026-12-24",
+   "url": "https://fred.stlouisfed.org/series/DGS2"
+  },
+  {
+   "id": "src_258",
+   "source": "FRED (DGS2), série quotidienne du cache 5 ans",
+   "detail": "USD — rendement 2 ans",
+   "date": "2026-12-24",
+   "url": null
+  },
+  {
+   "id": "src_259",
+   "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
+   "detail": "USD — politique fiscale",
+   "date": "2026-12-24",
+   "url": null
   }
  ],
  "donnees_non_rafraichies": [
@@ -9410,7 +9441,7 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 19,
+  "nb_anomalies": 20,
   "anomalies": [
    "EUR : synthèse approfondie abandonnee (synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "GBP : synthèse approfondie abandonnee (synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
@@ -9418,6 +9449,7 @@
    "CHF : synthèse approfondie abandonnee (synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "CAD synthèse approfondie : aucun catalyseur à venir identifié dans le calendrier",
    "NZD : synthèse approfondie abandonnee (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "8 engrenages : direction recalculée après le texte du modèle pour l'engrenage 2 : le texte décrit les chiffres du moment de sa rédaction",
    "état du monde absent de la synthèse globale",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
