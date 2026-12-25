@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-25T12:31:45+00:00",
+  "genere_le": "2026-12-25T13:23:06+00:00",
   "appels_llm": [
    {
     "heure": "09:37",
@@ -587,6 +587,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "13:23",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 2,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -1002,7 +1036,7 @@
       "calculee": {
        "dollar": "neutre",
        "risque": null,
-       "regle": "dollar : case USD de la matrice d'impact (Neutre : titres du jour au canal « refuge (conflits) » : 1 titres, aucun effet sur USD)"
+       "regle": "dollar : case USD de la matrice d'impact (Neutre : titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD)"
       },
       "origine": {
        "dollar": "calcul Python",
@@ -1026,8 +1060,12 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 2, Refuge (conflits) 1",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 2, Refuge (conflits) 2",
        "source_id": "src_129"
+      },
+      {
+       "texte": "AI is accelerating cyberattacks. The playbook looks familiar — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_184"
       },
       {
        "texte": "AI is accelerating cyberattacks — experts warn of even more damage in 2027 — canal refuge (USD, JPY, CHF)",
@@ -1036,10 +1074,6 @@
       {
        "texte": "The controversial Rosebank oil field in Britain highlights a global energy tension — canal energie (CAD, NZD, AUD, JPY, EUR)",
        "source_id": "src_132"
-      },
-      {
-       "texte": "Trump says he will sign sweeping chip export controls. US stocks move lower — canal commerce (CNY, AUD, CAD, EUR)",
-       "source_id": "src_175"
       }
      ],
      "sources_indisponibles": [],
@@ -1282,7 +1316,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-25T12:31:25+00:00",
+   "rafraichi_le": "2026-12-25T13:22:46+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -1951,10 +1985,10 @@
     ]
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-25T12:31:25+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-25T13:22:46+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -2200,10 +2234,10 @@
     ]
    },
    "synthese_approfondie": {
-    "statut": "indisponible",
+    "statut": "abandonnee",
     "raison": "synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 3,
-    "genere_le": "2026-12-25T12:31:45+00:00"
+    "tentatives": 4,
+    "genere_le": "2026-12-25T13:23:06+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.19,
@@ -4439,6 +4473,34 @@
    "detail": "New Product of Retail Government Bonds",
    "date": "2026-12-25T00:52:00+00:00",
    "url": "https://www.mof.go.jp/english/policy/jgbs/debt_management/rgb/newrgb20261225.html"
+  },
+  {
+   "id": "src_181",
+   "source": "RSS cnbc_world",
+   "detail": "AI is accelerating cyberattacks. The playbook looks familiar",
+   "date": "2026-12-25T12:00:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html"
+  },
+  {
+   "id": "src_182",
+   "source": "RSS bns_actualites",
+   "detail": "2026-12-25 - Web-TV - Web TV: SNB events",
+   "date": "2026-12-25T13:18:59+00:00",
+   "url": "https://www.snb.ch/en/services-events/digital-services/webtv/webtv-2026-12-10"
+  },
+  {
+   "id": "src_183",
+   "source": "RSS commission_ue",
+   "detail": "Statement by President von der Leyen on the violation of the Finnish airspace",
+   "date": "2026-12-25T11:29:43+00:00",
+   "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2927"
+  },
+  {
+   "id": "src_184",
+   "source": "cnbc_world",
+   "detail": "AI is accelerating cyberattacks. The playbook looks familiar",
+   "date": "2026-12-25",
+   "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -7415,8 +7477,8 @@
    "AUD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "NZD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "CNY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "EUR : synthèse approfondie indisponible (synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
-   "GBP : synthèse approfondie indisponible (synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "EUR : synthèse approfondie abandonnee (synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "GBP : synthèse approfondie abandonnee (synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
    "tableau macro : GBP/Taux directeur : publication manquée (prévue le 17/12, aucun « réel » reçu)",
