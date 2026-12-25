@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-25T17:20:08+00:00",
+  "genere_le": "2026-12-25T18:20:12+00:00",
   "appels_llm": [
    {
     "heure": "09:37",
@@ -228,7 +228,7 @@
    "engrenages_faits": true,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 12,
+   "refus_budget_ce_run": 11,
    "budget": {
     "plafond": 60,
     "mode": "complément",
@@ -791,6 +791,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "18:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 2,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-25-quotidien-44165bc6466181939fd9d2b648fd3a9f"
@@ -857,12 +891,12 @@
      "diagnostic": "Les signaux macroéconomiques du jour sont mixtes et sans orientation globale. La majorité des sous-engrenages affichent une posture neutre, ce qui empêche l'émergence d'un thème fort ou dominant.",
      "donnees_insuffisantes": false,
      "direction": {
-      "dollar": "haussier",
+      "dollar": "neutre",
       "risque": "neutre",
       "calculee": {
-       "dollar": "haussier",
+       "dollar": "neutre",
        "risque": "neutre",
-       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 1 désaccord)"
+       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord)"
       },
       "origine": {
        "dollar": "calcul Python",
@@ -887,7 +921,7 @@
        "source_id": "src_108"
       },
       {
-       "texte": "Directions dollar des engrenages 2 à 8 : 2 haussières, 1 baissière, 4 neutres ; risque de l'engrenage 5 : neutre",
+       "texte": "Directions dollar des engrenages 2 à 8 : 1 haussière, 1 baissière, 5 neutres ; risque de l'engrenage 5 : neutre",
        "source_id": "src_143"
       }
      ],
@@ -1203,16 +1237,16 @@
      "diagnostic": "La trêve commerciale USA-Chine a été prolongée de six mois tandis que les risques de cyberattaques par IA sont soulignés. L'impact global du canal refuge sur le dollar reste neutre.",
      "donnees_insuffisantes": false,
      "direction": {
-      "dollar": "haussier",
-      "risque": "risk_off",
+      "dollar": "neutre",
+      "risque": null,
       "calculee": {
-       "dollar": "haussier",
-       "risque": "risk_off",
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
+       "dollar": "neutre",
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Neutre : titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD)"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": "calcul Python"
+       "risque": null
       },
       "devises_concernees": [],
       "texte": "Le flux d'actualités géopolitiques ne génère pas de prime de risque suffisante sur le dollar."
@@ -1220,7 +1254,7 @@
      "comprendre": "La géopolitique influence le marché des changes par des canaux précis (énergie, commerce, valeurs refuges). En l'absence de choc net, l'effet sur les devises reste restreint.",
      "desk": "Suivre l'avancement du projet de loi US sur les puces IA et son impact sur le canal commercial.",
      "conviction": {
-      "niveau": "moyen",
+      "niveau": "faible",
       "origine": "calcul Python",
       "justification": "Nombre insuffisant de titres au canal refuge pour modifier la tendance."
      },
@@ -1232,7 +1266,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 2, Refuge (conflits) 3",
+       "texte": "Titres du jour par canal de transmission : Commerce 2, Refuge (conflits) 2",
        "source_id": "src_129"
       },
       {
@@ -1244,8 +1278,8 @@
        "source_id": "src_193"
       },
       {
-       "texte": "AI is accelerating cyberattacks — experts warn of even more damage in 2027 — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_130"
+       "texte": "Trump says he will sign sweeping chip export controls. US stocks move lower — canal commerce (CNY, AUD, CAD, EUR)",
+       "source_id": "src_175"
       }
      ],
      "sources_indisponibles": [],
@@ -1455,33 +1489,6 @@
       "src_133"
      ],
      "origine": "modèle"
-    },
-    {
-     "engrenages": [
-      1,
-      7
-     ],
-     "texte": "Thème macro (haussier) contre Price action et flux (baissier) sur le dollar",
-     "source_ids": [],
-     "origine": "calcul Python"
-    },
-    {
-     "engrenages": [
-      6,
-      7
-     ],
-     "texte": "Géopolitique (haussier) contre Price action et flux (baissier) sur le dollar",
-     "source_ids": [],
-     "origine": "calcul Python"
-    },
-    {
-     "engrenages": [
-      6,
-      7
-     ],
-     "texte": "Géopolitique (risk_off) contre Price action et flux (risk_on) sur le risque global",
-     "source_ids": [],
-     "origine": "calcul Python"
     }
    ],
    "concept": {
@@ -1497,28 +1504,18 @@
     "pertinence": 80
    },
    "controles": [
+    "direction recalculée après le texte du modèle pour l'engrenage 1, 6 : le texte décrit les chiffres du moment de sa rédaction",
     "direction recalculée après le texte du modèle pour l'engrenage 1, 6 : le texte décrit les chiffres du moment de sa rédaction"
    ],
    "coherence": {
-    "alignes": 2,
-    "evaluables": 7,
+    "alignes": 0,
+    "evaluables": 0,
     "sur": 7,
-    "engrenages_alignes": [
-     5,
-     6
-    ],
-    "engrenages_evaluables": [
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8
-    ],
+    "engrenages_alignes": [],
+    "engrenages_evaluables": [],
     "theme_fort": false,
-    "theme_neutre": false,
-    "libelle": "2 sur 7 évaluables",
+    "theme_neutre": true,
+    "libelle": "Thème neutre : pas d'alignement à mesurer",
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "statut": "ok",
@@ -1529,7 +1526,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-25T17:20:08+00:00",
+   "rafraichi_le": "2026-12-25T18:20:12+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -4777,6 +4774,20 @@
    "detail": "Finland says object it shot down earlier this week was likely a Russian cruise m",
    "date": "2026-12-25",
    "url": "https://www.cnbc.com/2026/12/25/finland-says-object-it-shot-down-earlier-this-week-was-likely-a-russian-cruise-missile.html"
+  },
+  {
+   "id": "src_194",
+   "source": "RSS bns_actualites",
+   "detail": "2026-12-25 - Web-TV - Web TV: SNB events",
+   "date": "2026-12-25T18:11:00+00:00",
+   "url": "https://www.snb.ch/en/services-events/digital-services/webtv/webtv-2026-12-10"
+  },
+  {
+   "id": "src_195",
+   "source": "RSS mof_japon",
+   "detail": "Interest Rate (December 24 2026)",
+   "date": "2026-12-25T00:30:00+00:00",
+   "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
   }
  ],
  "donnees_non_rafraichies": [
@@ -7745,7 +7756,7 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 21,
+  "nb_anomalies": 22,
   "anomalies": [
    "JPY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "CHF : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
@@ -7755,6 +7766,7 @@
    "CNY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "EUR : synthèse approfondie abandonnee (synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "GBP : synthèse approfondie abandonnee (synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "8 moteurs du marché : direction recalculée après le texte du modèle pour thème dominant, 6 : le texte décrit les chiffres du moment de sa rédaction",
    "8 moteurs du marché : direction recalculée après le texte du modèle pour thème dominant, 6 : le texte décrit les chiffres du moment de sa rédaction",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
