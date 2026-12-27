@@ -544,3 +544,14 @@ def test_retard_du_flux_hors_week_end():
     p = agm.fraicheur_sources_agenda(lu, "2026-12-03", datetime(2026, 12, 28, 10, tzinfo=UTC))   # lundi 10:00 sans lecture
     assert p["alerte"] is True and p["texte"].endswith("; plus de 24 h (hors week-end) sans lecture du flux")
     assert agm.heures_hors_week_end(datetime(2026, 12, 26, 1, tzinfo=UTC), datetime(2026, 12, 27, 23, tzinfo=UTC)) == 0
+
+
+def test_agenda_ne_reste_pas_affiche_sous_les_autres_onglets():
+    """V19.1 (27/12, vu sur les captures) : « .ag14{display:flex} » (v14.css, chargée après v7.css) l'emportait sur
+    « .screen{display:none} » : une fois ouvert, l'Agenda restait affiché au-dessus de la Synthèse, du Tableau de bord…"""
+    import re
+    css = (RACINE / "docs" / "site" / "v14.css").read_text(encoding="utf-8")
+    regle = re.search(r"(?m)^\.ag14\{([^}]*)\}", css)
+    assert regle and "display" not in regle.group(1) and "flex-direction:column" in regle.group(1)
+    v7 = (RACINE / "docs" / "site" / "v7.css").read_text(encoding="utf-8")
+    assert re.search(r"\.screen\s*\{\s*display:\s*none", v7) and re.search(r"\.screen\.on\s*\{\s*display:\s*flex", v7)
