@@ -393,11 +393,11 @@ def test_pertinence_reaction_a_partir_de_5_cas_et_references():
 def test_publication_passee_sans_reel_non_lu_avec_raison():
     m = datetime(2026, 12, 23, 18, tzinfo=UTC)
     ag = {"jours": [{"evenements": [
-        {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 9, "iso_utc": "2026-12-23T13:30+00:00"},
-        {"type": "Chiffre", "devise": "USD", "ff_ebase": 208, "ff_id": 8, "iso_utc": "2026-12-23T15:00+00:00"},
-        {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 7, "iso_utc": "2026-12-24T13:30+00:00"},
+        {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 9, "iso_utc": "2026-12-23T13:30+00:00", "consensus": "0.2%"},
+        {"type": "Chiffre", "devise": "USD", "ff_ebase": 208, "ff_id": 8, "iso_utc": "2026-12-23T15:00+00:00", "precedent": "88.7"},
+        {"type": "Chiffre", "devise": "USD", "ff_ebase": 85, "ff_id": 7, "iso_utc": "2026-12-24T13:30+00:00", "consensus": "0.2%"},
         # entrée « officielle » de SERIES sans libellé (bug du 23/12 : KeyError, mémoire non enregistrée)
-        {"type": "Chiffre", "devise": "GBP", "ff_ebase": 82, "ff_id": 6, "iso_utc": "2026-12-23T07:00+00:00"}]}]}
+        {"type": "Chiffre", "devise": "GBP", "ff_ebase": 82, "ff_id": 6, "iso_utc": "2026-12-23T07:00+00:00", "consensus": "3.5%"}]}]}
     ro.raisons_non_lus(ag, {"9": 2}, m)   # la mémoire garde le nombre d'essais (entier)
     a, b, c, g = ag["jours"][0]["evenements"]
     assert g["raison_reel"].startswith("source officielle (GBP|cpi)")
@@ -513,3 +513,34 @@ def test_lecture_mensuelle_officielle_confirme_le_reel_officiel_sans_effacer_sa_
     assert len([x for x in c["historique"] if x["date_pub"] == "2026-12-16"]) == 1
     i = cm.indice_surprise(reg, tm, datetime(2026, 12, 23).date())["GBP"]
     assert i["n"] == 1 and i.get("indice_brut") is not None                  # la surprise compte (n/d : moins de 3)
+
+
+# ------------------------------------------------------------------ V19.1 (27/12) : constats en ligne du week-end
+def test_non_lu_seulement_pour_une_ligne_chiffree_et_raison_des_faibles():
+    m = datetime(2026, 12, 27, 18, tzinfo=UTC)
+    ag = {"jours": [{"evenements": [
+        # compte rendu : ni consensus ni précédent -> jamais « non lu »
+        {"type": "Chiffre", "devise": "JPY", "ff_ebase": 999, "ff_id": 1, "iso_utc": "2026-12-22T23:50+00:00", "impact": "faible"},
+        # PIB britannique définitif du 22/12 : classé faible, couvert par la table mais jamais lu (fortes et moyennes seulement)
+        {"type": "Chiffre", "devise": "GBP", "ff_ebase": 35, "ff_id": 2, "iso_utc": "2026-12-22T07:00+00:00", "impact": "faible",
+         "consensus": "0.7%", "precedent": "0.7%"},
+        {"type": "Chiffre", "devise": "GBP", "ff_ebase": 35, "ff_id": 3, "iso_utc": "2026-12-22T07:00+00:00", "impact": "moyen",
+         "consensus": "0.7%"}]}]}
+    ro.raisons_non_lus(ag, {}, m)
+    a, b, c = ag["jours"][0]["evenements"]
+    assert "raison_reel" not in a
+    assert b["raison_reel"].startswith("publication d'impact faible") and "prochain run" not in b["raison_reel"]
+    assert "pas encore publié à la source" in c["raison_reel"]
+    js = (RACINE / "docs" / "site" / "ecran_agenda.js").read_text(encoding="utf-8")
+    assert '&& !!(e.consensus || e.precedent)' in js
+
+
+def test_retard_du_flux_hors_week_end():
+    from core import agenda as agm
+    lu = "2026-12-25T09:24+00:00"   # vendredi (dernier run complet de la semaine)
+    p = agm.fraicheur_sources_agenda(lu, "2026-12-03", datetime(2026, 12, 27, 20, tzinfo=UTC))   # dimanche soir
+    assert p["alerte"] is False and p["retard_hors_week_end_h"] == 14.6 and p["retard_h"] > 58
+    assert "sans lecture" not in p["texte"]
+    p = agm.fraicheur_sources_agenda(lu, "2026-12-03", datetime(2026, 12, 28, 10, tzinfo=UTC))   # lundi 10:00 sans lecture
+    assert p["alerte"] is True and p["texte"].endswith("; plus de 24 h (hors week-end) sans lecture du flux")
+    assert agm.heures_hors_week_end(datetime(2026, 12, 26, 1, tzinfo=UTC), datetime(2026, 12, 27, 23, tzinfo=UTC)) == 0

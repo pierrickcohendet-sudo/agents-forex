@@ -458,10 +458,13 @@ def suivre(suivi: dict, agenda: dict, faits: dict, maintenant: datetime) -> dict
 
 
 def raisons_non_lus(agenda: dict, essais: dict | None, maintenant: datetime) -> None:
-    """Lot V19 (partie 3) : publication chiffrée passée sans réel : « non lu », avec la raison (survol), et non « en attente »."""
+    """Lot V19 (partie 3) : publication chiffrée passée sans réel : « non lu », avec la raison (survol), et non « en attente ».
+    V19.1 (27/12) : rien pour une ligne sans chiffre (compte rendu, rapport : ni consensus ni précédent) ; une publication
+    faible n'est jamais lue à la source (fortes et moyennes seulement) : la raison le dit au lieu de « prochain run »."""
     for j in agenda.get("jours") or []:
         for e in j.get("evenements") or []:
-            if e.get("type") != "Chiffre" or e.get("publie") or not e.get("iso_utc"):
+            if e.get("type") != "Chiffre" or e.get("publie") or not e.get("iso_utc") \
+                    or not (e.get("consensus") or e.get("precedent")):
                 e.pop("raison_reel", None)
                 continue
             t = datetime.fromisoformat(str(e["iso_utc"]).replace("Z", "+00:00"))
@@ -469,7 +472,9 @@ def raisons_non_lus(agenda: dict, essais: dict | None, maintenant: datetime) -> 
                 e.pop("raison_reel", None)
                 continue
             spec = SERIES.get((e.get("devise"), e.get("ff_ebase")))
-            if spec:
+            if spec and str(e.get("impact")).lower() in ("faible", "low"):
+                e["raison_reel"] = "publication d'impact faible : le site ne lit à la source que les publications fortes et moyennes"
+            elif spec:
                 x = (essais or {}).get(str(e.get("ff_id")))
                 n = int((x.get("n") if isinstance(x, dict) else x) or 0)
                 nom_source = spec.get("libelle") or f"source officielle ({spec.get('cle') or spec.get('api')})"

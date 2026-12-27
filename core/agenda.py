@@ -532,6 +532,19 @@ def page_mois_fermee(dossier_cache: str | Path, seuil: int = 2) -> str | None:
     return b.get("derniere") if int(b.get("compteur") or 0) >= seuil else None
 
 
+def heures_hors_week_end(debut: datetime, fin: datetime) -> float:
+    """V19.1 (27/12) : heures écoulées de debut à fin, samedis et dimanches (UTC) exclus. Le flux de la semaine n'est lu que
+    par les runs des jours ouvrés : un week-end sans lecture n'est pas un retard (bandeau orange tout le week-end du 26/12)."""
+    debut, fin = debut.astimezone(timezone.utc), fin.astimezone(timezone.utc)
+    total, t = 0.0, debut
+    while t < fin:
+        bout = min(fin, datetime.combine(t.date() + timedelta(days=1), datetime.min.time(), tzinfo=timezone.utc))
+        if t.weekday() < 5:
+            total += (bout - t).total_seconds()
+        t = bout
+    return total / 3600
+
+
 def fraicheur_sources_agenda(semaine_lu: str | None, ferme_depuis: str, maintenant: datetime) -> dict:
     """Lot V19 (2.6) : la page « mois » est fermée ; phrase exacte du bandeau : prévisions de la semaine lues dans le flux
     public (date et heure), réels lus aux sources officielles. Alerte si le flux de la semaine a plus de 24 h."""
@@ -543,11 +556,13 @@ def fraicheur_sources_agenda(semaine_lu: str | None, ferme_depuis: str, maintena
         return {"maj": None, "retard_h": None, "alerte": True, "page_mois": ferme,
                 "texte": f"Prévisions de la semaine : flux public ForexFactory non lu ; réels lus aux sources officielles ; {ferme}"}
     h = round((maintenant - t).total_seconds() / 3600, 1)
+    ho = round(heures_hors_week_end(t, maintenant), 1)   # V19.1 : le week-end ne compte pas
     p = t.astimezone(fuseau_paris())
     heure = f" à {p:%H:%M}" if "T" in str(semaine_lu) else ""
-    return {"maj": t.isoformat(timespec="minutes"), "retard_h": h, "alerte": h > RETARD_PREVISIONS_H, "page_mois": ferme,
+    return {"maj": t.isoformat(timespec="minutes"), "retard_h": h, "retard_hors_week_end_h": ho, "alerte": ho > RETARD_PREVISIONS_H,
+            "page_mois": ferme,
             "texte": f"Prévisions de la semaine lues dans le flux public ForexFactory le {p:%d/%m}{heure}, réels lus aux sources officielles"
-                     + (f" ; plus de {RETARD_PREVISIONS_H} h sans lecture du flux" if h > RETARD_PREVISIONS_H else "")}
+                     + (f" ; plus de {RETARD_PREVISIONS_H} h (hors week-end) sans lecture du flux" if ho > RETARD_PREVISIONS_H else "")}
 
 
 def texte_precedent(precedent, revision) -> str | None:

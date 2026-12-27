@@ -145,7 +145,8 @@ export async function ecranAgenda(section, parametre) {
         ligneFaite = true;
         html += `<tr class="ag-nowline" aria-hidden="true"><td colspan="9" data-t="${heureP(new Date(maintenant).toISOString())} maintenant"></td></tr>`;
       }
-      const attendu = !e.glob && !e.publie && t < maintenant && e.type === "Chiffre";
+      // V19.1 : « non lu » seulement pour une ligne chiffrée (consensus ou précédent) ; un compte rendu n'a jamais de réel
+      const attendu = !e.glob && !e.publie && t < maintenant && e.type === "Chiffre" && !!(e.consensus || e.precedent);
       const tag = e.glob ? `<span class="ag-tag vac">${esc(e.type)}</span>` : e.type && e.type !== "Chiffre" ? `<span class="ag-tag">${esc(e.type)}</span>` : "";
       const rel = (e.impact_releve ? `<span class="ag-tag" title="${esc(e.impact_releve)}">importance relevée</span>` : "")
         + (e.date_a_confirmer ? `<span class="ag-tag" title="${esc(e.raison_date || "")}">date à confirmer</span>` : "");
