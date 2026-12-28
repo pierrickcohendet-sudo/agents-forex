@@ -4,7 +4,7 @@
   "type_rapport": "hebdomadaire",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-28T12:32:31+00:00",
+  "genere_le": "2026-12-28T13:23:59+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -594,6 +594,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "13:24",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 2,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -668,7 +702,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-28T12:32:31+00:00",
+   "genere_le": "2026-12-28T13:23:59+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -1031,21 +1065,20 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": null,
+      "risque": "risk_off",
       "calculee": {
        "dollar": "haussier",
-       "risque": null,
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
+       "risque": "risk_off",
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": null
+       "risque": "calcul Python"
       },
       "devises_concernees": [
        "USD",
-       "EUR",
-       "CHF",
-       "CAD"
+       "JPY",
+       "CHF"
       ],
       "texte": ""
      },
@@ -1059,12 +1092,12 @@
      "source_ids": [
       "src_146",
       "src_147",
-      "src_226",
+      "src_230",
       "src_148"
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 1, Refuge (conflits) 5",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 1, Refuge (conflits) 4",
        "source_id": "src_146"
       },
       {
@@ -1072,8 +1105,8 @@
        "source_id": "src_147"
       },
       {
-       "texte": "Dow futures fall 190 points as traders weigh U.S. strike on Cuba; chip stocks decline: Live updates — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_226"
+       "texte": "Dow futures fall 200 points as traders weigh U.S. strike on Cuba; chip stocks decline: Live updates — canal refuge (USD, JPY, CHF)",
+       "source_id": "src_230"
       },
       {
        "texte": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds — canal energie (CAD, NZD, AUD, JPY, EUR)",
@@ -1281,7 +1314,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-28T12:32:31+00:00"
+   "rafraichi_le": "2026-12-28T13:23:59+00:00"
   },
   "classement_devises": [
    {
@@ -3222,8 +3255,8 @@
    "synthese_approfondie": {
     "statut": "indisponible",
     "raison": "synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
-    "tentatives": 2,
-    "genere_le": "2026-12-28T12:32:31+00:00"
+    "tentatives": 3,
+    "genere_le": "2026-12-28T13:23:59+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.07,
@@ -5649,6 +5682,34 @@
    "id": "src_226",
    "source": "cnbc_world",
    "detail": "Dow futures fall 190 points as traders weigh U.S. strike on Cuba; chip stocks de",
+   "date": "2026-12-28",
+   "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_227",
+   "source": "RSS cnbc_world",
+   "detail": "Trump says U.S. launched a ‘precision strike’ against Cuba",
+   "date": "2026-12-28T12:48:41+00:00",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html"
+  },
+  {
+   "id": "src_228",
+   "source": "RSS cnbc_world",
+   "detail": "Dow futures fall 200 points as traders weigh U.S. strike on Cuba; chip stocks decline: Live updates",
+   "date": "2026-12-28T13:21:32+00:00",
+   "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_229",
+   "source": "RSS cnbc_world",
+   "detail": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+   "date": "2026-12-28T13:15:25+00:00",
+   "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+  },
+  {
+   "id": "src_230",
+   "source": "cnbc_world",
+   "detail": "Dow futures fall 200 points as traders weigh U.S. strike on Cuba; chip stocks de",
    "date": "2026-12-28",
    "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
   }
