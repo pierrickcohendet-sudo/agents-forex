@@ -4,7 +4,7 @@
   "type_rapport": "hebdomadaire",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-28T20:03:14+00:00",
+  "genere_le": "2026-12-28T21:19:49+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -460,40 +460,6 @@
   },
   "disjoncteur": [
    {
-    "heure": "09:23",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": true,
-    "appels_total": 29,
-    "replis_json_modele_suivant": 4,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": true,
-      "cause": "quota journalier épuisé — quota gratuit journalier épuisé pour gemini-3.5-flash (HTTP 429, requêtes/jour)",
-      "ouvert_a_l_appel": 12,
-      "echecs_consecutifs": 1,
-      "ignores": 17
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 2,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
-   {
     "heure": "10:31",
     "actif": true,
     "seuil_echecs": 3,
@@ -866,6 +832,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "21:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 2,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-28-hebdomadaire-44465bc6466181e79e7ecd831bcf124a"
@@ -941,7 +941,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-28T20:03:14+00:00",
+   "genere_le": "2026-12-28T21:19:49+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -955,7 +955,7 @@
       "calculee": {
        "dollar": "haussier",
        "risque": "neutre",
-       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord)"
+       "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (0 accord, 0 désaccord)"
       },
       "origine": {
        "dollar": "calcul Python",
@@ -972,7 +972,7 @@
      "comprendre": "",
      "desk": "",
      "conviction": {
-      "niveau": "moyen",
+      "niveau": "faible",
       "origine": "calcul Python",
       "justification": ""
      },
@@ -986,7 +986,7 @@
        "source_id": "src_125"
       },
       {
-       "texte": "Directions dollar des engrenages 2 à 8 : 2 haussières, 0 baissière, 5 neutres ; risque de l'engrenage 5 : neutre",
+       "texte": "Directions dollar des engrenages 2 à 8 : 1 haussière, 0 baissière, 6 neutres ; risque de l'engrenage 5 : neutre",
        "source_id": "src_160"
       }
      ],
@@ -1063,18 +1063,18 @@
        "source_id": "src_132"
       },
       {
-       "texte": "Rendement US 2 ans 4,85 % le 24/12 contre 4,81 % le 17/12 (+4 pb sur 7 jours)",
-       "source_id": "src_133"
+       "texte": "Rendement US 2 ans 4,85 % le 28/12 contre 4,86 % le 21/12 (-1 pb sur 7 jours)",
+       "source_id": "src_267"
       }
      ],
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "2 ans US sur 7 j",
-      "valeur": 4.0,
+      "valeur": -1.0,
       "unite": "pb",
       "seuil_bas": -10,
       "seuil_haut": 10,
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "source": "FRED (DGS2), série quotidienne du cache 5 ans",
       "si_haut": "Dollar haussier",
       "si_bas": "Dollar baissier",
@@ -1169,15 +1169,15 @@
       "justification": ""
      },
      "source_ids": [
-      "src_135",
+      "src_268",
       "src_222",
       "src_137",
       "src_138"
      ],
      "donnees_calculees": [
       {
-       "texte": "USD : 10 ans 5.04 % (+19 pb sur 4 semaines), prime de terme 10 ans 0.88 %, dette / PIB 121.5 % (2026-07)",
-       "source_id": "src_135"
+       "texte": "USD : 10 ans 5.04 % (+11 pb sur 4 semaines), prime de terme 10 ans 0.88 %, dette / PIB 121.5 % (2026-07)",
+       "source_id": "src_268"
       },
       {
        "texte": "EUR : 10 ans 3.36 % (+2 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
@@ -1223,10 +1223,10 @@
      "diagnostic": "",
      "donnees_insuffisantes": false,
      "direction": {
-      "dollar": "haussier",
+      "dollar": "neutre",
       "risque": "neutre",
       "calculee": {
-       "dollar": "haussier",
+       "dollar": "neutre",
        "risque": "neutre",
        "regle": "risque : VIX (≥ 25 ou +25 % sur 7 j : risk off ; ≤ 14 sans hausse : risk on) ; dollar : indice dollar large Fed sur 7 j (±0,5 %)"
       },
@@ -1246,7 +1246,7 @@
      },
      "source_ids": [
       "src_236",
-      "src_144",
+      "src_269",
       "src_013",
       "src_145"
      ],
@@ -1259,11 +1259,11 @@
        "date": "2026-12-24"
       },
       {
-       "texte": "Indice dollar large (Fed) 125.8799 le 2026-12-18 (+0.58 % sur 7 j)",
-       "source_id": "src_144",
+       "texte": "Indice dollar large (Fed) 125.3748 le 2026-12-24 (-0.32 % sur 7 j)",
+       "source_id": "src_269",
        "indicateur": "dollar_large",
-       "valeur": 125.8799,
-       "date": "2026-12-18"
+       "valeur": 125.3748,
+       "date": "2026-12-24"
       },
       {
        "texte": "S&P 500 7378.44 le 2026-12-23 (+0.82 % sur la séance)",
@@ -1529,11 +1529,10 @@
    "concept": null,
    "controles": [],
    "coherence": {
-    "alignes": 2,
+    "alignes": 1,
     "evaluables": 7,
     "sur": 7,
     "engrenages_alignes": [
-     5,
      6
     ],
     "engrenages_evaluables": [
@@ -1547,13 +1546,13 @@
     ],
     "theme_fort": false,
     "theme_neutre": false,
-    "libelle": "2 sur 7 évaluables",
+    "libelle": "1 sur 7 évaluables",
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-28T20:03:14+00:00"
+   "rafraichi_le": "2026-12-28T21:19:49+00:00"
   },
   "classement_devises": [
    {
@@ -6175,6 +6174,55 @@
    "detail": "Trump says he will let export control bill become law without his signature",
    "date": "2026-12-28",
    "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+  },
+  {
+   "id": "src_263",
+   "source": "FRED",
+   "detail": "taux_fed (DFF)",
+   "date": "2026-12-25",
+   "url": "https://fred.stlouisfed.org/series/DFF"
+  },
+  {
+   "id": "src_264",
+   "source": "FRED",
+   "detail": "rendement_10y (DGS10)",
+   "date": "2026-12-28",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "src_265",
+   "source": "FRED",
+   "detail": "rendement_2y (DGS2)",
+   "date": "2026-12-28",
+   "url": "https://fred.stlouisfed.org/series/DGS2"
+  },
+  {
+   "id": "src_266",
+   "source": "RSS cnbc_world",
+   "detail": "Stocks fall to start holiday-shortened week as tech names face pressure",
+   "date": "2026-12-28T21:16:21+00:00",
+   "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_267",
+   "source": "FRED (DGS2), série quotidienne du cache 5 ans",
+   "detail": "USD — rendement 2 ans",
+   "date": "2026-12-28",
+   "url": null
+  },
+  {
+   "id": "src_268",
+   "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
+   "detail": "USD — politique fiscale",
+   "date": "2026-12-28",
+   "url": null
+  },
+  {
+   "id": "src_269",
+   "source": "FRED",
+   "detail": "indice dollar large (DTWEXBGS)",
+   "date": "2026-12-24",
+   "url": null
   }
  ],
  "donnees_non_rafraichies": [
@@ -8673,7 +8721,6 @@
   },
   "dollar_large": {
    "dates": [
-    "2025-12-19",
     "2025-12-26",
     "2026-01-02",
     "2026-01-09",
@@ -8705,10 +8752,7 @@
     "2026-07-10",
     "2026-07-17",
     "2026-07-24",
-    "2026-07-30",
     "2026-07-31",
-    "2026-08-03",
-    "2026-08-04",
     "2026-08-05",
     "2026-08-06",
     "2026-08-07",
@@ -8802,10 +8846,13 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
    ],
    "valeurs": [
-    120.1652,
     119.4723,
     119.6059,
     120.2215,
@@ -8837,10 +8884,7 @@
     120.5046,
     120.5315,
     120.7105,
-    119.6753,
     119.7034,
-    119.6951,
-    119.5977,
     119.3881,
     119.5113,
     119.0649,
@@ -8934,7 +8978,11 @@
     125.573,
     126.1337,
     125.7824,
-    125.8799
+    125.8799,
+    125.6953,
+    125.6654,
+    125.7082,
+    125.3748
    ],
    "source_canonique": "dollar_large"
   }
