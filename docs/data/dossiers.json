@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-28T09:54:24+00:00",
+ "genere_le": "2026-12-28T10:30:39+00:00",
  "debut_historique": "2021-10-27",
  "erreurs_collecte": [
   "EIA : 403 Client Error: Forbidden for url: https://api.eia.gov/v2/petroleum/sum/sndw/data/?api_key=***&frequency=weekly&data%5B0%5D=value&facets%5Bseries%5D%5B%5D=WCESTUS1&facets%5Bseries%5D%5B%5D=WCR"
@@ -12,7 +12,7 @@
    "indicateurs": [
     {
      "libelle": "Régime de risque (biais calculé)",
-     "texte": "Neutre",
+     "texte": "Risk Off",
      "detail": "régime de risque global (engrenage 5), sans attribution devise par devise",
      "source": "calcul Python"
     },
@@ -63,9 +63,9 @@
     },
     {
      "date": "2026-12-28",
-     "biais": "neutre",
-     "score_usd": null,
-     "ecart": null
+     "biais": "risk_off",
+     "score_usd": 84,
+     "ecart": -31
     }
    ],
    "graphiques": [
@@ -156,6 +156,91 @@
         [
          "2026-12-25",
          90
+        ],
+        [
+         "2026-12-28",
+         84
+        ]
+       ]
+      },
+      {
+       "nom": "AUD",
+       "points": [
+        [
+         "2026-11-24",
+         36
+        ],
+        [
+         "2026-11-25",
+         42
+        ],
+        [
+         "2026-11-27",
+         49
+        ],
+        [
+         "2026-11-28",
+         46
+        ],
+        [
+         "2026-11-30",
+         38
+        ],
+        [
+         "2026-12-02",
+         32
+        ],
+        [
+         "2026-12-04",
+         32
+        ],
+        [
+         "2026-12-05",
+         38
+        ],
+        [
+         "2026-12-07",
+         32
+        ],
+        [
+         "2026-12-09",
+         44
+        ],
+        [
+         "2026-12-10",
+         50
+        ],
+        [
+         "2026-12-11",
+         44
+        ],
+        [
+         "2026-12-12",
+         36
+        ],
+        [
+         "2026-12-14",
+         36
+        ],
+        [
+         "2026-12-16",
+         39
+        ],
+        [
+         "2026-12-17",
+         44
+        ],
+        [
+         "2026-12-21",
+         54
+        ],
+        [
+         "2026-12-24",
+         44
+        ],
+        [
+         "2026-12-28",
+         60
         ]
        ]
       },
@@ -241,6 +326,10 @@
         [
          "2026-12-25",
          18
+        ],
+        [
+         "2026-12-28",
+         31
         ]
        ]
       }
@@ -279,10 +368,10 @@
         },
         {
          "type": "dernier",
-         "date": "2026-12-25",
-         "valeur": 90.0,
-         "texte": "90 au 25/12",
-         "detail": "USD : dernière valeur 90 le 25/12/2026",
+         "date": "2026-12-28",
+         "valeur": 84.0,
+         "texte": "84 au 28/12",
+         "detail": "USD : dernière valeur 84 le 28/12/2026",
          "source": "rapports archivés (data/rapports)"
         }
        ],
@@ -314,10 +403,10 @@
         },
         {
          "type": "dernier",
-         "date": "2026-12-25",
-         "valeur": 90.0,
-         "texte": "90 au 25/12",
-         "detail": "USD : dernière valeur 90 le 25/12/2026",
+         "date": "2026-12-28",
+         "valeur": 84.0,
+         "texte": "84 au 28/12",
+         "detail": "USD : dernière valeur 84 le 28/12/2026",
          "source": "rapports archivés (data/rapports)"
         }
        ],
@@ -349,10 +438,10 @@
         },
         {
          "type": "dernier",
-         "date": "2026-12-25",
-         "valeur": 90.0,
-         "texte": "90 au 25/12",
-         "detail": "USD : dernière valeur 90 le 25/12/2026",
+         "date": "2026-12-28",
+         "valeur": 84.0,
+         "texte": "84 au 28/12",
+         "detail": "USD : dernière valeur 84 le 28/12/2026",
          "source": "rapports archivés (data/rapports)"
         }
        ],
@@ -384,10 +473,10 @@
         },
         {
          "type": "dernier",
-         "date": "2026-12-25",
-         "valeur": 90.0,
-         "texte": "90 au 25/12",
-         "detail": "USD : dernière valeur 90 le 25/12/2026",
+         "date": "2026-12-28",
+         "valeur": 84.0,
+         "texte": "84 au 28/12",
+         "detail": "USD : dernière valeur 84 le 28/12/2026",
          "source": "rapports archivés (data/rapports)"
         }
        ]
@@ -398,21 +487,40 @@
      "type": "barres",
      "titre": "Classement des 9 devises aujourd'hui",
      "unite": "0-100",
-     "barres": [],
+     "barres": [
+      {
+       "nom": "USD",
+       "valeur": 84
+      },
+      {
+       "nom": "AUD",
+       "valeur": 60
+      },
+      {
+       "nom": "GBP",
+       "valeur": 49
+      },
+      {
+       "nom": "CNY",
+       "valeur": 49
+      },
+      {
+       "nom": "NZD",
+       "valeur": 46
+      },
+      {
+       "nom": "EUR",
+       "valeur": 31
+      }
+     ],
      "source": "calcul Python (scores de confluence)",
      "note": null,
      "absentes": [
-      "USD",
-      "EUR",
-      "GBP",
       "JPY",
       "CHF",
-      "CAD",
-      "AUD",
-      "NZD",
-      "CNY"
+      "CAD"
      ],
-     "raison": "valeurs indisponibles"
+     "raison": null
     }
    ],
    "notes": [
@@ -430,19 +538,19 @@
     {
      "id": "score_usd",
      "libelle": "Score USD",
-     "valeur": null,
-     "texte": null,
+     "valeur": 84,
+     "texte": "84",
      "unite": "score",
      "date": "2026-12-28",
      "frequence": null,
      "age_jours": 0,
      "source": "calcul Python (score de confluence 0-100)",
-     "raison": "donnée indisponible",
+     "raison": null,
      "variation": {
-      "valeur": -5,
+      "valeur": -4,
       "unite": "pts",
       "periode": "4 semaines",
-      "texte": "−5 pts sur 4 semaines"
+      "texte": "−4 pts sur 4 semaines"
      },
      "percentile_5a": null,
      "n_5a": null,
@@ -529,6 +637,10 @@
        [
         "2026-12-25",
         90
+       ],
+       [
+        "2026-12-28",
+        84
        ]
       ],
       "periode": "30 jours (rapports archivés)",
@@ -640,19 +752,19 @@
     {
      "id": "score_aud",
      "libelle": "Score AUD",
-     "valeur": null,
-     "texte": null,
+     "valeur": 60,
+     "texte": "60",
      "unite": "score",
      "date": "2026-12-28",
      "frequence": null,
      "age_jours": 0,
      "source": "calcul Python (score de confluence 0-100)",
-     "raison": "donnée indisponible",
+     "raison": null,
      "variation": {
-      "valeur": 2,
+      "valeur": 22,
       "unite": "pts",
       "periode": "4 semaines",
-      "texte": "+2 pts sur 4 semaines"
+      "texte": "+22 pts sur 4 semaines"
      },
      "percentile_5a": null,
      "n_5a": null,
@@ -731,6 +843,10 @@
        [
         "2026-12-24",
         44
+       ],
+       [
+        "2026-12-28",
+        60
        ]
       ],
       "periode": "30 jours (rapports archivés)",
@@ -741,19 +857,19 @@
     {
      "id": "ecart_max",
      "libelle": "Écart meilleur − moins bon score",
-     "valeur": null,
-     "texte": null,
+     "valeur": 53,
+     "texte": "53",
      "unite": "score",
      "date": "2026-12-28",
      "frequence": null,
      "age_jours": 0,
-     "source": null,
-     "raison": "scores indisponibles",
+     "source": "calcul Python (USD − EUR)",
+     "raison": null,
      "variation": {
-      "valeur": -11,
+      "valeur": -35,
       "unite": "pts",
       "periode": "4 semaines",
-      "texte": "−11 pts sur 4 semaines"
+      "texte": "−35 pts sur 4 semaines"
      },
      "percentile_5a": null,
      "n_5a": null,
@@ -848,6 +964,10 @@
        [
         "2026-12-25",
         72
+       ],
+       [
+        "2026-12-28",
+        53
        ]
       ],
       "periode": "30 jours (rapports archivés)",
@@ -1488,7 +1608,7 @@
       "periode": "30 jours",
       "raison": "non applicable"
      },
-     "lecture": "régime neutre sans interruption depuis le rapport du 2026-12-25"
+     "lecture": "régime risk_off sans interruption depuis le rapport du 2026-12-28"
     },
     {
      "id": "vix",
@@ -11819,8 +11939,8 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-28T09:54+00:00",
-   "actualites_nb_titres_lus": 28,
+   "actualites_maj": "2026-12-28T10:30+00:00",
+   "actualites_nb_titres_lus": 29,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
     "Prime de terme : modèle Kim-Wright (Fed, via FRED), États-Unis seulement.",
@@ -12957,7 +13077,7 @@
      "USD": {
       "EUR": -0.91,
       "GBP": -0.93,
-      "JPY": -0.5,
+      "JPY": -0.51,
       "CHF": -0.91,
       "CAD": -0.79,
       "AUD": -0.78,
@@ -12974,10 +13094,10 @@
      "EUR": {
       "USD": -0.91,
       "GBP": 0.89,
-      "JPY": 0.43,
+      "JPY": 0.44,
       "CHF": 0.84,
       "CAD": 0.69,
-      "AUD": 0.58,
+      "AUD": 0.59,
       "NZD": 0.85,
       "CNY": 0.24,
       "VIX": 0.05,
@@ -12996,7 +13116,7 @@
       "CAD": 0.76,
       "AUD": 0.7,
       "NZD": 0.87,
-      "CNY": 0.38,
+      "CNY": 0.39,
       "VIX": -0.11,
       "Indice dollar large (Fed)": -0.88,
       "Indice or (proxy)": 0.34,
@@ -13006,14 +13126,14 @@
       "Rendement 10 ans US": -0.16
      },
      "JPY": {
-      "USD": -0.5,
-      "EUR": 0.43,
+      "USD": -0.51,
+      "EUR": 0.44,
       "GBP": 0.32,
       "CHF": 0.56,
-      "CAD": 0.26,
-      "AUD": 0.17,
-      "NZD": 0.27,
-      "CNY": 0.47,
+      "CAD": 0.27,
+      "AUD": 0.18,
+      "NZD": 0.28,
+      "CNY": 0.48,
       "VIX": 0.3,
       "Indice dollar large (Fed)": -0.43,
       "Indice or (proxy)": -0.08,
@@ -13029,7 +13149,7 @@
       "JPY": 0.56,
       "CAD": 0.74,
       "AUD": 0.55,
-      "NZD": 0.77,
+      "NZD": 0.76,
       "CNY": 0.42,
       "VIX": 0.01,
       "Indice dollar large (Fed)": -0.7,
@@ -13043,7 +13163,7 @@
       "USD": -0.79,
       "EUR": 0.69,
       "GBP": 0.76,
-      "JPY": 0.26,
+      "JPY": 0.27,
       "CHF": 0.74,
       "AUD": 0.52,
       "NZD": 0.71,
@@ -13058,9 +13178,9 @@
      },
      "AUD": {
       "USD": -0.78,
-      "EUR": 0.58,
+      "EUR": 0.59,
       "GBP": 0.7,
-      "JPY": 0.17,
+      "JPY": 0.18,
       "CHF": 0.55,
       "CAD": 0.52,
       "NZD": 0.76,
@@ -13077,8 +13197,8 @@
       "USD": -0.91,
       "EUR": 0.85,
       "GBP": 0.87,
-      "JPY": 0.27,
-      "CHF": 0.77,
+      "JPY": 0.28,
+      "CHF": 0.76,
       "CAD": 0.71,
       "AUD": 0.76,
       "CNY": 0.19,
@@ -13093,8 +13213,8 @@
      "CNY": {
       "USD": -0.45,
       "EUR": 0.24,
-      "GBP": 0.38,
-      "JPY": 0.47,
+      "GBP": 0.39,
+      "JPY": 0.48,
       "CHF": 0.42,
       "CAD": 0.2,
       "AUD": 0.43,
@@ -17882,6 +18002,22 @@
      "lien": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html"
     },
     {
+     "titre": "Stock futures fall at start of final trading week of 2026 as traders weigh Cuba strike: Live updates",
+     "canal": "refuge",
+     "canaux": [
+      "refuge"
+     ],
+     "mecanisme": "conflit armé : fuite vers les valeurs refuges",
+     "devises": [
+      "USD",
+      "JPY",
+      "CHF"
+     ],
+     "source": "cnbc_world",
+     "date": "2026-12-28",
+     "lien": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+    },
+    {
      "titre": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
      "canal": "energie",
      "canaux": [
@@ -19176,7 +19312,7 @@
       },
       {
        "nom": "Refuge (conflits)",
-       "valeur": 3
+       "valeur": 4
       },
       {
        "nom": "Politique intérieure",
@@ -20355,8 +20491,8 @@
     {
      "id": "canal_refuge",
      "libelle": "Titres : refuge (conflits)",
-     "valeur": 3,
-     "texte": "3",
+     "valeur": 4,
+     "texte": "4",
      "unite": "nombre",
      "date": "2026-12-28",
      "frequence": null,
@@ -20652,7 +20788,7 @@
        ],
        [
         "2026-12-28",
-        3
+        4
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
@@ -21195,19 +21331,19 @@
     {
      "id": "reaction_fx_jpy",
      "libelle": "Réaction USD/JPY",
-     "valeur": 162.901,
-     "texte": "162,901",
+     "valeur": 162.884,
+     "texte": "162,884",
      "unite": "niveau",
-     "date": "2026-12-28T10:15",
+     "date": "2026-12-28T10:20",
      "frequence": "quotidien",
      "age_jours": 0,
      "source": "Twelve Data (/quote)",
      "raison": null,
      "variation": {
-      "valeur": 0.59,
+      "valeur": 0.55,
       "unite": "%",
       "periode": "dernière séance",
-      "texte": "+0,59 % sur la dernière séance (2026-12-25 → 2026-12-28)"
+      "texte": "+0,55 % sur la dernière séance (2026-12-25 → 2026-12-28)"
      },
      "percentile_5a": 100,
      "n_5a": 262,
@@ -21297,7 +21433,7 @@
        ],
        [
         "2026-12-28",
-        162.8399
+        162.7869
        ]
       ],
       "periode": "30 jours",
@@ -21308,10 +21444,10 @@
     {
      "id": "reaction_fx_chf",
      "libelle": "Réaction du CHF (force)",
-     "valeur": 1.1556,
-     "texte": "1,1556",
+     "valeur": 1.1559,
+     "texte": "1,1559",
      "unite": "niveau",
-     "date": "2026-12-28T10:15",
+     "date": "2026-12-28T10:20",
      "frequence": "quotidien",
      "age_jours": 0,
      "source": "Twelve Data (/quote) (inversé : dollars pour 1 unité)",
@@ -21474,10 +21610,10 @@
        "texte": "haussier"
       },
       "rsi": {
-       "valeur": 63.9,
+       "valeur": 64.3,
        "raison": null,
        "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 82,
+       "percentile_5a": 83,
        "var_1s": null,
        "var_4s": null,
        "unite": "",
@@ -21828,13 +21964,13 @@
         ],
         [
          "2026-12-28",
-         63.94
+         64.26
         ]
        ],
        "signal": null
       },
       "ecart_mm100": {
-       "valeur": 3.42,
+       "valeur": 3.45,
        "raison": null,
        "source": "calcul Python (écart à la MM100) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 91,
@@ -22188,12 +22324,12 @@
         ],
         [
          "2026-12-28",
-         3.42
+         3.45
         ]
        ]
       },
       "ecart_mm200": {
-       "valeur": 4.19,
+       "valeur": 4.22,
        "raison": null,
        "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 89,
@@ -22547,7 +22683,7 @@
         ],
         [
          "2026-12-28",
-         4.19
+         4.22
         ]
        ]
       },
@@ -22906,7 +23042,7 @@
         ],
         [
          "2026-12-28",
-         5.04
+         5.05
         ]
        ]
       },
@@ -22917,7 +23053,7 @@
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
-       "texte": "support 106.44236 (-0.13 %)"
+       "texte": "support 106.44236 (-0.15 %)"
       },
       "cot": {
        "valeur": 18371,
@@ -22946,10 +23082,10 @@
        "texte": "baissier"
       },
       "rsi": {
-       "valeur": 34.9,
+       "valeur": 34.6,
        "raison": null,
        "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 13,
+       "percentile_5a": 12,
        "var_1s": null,
        "var_4s": null,
        "unite": "",
@@ -23300,13 +23436,13 @@
         ],
         [
          "2026-12-28",
-         34.92
+         34.6
         ]
        ],
        "signal": null
       },
       "ecart_mm100": {
-       "valeur": -4.7,
+       "valeur": -4.74,
        "raison": null,
        "source": "calcul Python (écart à la MM100) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 4,
@@ -23660,12 +23796,12 @@
         ],
         [
          "2026-12-28",
-         -4.7
+         -4.74
         ]
        ]
       },
       "ecart_mm200": {
-       "valeur": -6.21,
+       "valeur": -6.24,
        "raison": null,
        "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 9,
@@ -24019,7 +24155,7 @@
         ],
         [
          "2026-12-28",
-         -6.21
+         -6.24
         ]
        ]
       },
@@ -24378,7 +24514,7 @@
         ],
         [
          "2026-12-28",
-         6.54
+         6.55
         ]
        ]
       },
@@ -24389,7 +24525,7 @@
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
-       "texte": "support 1.06686 (-0.15 %)"
+       "texte": "support 1.06686 (-0.11 %)"
       },
       "cot": {
        "valeur": -83079,
@@ -24772,7 +24908,7 @@
         ],
         [
          "2026-12-28",
-         31.51
+         31.54
         ]
        ],
        "signal": null
@@ -25890,10 +26026,10 @@
        "texte": "baissier"
       },
       "rsi": {
-       "valeur": 29.6,
+       "valeur": 30.0,
        "raison": null,
        "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 8,
+       "percentile_5a": 9,
        "var_1s": null,
        "var_4s": null,
        "unite": "",
@@ -26244,16 +26380,16 @@
         ],
         [
          "2026-12-28",
-         29.63
+         29.96
         ]
        ],
        "signal": "survente"
       },
       "ecart_mm100": {
-       "valeur": -2.53,
+       "valeur": -2.5,
        "raison": null,
        "source": "calcul Python (écart à la MM100) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 37,
+       "percentile_5a": 38,
        "var_1s": null,
        "var_4s": null,
        "unite": "%",
@@ -26604,12 +26740,12 @@
         ],
         [
          "2026-12-28",
-         -2.53
+         -2.5
         ]
        ]
       },
       "ecart_mm200": {
-       "valeur": -2.14,
+       "valeur": -2.11,
        "raison": null,
        "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 55,
@@ -26963,7 +27099,7 @@
         ],
         [
          "2026-12-28",
-         -2.14
+         -2.11
         ]
        ]
       },
@@ -27322,7 +27458,7 @@
         ],
         [
          "2026-12-28",
-         4.54
+         4.5
         ]
        ]
       },
@@ -27333,7 +27469,7 @@
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
-       "texte": "resistance 0.00617 (+0.51 %)"
+       "texte": "resistance 0.00617 (+0.48 %)"
       },
       "cot": {
        "valeur": 17512,
@@ -27716,13 +27852,13 @@
         ],
         [
          "2026-12-28",
-         37.7
+         37.72
         ]
        ],
        "signal": null
       },
       "ecart_mm100": {
-       "valeur": -4.07,
+       "valeur": -4.06,
        "raison": null,
        "source": "calcul Python (écart à la MM100) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 4,
@@ -28076,7 +28212,7 @@
         ],
         [
          "2026-12-28",
-         -4.07
+         -4.06
         ]
        ]
       },
@@ -28834,10 +28970,10 @@
        "texte": "baissier"
       },
       "rsi": {
-       "valeur": 45.8,
+       "valeur": 45.5,
        "raison": null,
        "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 42,
+       "percentile_5a": 41,
        "var_1s": null,
        "var_4s": null,
        "unite": "",
@@ -29188,13 +29324,13 @@
         ],
         [
          "2026-12-28",
-         45.84
+         45.52
         ]
        ],
        "signal": null
       },
       "ecart_mm100": {
-       "valeur": -1.71,
+       "valeur": -1.73,
        "raison": null,
        "source": "calcul Python (écart à la MM100) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 20,
@@ -29548,12 +29684,12 @@
         ],
         [
          "2026-12-28",
-         -1.71
+         -1.73
         ]
        ]
       },
       "ecart_mm200": {
-       "valeur": -2.41,
+       "valeur": -2.43,
        "raison": null,
        "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 20,
@@ -29907,7 +30043,7 @@
         ],
         [
          "2026-12-28",
-         -2.41
+         -2.43
         ]
        ]
       },
@@ -30277,7 +30413,7 @@
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
-       "texte": "resistance 0.69752 (+0.16 %)"
+       "texte": "resistance 0.69752 (+0.18 %)"
       },
       "cot": {
        "valeur": -138684,
@@ -30306,10 +30442,10 @@
        "texte": "baissier"
       },
       "rsi": {
-       "valeur": 38.1,
+       "valeur": 37.4,
        "raison": null,
        "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 17,
+       "percentile_5a": 16,
        "var_1s": null,
        "var_4s": null,
        "unite": "",
@@ -30660,13 +30796,13 @@
         ],
         [
          "2026-12-28",
-         38.13
+         37.43
         ]
        ],
        "signal": null
       },
       "ecart_mm100": {
-       "valeur": -5.88,
+       "valeur": -5.97,
        "raison": null,
        "source": "calcul Python (écart à la MM100) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 3,
@@ -31020,15 +31156,15 @@
         ],
         [
          "2026-12-28",
-         -5.88
+         -5.97
         ]
        ]
       },
       "ecart_mm200": {
-       "valeur": -6.91,
+       "valeur": -7.0,
        "raison": null,
        "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 4,
+       "percentile_5a": 3,
        "var_1s": null,
        "var_4s": null,
        "unite": "%",
@@ -31379,7 +31515,7 @@
         ],
         [
          "2026-12-28",
-         -6.91
+         -7.0
         ]
        ]
       },
@@ -31738,7 +31874,7 @@
         ],
         [
          "2026-12-28",
-         8.48
+         8.52
         ]
        ]
       },
@@ -31749,7 +31885,7 @@
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
-       "texte": "resistance 0.66152 (+1.86 %)"
+       "texte": "resistance 0.66152 (+1.97 %)"
       },
       "cot": {
        "valeur": -99527,
@@ -31778,10 +31914,10 @@
        "texte": "baissier"
       },
       "rsi": {
-       "valeur": 42.0,
+       "valeur": 41.4,
        "raison": null,
        "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 35,
+       "percentile_5a": 33,
        "var_1s": null,
        "var_4s": null,
        "unite": "",
@@ -32132,13 +32268,13 @@
         ],
         [
          "2026-12-28",
-         42.05
+         41.4
         ]
        ],
        "signal": null
       },
       "ecart_mm100": {
-       "valeur": -4.63,
+       "valeur": -4.71,
        "raison": null,
        "source": "calcul Python (écart à la MM100) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 9,
@@ -32492,15 +32628,15 @@
         ],
         [
          "2026-12-28",
-         -4.63
+         -4.71
         ]
        ]
       },
       "ecart_mm200": {
-       "valeur": -6.23,
+       "valeur": -6.31,
        "raison": null,
        "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 11,
+       "percentile_5a": 10,
        "var_1s": null,
        "var_4s": null,
        "unite": "%",
@@ -32851,15 +32987,15 @@
         ],
         [
          "2026-12-28",
-         -6.23
+         -6.31
         ]
        ]
       },
       "volatilite": {
-       "valeur": 8.0,
+       "valeur": 8.1,
        "raison": null,
        "source": "calcul Python (volatilité 20 séances) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 26,
+       "percentile_5a": 27,
        "var_1s": null,
        "var_4s": null,
        "unite": "% annualisé",
@@ -33210,7 +33346,7 @@
         ],
         [
          "2026-12-28",
-         8.03
+         8.08
         ]
        ]
       },
@@ -33221,7 +33357,7 @@
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
-       "texte": "resistance 0.53888 (+0.31 %)"
+       "texte": "support 0.53544 (-0.25 %)"
       },
       "cot": {
        "valeur": -45021,
@@ -33250,10 +33386,10 @@
        "texte": "baissier"
       },
       "rsi": {
-       "valeur": 51.5,
+       "valeur": 51.1,
        "raison": null,
        "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
-       "percentile_5a": 53,
+       "percentile_5a": 52,
        "var_1s": null,
        "var_4s": null,
        "unite": "",
@@ -33604,13 +33740,13 @@
         ],
         [
          "2026-12-28",
-         51.54
+         51.12
         ]
        ],
        "signal": null
       },
       "ecart_mm100": {
-       "valeur": 0.14,
+       "valeur": 0.13,
        "raison": null,
        "source": "calcul Python (écart à la MM100) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 44,
@@ -33964,12 +34100,12 @@
         ],
         [
          "2026-12-28",
-         0.14
+         0.13
         ]
        ]
       },
       "ecart_mm200": {
-       "valeur": 0.93,
+       "valeur": 0.92,
        "raison": null,
        "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
        "percentile_5a": 64,
@@ -34323,7 +34459,7 @@
         ],
         [
          "2026-12-28",
-         0.93
+         0.92
         ]
        ]
       },
@@ -34693,7 +34829,7 @@
        "percentile_5a": null,
        "var_1s": null,
        "var_4s": null,
-       "texte": "resistance 0.14989 (+0.20 %)"
+       "texte": "resistance 0.14989 (+0.21 %)"
       },
       "cot": {
        "valeur": null,
@@ -35745,7 +35881,7 @@
         ],
         [
          "2026-12-28",
-         63.94
+         64.26
         ]
        ]
       },
@@ -36782,7 +36918,7 @@
         ],
         [
          "2026-12-28",
-         29.63
+         29.96
         ]
        ]
       },
@@ -37819,7 +37955,7 @@
         ],
         [
          "2026-12-28",
-         31.51
+         31.54
         ]
        ]
       }
@@ -37859,9 +37995,9 @@
         {
          "type": "dernier",
          "date": "2026-12-28",
-         "valeur": 63.94,
-         "texte": "63,9 au 28/12",
-         "detail": "USD : dernière valeur 63,9 le 28/12/2026",
+         "valeur": 64.26,
+         "texte": "64,3 au 28/12",
+         "detail": "USD : dernière valeur 64,3 le 28/12/2026",
          "source": "calcul Python : RSI 14 sur 5 ans de cours quotidiens (Fed H.10 prolongée par Twelve Data ; USD = indice dollar large)"
         }
        ],
@@ -37894,9 +38030,9 @@
         {
          "type": "dernier",
          "date": "2026-12-28",
-         "valeur": 63.94,
-         "texte": "63,9 au 28/12",
-         "detail": "USD : dernière valeur 63,9 le 28/12/2026",
+         "valeur": 64.26,
+         "texte": "64,3 au 28/12",
+         "detail": "USD : dernière valeur 64,3 le 28/12/2026",
          "source": "calcul Python : RSI 14 sur 5 ans de cours quotidiens (Fed H.10 prolongée par Twelve Data ; USD = indice dollar large)"
         }
        ],
@@ -37929,9 +38065,9 @@
         {
          "type": "dernier",
          "date": "2026-12-28",
-         "valeur": 63.94,
-         "texte": "63,9 au 28/12",
-         "detail": "USD : dernière valeur 63,9 le 28/12/2026",
+         "valeur": 64.26,
+         "texte": "64,3 au 28/12",
+         "detail": "USD : dernière valeur 64,3 le 28/12/2026",
          "source": "calcul Python : RSI 14 sur 5 ans de cours quotidiens (Fed H.10 prolongée par Twelve Data ; USD = indice dollar large)"
         }
        ],
@@ -37964,9 +38100,9 @@
         {
          "type": "dernier",
          "date": "2026-12-28",
-         "valeur": 63.94,
-         "texte": "63,9 au 28/12",
-         "detail": "USD : dernière valeur 63,9 le 28/12/2026",
+         "valeur": 64.26,
+         "texte": "64,3 au 28/12",
+         "detail": "USD : dernière valeur 64,3 le 28/12/2026",
          "source": "calcul Python : RSI 14 sur 5 ans de cours quotidiens (Fed H.10 prolongée par Twelve Data ; USD = indice dollar large)"
         }
        ]
@@ -38037,8 +38173,8 @@
     {
      "id": "rsi_usd",
      "libelle": "RSI 14 de l'USD",
-     "valeur": 63.9,
-     "texte": "63,9",
+     "valeur": 64.3,
+     "texte": "64,3",
      "unite": "rsi",
      "date": "2026-12-28",
      "frequence": null,
@@ -38046,12 +38182,12 @@
      "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
      "raison": null,
      "variation": {
-      "valeur": -4.6,
+      "valeur": -4.3,
       "unite": "pts",
       "periode": "4 semaines",
-      "texte": "−4,6 pts sur 4 semaines"
+      "texte": "−4,3 pts sur 4 semaines"
      },
-     "percentile_5a": 82,
+     "percentile_5a": 83,
      "n_5a": 1258,
      "percentile_autre": null,
      "raison_percentile": null,
@@ -38399,7 +38535,7 @@
        ],
        [
         "2026-12-28",
-        63.94
+        64.26
        ]
       ],
       "periode": "120 jours",
@@ -38410,8 +38546,8 @@
     {
      "id": "mm200_usd",
      "libelle": "USD : écart à la MM200",
-     "valeur": 4.19,
-     "texte": "4,19 %",
+     "valeur": 4.22,
+     "texte": "4,22 %",
      "unite": "%",
      "date": "2026-12-28",
      "frequence": null,
@@ -38767,7 +38903,7 @@
        ],
        [
         "2026-12-28",
-        4.19
+        4.22
        ]
       ],
       "periode": "120 jours",
@@ -39135,7 +39271,7 @@
        ],
        [
         "2026-12-28",
-        5.04
+        5.05
        ]
       ],
       "periode": "120 jours",
@@ -40730,7 +40866,7 @@
     "conviction": 2,
     "conviction_niveau": "moyen",
     "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord)",
-    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord). Chiffre du jour : Directions dollar des engrenages 2 à 8 : 2 haussières, 0 baissière, 5 neutres ; risque de l'engrenage 5 : neutre"
+    "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 84, AUD 60, GBP 49, CNY 49, NZD 46, EUR 31"
    },
    "coherence": {
     "alignes": 2,
@@ -40830,7 +40966,7 @@
      "conviction": 2,
      "conviction_niveau": "moyen",
      "regle": "dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord)",
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord). Chiffre du jour : Directions dollar des engrenages 2 à 8 : 2 haussières, 0 baissière, 5 neutres ; risque de l'engrenage 5 : neutre"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 84, AUD 60, GBP 49, CNY 49, NZD 46, EUR 31"
     }
    },
    {
@@ -41251,14 +41387,14 @@
     "titre": "Géopolitique",
     "chiffre": {
      "libelle": "Événements retenus",
-     "valeur": 6.0,
-     "texte": "6",
+     "valeur": 7.0,
+     "texte": "7",
      "unite": "",
      "date": "2026-12-28",
      "source": "fil d'actualité classé par canal (calcul Python)",
      "raison": null
     },
-    "ligne": "Canaux : refuge (conflits) 3, énergie 2, commerce 1.",
+    "ligne": "Canaux : refuge (conflits) 4, énergie 2, commerce 1.",
     "courbe": {
      "points": [],
      "periode": "30 jours",
@@ -41274,7 +41410,7 @@
      "conviction": 2,
      "conviction_niveau": "moyen",
      "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2",
-     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 2, Commerce 1, Refuge (conflits) 3"
+     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 2, Commerce 1, Refuge (conflits) 4"
     }
    },
    {
@@ -41282,14 +41418,14 @@
     "titre": "Price action et flux",
     "chiffre": {
      "libelle": "Indice USD synthétique",
-     "valeur": 106.57573,
-     "texte": "106,58",
+     "valeur": 106.60499,
+     "texte": "106,60",
      "unite": "",
      "date": "2026-12-28",
      "source": "calcul local (Twelve Data)",
      "raison": null
     },
-    "ligne": "RSI USD 63,9, −0,01 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
+    "ligne": "RSI USD 64,3, +0,02 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
     "courbe": {
      "points": [
       [
@@ -41414,7 +41550,7 @@
       ],
       [
        "2026-12-28",
-       106.5757
+       106.605
       ]
      ],
      "periode": "30 jours",
@@ -41430,7 +41566,7 @@
      "conviction": 1,
      "conviction_niveau": "faible",
      "regle": "dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul)",
-     "raison_couleur": "Gris (Dollar neutre · Risque neutre) : dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul). Chiffre du jour : Indice USD synthétique -0.01 % sur 5 j, RSI 63.9, tendance de fond haussier"
+     "raison_couleur": "Gris (Dollar neutre · Risque neutre) : dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul). Chiffre du jour : Indice USD synthétique +0.02 % sur 5 j, RSI 64.3, tendance de fond haussier"
     }
    },
    {
@@ -41488,7 +41624,7 @@
      "a_retenir": "Les engrenages ne s'accordent pas : 2 sur 7 évaluables vont dans le sens du thème calculé (Dollar haussier · Risque neutre), sous le seuil de 3 pour parler d'un thème établi.",
      "a_retenir_source": "calcul Python",
      "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord). Chiffre du jour : Directions dollar des engrenages 2 à 8 : 2 haussières, 0 baissière, 5 neutres ; risque de l'engrenage 5 : neutre"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 84, AUD 60, GBP 49, CNY 49, NZD 46, EUR 31"
     },
     {
      "numero": 1,
@@ -41513,7 +41649,7 @@
      "a_retenir": "Dollar haussier · Risque neutre. Règle Python : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord).",
      "a_retenir_source": "calcul Python",
      "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
-     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord). Chiffre du jour : Directions dollar des engrenages 2 à 8 : 2 haussières, 0 baissière, 5 neutres ; risque de l'engrenage 5 : neutre"
+     "raison_couleur": "Vert (Dollar haussier · Risque neutre) : dollar : majorité des directions dollar des engrenages 2 à 8 (égalité : neutre) ; risque : engrenage 5 (VIX), à défaut engrenage 7 (devises risque contre refuge) ; conviction = accord des engrenages 2, 3, 5, 7 avec le thème (1 accord, 0 désaccord). Chiffre du jour : Biais global risk_off ; classement : USD 84, AUD 60, GBP 49, CNY 49, NZD 46, EUR 31"
     },
     {
      "numero": 2,
@@ -41622,14 +41758,14 @@
      "titre": "Géopolitique",
      "chiffre": {
       "libelle": "Événements retenus",
-      "valeur": 6.0,
-      "texte": "6",
+      "valeur": 7.0,
+      "texte": "7",
       "unite": "",
       "date": "2026-12-28",
       "source": "fil d'actualité classé par canal (calcul Python)",
       "raison": null
      },
-     "ligne": "Canaux : refuge (conflits) 3, énergie 2, commerce 1.",
+     "ligne": "Canaux : refuge (conflits) 4, énergie 2, commerce 1.",
      "verdict": {
       "libelle": "Dollar haussier · Risk off",
       "classe": "dn",
@@ -41639,7 +41775,7 @@
      "a_retenir": "Dollar haussier · Risk off. Règle Python : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2.",
      "a_retenir_source": "calcul Python",
      "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
-     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 2, Commerce 1, Refuge (conflits) 3"
+     "raison_couleur": "Rouge (Dollar haussier · Risk off) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2. Chiffre du jour : Titres du jour par canal de transmission : Énergie 2, Commerce 1, Refuge (conflits) 4"
     },
     {
      "numero": 7,
@@ -41647,14 +41783,14 @@
      "titre": "Price action et flux",
      "chiffre": {
       "libelle": "Indice USD synthétique",
-      "valeur": 106.57573,
-      "texte": "106,58",
+      "valeur": 106.60499,
+      "texte": "106,60",
       "unite": "",
       "date": "2026-12-28",
       "source": "calcul local (Twelve Data)",
       "raison": null
      },
-     "ligne": "RSI USD 63,9, −0,01 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
+     "ligne": "RSI USD 64,3, +0,02 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
      "verdict": {
       "libelle": "Dollar neutre · Risque neutre",
       "classe": "nd",
@@ -41664,7 +41800,7 @@
      "a_retenir": "Dollar neutre · Risque neutre. Règle Python : dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul).",
      "a_retenir_source": "calcul Python",
      "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
-     "raison_couleur": "Gris (Dollar neutre · Risque neutre) : dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul). Chiffre du jour : Indice USD synthétique -0.01 % sur 5 j, RSI 63.9, tendance de fond haussier"
+     "raison_couleur": "Gris (Dollar neutre · Risque neutre) : dollar : indice USD synthétique sur 5 j (±0,3 %) ; risque : devises risque vs refuge sur 5 j (±0,3 pt) ; COT : positionnement décrit, extrêmes signalés (pas de direction tirée du COT seul). Chiffre du jour : Indice USD synthétique +0.02 % sur 5 j, RSI 64.3, tendance de fond haussier"
     },
     {
      "numero": 8,
@@ -41770,7 +41906,7 @@
       "regles": [
        {
         "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD",
-        "chiffre": "3 titres",
+        "chiffre": "4 titres",
         "source": "flux RSS du jour, classement par mots-clés (Python)",
         "date": "2026-12-28",
         "points": 1
@@ -41787,7 +41923,7 @@
       "regles": [
        {
         "regle": "écart du cours à sa moyenne mobile 200 jours (tendance) ≥ 2,00 % → +1",
-        "chiffre": "+4,19 %",
+        "chiffre": "+4,22 %",
         "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
         "date": "2026-12-28",
         "points": 1
@@ -41898,7 +42034,7 @@
       "regles": [
        {
         "regle": "écart du cours à sa moyenne mobile 200 jours (tendance) ≤ −2,00 % → −1",
-        "chiffre": "−6,21 %",
+        "chiffre": "−6,24 %",
         "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
         "date": "2026-12-28",
         "points": -1
@@ -42072,7 +42208,7 @@
       "regles": [
        {
         "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour JPY",
-        "chiffre": "3 titres",
+        "chiffre": "4 titres",
         "source": "flux RSS du jour, classement par mots-clés (Python)",
         "date": "2026-12-28",
         "points": 1
@@ -42089,7 +42225,7 @@
       "regles": [
        {
         "regle": "écart du cours à sa moyenne mobile 200 jours (tendance) ≤ −2,00 % → −1",
-        "chiffre": "−2,14 %",
+        "chiffre": "−2,11 %",
         "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
         "date": "2026-12-28",
         "points": -1
@@ -42168,7 +42304,7 @@
       "regles": [
        {
         "regle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour CHF",
-        "chiffre": "3 titres",
+        "chiffre": "4 titres",
         "source": "flux RSS du jour, classement par mots-clés (Python)",
         "date": "2026-12-28",
         "points": 1
@@ -42281,7 +42417,7 @@
       "regles": [
        {
         "regle": "écart du cours à sa moyenne mobile 200 jours (tendance) ≤ −2,00 % → −1",
-        "chiffre": "−2,41 %",
+        "chiffre": "−2,43 %",
         "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
         "date": "2026-12-28",
         "points": -1
@@ -42369,7 +42505,7 @@
       "regles": [
        {
         "regle": "écart du cours à sa moyenne mobile 200 jours (tendance) ≤ −2,00 % → −1",
-        "chiffre": "−6,91 %",
+        "chiffre": "−7,00 %",
         "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
         "date": "2026-12-28",
         "points": -1
@@ -42457,7 +42593,7 @@
       "regles": [
        {
         "regle": "écart du cours à sa moyenne mobile 200 jours (tendance) ≤ −2,00 % → −1",
-        "chiffre": "−6,23 %",
+        "chiffre": "−6,31 %",
         "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
         "date": "2026-12-28",
         "points": -1
@@ -42543,7 +42679,7 @@
       "valeur": 0,
       "libelle": "Neutre",
       "regles": [],
-      "raison": "écart du cours à sa moyenne mobile 200 jours (tendance) : +0,93 %, sous les seuils; positionnement spéculatif COT, lecture contrarienne (extrêmes) : pas de donnée pour CNY",
+      "raison": "écart du cours à sa moyenne mobile 200 jours (tendance) : +0,92 %, sous les seuils; positionnement spéculatif COT, lecture contrarienne (extrêmes) : pas de donnée pour CNY",
       "bornee": false,
       "etat": "neutre"
      },
@@ -43495,7 +43631,7 @@
     "2026-12-23"
    ],
    "titres_refuge": [
-    3,
+    4,
     "flux RSS du jour, classement par mots-clés (Python)",
     "2026-12-28"
    ],
@@ -43506,12 +43642,12 @@
    ],
    "ecart_mm200": {
     "USD": [
-     4.19,
+     4.22,
      "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
      "2026-12-28"
     ],
     "EUR": [
-     -6.21,
+     -6.24,
      "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
      "2026-12-28"
     ],
@@ -43521,7 +43657,7 @@
      "2026-12-28"
     ],
     "JPY": [
-     -2.14,
+     -2.11,
      "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
      "2026-12-28"
     ],
@@ -43531,22 +43667,22 @@
      "2026-12-28"
     ],
     "CAD": [
-     -2.41,
+     -2.43,
      "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
      "2026-12-28"
     ],
     "AUD": [
-     -6.91,
+     -7.0,
      "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
      "2026-12-28"
     ],
     "NZD": [
-     -6.23,
+     -6.31,
      "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
      "2026-12-28"
     ],
     "CNY": [
-     0.93,
+     0.92,
      "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
      "2026-12-28"
     ]
@@ -43792,15 +43928,15 @@
     "titre": "Géopolitique",
     "nom": "Géopolitique",
     "libelle": "titres « refuge » du jour",
-    "valeur": 3,
-    "texte_valeur": "3",
+    "valeur": 4,
+    "texte_valeur": "4",
     "unite": "titres",
     "date": "2026-12-28",
     "source": "flux RSS du jour, classement par mots-clés (Python)",
     "raison": null,
     "seuil_bas": null,
     "seuil_haut": 3,
-    "pos": 50.0,
+    "pos": 66.7,
     "pos_bas": null,
     "pos_haut": 50.0,
     "si_haut": "Soutien des refuges (USD, JPY, CHF)",
@@ -43816,7 +43952,7 @@
      "classe": "dn"
     },
     "neutralise": null,
-    "note": "seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, commerce 1.",
+    "note": "seuils haut 3. Canaux : refuge (conflits) 4, énergie 2, commerce 1.",
     "indicateur": null
    },
    {
@@ -43824,15 +43960,15 @@
     "titre": "Flux",
     "nom": "Price action et flux",
     "libelle": "indice USD synthétique, 5 j",
-    "valeur": -0.01,
-    "texte_valeur": "−0,01 %",
+    "valeur": 0.02,
+    "texte_valeur": "+0,02 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul local (Twelve Data, série unique)",
     "raison": null,
     "seuil_bas": -0.3,
     "seuil_haut": 0.3,
-    "pos": 49.3,
+    "pos": 51.3,
     "pos_bas": 30.0,
     "pos_haut": 70.0,
     "si_haut": "Dollar haussier",
@@ -43840,15 +43976,15 @@
     "classe_haut": "up",
     "classe_bas": "dn",
     "etat": "non",
-    "distance": 0.29,
-    "distance_pct": 48.3,
-    "cote": "bas",
+    "distance": 0.28,
+    "distance_pct": 46.7,
+    "cote": "haut",
     "direction": {
      "libelle": "Dollar neutre · Risque neutre",
      "classe": "nd"
     },
     "neutralise": null,
-    "note": "seuils ±0,30 %. RSI USD 63,9, −0,01 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
+    "note": "seuils ±0,30 %. RSI USD 64,3, +0,02 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
     "indicateur": null
    },
    {
@@ -43892,8 +44028,8 @@
     "libelle": "titres « refuge » du jour",
     "effet_haut": "Soutien des refuges (USD, JPY, CHF)",
     "effet_bas": null,
-    "valeur": 3,
-    "texte_valeur": "3",
+    "valeur": 4,
+    "texte_valeur": "4",
     "unite": "titres",
     "date": "2026-12-28",
     "source": "flux RSS du jour, classement par mots-clés (Python)",
@@ -43953,8 +44089,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — USD",
     "effet_haut": "USD +1 (règle 7)",
     "effet_bas": "USD −1 (règle 7)",
-    "valeur": 4.19,
-    "texte_valeur": "+4,19 %",
+    "valeur": 4.22,
+    "texte_valeur": "+4,22 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -43973,8 +44109,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — EUR",
     "effet_haut": "EUR +1 (règle 7)",
     "effet_bas": "EUR −1 (règle 7)",
-    "valeur": -6.21,
-    "texte_valeur": "−6,21 %",
+    "valeur": -6.24,
+    "texte_valeur": "−6,24 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44013,8 +44149,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY",
     "effet_haut": "JPY +1 (règle 7)",
     "effet_bas": "JPY −1 (règle 7)",
-    "valeur": -2.14,
-    "texte_valeur": "−2,14 %",
+    "valeur": -2.11,
+    "texte_valeur": "−2,11 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44053,8 +44189,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — CAD",
     "effet_haut": "CAD +1 (règle 7)",
     "effet_bas": "CAD −1 (règle 7)",
-    "valeur": -2.41,
-    "texte_valeur": "−2,41 %",
+    "valeur": -2.43,
+    "texte_valeur": "−2,43 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44073,8 +44209,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — AUD",
     "effet_haut": "AUD +1 (règle 7)",
     "effet_bas": "AUD −1 (règle 7)",
-    "valeur": -6.91,
-    "texte_valeur": "−6,91 %",
+    "valeur": -7.0,
+    "texte_valeur": "−7,00 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44093,8 +44229,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — NZD",
     "effet_haut": "NZD +1 (règle 7)",
     "effet_bas": "NZD −1 (règle 7)",
-    "valeur": -6.23,
-    "texte_valeur": "−6,23 %",
+    "valeur": -6.31,
+    "texte_valeur": "−6,31 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44405,18 +44541,18 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — CNY",
     "effet_haut": "CNY +1 (règle 7)",
     "effet_bas": "CNY −1 (règle 7)",
-    "valeur": 0.93,
-    "texte_valeur": "+0,93 %",
+    "valeur": 0.92,
+    "texte_valeur": "+0,92 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
     "seuil_bas": -2,
     "seuil_haut": 2,
     "etat": "non",
-    "distance": 1.07,
-    "distance_pct": 26.7,
+    "distance": 1.08,
+    "distance_pct": 27.0,
     "cote": "haut",
-    "distance_texte": "1,07 %"
+    "distance_texte": "1,08 %"
    },
    {
     "id": "surprise_30j-CAD",
@@ -44604,6 +44740,27 @@
     "distance_texte": "8,64 %"
    },
    {
+    "id": "thermometre-7",
+    "engrenage": 7,
+    "devise": null,
+    "libelle": "indice USD synthétique, 5 j",
+    "effet_haut": "Dollar haussier",
+    "effet_bas": "Dollar baissier",
+    "valeur": 0.02,
+    "texte_valeur": "+0,02 %",
+    "unite": "%",
+    "date": "2026-12-28",
+    "source": "calcul local (Twelve Data, série unique)",
+    "seuil_bas": -0.3,
+    "seuil_haut": 0.3,
+    "neutralise": null,
+    "etat": "non",
+    "distance": 0.28,
+    "distance_pct": 46.7,
+    "cote": "haut",
+    "distance_texte": "0,28 %"
+   },
+   {
     "id": "cot_percentile_52s-NZD",
     "engrenage": 7,
     "devise": "NZD",
@@ -44622,27 +44779,6 @@
     "distance_pct": 47.5,
     "cote": "bas",
     "distance_texte": "38 pts"
-   },
-   {
-    "id": "thermometre-7",
-    "engrenage": 7,
-    "devise": null,
-    "libelle": "indice USD synthétique, 5 j",
-    "effet_haut": "Dollar haussier",
-    "effet_bas": "Dollar baissier",
-    "valeur": -0.01,
-    "texte_valeur": "−0,01 %",
-    "unite": "%",
-    "date": "2026-12-28",
-    "source": "calcul local (Twelve Data, série unique)",
-    "seuil_bas": -0.3,
-    "seuil_haut": 0.3,
-    "neutralise": null,
-    "etat": "non",
-    "distance": 0.29,
-    "distance_pct": 48.3,
-    "cote": "bas",
-    "distance_texte": "0,29 %"
    },
    {
     "id": "thermometre-4",
@@ -44743,8 +44879,8 @@
     "libelle": "titres « refuge » du jour",
     "effet_haut": "Soutien des refuges (USD, JPY, CHF)",
     "effet_bas": null,
-    "valeur": 3,
-    "texte_valeur": "3",
+    "valeur": 4,
+    "texte_valeur": "4",
     "unite": "titres",
     "date": "2026-12-28",
     "source": "flux RSS du jour, classement par mots-clés (Python)",
@@ -44756,7 +44892,7 @@
     "distance_pct": 0.0,
     "cote": "haut",
     "distance_texte": "franchi",
-    "phrase": "titres « refuge » du jour : 3, seuil haut franchi"
+    "phrase": "titres « refuge » du jour : 4, seuil haut franchi"
    },
    {
     "id": "ecart_2a_us_var_4s-EUR",
@@ -44807,8 +44943,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — USD",
     "effet_haut": "USD +1 (règle 7)",
     "effet_bas": "USD −1 (règle 7)",
-    "valeur": 4.19,
-    "texte_valeur": "+4,19 %",
+    "valeur": 4.22,
+    "texte_valeur": "+4,22 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44819,7 +44955,7 @@
     "distance_pct": 0.0,
     "cote": "haut",
     "distance_texte": "franchi",
-    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — USD : +4,19 %, seuil haut franchi"
+    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — USD : +4,22 %, seuil haut franchi"
    },
    {
     "id": "ecart_mm200-EUR",
@@ -44828,8 +44964,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — EUR",
     "effet_haut": "EUR +1 (règle 7)",
     "effet_bas": "EUR −1 (règle 7)",
-    "valeur": -6.21,
-    "texte_valeur": "−6,21 %",
+    "valeur": -6.24,
+    "texte_valeur": "−6,24 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44840,7 +44976,7 @@
     "distance_pct": 0.0,
     "cote": "bas",
     "distance_texte": "franchi",
-    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — EUR : −6,21 %, seuil bas franchi"
+    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — EUR : −6,24 %, seuil bas franchi"
    },
    {
     "id": "ecart_mm200-GBP",
@@ -44870,8 +45006,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY",
     "effet_haut": "JPY +1 (règle 7)",
     "effet_bas": "JPY −1 (règle 7)",
-    "valeur": -2.14,
-    "texte_valeur": "−2,14 %",
+    "valeur": -2.11,
+    "texte_valeur": "−2,11 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44882,7 +45018,7 @@
     "distance_pct": 0.0,
     "cote": "bas",
     "distance_texte": "franchi",
-    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY : −2,14 %, seuil bas franchi"
+    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY : −2,11 %, seuil bas franchi"
    },
    {
     "id": "ecart_mm200-CHF",
@@ -44912,8 +45048,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — CAD",
     "effet_haut": "CAD +1 (règle 7)",
     "effet_bas": "CAD −1 (règle 7)",
-    "valeur": -2.41,
-    "texte_valeur": "−2,41 %",
+    "valeur": -2.43,
+    "texte_valeur": "−2,43 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44924,7 +45060,7 @@
     "distance_pct": 0.0,
     "cote": "bas",
     "distance_texte": "franchi",
-    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — CAD : −2,41 %, seuil bas franchi"
+    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — CAD : −2,43 %, seuil bas franchi"
    },
    {
     "id": "ecart_mm200-AUD",
@@ -44933,8 +45069,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — AUD",
     "effet_haut": "AUD +1 (règle 7)",
     "effet_bas": "AUD −1 (règle 7)",
-    "valeur": -6.91,
-    "texte_valeur": "−6,91 %",
+    "valeur": -7.0,
+    "texte_valeur": "−7,00 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44945,7 +45081,7 @@
     "distance_pct": 0.0,
     "cote": "bas",
     "distance_texte": "franchi",
-    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — AUD : −6,91 %, seuil bas franchi"
+    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — AUD : −7,00 %, seuil bas franchi"
    },
    {
     "id": "ecart_mm200-NZD",
@@ -44954,8 +45090,8 @@
     "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — NZD",
     "effet_haut": "NZD +1 (règle 7)",
     "effet_bas": "NZD −1 (règle 7)",
-    "valeur": -6.23,
-    "texte_valeur": "−6,23 %",
+    "valeur": -6.31,
+    "texte_valeur": "−6,31 %",
     "unite": "%",
     "date": "2026-12-28",
     "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
@@ -44966,7 +45102,7 @@
     "distance_pct": 0.0,
     "cote": "bas",
     "distance_texte": "franchi",
-    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — NZD : −6,23 %, seuil bas franchi"
+    "phrase": "écart du cours à sa moyenne mobile 200 jours (tendance) — NZD : −6,31 %, seuil bas franchi"
    },
    {
     "id": "cot_percentile_52s-USD",
@@ -45161,8 +45297,8 @@
       },
       {
        "date": "2026-12-28",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "up",
+       "libelle": "Dollar haussier · Risque neutre"
       }
      ]
     },
@@ -45242,8 +45378,8 @@
       },
       {
        "date": "2026-12-28",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     },
@@ -45323,8 +45459,8 @@
       },
       {
        "date": "2026-12-28",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     },
@@ -45404,8 +45540,8 @@
       },
       {
        "date": "2026-12-28",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     },
@@ -45485,8 +45621,8 @@
       },
       {
        "date": "2026-12-28",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "up",
+       "libelle": "Dollar haussier · Risque neutre"
       }
      ]
     },
@@ -45566,8 +45702,8 @@
       },
       {
        "date": "2026-12-28",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "dn",
+       "libelle": "Dollar haussier · Risk off"
       }
      ]
     },
@@ -45647,8 +45783,8 @@
       },
       {
        "date": "2026-12-28",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre · Risque neutre"
       }
      ]
     },
@@ -45728,8 +45864,8 @@
       },
       {
        "date": "2026-12-28",
-       "classe": null,
-       "libelle": "pas de rapport ce jour-là"
+       "classe": "nd",
+       "libelle": "Dollar neutre"
       }
      ]
     }
@@ -45778,11 +45914,11 @@
     "chiffres": [
      {
       "libelle": "Score USD",
-      "texte": "n/d",
+      "texte": "84",
       "date": "2026-12-28",
       "source": "calcul Python (score de confluence 0-100)",
-      "raison": "donnée indisponible",
-      "variation": "−5 pts sur 4 semaines",
+      "raison": null,
+      "variation": "−4 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      },
@@ -45798,21 +45934,21 @@
      },
      {
       "libelle": "Score AUD",
-      "texte": "n/d",
+      "texte": "60",
       "date": "2026-12-28",
       "source": "calcul Python (score de confluence 0-100)",
-      "raison": "donnée indisponible",
-      "variation": "+2 pts sur 4 semaines",
+      "raison": null,
+      "variation": "+22 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      },
      {
       "libelle": "Écart meilleur − moins bon score",
-      "texte": "n/d",
+      "texte": "53",
       "date": "2026-12-28",
-      "source": null,
-      "raison": "scores indisponibles",
-      "variation": "−11 pts sur 4 semaines",
+      "source": "calcul Python (USD − EUR)",
+      "raison": null,
+      "variation": "−35 pts sur 4 semaines",
       "percentile_5a": null,
       "rang": "rang 5 ans n/d : scores archivés depuis août 2026 seulement"
      }
@@ -50249,15 +50385,15 @@
      "titre": "Géopolitique",
      "nom": "Géopolitique",
      "libelle": "titres « refuge » du jour",
-     "valeur": 3,
-     "texte_valeur": "3",
+     "valeur": 4,
+     "texte_valeur": "4",
      "unite": "titres",
      "date": "2026-12-28",
      "source": "flux RSS du jour, classement par mots-clés (Python)",
      "raison": null,
      "seuil_bas": null,
      "seuil_haut": 3,
-     "pos": 50.0,
+     "pos": 66.7,
      "pos_bas": null,
      "pos_haut": 50.0,
      "si_haut": "Soutien des refuges (USD, JPY, CHF)",
@@ -50273,7 +50409,7 @@
       "classe": "dn"
      },
      "neutralise": null,
-     "note": "seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, commerce 1.",
+     "note": "seuils haut 3. Canaux : refuge (conflits) 4, énergie 2, commerce 1.",
      "indicateur": null
     },
     "chiffres": [
@@ -50309,7 +50445,7 @@
      },
      {
       "libelle": "Titres : refuge (conflits)",
-      "texte": "3",
+      "texte": "4",
       "date": "2026-12-28",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "raison": null,
@@ -50325,7 +50461,7 @@
       "libelle": "titres « refuge » du jour",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "3",
+      "valeur": "4",
       "date": "2026-12-28",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "neutralise": null
@@ -50346,7 +50482,7 @@
       "engrenage": 6,
       "libelle": "titres du jour au canal « refuge (conflits) » ≥ 3 titres",
       "description": "Géopolitique : USD +1, JPY +1, CHF +1",
-      "valeur_actuelle": 3,
+      "valeur_actuelle": 4,
       "unite": "titres",
       "bilans": [
        {
@@ -50745,7 +50881,7 @@
     "lecture": {
      "texte": null,
      "source": "calcul Python",
-     "phrase_python": "Dollar haussier · Risk off. seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, commerce 1.",
+     "phrase_python": "Dollar haussier · Risk off. seuils haut 3. Canaux : refuge (conflits) 4, énergie 2, commerce 1.",
      "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
      "redige_par": null,
      "redige_le": null,
@@ -50760,15 +50896,15 @@
      "titre": "Flux",
      "nom": "Price action et flux",
      "libelle": "indice USD synthétique, 5 j",
-     "valeur": -0.01,
-     "texte_valeur": "−0,01 %",
+     "valeur": 0.02,
+     "texte_valeur": "+0,02 %",
      "unite": "%",
      "date": "2026-12-28",
      "source": "calcul local (Twelve Data, série unique)",
      "raison": null,
      "seuil_bas": -0.3,
      "seuil_haut": 0.3,
-     "pos": 49.3,
+     "pos": 51.3,
      "pos_bas": 30.0,
      "pos_haut": 70.0,
      "si_haut": "Dollar haussier",
@@ -50776,31 +50912,31 @@
      "classe_haut": "up",
      "classe_bas": "dn",
      "etat": "non",
-     "distance": 0.29,
-     "distance_pct": 48.3,
-     "cote": "bas",
+     "distance": 0.28,
+     "distance_pct": 46.7,
+     "cote": "haut",
      "direction": {
       "libelle": "Dollar neutre · Risque neutre",
       "classe": "nd"
      },
      "neutralise": null,
-     "note": "seuils ±0,30 %. RSI USD 63,9, −0,01 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
+     "note": "seuils ±0,30 %. RSI USD 64,3, +0,02 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
      "indicateur": null
     },
     "chiffres": [
      {
       "libelle": "RSI 14 de l'USD",
-      "texte": "63,9",
+      "texte": "64,3",
       "date": "2026-12-28",
       "source": "calcul Python (RSI 14) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
       "raison": null,
-      "variation": "−4,6 pts sur 4 semaines",
-      "percentile_5a": 82,
-      "rang": "82e percentile sur 5 ans"
+      "variation": "−4,3 pts sur 4 semaines",
+      "percentile_5a": 83,
+      "rang": "83e percentile sur 5 ans"
      },
      {
       "libelle": "USD : écart à la MM200",
-      "texte": "4,19 %",
+      "texte": "4,22 %",
       "date": "2026-12-28",
       "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
       "raison": null,
@@ -51353,7 +51489,7 @@
       ],
       [
        "2026-12-28",
-       0.0519
+       0.0794
       ]
      ],
      "libelle": "indice USD synthétique, variation sur 5 séances",
@@ -51384,9 +51520,9 @@
        {
         "type": "dernier",
         "date": "2026-12-28",
-        "valeur": 0.0519,
-        "texte": "0,05 % au 28/12",
-        "detail": "dernière valeur 0,05 % le 28/12/2026",
+        "valeur": 0.0794,
+        "texte": "0,08 % au 28/12",
+        "detail": "dernière valeur 0,08 % le 28/12/2026",
         "source": "série unique 5 ans (indice USD synthétique)"
        }
       ],
@@ -51410,9 +51546,9 @@
        {
         "type": "dernier",
         "date": "2026-12-28",
-        "valeur": 0.0519,
-        "texte": "0,05 % au 28/12",
-        "detail": "dernière valeur 0,05 % le 28/12/2026",
+        "valeur": 0.0794,
+        "texte": "0,08 % au 28/12",
+        "detail": "dernière valeur 0,08 % le 28/12/2026",
         "source": "série unique 5 ans (indice USD synthétique)"
        }
       ],
@@ -51436,9 +51572,9 @@
        {
         "type": "dernier",
         "date": "2026-12-28",
-        "valeur": 0.0519,
-        "texte": "0,05 % au 28/12",
-        "detail": "dernière valeur 0,05 % le 28/12/2026",
+        "valeur": 0.0794,
+        "texte": "0,08 % au 28/12",
+        "detail": "dernière valeur 0,08 % le 28/12/2026",
         "source": "série unique 5 ans (indice USD synthétique)"
        }
       ],
@@ -51462,9 +51598,9 @@
        {
         "type": "dernier",
         "date": "2026-12-28",
-        "valeur": 0.0519,
-        "texte": "0,05 % au 28/12",
-        "detail": "dernière valeur 0,05 % le 28/12/2026",
+        "valeur": 0.0794,
+        "texte": "0,08 % au 28/12",
+        "detail": "dernière valeur 0,08 % le 28/12/2026",
         "source": "série unique 5 ans (indice USD synthétique)"
        }
       ]
@@ -51476,7 +51612,7 @@
       "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — USD",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "+4,19 %",
+      "valeur": "+4,22 %",
       "date": "2026-12-28",
       "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
       "neutralise": null
@@ -51485,7 +51621,7 @@
       "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — EUR",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "−6,21 %",
+      "valeur": "−6,24 %",
       "date": "2026-12-28",
       "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
       "neutralise": null
@@ -51503,7 +51639,7 @@
       "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — JPY",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "−2,14 %",
+      "valeur": "−2,11 %",
       "date": "2026-12-28",
       "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
       "neutralise": null
@@ -51521,7 +51657,7 @@
       "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — CAD",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "−2,41 %",
+      "valeur": "−2,43 %",
       "date": "2026-12-28",
       "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
       "neutralise": null
@@ -51530,7 +51666,7 @@
       "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — AUD",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "−6,91 %",
+      "valeur": "−7,00 %",
       "date": "2026-12-28",
       "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
       "neutralise": null
@@ -51539,7 +51675,7 @@
       "libelle": "écart du cours à sa moyenne mobile 200 jours (tendance) — NZD",
       "etat": "déclenchée",
       "distance": "franchi",
-      "valeur": "−6,23 %",
+      "valeur": "−6,31 %",
       "date": "2026-12-28",
       "source": "calcul Python (écart à la MM200) : Twelve Data pour les 230 dernières séances (cours du jour), raccordé à la Fed H.10 pour la profondeur de 5 ans ; USD = indice synthétique (moyenne inverse des 8 autres devises), même définition sur toute la période",
       "neutralise": null
@@ -51684,7 +51820,7 @@
     "lecture": {
      "texte": null,
      "source": "calcul Python",
-     "phrase_python": "Dollar neutre · Risque neutre. seuils ±0,30 %. RSI USD 63,9, −0,01 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
+     "phrase_python": "Dollar neutre · Risque neutre. seuils ±0,30 %. RSI USD 64,3, +0,02 % sur 5 jours ; COT extrême : USD (acheteur), GBP (acheteur).",
      "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
      "redige_par": null,
      "redige_le": null,
