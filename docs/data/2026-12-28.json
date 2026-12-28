@@ -4,7 +4,7 @@
   "type_rapport": "hebdomadaire",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-28T10:30:38+00:00",
+  "genere_le": "2026-12-28T11:21:48+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -225,12 +225,12 @@
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 19,
+   "refus_budget_ce_run": 20,
    "budget": {
     "plafond": 60,
     "mode": "complément",
     "lundi": true,
-    "max_appels_par_analyse": 2,
+    "max_appels_par_analyse": 1,
     "prevu_analyses": {
      "documentaire": 1,
      "engrenages": 1,
@@ -238,10 +238,10 @@
      "devises": 3
     },
     "prevu_appels_max": {
-     "documentaire": 2,
-     "engrenages": 2,
-     "rapport": 20,
-     "devises": 6
+     "documentaire": 1,
+     "engrenages": 1,
+     "rapport": 10,
+     "devises": 3
     },
     "consomme_jour": {
      "documentaire": 3,
@@ -261,19 +261,16 @@
     "plafond_run": 45,
     "recues_run": 0,
     "pannes_jour": 20,
-    "pannes_run": 3,
+    "pannes_run": 0,
     "plafond_pannes": 20,
-    "mode_panne": false,
+    "mode_panne": true,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "503": 15,
      "delai": 3,
      "429": 2
     },
-    "echecs_run": {
-     "503": 2,
-     "429": 1
-    },
+    "echecs_run": {},
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
@@ -430,27 +427,27 @@
      "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 18
+     "sauts_ce_run": 2
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 4,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
-     "appels_ce_run": 2,
+     "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 16
+     "sauts_ce_run": 2
     },
     "gemini-3.5-flash-lite": {
      "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 18,
+     "appels_ce_run": 2,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 14/60, moteurs : en attente — Budget (run complément, lundi, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 10 analyses (≤ 20 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 30 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 0, reste 0 (jour : 14/60) ; échecs ce run : 429 × 1, 503 × 2 ; tentatives en panne (hors budget) : 3 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD à rejouer (429), analyses:USD-EUR-GBP faite, auto_evaluation faite, documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, moteurs à rejouer (503), etat_du_monde faite, rapport:redaction à rejouer (delai), synthese:AUD à rejouer (503), synthese:CNY faite, synthese:EUR faite, synthese:GBP faite, synthese:NZD faite, synthese:USD faite, weekly:AUD à rejouer (503), weekly:EUR faite, weekly:GBP à rejouer (503), weekly:USD faite",
+  "resume_quota": "Gemini : 14/60, moteurs : en attente (quota du jour atteint ; directions et titre en calcul Python) — Budget (run complément, lundi, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); moteurs 1 analyse (≤ 1 requêtes); rapport du jour 10 analyses (≤ 10 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 45 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 0, reste 0 (jour : 14/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD à rejouer (429), analyses:USD-EUR-GBP faite, auto_evaluation faite, documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, moteurs à rejouer (503), etat_du_monde faite, rapport:redaction à rejouer (delai), synthese:AUD à rejouer (503), synthese:CNY faite, synthese:EUR faite, synthese:GBP faite, synthese:NZD faite, synthese:USD faite, weekly:AUD à rejouer (503), weekly:EUR faite, weekly:GBP à rejouer (503), weekly:USD faite",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 14,
@@ -519,6 +516,40 @@
       "ouvert_a_l_appel": 2,
       "echecs_consecutifs": 2,
       "ignores": 16
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "11:22",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 2,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 2
      },
      {
       "modele": "gemini-3.5-flash-lite",
@@ -601,9 +632,10 @@
   },
   "engrenages": {
    "statut": "indisponible",
-   "raison": "engrenages : 2 appels déjà faits pendant ce run (repli Python)",
+   "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-28T10:29:58+00:00",
+   "genere_le": "2026-12-28T11:21:48+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -654,7 +686,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 2,
@@ -742,7 +774,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 3,
@@ -798,7 +830,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 4,
@@ -832,7 +864,7 @@
      },
      "source_ids": [
       "src_135",
-      "src_136",
+      "src_222",
       "src_137",
       "src_138"
      ],
@@ -842,8 +874,8 @@
        "source_id": "src_135"
       },
       {
-       "texte": "EUR : 10 ans 3.32 % (+2 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
-       "source_id": "src_136"
+       "texte": "EUR : 10 ans 3.36 % (+2 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
+       "source_id": "src_222"
       },
       {
        "texte": "GBP : dette / PIB 101.2 % (2024)",
@@ -876,7 +908,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 5,
@@ -956,7 +988,7 @@
       "si_bas": "Risk on",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 6,
@@ -1016,7 +1048,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 7,
@@ -1056,11 +1088,11 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Indice USD synthétique +0.02 % sur 5 j, RSI 64.3, tendance de fond haussier",
+       "texte": "Indice USD synthétique -0.01 % sur 5 j, RSI 63.9, tendance de fond haussier",
        "source_id": "src_026"
       },
       {
-       "texte": "Variation 5 j (force de la devise) : AUD -0.19 %, NZD -0.11 %, CAD +0.05 %, JPY -0.57 %, CHF +0.07 % ; écart risque - refuge +0.17 pt",
+       "texte": "Variation 5 j (force de la devise) : AUD -0.09 %, NZD -0.02 %, CAD +0.07 %, JPY -0.60 %, CHF +0.06 % ; écart risque - refuge +0.26 pt",
        "source_id": "src_023"
       },
       {
@@ -1075,7 +1107,7 @@
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "indice USD synthétique, 5 j",
-      "valeur": 0.02,
+      "valeur": -0.01,
       "unite": "%",
       "seuil_bas": -0.3,
       "seuil_haut": 0.3,
@@ -1085,7 +1117,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     },
     {
      "numero": 8,
@@ -1183,7 +1215,7 @@
       "stocks de pétrole EIA : EIA : 403 Client Error: Forbidden for url: https://api.eia.gov/v2/petroleum/stoc/wstk/data/?api_key=***&frequency=weekly&data%5B0%5D=value&facets%5Bseries%5D%5B%5D=WCESTUS1&sort%5B0%5D%5Bcolumn%5D=per"
      ],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
+     "texte_indisponible": "Texte indisponible : quota du jour atteint"
     }
    ],
    "chaines": [],
@@ -1213,9 +1245,9 @@
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "repli_python": true,
-   "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
+   "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-28T10:30:38+00:00"
+   "rafraichi_le": "2026-12-28T11:21:48+00:00"
   },
   "classement_devises": [
    {
@@ -2478,7 +2510,7 @@
    "detail_score": [],
    "opportunites": [],
    "menaces": [],
-   "synthese_une_phrase": "JPY : RSI 14 à 30,0 (momentum baissier, percentile 5 ans 9) ; cours en dessous de sa moyenne mobile 200 jours (−2,11 %) ; positions nettes des spéculateurs (COT) +17 512 contrats, percentile 52 semaines 75 ; taux directeur 1,50 % (−1,50 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −296 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "synthese_une_phrase": "JPY : RSI 14 à 29,6 (survente, percentile 5 ans 8) ; cours en dessous de sa moyenne mobile 200 jours (−2,14 %) ; positions nettes des spéculateurs (COT) +17 512 contrats, percentile 52 semaines 75 ; taux directeur 1,50 % (−1,50 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −296 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -2527,7 +2559,7 @@
     {
      "indicateur": "dxy",
      "nom": "Indice USD (5 j)",
-     "valeur": "+0.02 %",
+     "valeur": "-0.01 %",
      "prevision": null,
      "precedent": null,
      "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
@@ -2560,7 +2592,7 @@
     {
      "indicateur": "rsi",
      "nom": "RSI (daily)",
-     "valeur": "30.0 (momentum baissier) · percentile 5 ans 9",
+     "valeur": "29.6 (survente) · percentile 5 ans 8",
      "prevision": null,
      "precedent": null,
      "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
@@ -2683,7 +2715,7 @@
     {
      "indicateur": "dxy",
      "nom": "Indice USD (5 j)",
-     "valeur": "+0.02 %",
+     "valeur": "-0.01 %",
      "prevision": null,
      "precedent": null,
      "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
@@ -2790,7 +2822,7 @@
    "detail_score": [],
    "opportunites": [],
    "menaces": [],
-   "synthese_une_phrase": "CAD : RSI 14 à 45,5 (momentum baissier, percentile 5 ans 41) ; cours en dessous de sa moyenne mobile 200 jours (−2,43 %) ; positions nettes des spéculateurs (COT) -138 684 contrats, percentile 52 semaines 19 ; taux directeur 2,75 % (−0,25 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −161 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "synthese_une_phrase": "CAD : RSI 14 à 45,8 (momentum baissier, percentile 5 ans 42) ; cours en dessous de sa moyenne mobile 200 jours (−2,41 %) ; positions nettes des spéculateurs (COT) -138 684 contrats, percentile 52 semaines 19 ; taux directeur 2,75 % (−0,25 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −161 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -2839,7 +2871,7 @@
     {
      "indicateur": "dxy",
      "nom": "Indice USD (5 j)",
-     "valeur": "+0.02 %",
+     "valeur": "-0.01 %",
      "prevision": null,
      "precedent": null,
      "source": "indice USD synthétique (Twelve Data), même série que le dossier 7",
@@ -2872,7 +2904,7 @@
     {
      "indicateur": "rsi",
      "nom": "RSI (daily)",
-     "valeur": "45.5 (momentum baissier) · percentile 5 ans 41",
+     "valeur": "45.8 (momentum baissier) · percentile 5 ans 42",
      "prevision": null,
      "precedent": null,
      "source": "série unique 5 ans (Twelve Data raccordé à la Fed H.10)",
@@ -3155,10 +3187,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-28T10:30:38+00:00"
+    "raison": "synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-28T11:21:48+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.07,
@@ -5523,6 +5554,41 @@
    "detail": "Stock futures fall at start of final trading week of 2026 as traders weigh Cuba ",
    "date": "2026-12-28",
    "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_218",
+   "source": "RSS cnbc_world",
+   "detail": "Trump says U.S. launched a ‘precision strike’ against Cuba",
+   "date": "2026-12-28T10:52:09+00:00",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html"
+  },
+  {
+   "id": "src_219",
+   "source": "RSS cnbc_world",
+   "detail": "Stock futures fall at start of final trading week of 2026 as traders weigh Cuba strike: Live updates",
+   "date": "2026-12-28T10:47:27+00:00",
+   "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_220",
+   "source": "RSS commission_ue",
+   "detail": "Commission disburses more than €33 billion in final payments to Italy, Romania and Slovakia, closing a landmark chapter ",
+   "date": "2026-12-27T23:00:00+00:00",
+   "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2892"
+  },
+  {
+   "id": "src_221",
+   "source": "RSS fcdo",
+   "detail": "Cuba travel advice",
+   "date": "2026-12-28T10:32:50+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/cuba"
+  },
+  {
+   "id": "src_222",
+   "source": "Bundesbank (Allemagne 10 ans)",
+   "detail": "EUR — politique fiscale",
+   "date": "2026-12-28",
+   "url": null
   }
  ],
  "donnees_non_rafraichies": [
@@ -5717,7 +5783,7 @@
     1.07044,
     1.07063,
     1.06938,
-    1.06803
+    1.06845
    ]
   },
   "GBP": {
@@ -5904,7 +5970,7 @@
     1.27925,
     1.27952,
     1.28008,
-    1.27632
+    1.27628
    ]
   },
   "JPY": {
@@ -6278,7 +6344,7 @@
     1.15777,
     1.1681,
     1.15962,
-    1.15558
+    1.15555
    ]
   },
   "CAD": {
@@ -6465,7 +6531,7 @@
     0.69699,
     0.69729,
     0.69714,
-    0.69627
+    0.69642
    ]
   },
   "AUD": {
@@ -6652,7 +6718,7 @@
     0.65168,
     0.65206,
     0.6522,
-    0.64876
+    0.64941
    ]
   },
   "NZD": {
@@ -6839,7 +6905,7 @@
     0.53915,
     0.5393,
     0.53862,
-    0.53677
+    0.53722
    ]
   },
   "CNY": {
@@ -7026,7 +7092,7 @@
     0.14963,
     0.1496,
     0.14955,
-    0.14957
+    0.14959
    ]
   },
   "USD": {
@@ -7213,7 +7279,7 @@
     106.30979,
     106.17956,
     106.3021,
-    106.60499
+    106.57573
    ]
   }
  },
@@ -8288,15 +8354,15 @@
   }
  },
  "prix_cloture": {
-  "EUR": 1.06803,
-  "GBP": 1.27632,
+  "EUR": 1.06845,
+  "GBP": 1.27628,
   "JPY": 0.00614,
-  "CHF": 1.15558,
-  "CAD": 0.69627,
-  "AUD": 0.64876,
-  "NZD": 0.53677,
-  "CNY": 0.14957,
-  "USD": 106.60499
+  "CHF": 1.15555,
+  "CAD": 0.69642,
+  "AUD": 0.64941,
+  "NZD": 0.53722,
+  "CNY": 0.14959,
+  "USD": 106.57573
  },
  "tracabilite": {
   "mode": "marquer",
@@ -8472,13 +8538,13 @@
   },
   "AUD": {
    "etat": "Sans direction",
-   "raison": "Signaux défavorables : force −1,9 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
+   "raison": "Signaux défavorables : force −1,8 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
    "moteur": "Indice actions (S&P 500, ETF SPY)",
    "r60": 0.55
   },
   "NZD": {
    "etat": "Sans direction",
-   "raison": "Signaux défavorables : force −1,1 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
+   "raison": "Signaux défavorables : force −1,0 % sur 20 séances. Total −1 : il faut 2 signaux concordants.",
    "moteur": null,
    "r60": null
   },
@@ -8498,9 +8564,9 @@
    "CAD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "EUR synthèse approfondie : aucun catalyseur à venir identifié dans le calendrier",
    "GBP synthèse approfondie : aucun catalyseur à venir identifié dans le calendrier",
-   "AUD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "AUD : synthèse approfondie indisponible (synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "NZD synthèse approfondie : aucun catalyseur à venir identifié dans le calendrier",
-   "8 moteurs du marché : indisponible (moteurs : 2 appels déjà faits pendant ce run (repli Python))",
+   "8 moteurs du marché : indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
    "tableau macro : GBP/Taux directeur : publication manquée (prévue le 17/12, aucun « réel » reçu)",
@@ -8526,7 +8592,7 @@
     "score_prevu": null,
     "etat_prevu": "Soutenue",
     "prevu": "hausse",
-    "variation_reelle_pct": -0.4,
+    "variation_reelle_pct": -0.43,
     "correct": false
    },
    {
@@ -8534,7 +8600,7 @@
     "score_prevu": null,
     "etat_prevu": "Sous pression",
     "prevu": "baisse",
-    "variation_reelle_pct": 0.06,
+    "variation_reelle_pct": 0.1,
     "correct": false
    },
    {
@@ -8542,7 +8608,7 @@
     "score_prevu": null,
     "etat_prevu": "Sous pression",
     "prevu": "baisse",
-    "variation_reelle_pct": -0.0,
+    "variation_reelle_pct": -0.01,
     "correct": true
    },
    {
@@ -8566,7 +8632,7 @@
     "score_prevu": null,
     "etat_prevu": "Sans direction",
     "prevu": "neutre",
-    "variation_reelle_pct": 0.36,
+    "variation_reelle_pct": 0.38,
     "correct": false
    },
    {
@@ -8574,7 +8640,7 @@
     "score_prevu": null,
     "etat_prevu": "Sans direction",
     "prevu": "neutre",
-    "variation_reelle_pct": 0.17,
+    "variation_reelle_pct": 0.27,
     "correct": false
    },
    {
@@ -8582,7 +8648,7 @@
     "score_prevu": null,
     "etat_prevu": "Sans direction",
     "prevu": "neutre",
-    "variation_reelle_pct": 0.19,
+    "variation_reelle_pct": 0.27,
     "correct": false
    },
    {
@@ -8590,7 +8656,7 @@
     "score_prevu": null,
     "etat_prevu": "Sans direction",
     "prevu": "neutre",
-    "variation_reelle_pct": 0.44,
+    "variation_reelle_pct": 0.45,
     "correct": false
    }
   ],
@@ -8720,6 +8786,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
+  "note": "relecture non effectuée (critique : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python))"
  }
 }
