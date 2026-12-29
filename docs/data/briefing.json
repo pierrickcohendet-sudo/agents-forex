@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-29T14:20:45+00:00",
+ "genere_le": "2026-12-29T15:20:34+00:00",
  "date": "2026-12-29",
- "rapport_genere_le": "2026-12-29T14:20:32+00:00",
+ "rapport_genere_le": "2026-12-29T15:20:23+00:00",
  "titre": "Signaux mixtes",
  "titre_source": "thème du jour (8 moteurs du marché)",
  "lignes": [
@@ -134,29 +134,6 @@
  ],
  "au_bord": [
   {
-   "id": "couverture-vix",
-   "engrenage": 5,
-   "devise": null,
-   "libelle": "niveau du VIX",
-   "effet_haut": "devises confirmées : CAD, NZD, USD",
-   "effet_bas": null,
-   "valeur": 14.82,
-   "texte_valeur": "14,82",
-   "unite": "pts",
-   "date": "2026-12-24",
-   "source": "FRED (VIXCLS)",
-   "seuil_bas": 14.51,
-   "seuil_haut": 24.502,
-   "declencheur": null,
-   "neutralise": null,
-   "etat": "proche",
-   "distance": 0.31,
-   "distance_pct": 3.1,
-   "cote": "bas",
-   "distance_texte": "0,31",
-   "phrase": "niveau du VIX à 14,82 : 0,31 du seuil bas (14,51), soit 3,1 % du couloir neutre"
-  },
-  {
    "id": "couverture-sp500",
    "engrenage": 5,
    "devise": null,
@@ -180,32 +157,54 @@
    "phrase": "S&P 500, variation sur 4 semaines à +3,45 % : 0,55 % du seuil haut (+4,00 %), soit 6,8 % du couloir neutre"
   },
   {
-   "id": "thermometre-5",
+   "id": "cot_percentile_52s-AUD",
+   "engrenage": 7,
+   "devise": "AUD",
+   "libelle": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — AUD",
+   "effet_haut": "AUD +1 (règle 7)",
+   "effet_bas": "AUD −1 (règle 7)",
+   "valeur": 17,
+   "texte_valeur": "17e pct",
+   "unite": "percentile",
+   "date": "2026-12-21",
+   "source": "CFTC (COT legacy, positions nettes non commerciales)",
+   "seuil_bas": 10,
+   "seuil_haut": 90,
+   "etat": "proche",
+   "distance": 7,
+   "distance_pct": 8.8,
+   "cote": "bas",
+   "distance_texte": "7 pts",
+   "phrase": "positionnement spéculatif COT, lecture contrarienne (extrêmes) — AUD à 17e pct : 7 points du seuil bas (10e pct), soit 8,8 % du couloir neutre"
+  },
+  {
+   "id": "couverture-vix",
    "engrenage": 5,
    "devise": null,
-   "libelle": "VIX",
-   "effet_haut": "Risk off",
-   "effet_bas": "Risk on",
-   "valeur": 14.82,
-   "texte_valeur": "14,82",
+   "libelle": "niveau du VIX",
+   "effet_haut": "devises confirmées : CAD, NZD, USD",
+   "effet_bas": null,
+   "valeur": 15.43,
+   "texte_valeur": "15,43",
    "unite": "pts",
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "source": "FRED (VIXCLS)",
-   "seuil_bas": 14,
-   "seuil_haut": 25,
+   "seuil_bas": 14.51,
+   "seuil_haut": 24.55,
+   "declencheur": null,
    "neutralise": null,
    "etat": "proche",
-   "distance": 0.82,
-   "distance_pct": 7.5,
+   "distance": 0.92,
+   "distance_pct": 9.2,
    "cote": "bas",
-   "distance_texte": "0,82",
-   "phrase": "VIX à 14,82 : 0,82 du seuil bas (14,00), soit 7,5 % du couloir neutre"
+   "distance_texte": "0,92",
+   "phrase": "niveau du VIX à 15,43 : 0,92 du seuil bas (14,51), soit 9,2 % du couloir neutre"
   }
  ],
  "marches": [
   {
    "actif": "Indice dollar (formule du DXY, non officiel)",
-   "niveau": 106.4181,
+   "niveau": 106.418,
    "variation_j1": 0.03,
    "variation_5j": 0.31,
    "unite": "%",
@@ -296,7 +295,7 @@
     ],
     [
      "2026-12-29",
-     106.4181
+     106.418
     ]
    ],
    "categorie": "dollar",
@@ -311,8 +310,8 @@
   },
   {
    "actif": "EUR/USD",
-   "niveau": 1.06794,
-   "variation_j1": 0.06,
+   "niveau": 1.0673,
+   "variation_j1": 0.0,
    "variation_5j": -0.33,
    "unite": "%",
    "serie_30j": [
@@ -408,7 +407,7 @@
    "categorie": "fx",
    "decimales": 4,
    "suffixe": "",
-   "heure": "2026-12-29T14:17",
+   "heure": "2026-12-29T15:17",
    "source": "Twelve Data (/quote)",
    "statut": "provisoire",
    "alerte_fraicheur": null,
@@ -417,8 +416,8 @@
   },
   {
    "actif": "GBP/USD",
-   "niveau": 1.27961,
-   "variation_j1": 0.15,
+   "niveau": 1.27896,
+   "variation_j1": 0.1,
    "variation_5j": -0.11,
    "unite": "%",
    "serie_30j": [
@@ -514,7 +513,7 @@
    "categorie": "fx",
    "decimales": 4,
    "suffixe": "",
-   "heure": "2026-12-29T14:17",
+   "heure": "2026-12-29T15:17",
    "source": "Twelve Data (/quote)",
    "statut": "provisoire",
    "alerte_fraicheur": null,
@@ -620,7 +619,7 @@
    "categorie": "fx",
    "decimales": 2,
    "suffixe": "",
-   "heure": "2026-12-29T14:17",
+   "heure": "2026-12-29T15:17",
    "source": "Twelve Data (/quote)",
    "statut": "provisoire",
    "alerte_fraicheur": null,
@@ -727,9 +726,9 @@
   },
   {
    "actif": "Or (XAU/USD)",
-   "niveau": 3591.06,
-   "variation_j1": 0.01,
-   "variation_5j": -1.26,
+   "niveau": 3574.44,
+   "variation_j1": -0.46,
+   "variation_5j": -1.72,
    "unite": "%",
    "serie_30j": [
     [
@@ -834,7 +833,7 @@
     ],
     [
      "2026-12-29",
-     3591.06
+     3574.44
     ]
    ],
    "categorie": "or",
@@ -960,27 +959,11 @@
   },
   {
    "actif": "VIX",
-   "niveau": 14.82,
-   "variation_j1": -0.86,
-   "variation_5j": -5.56,
+   "niveau": 15.43,
+   "variation_j1": 0.61,
+   "variation_5j": -1.96,
    "unite": "pts",
    "serie_30j": [
-    [
-     "2026-11-24",
-     26.36
-    ],
-    [
-     "2026-11-25",
-     28.29
-    ],
-    [
-     "2026-11-26",
-     26.8
-    ],
-    [
-     "2026-11-27",
-     23.76
-    ],
     [
      "2026-11-30",
      21.85
@@ -1056,16 +1039,20 @@
     [
      "2026-12-24",
      14.82
+    ],
+    [
+     "2026-12-28",
+     15.43
     ]
    ],
    "categorie": "vix",
    "decimales": 2,
    "suffixe": "",
-   "heure": "2026-12-24",
+   "heure": "2026-12-28",
    "source": "FRED (VIXCLS)",
    "statut": "confirmé",
    "alerte_fraicheur": null,
-   "lecture": "Volatilité en baisse sur 5 séances : appétit pour le risque",
+   "lecture": "Volatilité en baisse sur 5 séances : appétit pour le risque (rebond J-1 dans une baisse sur 5 séances)",
    "raison": null
   }
  ],
