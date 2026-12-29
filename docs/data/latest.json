@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-29T20:20:21+00:00",
+  "genere_le": "2026-12-29T21:20:14+00:00",
   "appels_llm": [
    {
     "heure": "08:25",
@@ -368,40 +368,6 @@
    }
   },
   "disjoncteur": [
-   {
-    "heure": "09:30",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": true,
-    "appels_total": 5,
-    "replis_json_modele_suivant": 0,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": true,
-      "cause": "3 échecs consécutifs — 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:",
-      "ouvert_a_l_appel": 3,
-      "echecs_consecutifs": 5,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
    {
     "heure": "10:25",
     "actif": true,
@@ -775,6 +741,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "21:20",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 4,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-29-quotidien-44565bc6466181c29ea8d643aee94619"
@@ -788,7 +788,7 @@
    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
    "quota_atteint": true,
    "tentatives": 0,
-   "genere_le": "2026-12-29T20:19:41+00:00",
+   "genere_le": "2026-12-29T21:19:34+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -900,18 +900,18 @@
        "source_id": "src_124"
       },
       {
-       "texte": "Rendement US 2 ans 4,85 % le 28/12 contre 4,86 % le 21/12 (-1 pb sur 7 jours)",
-       "source_id": "src_125"
+       "texte": "Rendement US 2 ans 4,85 % le 29/12 contre 4,85 % le 22/12 (+0 pb sur 7 jours)",
+       "source_id": "src_206"
       }
      ],
      "sources_indisponibles": [],
      "mesure": {
       "libelle": "2 ans US sur 7 j",
-      "valeur": -1.0,
+      "valeur": 0.0,
       "unite": "pb",
       "seuil_bas": -10,
       "seuil_haut": 10,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "source": "FRED (DGS2), série quotidienne du cache 5 ans",
       "si_haut": "Dollar haussier",
       "si_bas": "Dollar baissier",
@@ -1006,15 +1006,15 @@
       "justification": ""
      },
      "source_ids": [
-      "src_127",
+      "src_207",
       "src_173",
       "src_129",
       "src_130"
      ],
      "donnees_calculees": [
       {
-       "texte": "USD : 10 ans 5.04 % (+11 pb sur 4 semaines), prime de terme 10 ans 0.90 %, dette / PIB 121.5 % (2026-07)",
-       "source_id": "src_127"
+       "texte": "USD : 10 ans 5.07 % (+1 pb sur 4 semaines), prime de terme 10 ans 0.90 %, dette / PIB 121.5 % (2026-07)",
+       "source_id": "src_207"
       },
       {
        "texte": "EUR : 10 ans 3.40 % (+4 pb sur 4 semaines), dette / PIB 63.9 % (2024)",
@@ -1388,7 +1388,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : quota du jour atteint",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-29T20:20:21+00:00"
+   "rafraichi_le": "2026-12-29T21:20:14+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -4223,6 +4223,62 @@
    "detail": "Treasury announces 8-Week Bill",
    "date": "2026-12-29T16:05:51+00:00",
    "url": "https://www.treasurydirect.gov/auctions/auction-announcements/"
+  },
+  {
+   "id": "src_200",
+   "source": "FRED",
+   "detail": "taux_fed (DFF)",
+   "date": "2026-12-28",
+   "url": "https://fred.stlouisfed.org/series/DFF"
+  },
+  {
+   "id": "src_201",
+   "source": "FRED",
+   "detail": "rendement_10y (DGS10)",
+   "date": "2026-12-29",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "src_202",
+   "source": "FRED",
+   "detail": "rendement_2y (DGS2)",
+   "date": "2026-12-29",
+   "url": "https://fred.stlouisfed.org/series/DGS2"
+  },
+  {
+   "id": "src_203",
+   "source": "RSS cnbc_world",
+   "detail": "S&P 500 books back-to-back losses as long-dated Treasury yields climb",
+   "date": "2026-12-29T21:16:24+00:00",
+   "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_204",
+   "source": "RSS cnbc_world",
+   "detail": "10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes",
+   "date": "2026-12-29T21:11:17+00:00",
+   "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html"
+  },
+  {
+   "id": "src_205",
+   "source": "RSS tresor_adjudications",
+   "detail": "Treasury announces 17-Week Bill",
+   "date": "2026-12-29T16:03:04+00:00",
+   "url": "https://www.treasurydirect.gov/auctions/auction-announcements/"
+  },
+  {
+   "id": "src_206",
+   "source": "FRED (DGS2), série quotidienne du cache 5 ans",
+   "detail": "USD — rendement 2 ans",
+   "date": "2026-12-29",
+   "url": null
+  },
+  {
+   "id": "src_207",
+   "source": "Trésor américain (courbe des taux quotidienne, treasury.gov) ; FRED (DGS10) en secours",
+   "detail": "USD — politique fiscale",
+   "date": "2026-12-29",
+   "url": null
   }
  ],
  "donnees_non_rafraichies": [
