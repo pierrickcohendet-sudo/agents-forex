@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-29T08:38:56+00:00",
+  "genere_le": "2026-12-29T09:24:42+00:00",
   "appels_llm": [
    {
     "heure": "08:25",
@@ -102,6 +102,104 @@
     "tokens_total": 4167,
     "ok": true,
     "etiquette": "documentaire:g2"
+   },
+   {
+    "heure": "09:22",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 3725,
+    "tokens_total": 3725,
+    "ok": false,
+    "etiquette": "documentaire:g1",
+    "echec": "503"
+   },
+   {
+    "heure": "09:23",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 3725,
+    "tokens_total": 3725,
+    "ok": true,
+    "etiquette": "documentaire:g1"
+   },
+   {
+    "heure": "09:23",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 768,
+    "tokens_message": 6387,
+    "tokens_total": 7155,
+    "ok": false,
+    "etiquette": "engrenages",
+    "echec": "503"
+   },
+   {
+    "heure": "09:23",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 18510,
+    "tokens_total": 23548,
+    "ok": false,
+    "etiquette": "analyses:USD-EUR-GBP",
+    "echec": "503"
+   },
+   {
+    "heure": "09:24",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 16735,
+    "tokens_total": 21773,
+    "ok": false,
+    "etiquette": "analyses:JPY-CHF-CAD",
+    "echec": "503"
+   },
+   {
+    "heure": "09:24",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 16554,
+    "tokens_total": 21592,
+    "ok": false,
+    "etiquette": "analyses:AUD-NZD-CNY",
+    "echec": "503"
+   },
+   {
+    "heure": "09:24",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 2361,
+    "tokens_total": 2361,
+    "ok": false,
+    "etiquette": "rapport:redaction",
+    "echec": "503"
+   },
+   {
+    "heure": "09:29",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 4043,
+    "tokens_total": 4043,
+    "ok": false,
+    "etiquette": "documentaire:g1",
+    "echec": "503"
+   },
+   {
+    "heure": "09:29",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 4043,
+    "tokens_total": 4043,
+    "ok": true,
+    "etiquette": "documentaire:g1"
+   },
+   {
+    "heure": "09:29",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 620,
+    "tokens_total": 620,
+    "ok": false,
+    "etiquette": "documentaire:g1:correction",
+    "echec": "503"
    }
   ],
   "quota_llm": {
@@ -111,12 +209,12 @@
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite"
    ],
-   "appels_aujourdhui": 1,
+   "appels_aujourdhui": 4,
    "plafond_jour": 60,
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 18,
+   "refus_budget_ce_run": 17,
    "budget": {
     "plafond": 60,
     "mode": "complément",
@@ -135,7 +233,7 @@
      "devises": 3
     },
     "consomme_jour": {
-     "documentaire": 1,
+     "documentaire": 4,
      "engrenages": 0,
      "rapport": 0,
      "devises": 0,
@@ -148,29 +246,29 @@
      "devises": 0,
      "reste": 0
     },
-    "total_jour": 1,
+    "total_jour": 4,
     "plafond_run": 45,
     "recues_run": 0,
-    "pannes_jour": 11,
+    "pannes_jour": 18,
     "pannes_run": 5,
     "plafond_pannes": 20,
     "mode_panne": true,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "delai": 3,
-     "503": 13
+     "503": 25
     },
     "echecs_run": {
-     "503": 8,
-     "delai": 2
+     "503": 10
     },
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
       "statut": "à rejouer",
-      "echec": "delai",
+      "echec": "503",
       "types": {
-       "delai": 2
+       "delai": 2,
+       "503": 2
       },
       "appels": 0
      },
@@ -178,7 +276,7 @@
       "statut": "à rejouer",
       "echec": "503",
       "types": {
-       "503": 2
+       "503": 4
       },
       "appels": 0
      },
@@ -186,18 +284,18 @@
       "statut": "à rejouer",
       "echec": "503",
       "types": {
-       "503": 2
+       "503": 4
       },
       "appels": 0
      },
      "documentaire:g1": {
-      "statut": "à rejouer",
-      "echec": "503",
+      "statut": "faite",
+      "echec": null,
       "types": {
        "delai": 1,
-       "503": 3
+       "503": 5
       },
-      "appels": 0
+      "appels": 2
      },
      "documentaire:g2": {
       "statut": "faite",
@@ -205,13 +303,13 @@
       "types": {
        "503": 2
       },
-      "appels": 1
+      "appels": 2
      },
      "engrenages": {
       "statut": "à rejouer",
       "echec": "503",
       "types": {
-       "503": 2
+       "503": 4
       },
       "appels": 0
      },
@@ -219,7 +317,7 @@
       "statut": "à rejouer",
       "echec": "503",
       "types": {
-       "503": 2
+       "503": 4
       },
       "appels": 0
      }
@@ -227,7 +325,7 @@
    },
    "modeles": {
     "gemini-3.5-flash": {
-     "appels_aujourdhui": 0,
+     "appels_aujourdhui": 2,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
      "appels_ce_run": 5,
@@ -243,7 +341,7 @@
      "sauts_ce_run": 0
     },
     "gemini-3.5-flash-lite": {
-     "appels_aujourdhui": 1,
+     "appels_aujourdhui": 2,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
      "appels_ce_run": 0,
@@ -252,14 +350,14 @@
     }
    }
   },
-  "resume_quota": "Gemini : 1/60, engrenages : en attente — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); engrenages 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 1/60) ; échecs ce run : 503 × 8, delai × 2 ; tentatives en panne (hors budget) : 5 ce run, 11/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY à rejouer (delai), analyses:JPY-CHF-CAD à rejouer (503), analyses:USD-EUR-GBP à rejouer (503), documentaire:g1 à rejouer (503), documentaire:g2 faite, engrenages à rejouer (503), rapport:redaction à rejouer (503)",
+  "resume_quota": "Gemini : 4/60, engrenages : en attente — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); engrenages 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 4/60) ; échecs ce run : 503 × 10 ; tentatives en panne (hors budget) : 5 ce run, 18/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY à rejouer (503), analyses:JPY-CHF-CAD à rejouer (503), analyses:USD-EUR-GBP à rejouer (503), documentaire:g1 faite, documentaire:g2 faite, engrenages à rejouer (503), rapport:redaction à rejouer (503)",
   "appels_par_modele": {
    "gemini-3.5-flash": {
-    "appels": 9,
-    "echecs": 7
+    "appels": 17,
+    "echecs": 15
    },
    "gemini-3.5-flash-lite": {
-    "appels": 1,
+    "appels": 3,
     "echecs": 0
    }
   },
@@ -331,6 +429,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "09:30",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": true,
+    "appels_total": 5,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": true,
+      "cause": "3 échecs consécutifs — 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:",
+      "ouvert_a_l_appel": 3,
+      "echecs_consecutifs": 5,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -342,7 +474,7 @@
    "statut": "indisponible",
    "raison": "engrenages : 1 appels déjà faits pendant ce run (repli Python)",
    "tentatives": 0,
-   "genere_le": "2026-12-29T08:33:42+00:00",
+   "genere_le": "2026-12-29T09:23:05+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -942,7 +1074,7 @@
    "repli_python": true,
    "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-29T08:38:56+00:00"
+   "rafraichi_le": "2026-12-29T09:24:42+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -3504,6 +3636,20 @@
    "detail": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's com",
    "date": "2026-12-29",
    "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html"
+  },
+  {
+   "id": "src_161",
+   "source": "RSS cnbc_world",
+   "detail": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
+   "date": "2026-12-29T09:05:36+00:00",
+   "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html"
+  },
+  {
+   "id": "src_162",
+   "source": "RSS cnbc_world",
+   "detail": "S&P 500 futures are flat after major averages kick off final trading week of 2026 on a losing note: Live updates",
+   "date": "2026-12-29T08:50:57+00:00",
+   "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -6494,7 +6640,7 @@
    "tableau macro : CNY/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
    "tableau macro : EUR/CPI annuel : publication manquée (prévue le 17/12, aucun « réel » reçu)",
    "tableau macro : … +20 autres anomalies",
-   "prompt LLM volumineux : 3 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 23548 à 08:35 UTC, modèle gemini-3.5-flash) — le contexte envoyé au LLM a regrossi"
+   "prompt LLM volumineux : 6 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 23548 à 08:35 UTC, modèle gemini-3.5-flash) — le contexte envoyé au LLM a regrossi"
   ]
  },
  "critique": {
