@@ -4,26 +4,124 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-29T03:13:21+00:00",
-  "appels_llm": [],
+  "genere_le": "2026-12-29T08:38:56+00:00",
+  "appels_llm": [
+   {
+    "heure": "08:25",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 3726,
+    "tokens_total": 3726,
+    "ok": false,
+    "etiquette": "documentaire:g1",
+    "echec": "503"
+   },
+   {
+    "heure": "08:33",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 4124,
+    "tokens_total": 4124,
+    "ok": false,
+    "etiquette": "documentaire:g2",
+    "echec": "503"
+   },
+   {
+    "heure": "08:33",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 4124,
+    "tokens_total": 4124,
+    "ok": true,
+    "etiquette": "documentaire:g2"
+   },
+   {
+    "heure": "08:34",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 768,
+    "tokens_message": 6387,
+    "tokens_total": 7155,
+    "ok": false,
+    "etiquette": "engrenages",
+    "echec": "503"
+   },
+   {
+    "heure": "08:35",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 18510,
+    "tokens_total": 23548,
+    "ok": false,
+    "etiquette": "analyses:USD-EUR-GBP",
+    "echec": "503"
+   },
+   {
+    "heure": "08:35",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 16735,
+    "tokens_total": 21773,
+    "ok": false,
+    "etiquette": "analyses:JPY-CHF-CAD",
+    "echec": "503"
+   },
+   {
+    "heure": "08:38",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 16554,
+    "tokens_total": 21592,
+    "ok": false,
+    "etiquette": "analyses:AUD-NZD-CNY",
+    "echec": "delai"
+   },
+   {
+    "heure": "08:40",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 2327,
+    "tokens_total": 2327,
+    "ok": false,
+    "etiquette": "rapport:redaction",
+    "echec": "503"
+   },
+   {
+    "heure": "08:45",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 4043,
+    "tokens_total": 4043,
+    "ok": true,
+    "etiquette": "documentaire:g1"
+   },
+   {
+    "heure": "08:46",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 4167,
+    "tokens_total": 4167,
+    "ok": true,
+    "etiquette": "documentaire:g2"
+   }
+  ],
   "quota_llm": {
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "ordre": [
     "gemini-3.5-flash",
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite"
    ],
-   "appels_aujourdhui": 14,
+   "appels_aujourdhui": 1,
    "plafond_jour": 60,
    "engrenages_faits": false,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 14,
+   "refus_budget_ce_run": 18,
    "budget": {
-    "plafond": 45,
-    "mode": "complet",
+    "plafond": 60,
+    "mode": "complément",
     "lundi": false,
-    "max_appels_par_analyse": 2,
+    "max_appels_par_analyse": 1,
     "prevu_analyses": {
      "documentaire": 1,
      "engrenages": 1,
@@ -31,17 +129,17 @@
      "devises": 3
     },
     "prevu_appels_max": {
-     "documentaire": 2,
-     "engrenages": 2,
-     "rapport": 16,
-     "devises": 6
+     "documentaire": 1,
+     "engrenages": 1,
+     "rapport": 8,
+     "devises": 3
     },
     "consomme_jour": {
-     "documentaire": 3,
+     "documentaire": 1,
      "engrenages": 0,
      "rapport": 0,
-     "devises": 2,
-     "reste": 9
+     "devises": 0,
+     "reste": 0
     },
     "consomme_run": {
      "documentaire": 0,
@@ -50,70 +148,62 @@
      "devises": 0,
      "reste": 0
     },
-    "total_jour": 14,
+    "total_jour": 1,
     "plafond_run": 45,
     "recues_run": 0,
-    "pannes_jour": 20,
-    "pannes_run": 0,
+    "pannes_jour": 11,
+    "pannes_run": 5,
     "plafond_pannes": 20,
-    "mode_panne": false,
+    "mode_panne": true,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
-     "503": 15,
      "delai": 3,
-     "429": 2
+     "503": 13
     },
-    "echecs_run": {},
+    "echecs_run": {
+     "503": 8,
+     "delai": 2
+    },
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
-      "statut": "faite",
-      "echec": null,
+      "statut": "à rejouer",
+      "echec": "delai",
       "types": {
-       "503": 1
+       "delai": 2
       },
-      "appels": 1
+      "appels": 0
      },
      "analyses:JPY-CHF-CAD": {
       "statut": "à rejouer",
-      "echec": "429",
+      "echec": "503",
       "types": {
-       "503": 2,
-       "429": 1
+       "503": 2
       },
       "appels": 0
      },
      "analyses:USD-EUR-GBP": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "auto_evaluation": {
-      "statut": "faite",
-      "echec": null,
+      "statut": "à rejouer",
+      "echec": "503",
       "types": {
-       "429": 1
+       "503": 2
       },
-      "appels": 1
+      "appels": 0
      },
      "documentaire:g1": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "documentaire:g1:correction": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
+      "statut": "à rejouer",
+      "echec": "503",
+      "types": {
+       "delai": 1,
+       "503": 3
+      },
+      "appels": 0
      },
      "documentaire:g2": {
       "statut": "faite",
       "echec": null,
       "types": {
-       "503": 1
+       "503": 2
       },
       "appels": 1
      },
@@ -121,127 +211,58 @@
       "statut": "à rejouer",
       "echec": "503",
       "types": {
-       "503": 4
+       "503": 2
       },
       "appels": 0
-     },
-     "etat_du_monde": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
      },
      "rapport:redaction": {
       "statut": "à rejouer",
-      "echec": "delai",
-      "types": {
-       "503": 1,
-       "delai": 1
-      },
-      "appels": 0
-     },
-     "synthese:AUD": {
-      "statut": "à rejouer",
       "echec": "503",
       "types": {
        "503": 2
       },
       "appels": 0
-     },
-     "synthese:CNY": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "synthese:EUR": {
-      "statut": "faite",
-      "echec": null,
-      "types": {
-       "503": 1
-      },
-      "appels": 1
-     },
-     "synthese:GBP": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "synthese:NZD": {
-      "statut": "faite",
-      "echec": null,
-      "types": {
-       "delai": 1
-      },
-      "appels": 1
-     },
-     "synthese:USD": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "weekly:AUD": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "503": 2
-      },
-      "appels": 0
-     },
-     "weekly:EUR": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
-     },
-     "weekly:GBP": {
-      "statut": "à rejouer",
-      "echec": "503",
-      "types": {
-       "delai": 1,
-       "503": 1
-      },
-      "appels": 0
-     },
-     "weekly:USD": {
-      "statut": "faite",
-      "echec": null,
-      "types": {},
-      "appels": 1
      }
     }
    },
    "modeles": {
     "gemini-3.5-flash": {
-     "appels_aujourdhui": 10,
-     "plafond_jour": 20,
-     "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
-     "appels_ce_run": 0,
-     "reussites_ce_run": 0,
-     "sauts_ce_run": 14
-    },
-    "gemini-3.8-flash": {
-     "appels_aujourdhui": 4,
-     "plafond_jour": 20,
-     "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
-     "appels_ce_run": 0,
-     "reussites_ce_run": 0,
-     "sauts_ce_run": 14
-    },
-    "gemini-3.5-flash-lite": {
      "appels_aujourdhui": 0,
      "plafond_jour": 20,
+     "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
+     "appels_ce_run": 5,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 0
+    },
+    "gemini-3.8-flash": {
+     "appels_aujourdhui": 0,
+     "plafond_jour": 20,
+     "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
+     "appels_ce_run": 0,
+     "reussites_ce_run": 0,
+     "sauts_ce_run": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "appels_aujourdhui": 1,
+     "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 14,
+     "appels_ce_run": 0,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 14/60, moteurs : en attente (quota du jour atteint ; directions et titre en calcul Python) — Budget (run complet, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 19 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 0, reste 0 (jour : 14/45) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD à rejouer (429), analyses:USD-EUR-GBP faite, auto_evaluation faite, documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, moteurs à rejouer (503), etat_du_monde faite, rapport:redaction à rejouer (delai), synthese:AUD à rejouer (503), synthese:CNY faite, synthese:EUR faite, synthese:GBP faite, synthese:NZD faite, synthese:USD faite, weekly:AUD à rejouer (503), weekly:EUR faite, weekly:GBP à rejouer (503), weekly:USD faite",
-  "appels_par_modele": {},
+  "resume_quota": "Gemini : 1/60, moteurs : en attente — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); moteurs 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 0, reste 0 (jour : 1/60) ; échecs ce run : 503 × 8, delai × 2 ; tentatives en panne (hors budget) : 5 ce run, 11/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY à rejouer (delai), analyses:JPY-CHF-CAD à rejouer (503), analyses:USD-EUR-GBP à rejouer (503), documentaire:g1 à rejouer (503), documentaire:g2 faite, moteurs à rejouer (503), rapport:redaction à rejouer (503)",
+  "appels_par_modele": {
+   "gemini-3.5-flash": {
+    "appels": 9,
+    "echecs": 7
+   },
+   "gemini-3.5-flash-lite": {
+    "appels": 1,
+    "echecs": 0
+   }
+  },
   "disjoncteur": [
    {
     "heure": "03:18",
@@ -276,9 +297,43 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "08:46",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": true,
+    "appels_total": 5,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": true,
+      "cause": "3 échecs consécutifs — 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:",
+      "ouvert_a_l_appel": 3,
+      "echecs_consecutifs": 5,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
-  "notion_url": "https://app.notion.com/p/Rapport-du-jour-2026-12-29-courte-44565bc6466181c29ea8d643aee94619"
+  "notion_url": "https://app.notion.com/p/FX-2026-12-29-quotidien-44565bc6466181c29ea8d643aee94619"
  },
  "synthese_globale": {
   "biais_macro_global": "neutre",
@@ -286,10 +341,9 @@
   "etat_du_monde": null,
   "engrenages": {
    "statut": "indisponible",
-   "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-   "quota_atteint": true,
+   "raison": "engrenages : 1 appels déjà faits pendant ce run (repli Python)",
    "tentatives": 0,
-   "genere_le": "2026-12-29T03:12:41+00:00",
+   "genere_le": "2026-12-29T08:33:42+00:00",
    "engrenages": [
     {
      "numero": 1,
@@ -330,7 +384,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 2,
@@ -418,7 +472,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 3,
@@ -474,7 +528,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 4,
@@ -552,7 +606,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 5,
@@ -586,7 +640,7 @@
       "src_010",
       "src_136",
       "src_013",
-      "src_137"
+      "src_159"
      ],
      "donnees_calculees": [
       {
@@ -611,8 +665,8 @@
        "date": "2026-12-24"
       },
       {
-       "texte": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot : 2212.44 le 2026-12-24 (-1.31 % sur 7 j)",
-       "source_id": "src_137"
+       "texte": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot : 2193.41 le 2026-12-28 (-0.39 % sur 7 j)",
+       "source_id": "src_159"
       },
       {
        "texte": "Courbe US 10 ans - 2 ans : +0.19 pt le 2026-12-24 (stable : pas de changement notable sur un mois)",
@@ -632,7 +686,7 @@
       "si_bas": "Risk on",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 6,
@@ -642,20 +696,21 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": "risk_off",
+      "risque": null,
       "calculee": {
        "dollar": "haussier",
-       "risque": "risk_off",
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": "calcul Python"
+       "risque": null
       },
       "devises_concernees": [
        "USD",
-       "JPY",
-       "CHF"
+       "EUR",
+       "CHF",
+       "CAD"
       ],
       "texte": ""
      },
@@ -669,12 +724,12 @@
      "source_ids": [
       "src_138",
       "src_139",
-      "src_140",
+      "src_160",
       "src_141"
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 2, Commerce 2, Refuge (conflits) 10",
+       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 2, Refuge (conflits) 9",
        "source_id": "src_138"
       },
       {
@@ -682,8 +737,8 @@
        "source_id": "src_139"
       },
       {
-       "texte": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_140"
+       "texte": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks — canal energie (CAD, NZD, AUD, JPY, EUR)",
+       "source_id": "src_160"
       },
       {
        "texte": "The Iran war tested crypto. Here's how Dubai and bitcoin fared — canal refuge (USD, JPY, CHF)",
@@ -692,7 +747,7 @@
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 7,
@@ -759,7 +814,7 @@
       "si_bas": "Dollar baissier",
       "raison": null
      },
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     },
     {
      "numero": 8,
@@ -857,7 +912,7 @@
       "stocks de pétrole EIA : EIA : 403 Client Error: Forbidden for url: https://api.eia.gov/v2/petroleum/stoc/wstk/data/?api_key=***&frequency=weekly&data%5B0%5D=value&facets%5Bseries%5D%5B%5D=WCESTUS1&sort%5B0%5D%5Bcolumn%5D=per"
      ],
      "mesure": null,
-     "texte_indisponible": "Texte indisponible : quota du jour atteint"
+     "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable"
     }
    ],
    "chaines": [],
@@ -886,9 +941,9 @@
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "repli_python": true,
-   "texte_indisponible": "Texte indisponible : quota du jour atteint",
+   "texte_indisponible": "Texte indisponible : réponse du modèle inexploitable",
    "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-29T03:13:21+00:00"
+   "rafraichi_le": "2026-12-29T08:38:56+00:00"
   },
   "classement_devises": [],
   "devises_indisponibles": [
@@ -909,12 +964,12 @@
    "risk_on_off": "off",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -1067,12 +1122,12 @@
    "risk_on_off": "neutre",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -1227,12 +1282,12 @@
    "risk_on_off": "neutre",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -1385,12 +1440,12 @@
    "risk_on_off": "off",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -1539,12 +1594,12 @@
    "risk_on_off": "off",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -1695,12 +1750,12 @@
    "risk_on_off": "on",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -1860,12 +1915,12 @@
    "risk_on_off": "on",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -2014,12 +2069,12 @@
    "risk_on_off": "on",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -2168,12 +2223,12 @@
    "risk_on_off": "neutre",
    "score_confluence": null,
    "analyse_indisponible": true,
-   "raison_indisponibilite": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+   "raison_indisponibilite": "analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python)",
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
     "sens": "range",
-    "commentaire": "analyse indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+    "commentaire": "analyse indisponible (analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python))",
     "source_id": null
    },
    "detail_score": [],
@@ -3394,6 +3449,62 @@
    "detail": "directions des moteurs 2 à 8 (règles Python et matrice d'impact)",
    "date": "2026-12-29",
    "url": null
+  },
+  {
+   "id": "src_153",
+   "source": "RSS cnbc_world",
+   "detail": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+   "date": "2026-12-29T05:17:31+00:00",
+   "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html"
+  },
+  {
+   "id": "src_154",
+   "source": "RSS cnbc_world",
+   "detail": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+   "date": "2026-12-29T06:20:47+00:00",
+   "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html"
+  },
+  {
+   "id": "src_155",
+   "source": "RSS cnbc_world",
+   "detail": "S&P 500 futures are flat after major averages kick off final trading week of 2026 on a losing note: Live updates",
+   "date": "2026-12-29T07:37:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_156",
+   "source": "RSS cnbc_world",
+   "detail": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
+   "date": "2026-12-29T03:44:43+00:00",
+   "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html"
+  },
+  {
+   "id": "src_157",
+   "source": "RSS cnbc_world",
+   "detail": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
+   "date": "2026-12-29T04:42:42+00:00",
+   "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html"
+  },
+  {
+   "id": "src_158",
+   "source": "RSS investinglive",
+   "detail": "investingLive Asia-Pacific market news: Asia stocks shrug off Cuba strikes",
+   "date": "2026-12-29T04:33:10+00:00",
+   "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/"
+  },
+  {
+   "id": "src_159",
+   "source": "FRED",
+   "detail": "Indice or (proxy) — NASDAQ QGLDI, pas le cours spot (NASDAQQGLDI)",
+   "date": "2026-12-28",
+   "url": null
+  },
+  {
+   "id": "src_160",
+   "source": "cnbc_world",
+   "detail": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's com",
+   "date": "2026-12-29",
+   "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html"
   }
  ],
  "donnees_non_rafraichies": [
@@ -6360,18 +6471,18 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 22,
+  "nb_anomalies": 23,
   "anomalies": [
-   "USD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "EUR : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "GBP : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "JPY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "CHF : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "CAD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "AUD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "NZD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "CNY : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
-   "8 moteurs du marché : indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "USD : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "EUR : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "GBP : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "JPY : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "CHF : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "CAD : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "AUD : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "NZD : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "CNY : analyse indisponible aujourd'hui (analyses:AUD-NZD-CNY : 1 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
+   "8 moteurs du marché : indisponible (moteurs : 1 appels déjà faits pendant ce run (repli Python))",
    "état du monde absent de la synthèse globale",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
@@ -6383,7 +6494,8 @@
    "tableau macro : NZD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : CNY/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
    "tableau macro : EUR/CPI annuel : publication manquée (prévue le 17/12, aucun « réel » reçu)",
-   "tableau macro : … +20 autres anomalies"
+   "tableau macro : … +20 autres anomalies",
+   "prompt LLM volumineux : 3 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 23548 à 08:35 UTC, modèle gemini-3.5-flash) — le contexte envoyé au LLM a regrossi"
   ]
  },
  "critique": {
@@ -6392,6 +6504,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
+  "note": "relecture non effectuée (critique : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python))"
  }
 }
