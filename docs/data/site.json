@@ -1,14 +1,14 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-29T22:47:13+00:00",
+ "genere_le": "2026-12-30T09:15:35+00:00",
  "sources": {
-  "rapport": "2026-12-29T22:46:08+00:00",
-  "tableau_macro": "2026-12-29T22:42:09+00:00"
+  "rapport": "2026-12-30T09:02:58+00:00",
+  "tableau_macro": "2026-12-30T08:16:58+00:00"
  },
  "regime": {
-  "biais": "neutre",
-  "libelle": "Neutre",
-  "ecart_points": null,
+  "biais": "risk_off",
+  "libelle": "Risk Off",
+  "ecart_points": -14.0,
   "seuil_points": 5.0,
   "devises_risque": [
    "AUD",
@@ -21,14 +21,14 @@
    "USD"
   ],
   "explication": "Écart entre le score de confluence moyen des devises « risque » et celui des devises « refuge » (calcul Python) : au-delà du seuil, Risk On ; en deçà de son opposé, Risk Off ; sinon Neutre.",
-  "driver": "Régime de risque global : neutre (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
+  "driver": "Régime de risque global : aversion au risque (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
   "relecture": "non_evalue",
-  "date_rapport": "2026-12-29",
-  "maj": "2026-12-29T22:46:08+00:00",
+  "date_rapport": "2026-12-30",
+  "maj": "2026-12-30T09:02:58+00:00",
   "type_rapport": "quotidien",
   "nb_devises": 9,
-  "nb_devises_disponibles": 0,
-  "notion_url": "https://app.notion.com/p/FX-2026-12-29-quotidien-44565bc6466181c29ea8d643aee94619",
+  "nb_devises_disponibles": 3,
+  "notion_url": "https://app.notion.com/p/Rapport-du-jour-2026-12-30-courte-44665bc64661816dbbddc801e4734871",
   "notion_page_du_jour": true
  },
  "colonnes_cles": [
@@ -129,11 +129,11 @@
     "rendement_2a": {
      "texte": "4,85 %",
      "valeur_num": 4.85,
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "source": "FRED (DGS2)",
      "consensus": null,
      "surprise": null,
-     "precedent": "4,81 %",
+     "precedent": "4,86 %",
      "manuel": false,
      "etat": "valeur",
      "raison": null
@@ -145,14 +145,14 @@
      "n": 7,
      "etat": "valeur",
      "source": "calcul Python (registre macro, 30 j)",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "raison": null
     },
     "score": {
      "texte": "n/d",
      "valeur_num": null,
      "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "raison": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h"
     },
     "biais": {
      "texte": "n/d",
@@ -215,13 +215,13 @@
      "raison": null
     },
     "rendement_2a": {
-     "texte": "3,07 %",
-     "valeur_num": 3.07,
-     "date": "2026-12-28",
+     "texte": "3,10 %",
+     "valeur_num": 3.1,
+     "date": "2026-12-29",
      "source": "Bundesbank (Allemagne 2 ans)",
      "consensus": null,
      "surprise": null,
-     "precedent": "3,04 %",
+     "precedent": "3,06 %",
      "manuel": false,
      "etat": "valeur",
      "raison": null
@@ -236,7 +236,7 @@
      "texte": "n/d",
      "valeur_num": null,
      "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "raison": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h"
     },
     "biais": {
      "texte": "n/d",
@@ -317,14 +317,14 @@
      "n": 4,
      "etat": "valeur",
      "source": "calcul Python (registre macro, 30 j)",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "raison": null
     },
     "score": {
      "texte": "n/d",
      "valeur_num": null,
      "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "raison": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : 503 Server Error: Service Unavailable for url: h"
     },
     "biais": {
      "texte": "n/d",
@@ -405,16 +405,21 @@
      "raison": "aucune publication avec consensus sur 30 jours"
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "30",
+     "valeur_num": 30,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-30",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 30,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "off",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -480,7 +485,7 @@
      "precedent": null,
      "manuel": false,
      "etat": "absent",
-     "raison": "BNS (rendements de la Confédération, 2 ans, mensuel) : série arrêtée au 07/2025 (516 jours), jamais présentée comme fraîche ; dernière publication du cube : 01/09/2025"
+     "raison": "BNS (rendements de la Confédération, 2 ans, mensuel) : série arrêtée au 07/2025 (517 jours), jamais présentée comme fraîche ; dernière publication du cube : 01/09/2025"
     },
     "indice_surprise": {
      "texte": "n/d",
@@ -489,16 +494,21 @@
      "raison": "aucune publication avec consensus sur 30 jours"
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "22",
+     "valeur_num": 22,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-30",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 22,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "off",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -567,26 +577,31 @@
      "raison": null
     },
     "indice_surprise": {
-     "texte": "-0,2",
-     "valeur_num": -0.22,
+     "texte": "-0,1",
+     "valeur_num": -0.15,
      "tendance": "hausse",
-     "n": 6,
+     "n": 5,
      "etat": "valeur",
      "source": "calcul Python (registre macro, 30 j)",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "raison": null
     },
     "score": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "texte": "12",
+     "valeur_num": 12,
+     "etat": "valeur",
+     "source": "score de confluence (calcul Python)",
+     "date": "2026-12-30",
+     "raison": null
     },
     "biais": {
-     "texte": "n/d",
-     "valeur_num": null,
-     "etat": "absent",
-     "raison": "score du jour indisponible"
+     "texte": "Baissier",
+     "valeur_num": 12,
+     "code": "baissier",
+     "etat": "valeur",
+     "profil": "on",
+     "source": "dérivé du score (≥ 60 haussier, ≤ 40 baissier)",
+     "raison": null
     }
    }
   },
@@ -643,32 +658,32 @@
      "raison": null
     },
     "rendement_2a": {
-     "texte": "4,46 %",
-     "valeur_num": 4.46,
-     "date": "2026-12-16",
+     "texte": "4,58 %",
+     "valeur_num": 4.58,
+     "date": "2026-12-23",
      "source": "RBA (tableau F2, obligations d'État 2 ans)",
      "consensus": null,
      "surprise": null,
-     "precedent": "4,54 %",
+     "precedent": "4,46 %",
      "manuel": false,
      "etat": "valeur",
      "raison": null
     },
     "indice_surprise": {
-     "texte": "-0,1",
-     "valeur_num": -0.07,
+     "texte": "+0,1",
+     "valeur_num": 0.06,
      "tendance": "baisse",
-     "n": 4,
+     "n": 3,
      "etat": "valeur",
      "source": "calcul Python (registre macro, 30 j)",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "raison": null
     },
     "score": {
      "texte": "n/d",
      "valeur_num": null,
      "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "raison": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo"
     },
     "biais": {
      "texte": "n/d",
@@ -740,7 +755,7 @@
      "precedent": null,
      "manuel": false,
      "etat": "absent",
-     "raison": "RBNZ (tableau B2) : accès automatisé refusé (403) le 29/12/2026, jamais contourné"
+     "raison": "RBNZ (tableau B2) : accès automatisé refusé (403) le 30/12/2026, jamais contourné"
     },
     "indice_surprise": {
      "texte": "n/d",
@@ -752,7 +767,7 @@
      "texte": "n/d",
      "valeur_num": null,
      "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "raison": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo"
     },
     "biais": {
      "texte": "n/d",
@@ -836,7 +851,7 @@
      "texte": "n/d",
      "valeur_num": null,
      "etat": "absent",
-     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)"
+     "raison": "analyses:AUD-NZD-CNY : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo"
     },
     "biais": {
      "texte": "n/d",
@@ -1333,7 +1348,7 @@
      "n": 4,
      "derniere": "2026-12-18",
      "texte": "-0,2 ▼ (4 publications, dernière le 18/12)",
-     "rang": 3
+     "rang": 4
     }
    },
    {
@@ -1616,11 +1631,11 @@
     },
     "indice_30j": {
      "indice": null,
-     "precedent": 0.45,
+     "precedent": 0.16,
      "tendance": "n/d",
-     "n": 4,
+     "n": 3,
      "derniere": "2026-12-02",
-     "indice_brut": 0.03,
+     "indice_brut": 0.38,
      "raison": "aucune publication depuis 10 jours ouvrés (dernière le 02/12)",
      "texte": "n/d (aucune publication depuis 10 jours ouvrés (dernière le 02/12))",
      "rang": 7
@@ -1761,13 +1776,13 @@
      }
     },
     "indice_30j": {
-     "indice": -0.22,
-     "precedent": -0.45,
+     "indice": -0.15,
+     "precedent": -0.48,
      "tendance": "hausse",
-     "n": 6,
+     "n": 5,
      "derniere": "2026-12-23",
-     "texte": "-0,2 ▲ (6 publications, dernière le 23/12)",
-     "rang": 4
+     "texte": "-0,1 ▲ (5 publications, dernière le 23/12)",
+     "rang": 3
     }
    },
    {
@@ -1905,12 +1920,12 @@
      }
     },
     "indice_30j": {
-     "indice": -0.07,
-     "precedent": 0.33,
+     "indice": 0.06,
+     "precedent": 0.25,
      "tendance": "baisse",
-     "n": 4,
+     "n": 3,
      "derniere": "2026-12-17",
-     "texte": "-0,1 ▼ (4 publications, dernière le 17/12)",
+     "texte": "+0,1 ▼ (3 publications, dernière le 17/12)",
      "rang": 1
     }
    },
@@ -2194,13 +2209,11 @@
     },
     "indice_30j": {
      "indice": null,
-     "precedent": -0.57,
+     "precedent": -0.43,
      "tendance": "n/d",
-     "n": 2,
-     "derniere": "2026-11-30",
-     "indice_brut": 0.05,
-     "raison": "2 publications avec consensus sur 30 j (moins de 3)",
-     "texte": "n/d (2 publications avec consensus sur 30 j (moins de 3))",
+     "n": 0,
+     "derniere": null,
+     "texte": "n/d (aucune publication avec consensus sur 30 j)",
      "rang": 9
     }
    }
