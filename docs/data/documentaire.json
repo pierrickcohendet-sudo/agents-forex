@@ -14,13 +14,13 @@
   "du": "2027-01-04",
   "au": "2027-01-08"
  },
- "genere_le": "2026-12-30T21:21:32+00:00",
+ "genere_le": "2026-12-30T22:49:54+00:00",
  "titre_semaine": "Semaine du 28 au 1 janvier 2027",
  "theme": {
   "titre": "Signaux mixtes",
-  "alignes": 1,
+  "alignes": 2,
   "evaluables": 7,
-  "explication": "Moteurs orientés : Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
+  "explication": "Moteurs orientés : Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
   "jour_par_jour": [
    {
     "date": "2026-12-28",
@@ -71,7 +71,7 @@
    "etat": "calme",
    "code": "non",
    "libelle": "moteurs alignés sur 7",
-   "valeur": "1",
+   "valeur": "2",
    "plus_bouge": {
     "libelle": "Écart meilleur − moins bon score",
     "texte": "18",
@@ -138,12 +138,12 @@
    "numero": 6,
    "nom": "Géopolitique",
    "importance": 3,
-   "etat": "calme",
-   "code": "non",
+   "etat": "seuil franchi",
+   "code": "franchi",
    "libelle": "titres « refuge » du jour",
-   "valeur": "2",
+   "valeur": "3",
    "plus_bouge": {
-    "libelle": "Titres : sanctions",
+    "libelle": "Titres : énergie",
     "texte": "2",
     "variation": "+2,00 sur la semaine (ven. 25/12 → mer. 30/12)"
    }
@@ -202,7 +202,7 @@
     "etat": "calme",
     "code": "non",
     "libelle": "moteurs alignés sur 7",
-    "valeur": "1",
+    "valeur": "2",
     "date": "2026-12-30",
     "source": "règles Python des 8 moteurs du marché",
     "direction": "Dollar haussier · Risque neutre",
@@ -403,20 +403,20 @@
     },
     {
      "libelle": "Moteurs alignés sur le thème",
-     "texte": "1 sur 7 évaluables",
+     "texte": "2 sur 7 évaluables",
      "date": "2026-12-30",
      "source": "règles Python des 8 moteurs du marché",
      "raison": null,
      "variation_4s": null,
      "variation_semaine": {
-      "valeur": 1,
+      "valeur": 2,
       "unite": "",
       "du": "2026-12-25",
       "au": "2026-12-30",
       "debut": 0,
-      "fin": 1,
-      "texte": "+1,00 sur la semaine (ven. 25/12 → mer. 30/12)",
-      "court": "+1,00 sur la semaine",
+      "fin": 2,
+      "texte": "+2,00 sur la semaine (ven. 25/12 → mer. 30/12)",
+      "court": "+2,00 sur la semaine",
       "raison": null
      },
      "percentile_5a": null,
@@ -480,12 +480,12 @@
       0,
       1,
       1,
-      1
+      2
      ],
      "ce_que_cest": "Le nombre de moteurs qui poussent dans le même sens que l'humeur du marché : à partir de 3, cette humeur est bien installée.",
      "lecture_niveau": null,
-     "lecture_jour": "1 sur 7 évaluables",
-     "ampleur": 0.74,
+     "lecture_jour": "2 sur 7 évaluables",
+     "ampleur": 1.48,
      "te": null
     },
     {
@@ -1727,6 +1727,24 @@
    "discours": [],
    "actualite": [
     {
+     "titre": "investingLive Americas FX news wrap 30 Dec: It's a Wrap: Hawkish Fed minutes add to stock market woes",
+     "lien": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/",
+     "source": "InvestingLive",
+     "date": "2026-12-30T21:21:47+00:00",
+     "officiel": false,
+     "licence": null,
+     "moteurs": [
+      1,
+      2
+     ],
+     "pourquoi": {
+      "1": "change le récit du marché (peur ou confiance), donc la direction des capitaux entre devises de refuge et de risque",
+      "2": "touche aux décisions ou au ton des banques centrales, donc aux anticipations de taux et aux écarts de rendement"
+     },
+     "resume": "Oil falls 3%, with Brent near $87, as US crude stocks jump by 5 million barrels Google’s Gemini AI code was stolen. Wall Street still doesn’t know how bad it is Fed minutes: Almost all participants see further rate hikes as appropriate European stocks rise as US stocks slide US crude oil inventories",
+     "vu_le": "2026-12-30T22:49+00:00"
+    },
+    {
      "titre": "investingLive European session wrap: Markets in a quiet mood as the year winds down",
      "lien": "https://investinglive.com/news/investinglive-european-session-wrap-markets-in-a-quiet-mood-as-the-year-winds-down/",
      "source": "InvestingLive",
@@ -1836,7 +1854,7 @@
      "devise": "USD",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -1870,7 +1888,7 @@
      "devise": "EUR",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -1899,7 +1917,7 @@
      "devise": "GBP",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -1928,7 +1946,7 @@
      "devise": "JPY",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -1937,7 +1955,7 @@
       {
        "acteur": "ministère des Finances du Japon",
        "levier": "intervention sur le change (achat de yens)",
-       "declencheur": "USD/JPY au-dessus de 160 (cours 162,39)",
+       "declencheur": "USD/JPY au-dessus de 160 (cours 162,38)",
        "date": "à tout moment, sans calendrier publié",
        "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
        "lien": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html"
@@ -1965,7 +1983,7 @@
      "devise": "CHF",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -1994,7 +2012,7 @@
      "devise": "CAD",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -2023,7 +2041,7 @@
      "devise": "AUD",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -2057,7 +2075,7 @@
      "devise": "NZD",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -2086,7 +2104,7 @@
      "devise": "CNY",
      "effet": "neutre",
      "valeur": 0,
-     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (1 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (1 sur 7 évaluables)",
+     "pourquoi": "régime de risque du thème global : non appliqué, signaux mixtes (2 sur 7 évaluables); direction du dollar dans le thème global : non appliqué, signaux mixtes (2 sur 7 évaluables)",
      "raison_non_mesure": null,
      "pourquoi_phrase": null,
      "date": null,
@@ -2115,13 +2133,13 @@
    "risques": {
     "seuil": {
      "libelle": "moteurs alignés sur 7",
-     "valeur": "1",
+     "valeur": "2",
      "date": "2026-12-30",
      "etat": "non",
      "note": "Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes ».",
-     "distance": 66.7,
-     "distance_texte": "à 2,00 du seuil haut (3,00), soit 67 % du couloir neutre",
-     "texte": "moteurs alignés sur 7 : 1 au 30/12, à 2,00 du seuil haut (3,00), soit 67 % du couloir neutre. Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes »."
+     "distance": 33.3,
+     "distance_texte": "à 1,00 du seuil haut (3,00), soit 33 % du couloir neutre",
+     "texte": "moteurs alignés sur 7 : 2 au 30/12, à 1,00 du seuil haut (3,00), soit 33 % du couloir neutre. Seuil de thème établi : 3 alignés. Titre imposé « Signaux mixtes »."
     },
     "rendez_vous": [
      {
@@ -2196,7 +2214,7 @@
    },
    "faits": [
     {
-     "texte": "Le thermomètre de ce moteur (moteurs alignés sur 7) est à 1 au 30/12 : il reste calme ; le dollar est poussé à la hausse, humeur neutre.",
+     "texte": "Le thermomètre de ce moteur (moteurs alignés sur 7) est à 2 au 30/12 : il reste calme ; le dollar est poussé à la hausse, humeur neutre.",
      "sens": "dollar soutenu",
      "poids": 3.0,
      "date": "2026-12-30",
@@ -2243,6 +2261,15 @@
      "unite": "variation en pts"
     },
     {
+     "texte": "Moteurs alignés sur le thème a monté 2,00 entre le 25/12 et le 30/12 (de 0,00 à 2,00) : l'indicateur monte.",
+     "sens": "hausse",
+     "poids": 1.74,
+     "date": "2026-12-30",
+     "source": "règles Python des 8 moteurs du marché",
+     "nature": "variation entre le 25/12 et le 30/12",
+     "unite": "variation en unités"
+    },
+    {
      "texte": "La note de force du AUD (0 à 100) a monté 16 pts entre le 24/12 et le 28/12 (de 44 à 60) : la devise gagne en force selon les 8 moteurs.",
      "sens": "devise recherchée",
      "poids": 1.71,
@@ -2250,15 +2277,6 @@
      "source": "calcul Python (score de confluence 0-100)",
      "nature": "variation entre le 24/12 et le 28/12",
      "unite": "variation en pts"
-    },
-    {
-     "texte": "Moteurs alignés sur le thème a monté 1,00 entre le 25/12 et le 30/12 (de 0,00 à 1,00) : l'indicateur monte.",
-     "sens": "hausse",
-     "poids": 1.37,
-     "date": "2026-12-30",
-     "source": "règles Python des 8 moteurs du marché",
-     "nature": "variation entre le 25/12 et le 30/12",
-     "unite": "variation en unités"
     },
     {
      "texte": "La note de force du américainD (0 à 100) a baissé 6,00 pts entre le 25/12 et le 28/12 (de 90 à 84) : la devise perd de sa force selon les 8 moteurs.",
@@ -2301,6 +2319,13 @@
      "nature": "rendez-vous à venir (pas encore publié)"
     },
     {
+     "texte": "Actualité du 30/12 sur la Réserve fédérale (InvestingLive).",
+     "sens": "actualité",
+     "poids": 0.5,
+     "date": "2026-12-30T21:21:47+00:00",
+     "source": "InvestingLive"
+    },
+    {
      "texte": "Actualité du 30/12 sur l'humeur des marchés (InvestingLive).",
      "sens": "actualité",
      "poids": 0.5,
@@ -2334,23 +2359,16 @@
      "poids": 0.5,
      "date": "2026-12-29T04:33:10+00:00",
      "source": "InvestingLive"
-    },
-    {
-     "texte": "Actualité du 28/12 sur l'humeur des marchés (InvestingLive).",
-     "sens": "actualité",
-     "poids": 0.5,
-     "date": "2026-12-28T21:29:19+00:00",
-     "source": "InvestingLive"
     }
    ],
    "faits_semaine": [
-    "Le thermomètre de ce moteur (moteurs alignés sur 7) est à 1 au 30/12 : il reste calme ; le dollar est poussé à la hausse, humeur neutre.",
+    "Le thermomètre de ce moteur (moteurs alignés sur 7) est à 2 au 30/12 : il reste calme ; le dollar est poussé à la hausse, humeur neutre.",
     "Le S&P 500 a perdu 0,51 % entre le 24/12 et le 29/12 : la peur monte (VIX de 14,82 à 15,55) et les investisseurs cherchent la sécurité.",
     "L'humeur du marché jour par jour : lundi 28/12 : Signaux mixtes (1 moteurs alignés); mardi 29/12 : Signaux mixtes (1 moteurs alignés); mercredi 30/12 : Signaux mixtes (1 moteurs alignés).",
     "Écart meilleur − moins bon score a baissé 54 pts entre le 25/12 et le 30/12 (de 72 à 18) : l'indicateur baisse.",
     "La note de force du CAD (0 à 100) a baissé 26 pts entre le 24/12 et le 30/12 (de 38 à 12) : la devise perd de sa force selon les 8 moteurs.",
+    "Moteurs alignés sur le thème a monté 2,00 entre le 25/12 et le 30/12 (de 0,00 à 2,00) : l'indicateur monte.",
     "La note de force du AUD (0 à 100) a monté 16 pts entre le 24/12 et le 28/12 (de 44 à 60) : la devise gagne en force selon les 8 moteurs.",
-    "Moteurs alignés sur le thème a monté 1,00 entre le 25/12 et le 30/12 (de 0,00 à 1,00) : l'indicateur monte.",
     "La note de force du américainD (0 à 100) a baissé 6,00 pts entre le 25/12 et le 28/12 (de 90 à 84) : la devise perd de sa force selon les 8 moteurs."
    ],
    "plus_bouge": {
@@ -4001,6 +4019,24 @@
    ],
    "actualite": [
     {
+     "titre": "investingLive Americas FX news wrap 30 Dec: It's a Wrap: Hawkish Fed minutes add to stock market woes",
+     "lien": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/",
+     "source": "InvestingLive",
+     "date": "2026-12-30T21:21:47+00:00",
+     "officiel": false,
+     "licence": null,
+     "moteurs": [
+      1,
+      2
+     ],
+     "pourquoi": {
+      "1": "change le récit du marché (peur ou confiance), donc la direction des capitaux entre devises de refuge et de risque",
+      "2": "touche aux décisions ou au ton des banques centrales, donc aux anticipations de taux et aux écarts de rendement"
+     },
+     "resume": "Oil falls 3%, with Brent near $87, as US crude stocks jump by 5 million barrels Google’s Gemini AI code was stolen. Wall Street still doesn’t know how bad it is Fed minutes: Almost all participants see further rate hikes as appropriate European stocks rise as US stocks slide US crude oil inventories",
+     "vu_le": "2026-12-30T22:49+00:00"
+    },
+    {
      "titre": "Short-term Treasury yields inch lower as investors assess Fed minutes",
      "lien": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
      "source": "CNBC",
@@ -4239,24 +4275,6 @@
      },
      "resume": null,
      "vu_le": "2026-12-30T08:32+00:00"
-    },
-    {
-     "titre": "S&P 500 books back-to-back losses as long-dated Treasury yields climb",
-     "lien": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html",
-     "source": "CNBC",
-     "date": "2026-12-29T21:16:24+00:00",
-     "officiel": false,
-     "licence": null,
-     "moteurs": [
-      5,
-      2
-     ],
-     "pourquoi": {
-      "5": "concerne les actions, les taux longs, l'or ou la volatilité, qui se transmettent aux devises exposées",
-      "2": "touche aux décisions ou au ton des banques centrales, donc aux anticipations de taux et aux écarts de rendement"
-     },
-     "resume": "U.S. stocks fell on Tuesday, while Treasury yields moved higher as investors readied to wrap up the final trading week of 2026.",
-     "vu_le": "2026-12-29T21:19+00:00"
     }
    ],
    "devises": [
@@ -4370,7 +4388,7 @@
       {
        "acteur": "ministère des Finances du Japon",
        "levier": "intervention sur le change (achat de yens)",
-       "declencheur": "USD/JPY au-dessus de 160 (cours 162,39)",
+       "declencheur": "USD/JPY au-dessus de 160 (cours 162,38)",
        "date": "à tout moment, sans calendrier publié",
        "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
        "lien": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html"
@@ -4634,6 +4652,13 @@
      "unite": "variation en points de base ; niveaux en %"
     },
     {
+     "texte": "Actualité du 30/12 sur la Réserve fédérale (InvestingLive).",
+     "sens": "actualité",
+     "poids": 0.5,
+     "date": "2026-12-30T21:21:47+00:00",
+     "source": "InvestingLive"
+    },
+    {
      "texte": "Actualité du 30/12 sur la Réserve fédérale (CNBC).",
      "sens": "actualité",
      "poids": 0.5,
@@ -4666,13 +4691,6 @@
      "sens": "actualité",
      "poids": 0.5,
      "date": "2026-12-30T16:09:35+00:00",
-     "source": "CNBC"
-    },
-    {
-     "texte": "Actualité du 30/12 sur la Réserve fédérale (CNBC).",
-     "sens": "actualité",
-     "poids": 0.5,
-     "date": "2026-12-30T15:17:29+00:00",
      "source": "CNBC"
     }
    ],
@@ -9304,6 +9322,22 @@
    "discours": [],
    "actualite": [
     {
+     "titre": "Dow drops nearly 500 points as tech weakness drags market to a third losing day",
+     "lien": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
+     "source": "CNBC",
+     "date": "2026-12-30T21:35:09+00:00",
+     "officiel": false,
+     "licence": null,
+     "moteurs": [
+      5
+     ],
+     "pourquoi": {
+      "5": "concerne les actions, les taux longs, l'or ou la volatilité, qui se transmettent aux devises exposées"
+     },
+     "resume": "Stocks fell on Wednesday, bogged down by key technology stocks, as investors assessed the release of the Federal Reserve's December meeting minutes.",
+     "vu_le": "2026-12-30T22:49+00:00"
+    },
+    {
      "titre": "Dow drops nearly 500 points as tech weakness drags market to a third losing day: Live updates",
      "lien": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
      "source": "CNBC",
@@ -9538,24 +9572,6 @@
      },
      "resume": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
      "vu_le": "2026-12-30T10:21+00:00"
-    },
-    {
-     "titre": "Stock futures flat as Santa rally wavers, traders brace for Fed minutes: Live updates",
-     "lien": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
-     "source": "CNBC",
-     "date": "2026-12-30T08:25:15+00:00",
-     "officiel": false,
-     "licence": null,
-     "moteurs": [
-      5,
-      2
-     ],
-     "pourquoi": {
-      "5": "concerne les actions, les taux longs, l'or ou la volatilité, qui se transmettent aux devises exposées",
-      "2": "touche aux décisions ou au ton des banques centrales, donc aux anticipations de taux et aux écarts de rendement"
-     },
-     "resume": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
-     "vu_le": "2026-12-30T09:21+00:00"
     }
    ],
    "devises": [
@@ -9617,7 +9633,7 @@
       {
        "acteur": "ministère des Finances du Japon",
        "levier": "intervention sur le change (achat de yens)",
-       "declencheur": "USD/JPY au-dessus de 160 (cours 162,39)",
+       "declencheur": "USD/JPY au-dessus de 160 (cours 162,38)",
        "date": "à tout moment, sans calendrier publié",
        "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
        "lien": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html"
@@ -9876,6 +9892,13 @@
      "texte": "Actualité du 30/12 sur l'humeur des marchés (CNBC).",
      "sens": "actualité",
      "poids": 0.5,
+     "date": "2026-12-30T21:35:09+00:00",
+     "source": "CNBC"
+    },
+    {
+     "texte": "Actualité du 30/12 sur l'humeur des marchés (CNBC).",
+     "sens": "actualité",
+     "poids": 0.5,
      "date": "2026-12-30T21:15:48+00:00",
      "source": "CNBC"
     },
@@ -9906,13 +9929,6 @@
      "poids": 0.5,
      "date": "2026-12-30T18:02:25+00:00",
      "source": "CNBC"
-    },
-    {
-     "texte": "Actualité du 30/12 sur les marchés d'actions (InvestingLive).",
-     "sens": "actualité",
-     "poids": 0.5,
-     "date": "2026-12-30T17:11:24+00:00",
-     "source": "InvestingLive"
     }
    ],
    "faits_semaine": [
@@ -9951,15 +9967,15 @@
     "piege": "Le marché s'habitue vite. Le premier choc est souvent exagéré, et il s'efface si l'approvisionnement n'est pas vraiment touché."
    },
    "etat": {
-    "etat": "calme",
-    "code": "non",
+    "etat": "seuil franchi",
+    "code": "franchi",
     "libelle": "titres « refuge » du jour",
-    "valeur": "2",
+    "valeur": "3",
     "date": "2026-12-30",
     "source": "flux RSS du jour, classement par mots-clés (Python)",
-    "direction": "Dollar neutre",
-    "classe": "nd",
-    "note": "seuils haut 3. Canaux : énergie 2, sanctions 2, refuge (conflits) 2.",
+    "direction": "Dollar haussier · Risk off",
+    "classe": "dn",
+    "note": "seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, sanctions 1.",
     "raison": null
    },
    "erreurs": [],
@@ -10140,20 +10156,20 @@
     },
     {
      "libelle": "Titres : sanctions",
-     "texte": "2",
+     "texte": "1",
      "date": "2026-12-30",
      "source": "flux RSS du jour, classement par mots-clés (Python)",
      "raison": null,
      "variation_4s": null,
      "variation_semaine": {
-      "valeur": 2,
+      "valeur": 1,
       "unite": "",
       "du": "2026-12-25",
       "au": "2026-12-30",
       "debut": 0,
-      "fin": 2,
-      "texte": "+2,00 sur la semaine (ven. 25/12 → mer. 30/12)",
-      "court": "+2,00 sur la semaine",
+      "fin": 1,
+      "texte": "+1,00 sur la semaine (ven. 25/12 → mer. 30/12)",
+      "court": "+1,00 sur la semaine",
       "raison": null
      },
      "percentile_5a": null,
@@ -10217,30 +10233,30 @@
       0,
       0,
       0,
-      2
+      1
      ],
      "ce_que_cest": "Le nombre de titres de presse du jour qui parlent de ce type de risque (énergie, sanctions, conflits…).",
      "lecture_niveau": null,
      "lecture_jour": null,
-     "ampleur": 1.29,
+     "ampleur": 0.65,
      "te": null
     },
     {
      "libelle": "Titres : refuge (conflits)",
-     "texte": "2",
+     "texte": "3",
      "date": "2026-12-30",
      "source": "flux RSS du jour, classement par mots-clés (Python)",
      "raison": null,
      "variation_4s": null,
      "variation_semaine": {
-      "valeur": 0,
+      "valeur": 1,
       "unite": "",
       "du": "2026-12-25",
       "au": "2026-12-30",
       "debut": 2,
-      "fin": 2,
-      "texte": "0,00 sur la semaine (ven. 25/12 → mer. 30/12)",
-      "court": "0,00 sur la semaine",
+      "fin": 3,
+      "texte": "+1,00 sur la semaine (ven. 25/12 → mer. 30/12)",
+      "court": "+1,00 sur la semaine",
       "raison": null
      },
      "percentile_5a": null,
@@ -10304,12 +10320,12 @@
       2,
       6,
       12,
-      2
+      3
      ],
      "ce_que_cest": "Le nombre de titres de presse du jour qui parlent de ce type de risque (énergie, sanctions, conflits…).",
      "lecture_niveau": null,
      "lecture_jour": null,
-     "ampleur": 0.0,
+     "ampleur": 0.35,
      "te": null
     },
     {
@@ -11928,12 +11944,12 @@
    "devises": [
     {
      "devise": "USD",
-     "effet": "neutre",
-     "valeur": 0,
-     "pourquoi": "titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD",
+     "effet": "soutien",
+     "valeur": 1,
+     "pourquoi": "titres du jour au canal « refuge (conflits) » ≥ 3 titres (soutien de USD))",
      "raison_non_mesure": null,
-     "pourquoi_phrase": null,
-     "date": null,
+     "pourquoi_phrase": "3 titres du jour parlent de conflits : ce climat pousse vers les valeurs refuges, ce qui soutient le dollar américain.",
+     "date": "2026-12-30",
      "comment": "Un choc crée des flux de refuge et renchérit l'énergie des pays importateurs.",
      "reactions": [],
      "prochain_rdv": {
@@ -11949,6 +11965,46 @@
       "jour_fin": "2026-12-30",
       "change": true,
       "texte": "USD : soutien lundi → neutre mercredi"
+     }
+    },
+    {
+     "devise": "JPY",
+     "effet": "soutien",
+     "valeur": 1,
+     "pourquoi": "titres du jour au canal « refuge (conflits) » ≥ 3 titres (soutien de JPY))",
+     "raison_non_mesure": null,
+     "pourquoi_phrase": "3 titres du jour parlent de conflits : ce climat pousse vers les valeurs refuges, ce qui soutient le yen.",
+     "date": "2026-12-30",
+     "comment": "Un choc crée des flux de refuge et renchérit l'énergie des pays importateurs.",
+     "reactions": [],
+     "prochain_rdv": null,
+     "changement": {
+      "debut": "soutien",
+      "fin": "neutre",
+      "jour_debut": "2026-12-28",
+      "jour_fin": "2026-12-30",
+      "change": true,
+      "texte": "JPY : soutien lundi → neutre mercredi"
+     }
+    },
+    {
+     "devise": "CHF",
+     "effet": "soutien",
+     "valeur": 1,
+     "pourquoi": "titres du jour au canal « refuge (conflits) » ≥ 3 titres (soutien de CHF))",
+     "raison_non_mesure": null,
+     "pourquoi_phrase": "3 titres du jour parlent de conflits : ce climat pousse vers les valeurs refuges, ce qui soutient le franc suisse.",
+     "date": "2026-12-30",
+     "comment": "Refuge : un conflit attire les capitaux vers le franc.",
+     "reactions": [],
+     "prochain_rdv": null,
+     "changement": {
+      "debut": "soutien",
+      "fin": "neutre",
+      "jour_debut": "2026-12-28",
+      "jour_fin": "2026-12-30",
+      "change": true,
+      "texte": "CHF : soutien lundi → neutre mercredi"
      }
     },
     {
@@ -11969,46 +12025,6 @@
       "jour_fin": "2026-12-30",
       "change": false,
       "texte": "EUR : neutre, inchangé depuis lundi"
-     }
-    },
-    {
-     "devise": "JPY",
-     "effet": "neutre",
-     "valeur": 0,
-     "pourquoi": "titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur JPY; titres du jour au canal « énergie » : 2 titres, aucun effet sur JPY",
-     "raison_non_mesure": null,
-     "pourquoi_phrase": null,
-     "date": null,
-     "comment": "Un choc crée des flux de refuge et renchérit l'énergie des pays importateurs.",
-     "reactions": [],
-     "prochain_rdv": null,
-     "changement": {
-      "debut": "soutien",
-      "fin": "neutre",
-      "jour_debut": "2026-12-28",
-      "jour_fin": "2026-12-30",
-      "change": true,
-      "texte": "JPY : soutien lundi → neutre mercredi"
-     }
-    },
-    {
-     "devise": "CHF",
-     "effet": "neutre",
-     "valeur": 0,
-     "pourquoi": "titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur CHF",
-     "raison_non_mesure": null,
-     "pourquoi_phrase": null,
-     "date": null,
-     "comment": "Refuge : un conflit attire les capitaux vers le franc.",
-     "reactions": [],
-     "prochain_rdv": null,
-     "changement": {
-      "debut": "soutien",
-      "fin": "neutre",
-      "jour_debut": "2026-12-28",
-      "jour_fin": "2026-12-30",
-      "change": true,
-      "texte": "CHF : soutien lundi → neutre mercredi"
      }
     },
     {
@@ -12121,13 +12137,13 @@
    "risques": {
     "seuil": {
      "libelle": "titres « refuge » du jour",
-     "valeur": "2",
+     "valeur": "3",
      "date": "2026-12-30",
-     "etat": "non",
-     "note": "seuils haut 3. Canaux : énergie 2, sanctions 2, refuge (conflits) 2.",
-     "distance": 33.3,
-     "distance_texte": "à 1,00 titres du seuil haut (3,00 titres), soit 33 % du couloir neutre",
-     "texte": "titres « refuge » du jour : 2 au 30/12, à 1,00 titres du seuil haut (3,00 titres), soit 33 % du couloir neutre. seuils haut 3. Canaux : énergie 2, sanctions 2, refuge (conflits) 2."
+     "etat": "franchi",
+     "note": "seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, sanctions 1.",
+     "distance": 0.0,
+     "distance_texte": "seuil franchi",
+     "texte": "titres « refuge » du jour : 3 au 30/12, seuil franchi. seuils haut 3. Canaux : refuge (conflits) 3, énergie 2, sanctions 1."
     },
     "rendez_vous": [],
     "scenario_si": "Si les titres de conflit se multiplient et que le Brent (à 88,09 $ le 29/12) rebondit nettement, le refuge (USD, CHF, JPY) serait soutenu et les importateurs d'énergie pénalisés."
@@ -12136,7 +12152,7 @@
     "paragraphes": [
      "Le thermomètre de ce moteur, qui suit les titres liés aux refuges et aux conflits, atteint 7 au 30/12. Le seuil d'alerte est franchi. Ce climat pousse le dollar à la hausse dans un contexte de peur sur les marchés.",
      "Pourquoi cette tension ? L'indicateur des titres consacrés aux refuges et aux conflits a monté de 5,00 entre le 25/12 et le 30/12, passant de 2,00 à 7,00. Sept articles du jour parlent de conflits. Ce climat pousse vers les valeurs refuges. En parallèle, le VIX a monté de 0,61 point entre le 24/12 et le 28/12, de 14,82 à 15,43, montrant que la peur monte sur les marchés.",
-     "Que change ce climat pour les monnaies ? Sept titres du jour parlent de conflits, ce qui soutient le dollar américain, le yen et le franc suisse. De son côté, la réaction USD/JPY a gagné 0,32 % entre le 25/12 et le 30/12, passant de 161,89 à 162,42. Le yen s'affaiblit face au dollar, à un niveau rare parmi les plus hauts de ces cinq dernières années. À l'inverse, l'or (proxy) a perdu 2,19 % entre le 24/12 et le 29/12, de 2 212,44 à 2 164,03 points d'indice. Les investisseurs cherchent moins de protection, à un niveau rare parmi les plus bas de ces cinq dernières années. Enfin, l'indicateur des titres liés à l'énergie a monté de 1,00 entre le 25/12 et le 30/12, de 0,00 à 1,00, tandis que l'indicateur des titres liés au commerce a baissé de 2,00, de 2,00 à 0,00. Depuis ce récit : le thermomètre « titres « refuge » du jour » est passé de « seuil franchi » à « calme » ; son sens : « Dollar haussier · Risk off » devient « Dollar neutre » (au 30/12, 2)."
+     "Que change ce climat pour les monnaies ? Sept titres du jour parlent de conflits, ce qui soutient le dollar américain, le yen et le franc suisse. De son côté, la réaction USD/JPY a gagné 0,32 % entre le 25/12 et le 30/12, passant de 161,89 à 162,42. Le yen s'affaiblit face au dollar, à un niveau rare parmi les plus hauts de ces cinq dernières années. À l'inverse, l'or (proxy) a perdu 2,19 % entre le 24/12 et le 29/12, de 2 212,44 à 2 164,03 points d'indice. Les investisseurs cherchent moins de protection, à un niveau rare parmi les plus bas de ces cinq dernières années. Enfin, l'indicateur des titres liés à l'énergie a monté de 1,00 entre le 25/12 et le 30/12, de 0,00 à 1,00, tandis que l'indicateur des titres liés au commerce a baissé de 2,00, de 2,00 à 0,00."
     ],
     "exergue": "Les tensions géopolitiques réveillent l'attrait pour les valeurs refuges.",
     "a_surveiller": [
@@ -12144,26 +12160,17 @@
     ],
     "redige_par": "Flash-Lite 3.5",
     "redige_le": "2026-12-30T09:12+00:00",
-    "mots": 309,
+    "mots": 280,
     "repris": false
    },
    "faits": [
     {
-     "texte": "Le thermomètre de ce moteur (titres « refuge » du jour) est à 2 au 30/12 : il reste calme ; pas d'effet net sur le dollar.",
-     "sens": "état du moteur",
+     "texte": "Le thermomètre de ce moteur (titres « refuge » du jour) est à 3 au 30/12 : le seuil d'alerte est franchi ; le dollar est poussé à la hausse, peur sur les marchés.",
+     "sens": "dollar soutenu ; peur",
      "poids": 3.0,
      "date": "2026-12-30",
      "source": "flux RSS du jour, classement par mots-clés (Python)",
      "nature": "niveau du thermomètre du moteur à une date"
-    },
-    {
-     "texte": "Titres : sanctions a monté 2,00 entre le 25/12 et le 30/12 (de 0,00 à 2,00) : l'indicateur monte.",
-     "sens": "hausse",
-     "poids": 1.645,
-     "date": "2026-12-30",
-     "source": "flux RSS du jour, classement par mots-clés (Python)",
-     "nature": "variation entre le 25/12 et le 30/12",
-     "unite": "variation en unités"
     },
     {
      "texte": "Titres : énergie a monté 2,00 entre le 25/12 et le 30/12 (de 0,00 à 2,00) : l'indicateur monte.",
@@ -12220,6 +12227,36 @@
      "unite": "variation en % ; niveaux en points d'indice"
     },
     {
+     "texte": "3 titres du jour parlent de conflits : ce climat pousse vers les valeurs refuges, ce qui soutient le dollar américain.",
+     "sens": "USD soutenu",
+     "poids": 1.4,
+     "date": "2026-12-30",
+     "source": null
+    },
+    {
+     "texte": "3 titres du jour parlent de conflits : ce climat pousse vers les valeurs refuges, ce qui soutient le yen.",
+     "sens": "JPY soutenu",
+     "poids": 1.4,
+     "date": "2026-12-30",
+     "source": null
+    },
+    {
+     "texte": "3 titres du jour parlent de conflits : ce climat pousse vers les valeurs refuges, ce qui soutient le franc suisse.",
+     "sens": "CHF soutenu",
+     "poids": 1.4,
+     "date": "2026-12-30",
+     "source": null
+    },
+    {
+     "texte": "Titres : sanctions a monté 1,00 entre le 25/12 et le 30/12 (de 0,00 à 1,00) : l'indicateur monte.",
+     "sens": "hausse",
+     "poids": 1.325,
+     "date": "2026-12-30",
+     "source": "flux RSS du jour, classement par mots-clés (Python)",
+     "nature": "variation entre le 25/12 et le 30/12",
+     "unite": "variation en unités"
+    },
+    {
      "texte": "Si les titres de conflit se multiplient et que le Brent (à 88,09 $ le 29/12) rebondit nettement, le refuge (USD, CHF, JPY) serait soutenu et les importateurs d'énergie pénalisés.",
      "sens": "scénario conditionnel",
      "poids": 1.1,
@@ -12256,17 +12293,17 @@
     }
    ],
    "faits_semaine": [
-    "Le thermomètre de ce moteur (titres « refuge » du jour) est à 2 au 30/12 : il reste calme ; pas d'effet net sur le dollar.",
-    "Titres : sanctions a monté 2,00 entre le 25/12 et le 30/12 (de 0,00 à 2,00) : l'indicateur monte.",
+    "Le thermomètre de ce moteur (titres « refuge » du jour) est à 3 au 30/12 : le seuil d'alerte est franchi ; le dollar est poussé à la hausse, peur sur les marchés.",
     "Titres : énergie a monté 2,00 entre le 25/12 et le 30/12 (de 0,00 à 2,00) : l'indicateur monte.",
     "Brent a perdu 2,24 % entre le 24/12 et le 29/12 (de 90,11 à 88,09) : un pétrole moins cher pèse sur le dollar canadien et soulage le Japon et la zone euro.",
     "VIX a monté 0,73 pts entre le 24/12 et le 29/12 (de 14,82 à 15,55) : la peur monte sur les marchés.",
     "Réaction USD/JPY a gagné 0,32 % entre le 25/12 et le 30/12 (de 161,89 à 162,42) : le yen s'affaiblit face au dollar. C'est un niveau rare, parmi les plus hauts de ces cinq dernières années.",
     "Titres : commerce a baissé 2,00 entre le 25/12 et le 30/12 (de 2,00 à 0,00) : l'indicateur baisse.",
-    "Réaction de l'or (proxy) a perdu 2,19 % entre le 24/12 et le 29/12 (de 2 212,44 à 2 164,03 points d'indice) : les investisseurs cherchent moins de protection. C'est un niveau rare, parmi les plus bas de ces cinq dernières années."
+    "Réaction de l'or (proxy) a perdu 2,19 % entre le 24/12 et le 29/12 (de 2 212,44 à 2 164,03 points d'indice) : les investisseurs cherchent moins de protection. C'est un niveau rare, parmi les plus bas de ces cinq dernières années.",
+    "3 titres du jour parlent de conflits : ce climat pousse vers les valeurs refuges, ce qui soutient le dollar américain."
    ],
    "plus_bouge": {
-    "libelle": "Titres : sanctions",
+    "libelle": "Titres : énergie",
     "texte": "2",
     "variation": "+2,00 sur la semaine (ven. 25/12 → mer. 30/12)"
    }
@@ -14049,7 +14086,7 @@
       {
        "acteur": "ministère des Finances du Japon",
        "levier": "intervention sur le change (achat de yens)",
-       "declencheur": "USD/JPY au-dessus de 160 (cours 162,39)",
+       "declencheur": "USD/JPY au-dessus de 160 (cours 162,38)",
        "date": "à tout moment, sans calendrier publié",
        "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
        "lien": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html"
@@ -16282,7 +16319,7 @@
   "risque_principal": {
    "seuil": {
     "pct": 0.0,
-    "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,39, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160",
+    "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,38, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160",
     "moteur": 2,
     "officiel": true,
     "source": "Ministère des Finances du Japon, Foreign Exchange Intervention Operations (interventions du 29/04 et du 01/05/2024)",
@@ -16301,13 +16338,13 @@
     "moteur": 3,
     "date": "2027-01-08"
    },
-   "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,39, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Salaire horaire moyen M/M (USD), vendredi 08/01 à 14:30.",
+   "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,38, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Salaire horaire moyen M/M (USD), vendredi 08/01 à 14:30.",
    "redige_par": "python",
-   "secours_python": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,39, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Salaire horaire moyen M/M (USD), vendredi 08/01 à 14:30."
+   "secours_python": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,38, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Salaire horaire moyen M/M (USD), vendredi 08/01 à 14:30."
   },
   "faits": [
    {
-    "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,39, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Salaire horaire moyen M/M (USD), vendredi 08/01 à 14:30.",
+    "texte": "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,38, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Salaire horaire moyen M/M (USD), vendredi 08/01 à 14:30.",
     "sens": "risque principal",
     "poids": 3,
     "date": null,
@@ -16379,7 +16416,7 @@
    }
   ],
   "faits_semaine": [
-   "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,39, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Salaire horaire moyen M/M (USD), vendredi 08/01 à 14:30.",
+   "USD/JPY au-dessus de 160 depuis le 01/12 (cours 162,38, zone d'intervention du Japon) : le ministère des Finances du Japon est intervenu en avril 2024 après un passage au-dessus de 160. Le rendez-vous fort le plus proche : Salaire horaire moyen M/M (USD), vendredi 08/01 à 14:30.",
    "Mercredi 06/01 à 01:30 : IPC M/M (AUD), précédent 0,5 %.",
    "Mercredi 06/01 à 01:30 : IPC A/A (AUD), précédent 4,9 %.",
    "Mercredi 06/01 à 01:30 : IPC moyenne tronquée M/M (AUD), précédent 0,5 %.",
@@ -16453,7 +16490,7 @@
  },
  "bref_faits": [
   {
-   "texte": "Humeur du marché : Signaux mixtes (1 moteurs alignés sur 7).",
+   "texte": "Humeur du marché : Signaux mixtes (2 moteurs alignés sur 7).",
    "sens": "thème",
    "poids": 3,
    "date": null,
@@ -16467,14 +16504,14 @@
    "source": null
   },
   {
-   "texte": "Moteurs orientés : Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
+   "texte": "Moteurs orientés : Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
    "sens": "thème",
    "poids": 2,
    "date": null,
    "source": null
   },
   {
-   "texte": "Thème dominant : calme (moteurs alignés sur 7 à 1) ; ce qui a le plus bougé : Écart meilleur − moins bon score, 18 (−54,00 pts sur la semaine (ven. 25/12 → mer. 30/12)).",
+   "texte": "Thème dominant : calme (moteurs alignés sur 7 à 2) ; ce qui a le plus bougé : Écart meilleur − moins bon score, 18 (−54,00 pts sur la semaine (ven. 25/12 → mer. 30/12)).",
    "sens": "résumé du moteur",
    "poids": 1.5,
    "date": null,
@@ -16509,7 +16546,7 @@
    "source": null
   },
   {
-   "texte": "Géopolitique : calme (titres « refuge » du jour à 2) ; ce qui a le plus bougé : Titres : sanctions, 2 (+2,00 sur la semaine (ven. 25/12 → mer. 30/12)).",
+   "texte": "Géopolitique : seuil franchi (titres « refuge » du jour à 3) ; ce qui a le plus bougé : Titres : énergie, 2 (+2,00 sur la semaine (ven. 25/12 → mer. 30/12)).",
    "sens": "résumé du moteur",
    "poids": 1.5,
    "date": null,
@@ -16531,14 +16568,14 @@
   }
  ],
  "bref_faits_semaine": [
-  "Humeur du marché : Signaux mixtes (1 moteurs alignés sur 7).",
-  "Moteurs orientés : Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
-  "Thème dominant : calme (moteurs alignés sur 7 à 1) ; ce qui a le plus bougé : Écart meilleur − moins bon score, 18 (−54,00 pts sur la semaine (ven. 25/12 → mer. 30/12)).",
+  "Humeur du marché : Signaux mixtes (2 moteurs alignés sur 7).",
+  "Moteurs orientés : Géopolitique (Dollar haussier · Risk off) ; Prix et positionnement (Dollar haussier · Risque neutre). Les autres restent dans leur couloir neutre.",
+  "Thème dominant : calme (moteurs alignés sur 7 à 2) ; ce qui a le plus bougé : Écart meilleur − moins bon score, 18 (−54,00 pts sur la semaine (ven. 25/12 → mer. 30/12)).",
   "Banques centrales et taux : calme (2 ans US sur 7 j à −3 pb) ; ce qui a le plus bougé : Courbe 2-10 ans US, +23 pb (+4 pb sur la semaine (jeu. 24/12 → mer. 30/12)).",
   "Chiffres économiques : calme (surprise USD 30 j à −0,15) ; ce qui a le plus bougé : Surprise AUD (30 j), +0,06 (−0,64 écarts sur la semaine (mer. 23/12 → mer. 30/12)).",
   "Budgets et dette publique : calme (prime de terme 10 ans US, 4 sem. à +6 pb) ; ce qui a le plus bougé : 10 ans Allemagne, 3,38 % (+6 pb sur la semaine (mer. 23/12 → mer. 30/12)).",
   "Liens entre marchés : près du seuil (VIX à 15,55) ; ce qui a le plus bougé : Indice or (proxy), 2 164 (−2,19 % sur la semaine (jeu. 24/12 → mar. 29/12)).",
-  "Géopolitique : calme (titres « refuge » du jour à 2) ; ce qui a le plus bougé : Titres : sanctions, 2 (+2,00 sur la semaine (ven. 25/12 → mer. 30/12))."
+  "Géopolitique : seuil franchi (titres « refuge » du jour à 3) ; ce qui a le plus bougé : Titres : énergie, 2 (+2,00 sur la semaine (ven. 25/12 → mer. 30/12))."
  ],
  "bref_recit": {
   "paragraphes": [
@@ -16547,7 +16584,7 @@
    "Les chiffres économiques n'ont pas surpris. L'indice de surprise pour le dollar est resté proche de zéro. La seule variation notable concerne l'Australie. L'indice de surprise AUD a reculé de 0,64 point sur la semaine. Cela reflète des données moins bonnes que prévu. Pour le dollar, l'absence de choc économique a maintenu la stabilité. Le marché n'a pas eu de raison forte de changer de direction.",
    "Le moteur géopolitique a franchi un seuil important. Le nombre de titres classés « refuge » liés aux conflits est passé de 2 à 7. Cette hausse de 5 points en une semaine est significative. Les investisseurs ont cherché la sécurité face aux tensions internationales. Ce mouvement a soutenu les actifs considérés comme sûrs. Le dollar, souvent vu comme une valeur refuge, en a bénéficié indirectement.",
    "Le moteur des prix et du positionnement a également franchi un seuil. L'indice synthétique du dollar a gagné 0,46 % sur cinq jours. L'écart entre le dollar et sa moyenne mobile à 200 jours s'est élargi de 40 points de base. Le dollar est désormais 4,40 % au-dessus de cette moyenne. Ce niveau est rare et montre une force durable. L'or, autre valeur refuge, a baissé de 2,19 %. Cette baisse confirme que les investisseurs préfèrent le dollar à l'or cette semaine.",
-   "En résumé, la semaine a été calme sur le plan économique, mais tendue sur le plan géopolitique. Le dollar a profité de cette tension pour se renforcer. Les taux sont restés stables, sans signal clair de changement. La semaine prochaine, l'attention se portera sur les réactions du marché à ces tensions. Le dollar pourrait continuer à monter si la peur persiste. Depuis ce récit : le thème du marché est passé de « Thème non déterminé » à « Signaux mixtes » (au 30/12, 1 moteurs alignés sur 7)."
+   "En résumé, la semaine a été calme sur le plan économique, mais tendue sur le plan géopolitique. Le dollar a profité de cette tension pour se renforcer. Les taux sont restés stables, sans signal clair de changement. La semaine prochaine, l'attention se portera sur les réactions du marché à ces tensions. Le dollar pourrait continuer à monter si la peur persiste. Depuis ce récit : le thème du marché est passé de « Thème non déterminé » à « Signaux mixtes » (au 30/12, 2 moteurs alignés sur 7)."
   ],
   "exergue": "Le calme apparent masque une tension géopolitique qui pousse le dollar vers le haut.",
   "a_surveiller": [
@@ -16600,7 +16637,25 @@
     ]
    },
    "g2": {
-    "motif": "déjà rédigé aujourd'hui, aucun fait fort nouveau"
+    "motif": "fait fort nouveau : seuil:titres « refuge » du jour",
+    "tentatives": [
+     {
+      "par": "gemini",
+      "erreur": "BudgetEpuise : indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : plafond de sécurité atteint — après : gemini-3.5-flas"
+     },
+     {
+      "par": "groq",
+      "erreur": "quota Groq du jour atteint"
+     }
+    ],
+    "acceptes": [],
+    "manquants": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "final"
+    ]
    }
   },
   "ligne": "Documentaire : 7 par le modèle, 3 par Groq, 0 récits repris, 0 encadrés de faits"

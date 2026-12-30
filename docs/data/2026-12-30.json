@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-30T21:21:11+00:00",
+  "genere_le": "2026-12-30T22:49:30+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -411,40 +411,6 @@
   },
   "disjoncteur": [
    {
-    "heure": "10:24",
-    "actif": true,
-    "seuil_echecs": 3,
-    "ouvert": false,
-    "appels_total": 8,
-    "replis_json_modele_suivant": 0,
-    "modeles": [
-     {
-      "modele": "gemini-3.5-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 8
-     },
-     {
-      "modele": "gemini-3.8-flash",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     },
-     {
-      "modele": "gemini-3.5-flash-lite",
-      "ouvert": false,
-      "cause": null,
-      "ouvert_a_l_appel": null,
-      "echecs_consecutifs": 0,
-      "ignores": 0
-     }
-    ]
-   },
-   {
     "heure": "11:22",
     "actif": true,
     "seuil_echecs": 3,
@@ -817,6 +783,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "22:49",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 10,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 10
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
   "notion_url": "https://app.notion.com/p/FX-2026-12-30-quotidien-44665bc64661816dbbddc801e4734871"
@@ -939,7 +939,7 @@
        "source_id": "src_100"
       },
       {
-       "texte": "Directions dollar des engrenages 2 à 8 : 1 haussière, 0 baissière, 6 neutres ; risque de l'engrenage 5 : neutre",
+       "texte": "Directions dollar des engrenages 2 à 8 : 2 haussières, 0 baissière, 5 neutres ; risque de l'engrenage 5 : neutre",
        "source_id": "src_135"
       }
      ],
@@ -1253,16 +1253,16 @@
      "diagnostic": "7 titres d'actualité concernent le canal des valeurs refuges, marqués par des frappes américaines à Cuba et des attaques informatiques majeures dans le secteur financier.",
      "donnees_insuffisantes": false,
      "direction": {
-      "dollar": "neutre",
-      "risque": null,
+      "dollar": "haussier",
+      "risque": "risk_off",
       "calculee": {
-       "dollar": "neutre",
-       "risque": null,
-       "regle": "dollar : case USD de la matrice d'impact (Neutre : titres du jour au canal « refuge (conflits) » : 2 titres, aucun effet sur USD)"
+       "dollar": "haussier",
+       "risque": "risk_off",
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": null
+       "risque": "calcul Python"
       },
       "devises_concernees": [
        "USD",
@@ -1274,7 +1274,7 @@
      "comprendre": "Lors de crises géopolitiques ou d'incidents de sécurité majeurs, les investisseurs réallouent leurs capitaux vers les actifs les plus liquides, favorisant le dollar et les devises refuges.",
      "desk": "Nombre de titres au canal refuge (7) pour mesurer l'aversion au risque événementielle.",
      "conviction": {
-      "niveau": "faible",
+      "niveau": "moyen",
       "origine": "calcul Python",
       "justification": "Dominance marquée des flux d'actualité axés sur le canal refuge."
      },
@@ -1286,7 +1286,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 2, Sanctions 2, Refuge (conflits) 2",
+       "texte": "Titres du jour par canal de transmission : Énergie 2, Sanctions 1, Refuge (conflits) 3",
        "source_id": "src_121"
       },
       {
@@ -1558,13 +1558,15 @@
     "pertinence": 46
    },
    "controles": [
+    "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction",
     "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction"
    ],
    "coherence": {
-    "alignes": 1,
+    "alignes": 2,
     "evaluables": 7,
     "sur": 7,
     "engrenages_alignes": [
+     6,
      7
     ],
     "engrenages_evaluables": [
@@ -1578,7 +1580,7 @@
     ],
     "theme_fort": false,
     "theme_neutre": false,
-    "libelle": "1 sur 7 évaluables",
+    "libelle": "2 sur 7 évaluables",
     "regle": "engrenage 2 à 8 aligné si sa direction dollar est celle du thème ; à défaut (thème au dollar neutre, ou engrenage sans direction dollar), si sa direction risque est celle du thème. Évaluable = engrenage qui a une direction comparable à celle du thème. Moins de 3 alignés : « Signaux mixtes ». Thème au dollar et au risque neutres : rien à mesurer."
    },
    "statut": "ok",
@@ -1589,7 +1591,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-30T21:21:11+00:00",
+   "rafraichi_le": "2026-12-30T22:49:30+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -2707,7 +2709,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-30T21:21:11+00:00"
+    "genere_le": "2026-12-30T22:49:30+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -2957,7 +2959,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-30T21:21:11+00:00"
+    "genere_le": "2026-12-30T22:49:30+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.15,
@@ -5022,9 +5024,35 @@
    "detail": "positions nettes non commerciales (spéculateurs)",
    "date": "2026-12-28",
    "url": null
+  },
+  {
+   "id": "src_225",
+   "source": "RSS cnbc_world",
+   "detail": "Dow drops nearly 500 points as tech weakness drags market to a third losing day",
+   "date": "2026-12-30T21:35:09+00:00",
+   "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_226",
+   "source": "RSS cnbc_world",
+   "detail": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+   "date": "2026-12-30T22:21:39+00:00",
+   "url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html"
+  },
+  {
+   "id": "src_227",
+   "source": "RSS investinglive",
+   "detail": "investingLive Americas FX news wrap 30 Dec: It's a Wrap: Hawkish Fed minutes add to stock market woes",
+   "date": "2026-12-30T21:21:47+00:00",
+   "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/"
   }
  ],
  "donnees_non_rafraichies": [
+  {
+   "source": "RSS",
+   "derniere_donnee_du": null,
+   "raison": "RSS fed_communiques : 404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+  },
   {
    "source": "RSS",
    "derniere_donnee_du": null,
@@ -7986,7 +8014,7 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 22,
+  "nb_anomalies": 23,
   "anomalies": [
    "USD : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
    "EUR : analyse indisponible aujourd'hui (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)) — exclue du classement",
@@ -7997,6 +8025,7 @@
    "JPY synthèse approfondie : aucun catalyseur à venir identifié dans le calendrier",
    "CHF : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
    "CAD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "8 moteurs du marché : direction recalculée après le texte du modèle pour géopolitique : le texte décrit les chiffres du moment de sa rédaction",
    "8 moteurs du marché : direction recalculée après le texte du modèle pour géopolitique : le texte décrit les chiffres du moment de sa rédaction",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
