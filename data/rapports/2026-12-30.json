@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-30T17:02:02+00:00",
+  "genere_le": "2026-12-30T18:22:06+00:00",
   "appels_llm": [
    {
     "heure": "08:33",
@@ -749,6 +749,40 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "18:22",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 10,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 10
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ]
  },
@@ -1217,7 +1251,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Sanctions 2, Refuge (conflits) 5",
+       "texte": "Titres du jour par canal de transmission : Énergie 1, Sanctions 2, Refuge (conflits) 4",
        "source_id": "src_121"
       },
       {
@@ -1347,19 +1381,19 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "WTI 86.64 $ le 2026-12-22 (+11.5 % sur 7 j)",
-       "source_id": "src_011",
+       "texte": "WTI 80.9 $ le 2026-12-29 (-6.6 % sur 7 j)",
+       "source_id": "src_196",
        "indicateur": "wti",
-       "valeur": 86.64,
-       "date": "2026-12-22",
+       "valeur": 80.9,
+       "date": "2026-12-29",
        "neutralise": false
       },
       {
-       "texte": "Brent 93.05 $ le 2026-12-22 (+11.7 % sur 7 j) — au-delà du seuil mais neutralisé : série heurtée (+8,4 % le 17/12 en une séance, chiffres EIA/FRED officiels)",
-       "source_id": "src_012",
+       "texte": "Brent 88.09 $ le 2026-12-29 (-5.3 % sur 7 j) — au-delà du seuil mais neutralisé : série heurtée (+8,4 % le 17/12 en une séance, chiffres EIA/FRED officiels)",
+       "source_id": "src_197",
        "indicateur": "brent",
-       "valeur": 93.05,
-       "date": "2026-12-22",
+       "valeur": 88.09,
+       "date": "2026-12-29",
        "neutralise": true
       },
       {
@@ -1518,7 +1552,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-30T17:02:02+00:00",
+   "rafraichi_le": "2026-12-30T18:22:06+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -2636,7 +2670,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-30T17:02:02+00:00"
+    "genere_le": "2026-12-30T18:22:06+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -2886,7 +2920,7 @@
     "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
     "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-30T17:02:02+00:00"
+    "genere_le": "2026-12-30T18:22:06+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.15,
@@ -4748,6 +4782,41 @@
    "detail": "Treasury announces 17-Week Bill",
    "date": "2026-12-30T16:33:22+00:00",
    "url": "https://www.treasurydirect.gov/auctions/auction-announcements/"
+  },
+  {
+   "id": "src_196",
+   "source": "FRED",
+   "detail": "petrole_wti (DCOILWTICO)",
+   "date": "2026-12-29",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+   "id": "src_197",
+   "source": "FRED",
+   "detail": "petrole_brent (DCOILBRENTEU)",
+   "date": "2026-12-29",
+   "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+  },
+  {
+   "id": "src_198",
+   "source": "RSS cnbc_world",
+   "detail": "Stocks fall for third day on tech weakness; Dow slides 400 points: Live updates",
+   "date": "2026-12-30T18:02:25+00:00",
+   "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
+  },
+  {
+   "id": "src_199",
+   "source": "RSS cnbc_world",
+   "detail": "Restaurant bankruptcies hit record high in 2026",
+   "date": "2026-12-30T17:39:28+00:00",
+   "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html"
+  },
+  {
+   "id": "src_200",
+   "source": "RSS investinglive",
+   "detail": "European stocks rise as US stocks slide",
+   "date": "2026-12-30T17:11:24+00:00",
+   "url": "https://investinglive.com/news/european-stocks-rise-as-us-stocks-slide/"
   }
  ],
  "donnees_non_rafraichies": [
@@ -6475,10 +6544,6 @@
     "2026-07-17",
     "2026-07-24",
     "2026-07-31",
-    "2026-08-03",
-    "2026-08-04",
-    "2026-08-05",
-    "2026-08-06",
     "2026-08-07",
     "2026-08-10",
     "2026-08-11",
@@ -6574,7 +6639,11 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29"
    ],
    "valeurs": [
     58.96,
@@ -6607,10 +6676,6 @@
     83.43,
     91.74,
     86.16,
-    81.96,
-    77.33,
-    76.78,
-    78.88,
     79.77,
     83.76,
     84.77,
@@ -6706,12 +6771,17 @@
     83.67,
     83.67,
     84.47,
-    86.64
+    86.64,
+    84.02,
+    83.18,
+    82.42,
+    80.9
    ],
    "source_canonique": "wti"
   },
   "brent": {
    "dates": [
+    "2026-01-09",
     "2026-01-16",
     "2026-01-23",
     "2026-01-30",
@@ -6741,10 +6811,6 @@
     "2026-07-17",
     "2026-07-24",
     "2026-07-31",
-    "2026-08-03",
-    "2026-08-04",
-    "2026-08-05",
-    "2026-08-06",
     "2026-08-07",
     "2026-08-10",
     "2026-08-11",
@@ -6841,9 +6907,13 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-29"
    ],
    "valeurs": [
+    65.11,
     66.97,
     68.16,
     72.25,
@@ -6873,10 +6943,6 @@
     85.01,
     100.31,
     96.95,
-    88.9,
-    86.47,
-    86.65,
-    89.65,
     87.62,
     92.74,
     93.26,
@@ -6973,7 +7039,10 @@
     92.59,
     90.39,
     92.01,
-    93.05
+    93.05,
+    90.23,
+    90.11,
+    88.09
    ],
    "source_canonique": "brent"
   },
@@ -7567,6 +7636,7 @@
    "tableau macro : CNY/CPI annuel : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/CPI core annuel : publication manquée (prévue le 17/12, aucun « réel » reçu)",
    "tableau macro : GBP/CPI core annuel : publication manquée (prévue le 16/12, aucun « réel » reçu)",
+   "tableau macro : JPY/CPI core annuel : publication manquée (prévue le 29/12, aucun « réel » reçu)",
    "tableau macro : EUR/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
    "tableau macro : GBP/PIB trimestriel : publication manquée (prévue le 22/12, aucun « réel » reçu)",
    "tableau macro : JPY/PIB trimestriel : publication manquée (prévue le 07/12, aucun « réel » reçu)",
@@ -7581,8 +7651,7 @@
    "tableau macro : CAD/PMI services : publication manquée (prévue le 04/12, aucun « réel » reçu)",
    "tableau macro : AUD/PMI services : publication manquée (prévue le 15/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux de chômage : publication manquée (prévue le 02/12, aucun « réel » reçu)",
-   "tableau macro : JPY/Taux de chômage : publication manquée (prévue le 30/11, aucun « réel » reçu)",
-   "tableau macro : CHF/Taux de chômage : publication manquée (prévue le 07/12, aucun « réel » reçu)"
+   "tableau macro : JPY/Taux de chômage : publication manquée (prévue le 30/11, aucun « réel » reçu)"
   ],
   "indice_surprise_30j": {
    "USD": {
