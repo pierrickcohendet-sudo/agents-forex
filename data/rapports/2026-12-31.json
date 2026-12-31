@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-31T10:22:04+00:00",
+  "genere_le": "2026-12-31T11:26:03+00:00",
   "appels_llm": [
    {
     "heure": "08:34",
@@ -251,12 +251,12 @@
    "engrenages_faits": true,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 8,
+   "refus_budget_ce_run": 25,
    "budget": {
     "plafond": 60,
     "mode": "complément",
     "lundi": false,
-    "max_appels_par_analyse": 2,
+    "max_appels_par_analyse": 1,
     "prevu_analyses": {
      "documentaire": 1,
      "engrenages": 1,
@@ -264,10 +264,10 @@
      "devises": 3
     },
     "prevu_appels_max": {
-     "documentaire": 2,
-     "engrenages": 2,
-     "rapport": 16,
-     "devises": 6
+     "documentaire": 1,
+     "engrenages": 1,
+     "rapport": 8,
+     "devises": 3
     },
     "consomme_jour": {
      "documentaire": 12,
@@ -286,14 +286,14 @@
     "total_jour": 18,
     "plafond_run": 45,
     "recues_run": 0,
-    "pannes_jour": 19,
+    "pannes_jour": 20,
     "pannes_run": 0,
     "plafond_pannes": 20,
-    "mode_panne": false,
+    "mode_panne": true,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "delai": 4,
-     "503": 13,
+     "503": 14,
      "429": 2
     },
     "echecs_run": {},
@@ -336,7 +336,7 @@
       "statut": "faite",
       "echec": null,
       "types": {
-       "503": 1,
+       "503": 2,
        "429": 2
       },
       "appels": 5
@@ -421,13 +421,13 @@
      "epuise_jusqu_a": "2027-01-01T07:59:59+00:00",
      "appels_ce_run": 0,
      "reussites_ce_run": 0,
-     "sauts_ce_run": 8
+     "sauts_ce_run": 0
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
-     "appels_ce_run": 8,
+     "appels_ce_run": 0,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     },
@@ -441,7 +441,7 @@
     }
    }
   },
-  "resume_quota": "Gemini : 18/60, engrenages : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); engrenages 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 18/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 19/20 aujourd'hui ; réponses reçues ce run : 0/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, documentaire:g2:correction faite, engrenages faite, etat_du_monde faite, paires:synthese faite, rapport:redaction à rejouer (503), synthese:AUD à rejouer (503), synthese:CNY à rejouer (503), synthese:NZD à rejouer (503)",
+  "resume_quota": "Gemini : 18/60, engrenages : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 1 requêtes); engrenages 1 analyse (≤ 1 requêtes); rapport du jour 8 analyses (≤ 8 requêtes); devises 3 analyses (≤ 3 requêtes); reste ≤ 47 ; consommé ce run : documentaire 0, engrenages 0, rapport du jour 0, devises 0, reste 0 (jour : 18/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 20/20 aujourd'hui ; réponses reçues ce run : 0/45 ; MODE PANNE : priorités seulement, 1 essai chacune, sans repli ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, documentaire:g2:correction faite, engrenages faite, etat_du_monde faite, paires:synthese faite, rapport:redaction à rejouer (503), synthese:AUD à rejouer (503), synthese:CNY à rejouer (503), synthese:NZD à rejouer (503)",
   "appels_par_modele": {
    "gemini-3.5-flash": {
     "appels": 17,
@@ -540,6 +540,40 @@
       "ouvert_a_l_appel": null,
       "echecs_consecutifs": 0,
       "ignores": 8
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
+   },
+   {
+    "heure": "11:26",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 0,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
      },
      {
       "modele": "gemini-3.8-flash",
@@ -1032,8 +1066,8 @@
        "source_id": "src_115"
       },
       {
-       "texte": "Oil prices jump on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years — canal energie (CAD, NZD, AUD, JPY, EUR)",
-       "source_id": "src_160"
+       "texte": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years — canal energie (CAD, NZD, AUD, JPY, EUR)",
+       "source_id": "src_174"
       },
       {
        "texte": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says — canal refuge (USD, JPY, CHF)",
@@ -1333,7 +1367,7 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "rafraichi_le": "2026-12-31T10:22:04+00:00",
+   "rafraichi_le": "2026-12-31T11:23:23+00:00",
    "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
@@ -1611,10 +1645,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:23:23+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.21,
@@ -1854,10 +1887,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:23:43+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -2097,10 +2129,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:24:03+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.31,
@@ -2355,10 +2386,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:JPY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:24:23+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -2608,10 +2638,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:24:43+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -2869,10 +2898,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:25:03+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.15,
@@ -3117,10 +3145,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:25:23+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.06,
@@ -3350,10 +3377,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:25:43+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -3617,10 +3643,9 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
-    "quota_atteint": true,
-    "tentatives": 0,
-    "genere_le": "2026-12-31T10:22:04+00:00"
+    "raison": "synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python)",
+    "tentatives": 1,
+    "genere_le": "2026-12-31T11:26:03+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -4838,6 +4863,293 @@
    "detail": "Trump signs legislation to ban Chinese cars through at least 2042",
    "date": "2026-12-31T10:17:27+00:00",
    "url": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html"
+  },
+  {
+   "id": "src_172",
+   "source": "RSS cnbc_world",
+   "detail": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+   "date": "2026-12-31T10:34:24+00:00",
+   "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+  },
+  {
+   "id": "src_173",
+   "source": "RSS cnbc_world",
+   "detail": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+   "date": "2026-12-31T10:33:09+00:00",
+   "url": "https://www.cnbc.com/2026/12/31/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law.html"
+  },
+  {
+   "id": "src_174",
+   "source": "cnbc_world",
+   "detail": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads ",
+   "date": "2026-12-31",
+   "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+  },
+  {
+   "id": "src_175",
+   "source": "décision du 17/12 non lue (refinancement) (taux de refinancement de la BCE non relu) (registre macro)",
+   "detail": "EUR — Taux directeur",
+   "date": "2026-12-17",
+   "url": null
+  },
+  {
+   "id": "src_176",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — CPI annuel",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_177",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — CPI core annuel",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_178",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — PIB trimestriel",
+   "date": "2026-10-30",
+   "url": null
+  },
+  {
+   "id": "src_179",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_180",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — PMI services",
+   "date": "2026-11-23",
+   "url": null
+  },
+  {
+   "id": "src_181",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — Taux de chômage",
+   "date": "2026-10-30",
+   "url": null
+  },
+  {
+   "id": "src_182",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — Variation de l'emploi",
+   "date": "2026-09-07",
+   "url": null
+  },
+  {
+   "id": "src_183",
+   "source": "ForexFactory (registre macro)",
+   "detail": "EUR — Ventes au détail",
+   "date": "2026-11-06",
+   "url": null
+  },
+  {
+   "id": "src_184",
+   "source": "ONS (D7G7, IPC sur un an) (registre macro)",
+   "detail": "GBP — CPI annuel",
+   "date": "2026-12-16",
+   "url": null
+  },
+  {
+   "id": "src_185",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — CPI core annuel",
+   "date": "2026-11-18",
+   "url": null
+  },
+  {
+   "id": "src_186",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — PIB trimestriel",
+   "date": "2026-11-12",
+   "url": null
+  },
+  {
+   "id": "src_187",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_188",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — PMI services",
+   "date": "2026-11-23",
+   "url": null
+  },
+  {
+   "id": "src_189",
+   "source": "ONS (MGSX, taux de chômage) (registre macro)",
+   "detail": "GBP — Taux de chômage",
+   "date": "2026-12-15",
+   "url": null
+  },
+  {
+   "id": "src_190",
+   "source": "ForexFactory (registre macro)",
+   "detail": "GBP — Variation de l'emploi",
+   "date": "2026-11-17",
+   "url": null
+  },
+  {
+   "id": "src_191",
+   "source": "ONS (ventes au détail en volume, carburant compris, J5EK, sur un mois) (registre macro)",
+   "detail": "GBP — Ventes au détail",
+   "date": "2026-12-18",
+   "url": null
+  },
+  {
+   "id": "src_192",
+   "source": "ForexFactory (registre macro)",
+   "detail": "JPY — CPI annuel",
+   "date": "2026-11-19",
+   "url": null
+  },
+  {
+   "id": "src_193",
+   "source": "ForexFactory (registre macro)",
+   "detail": "JPY — CPI core annuel",
+   "date": "2026-11-25",
+   "url": null
+  },
+  {
+   "id": "src_194",
+   "source": "ForexFactory (registre macro)",
+   "detail": "JPY — PIB trimestriel",
+   "date": "2026-11-15",
+   "url": null
+  },
+  {
+   "id": "src_195",
+   "source": "ForexFactory (registre macro)",
+   "detail": "JPY — PMI manufacturier",
+   "date": "2026-11-24",
+   "url": null
+  },
+  {
+   "id": "src_196",
+   "source": "ForexFactory (registre macro)",
+   "detail": "JPY — Taux de chômage",
+   "date": "2026-10-29",
+   "url": null
+  },
+  {
+   "id": "src_197",
+   "source": "ForexFactory (registre macro)",
+   "detail": "JPY — Ventes au détail",
+   "date": "2026-11-29",
+   "url": null
+  },
+  {
+   "id": "src_198",
+   "source": "ForexFactory (calendrier)",
+   "detail": "CHF — Manufacturing PMI",
+   "date": "2027-01-04",
+   "url": null
+  },
+  {
+   "id": "src_199",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CHF — CPI annuel",
+   "date": "2026-12-02",
+   "url": null
+  },
+  {
+   "id": "src_200",
+   "source": "BNS, portail de données (OFS, inflation sous-jacente 1, sur un an) (registre macro)",
+   "detail": "CHF — CPI core annuel",
+   "date": "2026-11",
+   "url": null
+  },
+  {
+   "id": "src_201",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CHF — PIB trimestriel",
+   "date": "2026-11-30",
+   "url": null
+  },
+  {
+   "id": "src_202",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CHF — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_203",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CHF — Taux de chômage",
+   "date": "2026-11-05",
+   "url": null
+  },
+  {
+   "id": "src_204",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CHF — Ventes au détail",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_205",
+   "source": "Statistique Canada (IPC, vecteur 41690973, M/M) (registre macro)",
+   "detail": "CAD — CPI annuel",
+   "date": "2026-12-14",
+   "url": null
+  },
+  {
+   "id": "src_206",
+   "source": "Statistique Canada (IPC-médian sur un an, v108785714) (registre macro)",
+   "detail": "CAD — CPI core annuel",
+   "date": "2026-12-14",
+   "url": null
+  },
+  {
+   "id": "src_207",
+   "source": "Statistique Canada (PIB mensuel, vecteur 65201210, M/M) (registre macro)",
+   "detail": "CAD — PIB trimestriel",
+   "date": "2026-12-23",
+   "url": null
+  },
+  {
+   "id": "src_208",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CAD — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_209",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CAD — PMI services",
+   "date": "2026-11-06",
+   "url": null
+  },
+  {
+   "id": "src_210",
+   "source": "Statistique Canada (EPA, taux de chômage, vecteur 2062815) (registre macro)",
+   "detail": "CAD — Taux de chômage",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_211",
+   "source": "Statistique Canada (emploi, EPA, v2062811) (registre macro)",
+   "detail": "CAD — Variation de l'emploi",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_212",
+   "source": "ForexFactory (registre macro)",
+   "detail": "CAD — Ventes au détail",
+   "date": "2026-11-20",
+   "url": null
   }
  ],
  "donnees_non_rafraichies": [
@@ -7802,15 +8114,15 @@
   "conforme": false,
   "nb_anomalies": 22,
   "anomalies": [
-   "USD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
-   "EUR : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
-   "GBP : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
-   "JPY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
-   "CHF : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
-   "CAD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
-   "AUD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
-   "NZD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
-   "CNY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "USD : synthèse approfondie indisponible (synthese:USD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "EUR : synthèse approfondie indisponible (synthese:EUR : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "GBP : synthèse approfondie indisponible (synthese:GBP : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "JPY : synthèse approfondie indisponible (synthese:JPY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CHF : synthèse approfondie indisponible (synthese:CHF : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CAD : synthèse approfondie indisponible (synthese:CAD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "AUD : synthèse approfondie indisponible (synthese:AUD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "NZD : synthèse approfondie indisponible (synthese:NZD : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
+   "CNY : synthèse approfondie indisponible (synthese:CNY : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les anal)",
    "8 engrenages : direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
@@ -7832,6 +8144,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
+  "note": "relecture non effectuée (critique : mode panne (plus de la moitié des requêtes du run précédent en 503) — seules les analyses prioritaires sont tentées (repli Python))"
  }
 }
