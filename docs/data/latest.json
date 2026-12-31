@@ -4,7 +4,7 @@
   "type_rapport": "quotidien",
   "version_schema": "1.0",
   "modele_llm": "gemini-3.5-flash",
-  "genere_le": "2026-12-31T08:59:37+00:00",
+  "genere_le": "2026-12-31T09:24:10+00:00",
   "appels_llm": [
    {
     "heure": "08:34",
@@ -145,6 +145,80 @@
     "tokens_total": 1193,
     "ok": true,
     "etiquette": "documentaire:g1:correction"
+   },
+   {
+    "heure": "09:22",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 4520,
+    "tokens_total": 4520,
+    "ok": false,
+    "etiquette": "documentaire:g1",
+    "echec": "429"
+   },
+   {
+    "heure": "09:22",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 4520,
+    "tokens_total": 4520,
+    "ok": true,
+    "etiquette": "documentaire:g1"
+   },
+   {
+    "heure": "09:23",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 17966,
+    "tokens_total": 23004,
+    "ok": true,
+    "etiquette": "analyses:USD-EUR-GBP"
+   },
+   {
+    "heure": "09:24",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 5038,
+    "tokens_message": 16779,
+    "tokens_total": 21817,
+    "ok": true,
+    "etiquette": "analyses:JPY-CHF-CAD"
+   },
+   {
+    "heure": "09:28",
+    "modele": "gemini-3.5-flash",
+    "tokens_systeme": 0,
+    "tokens_message": 4858,
+    "tokens_total": 4858,
+    "ok": false,
+    "etiquette": "documentaire:g1",
+    "echec": "429"
+   },
+   {
+    "heure": "09:28",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 4858,
+    "tokens_total": 4858,
+    "ok": true,
+    "etiquette": "documentaire:g1"
+   },
+   {
+    "heure": "09:29",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 5147,
+    "tokens_total": 5147,
+    "ok": true,
+    "etiquette": "documentaire:g2"
+   },
+   {
+    "heure": "09:29",
+    "modele": "gemini-3.5-flash-lite",
+    "tokens_systeme": 0,
+    "tokens_message": 599,
+    "tokens_total": 599,
+    "ok": true,
+    "etiquette": "documentaire:g2:correction"
    }
   ],
   "quota_llm": {
@@ -154,15 +228,15 @@
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite"
    ],
-   "appels_aujourdhui": 8,
+   "appels_aujourdhui": 13,
    "plafond_jour": 60,
    "engrenages_faits": true,
    "reserve_engrenages": 8,
    "refus_reserve_ce_run": 0,
-   "refus_budget_ce_run": 19,
+   "refus_budget_ce_run": 8,
    "budget": {
-    "plafond": 45,
-    "mode": "complet",
+    "plafond": 60,
+    "mode": "complément",
     "lundi": false,
     "max_appels_par_analyse": 2,
     "prevu_analyses": {
@@ -178,35 +252,33 @@
      "devises": 6
     },
     "consomme_jour": {
-     "documentaire": 4,
+     "documentaire": 7,
      "engrenages": 1,
      "rapport": 0,
-     "devises": 1,
+     "devises": 3,
      "reste": 2
     },
     "consomme_run": {
      "documentaire": 0,
-     "engrenages": 1,
+     "engrenages": 0,
      "rapport": 0,
-     "devises": 1,
-     "reste": 2
+     "devises": 2,
+     "reste": 0
     },
-    "total_jour": 8,
+    "total_jour": 13,
     "plafond_run": 45,
-    "recues_run": 4,
-    "pannes_jour": 15,
-    "pannes_run": 15,
+    "recues_run": 2,
+    "pannes_jour": 17,
+    "pannes_run": 0,
     "plafond_pannes": 20,
     "mode_panne": false,
     "pannes_avant_correctif": 0,
     "echecs_jour": {
      "delai": 4,
-     "503": 11
+     "503": 12,
+     "429": 1
     },
-    "echecs_run": {
-     "delai": 4,
-     "503": 11
-    },
+    "echecs_run": {},
     "abandonnees": [],
     "analyses": {
      "analyses:AUD-NZD-CNY": {
@@ -218,21 +290,21 @@
       "appels": 1
      },
      "analyses:JPY-CHF-CAD": {
-      "statut": "à rejouer",
-      "echec": "delai",
+      "statut": "faite",
+      "echec": null,
       "types": {
        "delai": 2
       },
-      "appels": 0
+      "appels": 1
      },
      "analyses:USD-EUR-GBP": {
-      "statut": "à rejouer",
-      "echec": "503",
+      "statut": "faite",
+      "echec": null,
       "types": {
        "delai": 1,
        "503": 1
       },
-      "appels": 0
+      "appels": 1
      },
      "critique": {
       "statut": "à rejouer",
@@ -245,14 +317,17 @@
      "documentaire:g1": {
       "statut": "faite",
       "echec": null,
-      "types": {},
-      "appels": 1
+      "types": {
+       "503": 1,
+       "429": 1
+      },
+      "appels": 3
      },
      "documentaire:g1:correction": {
       "statut": "faite",
       "echec": null,
       "types": {},
-      "appels": 1
+      "appels": 2
      },
      "documentaire:g2": {
       "statut": "faite",
@@ -321,40 +396,44 @@
    },
    "modeles": {
     "gemini-3.5-flash": {
-     "appels_aujourdhui": 8,
+     "appels_aujourdhui": 12,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-31T07:59:59+00:00",
-     "appels_ce_run": 15,
-     "reussites_ce_run": 4,
+     "appels_ce_run": 10,
+     "reussites_ce_run": 2,
      "sauts_ce_run": 0
     },
     "gemini-3.8-flash": {
      "appels_aujourdhui": 0,
      "plafond_jour": 20,
      "epuise_jusqu_a": "2026-12-29T07:59:59+00:00",
-     "appels_ce_run": 7,
+     "appels_ce_run": 0,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     },
     "gemini-3.5-flash-lite": {
-     "appels_aujourdhui": 0,
+     "appels_aujourdhui": 1,
      "plafond_jour": 20,
      "epuise_jusqu_a": null,
-     "appels_ce_run": 2,
+     "appels_ce_run": 0,
      "reussites_ce_run": 0,
      "sauts_ce_run": 0
     }
    }
   },
-  "resume_quota": "Gemini : 8/60, moteurs : fait — Budget (run complet, plafond 45) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 19 ; consommé ce run : documentaire 0, moteurs 1, rapport du jour 0, devises 1, reste 2 (jour : 8/45) ; échecs ce run : 503 × 11, delai × 4 ; tentatives en panne (hors budget) : 15 ce run, 15/20 aujourd'hui ; réponses reçues ce run : 4/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD à rejouer (delai), analyses:USD-EUR-GBP à rejouer (503), critique à rejouer (503), documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, documentaire:g2:correction faite, moteurs faite, etat_du_monde faite, paires:synthese faite, rapport:redaction à rejouer (503), synthese:AUD à rejouer (503), synthese:CNY à rejouer (503), synthese:NZD à rejouer (503)",
+  "resume_quota": "Gemini : 13/60, moteurs : fait — Budget (run complément, plafond 60) : prévu documentaire 1 analyse (≤ 2 requêtes); moteurs 1 analyse (≤ 2 requêtes); rapport du jour 8 analyses (≤ 16 requêtes); devises 3 analyses (≤ 6 requêtes); reste ≤ 34 ; consommé ce run : documentaire 0, moteurs 0, rapport du jour 0, devises 2, reste 0 (jour : 13/60) ; échecs ce run : aucun ; tentatives en panne (hors budget) : 0 ce run, 17/20 aujourd'hui ; réponses reçues ce run : 2/45 ; analyses : analyses:AUD-NZD-CNY faite, analyses:JPY-CHF-CAD faite, analyses:USD-EUR-GBP faite, critique à rejouer (503), documentaire:g1 faite, documentaire:g1:correction faite, documentaire:g2 faite, documentaire:g2:correction faite, moteurs faite, etat_du_monde faite, paires:synthese faite, rapport:redaction à rejouer (503), synthese:AUD à rejouer (503), synthese:CNY à rejouer (503), synthese:NZD à rejouer (503)",
   "appels_par_modele": {
    "gemini-3.5-flash": {
-    "appels": 13,
-    "echecs": 3
+    "appels": 17,
+    "echecs": 5
    },
    "gemini-3.8-flash": {
     "appels": 2,
     "echecs": 2
+   },
+   "gemini-3.5-flash-lite": {
+    "appels": 4,
+    "echecs": 0
    }
   },
   "disjoncteur": [
@@ -391,13 +470,47 @@
       "ignores": 0
      }
     ]
+   },
+   {
+    "heure": "09:29",
+    "actif": true,
+    "seuil_echecs": 3,
+    "ouvert": false,
+    "appels_total": 10,
+    "replis_json_modele_suivant": 0,
+    "modeles": [
+     {
+      "modele": "gemini-3.5-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.8-flash",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     },
+     {
+      "modele": "gemini-3.5-flash-lite",
+      "ouvert": false,
+      "cause": null,
+      "ouvert_a_l_appel": null,
+      "echecs_consecutifs": 0,
+      "ignores": 0
+     }
+    ]
    }
   ],
-  "notion_url": "https://app.notion.com/p/Rapport-du-jour-2026-12-31-courte-44765bc64661810cb500fd737dc90de5"
+  "notion_url": "https://app.notion.com/p/FX-2026-12-31-quotidien-44765bc64661810cb500fd737dc90de5"
  },
  "synthese_globale": {
-  "biais_macro_global": "neutre",
-  "commentaire": "Régime de risque global : neutre (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
+  "biais_macro_global": "risk_off",
+  "commentaire": "Régime de risque global : aversion au risque (calcul Python). Le détail par devise est dans le profil des devises (état, moteur du moment, banque centrale).",
   "etat_du_monde": {
    "situation_economique": {
     "texte": "L'activité industrielle chinoise s'est contractée pour le troisième mois consécutif avec un PMI manufacturier à 49,5, tandis que le secteur non manufacturier se stabilise à 50,0. En Europe, l'inflation espagnole recule plus que prévu à 3,5 % sur un an malgré la persistance de tensions sous-jacentes, et l'immobilier britannique enregistre un repli. Aux États-Unis, les indices actions sont sous pression face à la hausse des rendements obligataires du 10 ans au-dessus de 5,0 %.",
@@ -513,7 +626,7 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Biais global neutre ; classement : AUD 46, CNY 35, NZD 32",
+       "texte": "Biais global risk_off ; classement : USD 88, GBP 52, AUD 46, CNY 35, NZD 32, JPY 18, CHF 18, CAD 18, EUR 10",
        "source_id": "src_094"
       },
       {
@@ -830,15 +943,15 @@
      "donnees_insuffisantes": false,
      "direction": {
       "dollar": "haussier",
-      "risque": "risk_off",
+      "risque": null,
       "calculee": {
        "dollar": "haussier",
-       "risque": "risk_off",
-       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD) ; risque : matrice d'impact, devises risque − refuge = -2"
+       "risque": null,
+       "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)"
       },
       "origine": {
        "dollar": "calcul Python",
-       "risque": "calcul Python"
+       "risque": null
       },
       "devises_concernees": [
        "USD",
@@ -862,25 +975,26 @@
      ],
      "donnees_calculees": [
       {
-       "texte": "Titres du jour par canal de transmission : Énergie 1, Commerce 1, Sanctions 1, Refuge (conflits) 3",
+       "texte": "Titres du jour par canal de transmission : Énergie 3, Commerce 1, Sanctions 1, Refuge (conflits) 4",
        "source_id": "src_115"
+      },
+      {
+       "texte": "Oil prices jump on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years — canal energie (CAD, NZD, AUD, JPY, EUR)",
+       "source_id": "src_160"
       },
       {
        "texte": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says — canal refuge (USD, JPY, CHF)",
        "source_id": "src_116"
       },
       {
-       "texte": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits — canal refuge (USD, JPY, CHF)",
-       "source_id": "src_117"
-      },
-      {
-       "texte": "How Trump is wielding Venezuela's oil to push for regime change in Cuba — canal energie (CAD, NZD, AUD, JPY, EUR)",
-       "source_id": "src_118"
+       "texte": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report — canal energie (CAD, NZD, AUD, JPY, EUR)",
+       "source_id": "src_161"
       }
      ],
      "sources_indisponibles": [],
      "mesure": null,
-     "non_source": false
+     "non_source": false,
+     "texte_redige_avant_recalcul": true
     },
     {
      "numero": 7,
@@ -1133,7 +1247,9 @@
     "cycle": 4,
     "pertinence": 36
    },
-   "controles": [],
+   "controles": [
+    "direction recalculée après le texte du modèle pour l'engrenage 6 : le texte décrit les chiffres du moment de sa rédaction"
+   ],
    "coherence": {
     "alignes": 2,
     "evaluables": 7,
@@ -1164,56 +1280,168 @@
     "libelle": "Flash 3.5"
    },
    "version": "quotidienne",
-   "titre_theme_impose": "Signaux mixtes",
-   "rafraichi_le": "2026-12-31T08:53:09+00:00"
+   "rafraichi_le": "2026-12-31T09:24:10+00:00",
+   "titre_theme_impose": "Signaux mixtes"
   },
   "classement_devises": [
    {
     "rang": 1,
+    "devise": "USD",
+    "score_confluence": 88,
+    "risk_on_off": "off"
+   },
+   {
+    "rang": 2,
+    "devise": "GBP",
+    "score_confluence": 52,
+    "risk_on_off": "neutre"
+   },
+   {
+    "rang": 3,
     "devise": "AUD",
     "score_confluence": 46,
     "risk_on_off": "on"
    },
    {
-    "rang": 2,
+    "rang": 4,
     "devise": "CNY",
     "score_confluence": 35,
     "risk_on_off": "neutre"
    },
    {
-    "rang": 3,
+    "rang": 5,
     "devise": "NZD",
     "score_confluence": 32,
     "risk_on_off": "on"
+   },
+   {
+    "rang": 6,
+    "devise": "JPY",
+    "score_confluence": 18,
+    "risk_on_off": "off"
+   },
+   {
+    "rang": 7,
+    "devise": "CHF",
+    "score_confluence": 18,
+    "risk_on_off": "off"
+   },
+   {
+    "rang": 8,
+    "devise": "CAD",
+    "score_confluence": 18,
+    "risk_on_off": "on"
+   },
+   {
+    "rang": 9,
+    "devise": "EUR",
+    "score_confluence": 10,
+    "risk_on_off": "neutre"
    }
   ],
-  "devises_indisponibles": [
-   "USD",
-   "EUR",
-   "GBP",
-   "JPY",
-   "CHF",
-   "CAD"
-  ]
+  "devises_indisponibles": []
  },
  "devises": [
   {
    "devise": "USD",
    "risk_on_off": "off",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python)",
-   "biais_banque_centrale": "data_dependent",
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "score_confluence": 88,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 20,
+     "justification": "Taux effectif des Fed Funds à 4,14 %, supérieur à la médiane G8 de 3,00 %.",
+     "source_id": "src_005"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "CPI US à 337,196 (−0,08 % m/m), aucune publication de surprise d'inflation majeure aujourd'hui.",
+     "source_id": "src_001"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 1,
+     "poids": 12,
+     "justification": "Rendement 10 ans US franchissant 5,10 % dans un contexte de pentification modérée du spread 10Y-2Y (+0,22 point).",
+     "source_id": "src_158"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 1,
+     "poids": 10,
+     "justification": "VIX à 15,55 en légère hausse (+0,78 %), soutenant la demande de valeur refuge en dollar.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": 1,
+     "poids": 10,
+     "justification": "Indice USD synthétique à 106,11 (+0,84 % sur 5 jours), bien au-dessus de sa MM200 à 101,40.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Pas de surprise majeure publiée sur le PMI aujourd'hui.",
+     "source_id": "src_041"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 1,
+     "poids": 8,
+     "justification": "Différentiel de taux directeur favorable à +1,14 point au-dessus de la médiane G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": 1,
+     "poids": 8,
+     "justification": "RSI à 69,3 signalant un momentum haussier robuste au-dessus du pivot 50.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": 1,
+     "poids": 7,
+     "justification": "Structure technique haussière soutenue par le support à 105,48 (2 impacts).",
+     "source_id": "src_026"
+    }
+   ],
+   "biais_banque_centrale": "hawkish",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python))",
-    "source_id": null
+    "sens": "haussier",
+    "commentaire": "Théorie de Dow validée avec des hauts et des bas successivement plus hauts sur l'indice synthétique.",
+    "source_id": "src_026"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "USD : RSI 14 à 69,3 (momentum haussier, percentile 5 ans 92) ; cours au-dessus de sa moyenne mobile 200 jours (+4,64 %) ; positions nettes des spéculateurs (COT) +17 927 contrats, percentile 52 semaines 90, extrême acheteur ; taux directeur 4,14 % (+1,14 pt face à la médiane G8). Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 4.14,
+    "differentiel_vs_mediane_g8": 1.14,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Une clôture au-dessus de 106,11 dans le sens de la tendance weekly haussière validerait la poursuite du momentum vers les sommets annuels, avec invalidation sous le support des 105,48.",
+     "source_id": "src_026",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Un RSI à 69,3 proche de la zone de surachat (percentile 92 sur 5 ans) expose l'indice à des prises de bénéfices tactiques en fin d'année.",
+     "source_id": "src_026",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le dollar américain demeure soutenu par la posture hawkish de la Fed et la remontée des rendements obligataires au-dessus de 5,10 %.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -1317,21 +1545,23 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La Réserve fédérale maintient une posture hawkish, les minutes de la réunion de décembre indiquant que presque tous les participants jugent de nouvelles hausses de taux appropriées pour juguler l'inflation.",
+     "source_id": "src_083"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Le président Donald Trump envisage de nouvelles frappes contre l'Iran, provoquant une poussée du pétrole et des rendements souverains américains.",
+      "source_id": "src_157",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-31",
-    "COT : CFTC, au 2026-12-28",
-    "taux : FRED (DFF, taux effectif), au 2026-12-29"
-   ],
-   "carry": {
-    "taux_directeur": 4.14,
-    "differentiel_vs_mediane_g8": 1.14,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.21,
@@ -1348,26 +1578,113 @@
     {
      "date": "2026-12-28",
      "score": 84
+    },
+    {
+     "date": "2026-12-31",
+     "score": 88
     }
    ]
   },
   {
    "devise": "EUR",
    "risk_on_off": "neutre",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python)",
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "score_confluence": 10,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": -1,
+     "poids": 20,
+     "justification": "Taux de la facilité de dépôt de la BCE à 2,75 %, inférieur de 0,25 point à la médiane G8.",
+     "source_id": "src_014"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": -1,
+     "poids": 15,
+     "justification": "CPI préliminaire espagnol à +3,5 % y/y vs +3,7 % attendu, confirmant l'atténuation des pressions inflationnistes globales.",
+     "source_id": "src_089"
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Écart de taux 2 ans EUR/USD défavorable de −178 pb, pesant sur l'attractivité de la devise.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 0,
+     "poids": 10,
+     "justification": "VIX à 15,55 reflétant un niveau de risque neutre pour la monnaie unique.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "La hausse du dollar américain (+0,84 % sur 5j) maintient une pression baissière directe sur EUR/USD.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Aucune donnée de PMI publiée aujourd'hui pour la zone euro.",
+     "source_id": null
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Spread 2 ans à −178 pb contre l'USD illustrant un désavantage de rendement marqué.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI à 27,1 traduisant une nette dynamique baissière, bien que proche d'une zone de survente.",
+     "source_id": "src_018"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Cours à 1,05685 largement sous la moyenne mobile 200 jours (1,13776), sous les résistances majeures.",
+     "source_id": "src_018"
+    }
+   ],
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python))",
-    "source_id": null
+    "sens": "baissier",
+    "commentaire": "Dow : succession de hauts et de bas plus bas confirmant le biais baissier de fond.",
+    "source_id": "src_018"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "EUR : RSI 14 à 27,1 (survente, percentile 5 ans 3) ; cours en dessous de sa moyenne mobile 200 jours (−7,11 %) ; positions nettes des spéculateurs (COT) -85 679 contrats, percentile 52 semaines 19 ; taux directeur 2,75 % (−0,25 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −178 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 2.75,
+    "differentiel_vs_mediane_g8": -0.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Une cassure confirmée en clôture daily sous le support récent permettrait de viser un prolongement du mouvement dans le sens du trend weekly baissier, avec invalidation au-dessus de la résistance à 1,0668 (3 impacts).",
+     "source_id": "src_018",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Un RSI en zone d'extrême survente (27,1, percentile 3) augmente le risque d'un rebond technique violent à court terme.",
+     "source_id": "src_018",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "L'euro reste englué dans une tendance baissière lourde, pénalisé par l'écart de rendement défavorable face au dollar et la modération de l'inflation européenne.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -1471,21 +1788,23 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La BCE adopte une approche strictement guidée par les données (data dependent) dans son assouplissement monétaire, alors que la désinflation progresse en zone euro.",
+     "source_id": "src_089"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Fermeture des marchés allemands pour le Réveillon du Nouvel An entraînant une baisse de la liquidité sur les paires en euro.",
+      "source_id": "src_079",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-31",
-    "COT : CFTC, au 2026-12-28",
-    "taux : FRED (ECBDFR, taux de la facilité de dépôt de la BCE), au 2026-12-30"
-   ],
-   "carry": {
-    "taux_directeur": 2.75,
-    "differentiel_vs_mediane_g8": -0.25,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -1502,26 +1821,113 @@
     {
      "date": "2026-12-28",
      "score": 31
+    },
+    {
+     "date": "2026-12-31",
+     "score": 10
     }
    ]
   },
   {
    "devise": "GBP",
    "risk_on_off": "neutre",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python)",
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "score_confluence": 52,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": 1,
+     "poids": 20,
+     "justification": "Taux directeur de la BoE à 4,00 %, offrant un portage supérieur de +1,00 point par rapport à la médiane G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Aucune publication de chiffre d'inflation aujourd'hui au Royaume-Uni.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": 0,
+     "poids": 12,
+     "justification": "Rendement du Gilt 10 ans à 5,04 %, proche du niveau américain mais sans impulsion relative forte.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 0,
+     "poids": 10,
+     "justification": "VIX à 15,55 n'offrant pas de signal directionnel clair sur la livre.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "Le fermeté continue du dollar américain fait obstacle à tout redressement de GBP/USD.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Pas de données PMI disponibles aujourd'hui.",
+     "source_id": null
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": 1,
+     "poids": 8,
+     "justification": "Portage positif (+1,00 pt vs médiane G8) procurant un soutien structurel de fond.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "RSI à 26,1 reflétant un momentum baissier prononcé sous le niveau 50.",
+     "source_id": "src_019"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Prix sous la MM100 (−4,25 %) et la MM200 (−4,89 %) bloqué par la résistance à 1,2755 (3 impacts).",
+     "source_id": "src_019"
+    }
+   ],
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python))",
-    "source_id": null
+    "sens": "baissier",
+    "commentaire": "Dow : structure de sommets et creux descendants installée sur la livre sterling.",
+    "source_id": "src_019"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "GBP : RSI 14 à 26,1 (survente, percentile 5 ans 3) ; cours en dessous de sa moyenne mobile 200 jours (−4,89 %) ; positions nettes des spéculateurs (COT) -8 437 contrats, percentile 52 semaines 100, extrême acheteur ; taux directeur 4,00 % (+1,00 pt face à la médiane G8). Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 4.0,
+    "differentiel_vs_mediane_g8": 1.0,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Un rejet sous la résistance des 1,2755 (3 impacts) offrirait un point de pression baissière aligné avec la tendance weekly, avec invalidation au-dessus de la MM100.",
+     "source_id": "src_019",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Le repli de l'immobilier britannique (−0,4 % m/m en décembre) souligne la fragilité de la demande interne britannique.",
+     "source_id": "src_090",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Malgré un taux directeur attractif, la livre sterling subit la force du dollar et l'essoufflement des perspectives économiques britanniques.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -1625,21 +2031,23 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La Banque d'Angleterre reste data dependent avec un taux à 4,00 %, balançant le risque d'une inflation persistante des services et le ralentissement de la croissance.",
+     "source_id": "src_016"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Les prix immobiliers au Royaume-Uni ont enregistré une baisse annuelle en décembre (−0,1 % y/y), illustrant un marché du logement sous pression.",
+      "source_id": "src_090",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-31",
-    "COT : CFTC, au 2026-12-28",
-    "taux : registre macro (ForexFactory, publication officielle), au 2026-12-17"
-   ],
-   "carry": {
-    "taux_directeur": 4.0,
-    "differentiel_vs_mediane_g8": 1.0,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.31,
@@ -1656,26 +2064,123 @@
     {
      "date": "2026-12-28",
      "score": 49
+    },
+    {
+     "date": "2026-12-31",
+     "score": 52
     }
    ]
   },
   {
    "devise": "JPY",
    "risk_on_off": "off",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo",
-   "biais_banque_centrale": "data_dependent",
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "score_confluence": 18,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": -1,
+     "poids": 20,
+     "justification": "Le taux directeur est fixé à 1,50 %, restant le plus bas de la zone G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Aucune publication de CPI enregistrée ce jour pour le Japon.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Le spread de taux souverains 2 ans JPY vs USD s'établit à −296 pb, ce qui pèse sur le yen.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Le VIX s'établit à 15,55 (+0,78 %), indiquant un niveau de stress de marché modéré.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "L'indice USD synthétique s'établit à 106,11 avec un RSI à 69,3, confirmant la fermeté du dollar.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Aucune donnée PMI publiée ce jour pour le Japon.",
+     "source_id": null
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Le spread 2 ans vs USD s'établit à −296 pb, créant un désavantage de rendement très marqué pour le JPY.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Le RSI se situe à 34,6, confirmant un momentum baissier sur le yen.",
+     "source_id": "src_020"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Le cours évolue sous sa MM200 de 1,93 % avec une zone de résistance à 0,00619 testée 3 fois.",
+     "source_id": "src_020"
+    }
+   ],
+   "biais_banque_centrale": "hawkish",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo)",
-    "source_id": null
+    "sens": "baissier",
+    "commentaire": "Théorie de Dow : succession de hauts et de bas plus bas sur USD/JPY inversé.",
+    "source_id": "src_020"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "JPY : RSI 14 à 34,6 (momentum baissier, percentile 5 ans 17) ; cours en dessous de sa moyenne mobile 200 jours (−1,93 %) ; positions nettes des spéculateurs (COT) +466 contrats, percentile 52 semaines 63 ; taux directeur 1,50 % (−1,50 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −296 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 1.5,
+    "differentiel_vs_mediane_g8": -1.5,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Un débouclage de carry trade déclenché par l'escalade des tensions géopolitiques au Moyen-Orient renforcerait le rôle de valeur refuge du yen.",
+     "source_id": "src_157",
+     "non_sourcee": false
+    },
+    {
+     "texte": "Le resserrement des spreads obligataires si la BOJ confirme sa volonté de hausse de taux face à un rendement 2 ans japonais à 1,892 %.",
+     "source_id": "src_017",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "L'écart massif de rendement 2 ans vs USD (−296 pb) continue d'alimenter les flux vendeurs de portage contre le dollar.",
+     "source_id": "src_017",
+     "non_sourcee": false
+    },
+    {
+     "texte": "La remontée du rendement du 10 ans US au-dessus de 5,10 % soutient l'attractivité du billet vert face au yen.",
+     "source_id": "src_158",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Le yen reste sous pression face à la fermeté du dollar et au différentiel de taux très défavorable (−296 pb sur le 2 ans), malgré la normalisation progressive de la BOJ.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -1779,21 +2284,28 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La Banque du Japon poursuit la normalisation de sa politique monétaire avec un taux à 1,50 % afin d'endiguer l'inflation et de réduire le soutien exceptionnel.",
+     "source_id": "src_016"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "La BOJ a publié son résumé des opinions sur les taux directeurs fin décembre.",
+      "source_id": "src_055",
+      "non_sourcee": false
+     },
+     {
+      "texte": "La fermeture des marchés financiers japonais pour les fêtes de fin d'année réduit la liquidité du marché.",
+      "source_id": "src_035",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-31",
-    "COT : CFTC, au 2026-12-28",
-    "taux : registre macro (ForexFactory, publication officielle), au 2026-12-18"
-   ],
-   "carry": {
-    "taux_directeur": 1.5,
-    "differentiel_vs_mediane_g8": -1.5,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -1810,26 +2322,123 @@
     {
      "date": "2026-12-30",
      "score": 30
+    },
+    {
+     "date": "2026-12-31",
+     "score": 18
     }
    ]
   },
   {
    "devise": "CHF",
    "risk_on_off": "off",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo",
-   "biais_banque_centrale": "data_dependent",
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "score_confluence": 18,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": -1,
+     "poids": 20,
+     "justification": "Le taux directeur de la BNS est à 0,00 %, ce qui représente le portage le plus faible de la zone G8.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Aucune publication de CPI enregistrée ce jour pour la Suisse.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Le rendement à 10 ans suisse est à 0,58 % face à un 10 ans US à 5,06 %, accusant un écart massif.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Le VIX s'établit à 15,55 (+0,78 %), signalant un niveau de stress de marché modéré.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "L'indice USD synthétique progresse à 106,11 avec un RSI de 69,3, pesant sur le CHF.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Le baromètre KOF est ressorti à 105,6 contre 106,1 précédemment, sans publication PMI ce jour.",
+     "source_id": "src_037"
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Le différentiel de taux directeur est de −3,00 pt par rapport à la médiane G8, constituant un portage très défavorable.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Le RSI est à 31,6, marquant un momentum nettement baissier sous le pivot 50.",
+     "source_id": "src_021"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Le cours se situe 6,71 % sous sa MM200 et sous une résistance à 1,19735 validée par 4 impacts.",
+     "source_id": "src_021"
+    }
+   ],
+   "biais_banque_centrale": "dovish",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo)",
-    "source_id": null
+    "sens": "baissier",
+    "commentaire": "Théorie de Dow : succession de hauts et de bas plus bas sur USD/CHF inversé.",
+    "source_id": "src_021"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "CHF : RSI 14 à 31,6 (momentum baissier, percentile 5 ans 6) ; cours en dessous de sa moyenne mobile 200 jours (−6,71 %) ; positions nettes des spéculateurs (COT) -20 361 contrats, percentile 52 semaines 85 ; taux directeur 0,00 % (−3,00 pt face à la médiane G8). Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 0.0,
+    "differentiel_vs_mediane_g8": -3.0,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "Une accentuation des tensions géopolitiques au Moyen-Orient raviverait la demande de francs suisses au titre de valeur refuge.",
+     "source_id": "src_157",
+     "non_sourcee": false
+    },
+    {
+     "texte": "Le RSI proche de la zone de survente (31,6) pourrait favoriser une phase de consolidation technique.",
+     "source_id": "src_021",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Le taux directeur nul à 0,00 % entraîne un écart de portage de −3,00 pt face au G8 qui pénalise structurellement la devise.",
+     "source_id": "src_016",
+     "non_sourcee": false
+    },
+    {
+     "texte": "La poussée des rendements obligataires américains au-dessus de 5,10 % réduit l'attrait des actifs en franc suisse.",
+     "source_id": "src_158",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Handicapé par son taux directeur nul et un désavantage de portage massif, le franc suisse reste ancré dans une dynamique baissière face au dollar.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -1933,21 +2542,23 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La BNS maintient un taux nul à 0,00 % afin de prévenir l'appréciation excessive du franc suisse et de contrer les risques de déflation importée.",
+     "source_id": "src_016"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "La BNS a mis à jour le portail de données relatives aux éléments de son bilan à fin novembre 2026.",
+      "source_id": "src_159",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-31",
-    "COT : CFTC, au 2026-12-28",
-    "taux : registre macro (ForexFactory, publication officielle), au 2026-12-10"
-   ],
-   "carry": {
-    "taux_directeur": 0.0,
-    "differentiel_vs_mediane_g8": -3.0,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -1966,26 +2577,118 @@
     {
      "date": "2026-12-30",
      "score": 22
+    },
+    {
+     "date": "2026-12-31",
+     "score": 18
     }
    ]
   },
   {
    "devise": "CAD",
    "risk_on_off": "on",
-   "score_confluence": null,
-   "analyse_indisponible": true,
-   "raison_indisponibilite": "analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo",
+   "redige_par": {
+    "modele": "gemini-3.5-flash",
+    "libelle": "Flash 3.5"
+   },
+   "score_confluence": 18,
+   "detail_score": [
+    {
+     "indicateur": "taux_directeur",
+     "sens": -1,
+     "poids": 20,
+     "justification": "Le taux directeur s'établit à 2,75 %, légèrement sous la médiane G8 de 3,0 %.",
+     "source_id": "src_016"
+    },
+    {
+     "indicateur": "cpi_surprise",
+     "sens": 0,
+     "poids": 15,
+     "justification": "Aucune publication de CPI enregistrée aujourd'hui pour le Canada.",
+     "source_id": null
+    },
+    {
+     "indicateur": "yield_curve",
+     "sens": -1,
+     "poids": 12,
+     "justification": "Le spread 2 ans CAD vs USD s'établit à −158 pb, maintenant une pression défavorable sur le dollar canadien.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "vix",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Le VIX à 15,55 (+0,78 %) reflète une volatilité contenue sans choc d'aversion au risque.",
+     "source_id": "src_010"
+    },
+    {
+     "indicateur": "dxy",
+     "sens": -1,
+     "poids": 10,
+     "justification": "L'indice USD synthétique à 106,11 (+0,84 % sur 5j) confirme la vigueur du dollar face aux devises majeures.",
+     "source_id": "src_026"
+    },
+    {
+     "indicateur": "pmi_surprise",
+     "sens": 0,
+     "poids": 10,
+     "justification": "Aucun chiffre PMI publié aujourd'hui au Canada.",
+     "source_id": null
+    },
+    {
+     "indicateur": "differentiel_taux",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Le spread de taux 2 ans vs USD de −158 pb défavorise le dollar canadien face au billet vert.",
+     "source_id": "src_017"
+    },
+    {
+     "indicateur": "rsi",
+     "sens": -1,
+     "poids": 8,
+     "justification": "Le RSI affiche 38,3, ce qui maintient le momentum dans un registre baissier.",
+     "source_id": "src_022"
+    },
+    {
+     "indicateur": "trendline",
+     "sens": -1,
+     "poids": 7,
+     "justification": "Le prix évolue 2,89 % sous sa MM200 avec plusieurs niveaux de résistance entre 0,6945 et 0,6975.",
+     "source_id": "src_022"
+    }
+   ],
    "biais_banque_centrale": "data_dependent",
    "tendance_fond": {
     "unite_temps": "weekly",
-    "sens": "range",
-    "commentaire": "analyse indisponible (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo)",
-    "source_id": null
+    "sens": "baissier",
+    "commentaire": "Théorie de Dow : succession de hauts et de bas plus bas sur USD/CAD inversé.",
+    "source_id": "src_022"
    },
-   "detail_score": [],
-   "opportunites": [],
-   "menaces": [],
-   "synthese_une_phrase": "CAD : RSI 14 à 38,3 (momentum baissier, percentile 5 ans 21) ; cours en dessous de sa moyenne mobile 200 jours (−2,89 %) ; positions nettes des spéculateurs (COT) -141 473 contrats, percentile 52 semaines 19 ; taux directeur 2,75 % (−0,25 pt face à la médiane G8) ; écart de taux 2 ans face aux États−Unis −158 pb. Score de confluence n/d : il dépend de l'analyse du modèle, indisponible aujourd'hui.",
+   "carry": {
+    "taux_directeur": 2.75,
+    "differentiel_vs_mediane_g8": -0.25,
+    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   },
+   "opportunites": [
+    {
+     "texte": "La fermeté des cours du pétrole brut WTI (80,90 $) et Brent (88,09 $) induite par le risque iranien apporte un soutien sectoriel au CAD.",
+     "source_id": "src_157",
+     "non_sourcee": false
+    }
+   ],
+   "menaces": [
+    {
+     "texte": "Le désavantage de taux 2 ans face aux États-Unis (−158 pb) favorise les flux arbitrés vers l'USD.",
+     "source_id": "src_017",
+     "non_sourcee": false
+    },
+    {
+     "texte": "Une hausse du pétrole guidée par un choc d'offre géopolitique génère des tensions stagflationnistes nuisibles au sentiment global.",
+     "source_id": "src_157",
+     "non_sourcee": false
+    }
+   ],
+   "synthese_une_phrase": "Malgré le soutien des cours du pétrole brut, le dollar canadien demeure pénalisé par son écart de rendement défavorable de −158 pb face au dollar américain.",
    "indicateurs_tableau": [
     {
      "indicateur": "taux_directeur",
@@ -2100,21 +2803,23 @@
    ],
    "contexte_geopolitique": {
     "banque_centrale_pourquoi": {
-     "texte": "",
-     "source_id": null
+     "texte": "La Banque du Canada adapte sa posture au fil des données publiées après avoir ramené son taux directeur à 2,75 %.",
+     "source_id": "src_016"
     },
-    "evenements": []
+    "evenements": [
+     {
+      "texte": "Le regain de tension autour des frappes américaines envisagées sur l'Iran fait grimper les prix du pétrole brut.",
+      "source_id": "src_157",
+      "non_sourcee": false
+     }
+    ]
    },
-   "texte_automatique": true,
-   "texte_automatique_sources": [
-    "technique : série unique 5 ans (Twelve Data + Fed H.10), au 2026-12-31",
-    "COT : CFTC, au 2026-12-28",
-    "taux : registre macro (ForexFactory, publication officielle), au 2026-12-09"
-   ],
-   "carry": {
-    "taux_directeur": 2.75,
-    "differentiel_vs_mediane_g8": -0.25,
-    "commentaire": "Facteur structurel de flux (swap) — jamais un déclencheur seul."
+   "synthese_approfondie": {
+    "statut": "indisponible",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
+    "tentatives": 0,
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": -0.15,
@@ -2131,6 +2836,10 @@
     {
      "date": "2026-12-30",
      "score": 12
+    },
+    {
+     "date": "2026-12-31",
+     "score": 18
     }
    ]
   },
@@ -2355,9 +3064,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:AUD : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-31T08:54:00+00:00"
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": 0.06,
@@ -2587,9 +3297,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:NZD : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-31T08:55:16+00:00"
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -2853,9 +3564,10 @@
    },
    "synthese_approfondie": {
     "statut": "indisponible",
-    "raison": "synthese:CNY : 2 appels déjà faits pendant ce run (repli Python)",
+    "raison": "indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit)",
+    "quota_atteint": true,
     "tentatives": 0,
-    "genere_le": "2026-12-31T08:59:37+00:00"
+    "genere_le": "2026-12-31T09:24:10+00:00"
    },
    "indice_surprise_30j": {
     "indice": null,
@@ -3967,6 +4679,104 @@
    "source": "ForexFactory (registre macro)",
    "detail": "CNY — Ventes au détail",
    "date": "2026-11-16",
+   "url": null
+  },
+  {
+   "id": "src_157",
+   "source": "RSS cnbc_world",
+   "detail": "Oil prices jump on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+   "date": "2026-12-31T08:40:01+00:00",
+   "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+  },
+  {
+   "id": "src_158",
+   "source": "RSS cnbc_world",
+   "detail": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
+   "date": "2026-12-31T08:59:05+00:00",
+   "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html"
+  },
+  {
+   "id": "src_159",
+   "source": "RSS bns_actualites",
+   "detail": "2026-12-31 - Data portal - SNB balance sheet items end of November 2026",
+   "date": "2026-12-31T08:00:00+00:00",
+   "url": "https://www.snb.ch/en/publications/statistical-publications/data-portal/2026/12/statpub_news_20261231_c"
+  },
+  {
+   "id": "src_160",
+   "source": "cnbc_world",
+   "detail": "Oil prices jump on report Trump is weighing major new strikes on Iran, heads for",
+   "date": "2026-12-31",
+   "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+  },
+  {
+   "id": "src_161",
+   "source": "cnbc_world",
+   "detail": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
+   "date": "2026-12-31",
+   "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html"
+  },
+  {
+   "id": "src_162",
+   "source": "ForexFactory (calendrier)",
+   "detail": "USD — ISM Manufacturing PMI",
+   "date": "2027-01-05",
+   "url": null
+  },
+  {
+   "id": "src_163",
+   "source": "BLS via FRED (CPI, CPIAUCNS, sur un an) (registre macro)",
+   "detail": "USD — CPI annuel",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_164",
+   "source": "BLS via FRED (CPI hors alimentation et énergie, CPILFENS, sur un an) (registre macro)",
+   "detail": "USD — CPI core annuel",
+   "date": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "src_165",
+   "source": "BEA via FRED (PIB réel GDPC1, variation trimestrielle annualisée calculée en Python, même définition que A191RL1Q225SBEA) (registre macro)",
+   "detail": "USD — PIB trimestriel",
+   "date": "2026-12-23",
+   "url": null
+  },
+  {
+   "id": "src_166",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — PMI manufacturier",
+   "date": "2026-12-01",
+   "url": null
+  },
+  {
+   "id": "src_167",
+   "source": "ForexFactory (registre macro)",
+   "detail": "USD — PMI services",
+   "date": "2026-11-04",
+   "url": null
+  },
+  {
+   "id": "src_168",
+   "source": "BLS via FRED (taux de chômage, UNRATE) (registre macro)",
+   "detail": "USD — Taux de chômage",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_169",
+   "source": "BLS via FRED (emplois non agricoles, PAYEMS) (registre macro)",
+   "detail": "USD — Variation de l'emploi",
+   "date": "2026-12-04",
+   "url": null
+  },
+  {
+   "id": "src_170",
+   "source": "Census via FRED (ventes au détail, RSAFS, sur un mois) (registre macro)",
+   "detail": "USD — Ventes au détail",
+   "date": "2026-12-16",
    "url": null
   }
  ],
@@ -6930,17 +7740,18 @@
  },
  "controle_qualite": {
   "conforme": false,
-  "nb_anomalies": 21,
+  "nb_anomalies": 22,
   "anomalies": [
-   "USD : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
-   "EUR : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
-   "GBP : analyse indisponible aujourd'hui (analyses:USD-EUR-GBP : 2 appels déjà faits pendant ce run (repli Python)) — exclue du classement",
-   "JPY : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo) — exclue du classement",
-   "CHF : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo) — exclue du classement",
-   "CAD : analyse indisponible aujourd'hui (analyses:JPY-CHF-CAD : 2 appels déjà faits pendant ce run (repli Python) — après : gemini-3.5-flash : HTTPSConnectionPool(host='generativelanguage.goo) — exclue du classement",
-   "AUD : synthèse approfondie indisponible (synthese:AUD : 2 appels déjà faits pendant ce run (repli Python))",
-   "NZD : synthèse approfondie indisponible (synthese:NZD : 2 appels déjà faits pendant ce run (repli Python))",
-   "CNY : synthèse approfondie indisponible (synthese:CNY : 2 appels déjà faits pendant ce run (repli Python))",
+   "USD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "EUR : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "GBP : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "JPY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CHF : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CAD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "AUD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "NZD : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "CNY : synthèse approfondie indisponible (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit))",
+   "8 moteurs du marché : direction recalculée après le texte du modèle pour géopolitique : le texte décrit les chiffres du moment de sa rédaction",
    "tableau macro : USD/Taux directeur : publication manquée (prévue le 09/12, aucun « réel » reçu)",
    "tableau macro : EUR/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
    "tableau macro : GBP/Taux directeur : publication manquée (prévue le 17/12, aucun « réel » reçu)",
@@ -6952,7 +7763,7 @@
    "tableau macro : CNY/Taux directeur : événement ForexFactory introuvable et aucun repli — historique à initialiser",
    "tableau macro : EUR/CPI annuel : publication manquée (prévue le 17/12, aucun « réel » reçu)",
    "tableau macro : … +20 autres anomalies",
-   "prompt LLM volumineux : 4 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 26806 à 09:00 UTC, modèle gemini-3.8-flash) — le contexte envoyé au LLM a regrossi"
+   "prompt LLM volumineux : 6 appel(s) au-dessus du seuil (18000 tokens estimés, 12000 pour les synthèses) (max 26806 à 09:00 UTC, modèle gemini-3.8-flash) — le contexte envoyé au LLM a regrossi"
   ]
  },
  "critique": {
@@ -6961,6 +7772,6 @@
   "suggestions_connaissances": [],
   "validation": "non_evalue",
   "indisponible": true,
-  "note": "relecture non effectuée (critique : 2 appels déjà faits pendant ce run (repli Python) — après : réponse précédente inexploitable : gemini-3.5-flash passé en dernier | gemini-3)"
+  "note": "relecture non effectuée (indisponible : quota atteint (retentée dès la remise à zéro du quota gratuit) — 20 tentatives en panne (503, 429, délai) déjà faites aujourd'hui : pla)"
  }
 }
