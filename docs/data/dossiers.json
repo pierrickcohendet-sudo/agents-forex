@@ -1,6 +1,6 @@
 {
  "version_schema": 1,
- "genere_le": "2026-12-31T12:33:49+00:00",
+ "genere_le": "2026-12-31T13:24:33+00:00",
  "debut_historique": "2021-10-30",
  "erreurs_collecte": [
   "EIA : 403 Client Error: Forbidden for url: https://api.eia.gov/v2/petroleum/sum/sndw/data/?api_key=***&frequency=weekly&data%5B0%5D=value&facets%5Bseries%5D%5B%5D=WCESTUS1&facets%5Bseries%5D%5B%5D=WCR"
@@ -12963,8 +12963,8 @@
      "raison": null
     }
    ],
-   "actualites_maj": "2026-12-31T12:33+00:00",
-   "actualites_nb_titres_lus": 46,
+   "actualites_maj": "2026-12-31T13:24+00:00",
+   "actualites_nb_titres_lus": 47,
    "notes": [
     "Dette et solde publics : FMI (annuel, avec 1 à 3 ans de retard) ; EUR = Allemagne. Pas de série gratuite pour CHF et NZD.",
     "Prime de terme : modèle Kim-Wright (Fed, via FRED), États-Unis seulement.",
@@ -18968,6 +18968,23 @@
    "titre": "Géopolitique",
    "evenements": [
     {
+     "titre": "Copper prices surge as Trump puts 15% tariff on refined product",
+     "canal": "commerce",
+     "canaux": [
+      "commerce"
+     ],
+     "mecanisme": "tensions commerciales : volumes d'échanges, chaînes d'approvisionnement",
+     "devises": [
+      "CNY",
+      "AUD",
+      "CAD",
+      "EUR"
+     ],
+     "source": "cnbc_world",
+     "date": "2026-12-31",
+     "lien": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html"
+    },
+    {
      "titre": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
      "canal": "energie",
      "canaux": [
@@ -19037,7 +19054,7 @@
      "lien": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html"
     },
     {
-     "titre": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+     "titre": "investingLive European session wrap: Oil surges as Middle East tensions flare up again",
      "canal": "energie",
      "canaux": [
       "energie"
@@ -19050,9 +19067,9 @@
       "JPY",
       "EUR"
      ],
-     "source": "cnbc_world",
-     "date": "2026-12-30",
-     "lien": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html"
+     "source": "investinglive",
+     "date": "2026-12-31",
+     "lien": "https://investinglive.com/news/investinglive-european-session-wrap-oil-surges-as-middle-east-tensions-flare-up-again/"
     },
     {
      "titre": "investingLive Asia-Pacific market: US to put 15% tariff on refined copper from January 1",
@@ -20293,7 +20310,7 @@
       },
       {
        "nom": "Commerce",
-       "valeur": 1
+       "valeur": 2
       },
       {
        "nom": "Sanctions",
@@ -20876,8 +20893,8 @@
     {
      "id": "canal_commer",
      "libelle": "Titres : commerce",
-     "valeur": 1,
-     "texte": "1",
+     "valeur": 2,
+     "texte": "2",
      "unite": "nombre",
      "date": "2026-12-31",
      "frequence": null,
@@ -21185,7 +21202,7 @@
        ],
        [
         "2026-12-31",
-        1
+        2
        ]
       ],
       "periode": "depuis le début de l'archive quotidienne",
@@ -22382,10 +22399,10 @@
     {
      "id": "reaction_fx_jpy",
      "libelle": "Réaction USD/JPY",
-     "valeur": 162.563,
-     "texte": "162,563",
+     "valeur": 162.597,
+     "texte": "162,597",
      "unite": "niveau",
-     "date": "2026-12-31T12:28",
+     "date": "2026-12-31T13:19",
      "frequence": "quotidien",
      "age_jours": 0,
      "source": "Twelve Data (/quote)",
@@ -22503,10 +22520,10 @@
     {
      "id": "reaction_fx_chf",
      "libelle": "Réaction du CHF (force)",
-     "valeur": 1.1486,
-     "texte": "1,1486",
+     "valeur": 1.1491,
+     "texte": "1,1491",
      "unite": "niveau",
-     "date": "2026-12-31T12:28",
+     "date": "2026-12-31T13:19",
      "frequence": "quotidien",
      "age_jours": 0,
      "source": "Twelve Data (/quote) (inversé : dollars pour 1 unité)",
@@ -42626,14 +42643,14 @@
     "titre": "Géopolitique",
     "chiffre": {
      "libelle": "Événements retenus",
-     "valeur": 8.0,
-     "texte": "8",
+     "valeur": 9.0,
+     "texte": "9",
      "unite": "",
      "date": "2026-12-31",
      "source": "fil d'actualité classé par canal (calcul Python)",
      "raison": null
     },
-    "ligne": "Canaux : refuge (conflits) 4, énergie 3, commerce 1, sanctions 1.",
+    "ligne": "Canaux : refuge (conflits) 4, énergie 3, commerce 2, sanctions 1.",
     "courbe": {
      "points": [],
      "periode": "30 jours",
@@ -42649,7 +42666,7 @@
      "conviction": 2,
      "conviction_niveau": "moyen",
      "regle": "dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD)",
-     "raison_couleur": "Vert (Dollar haussier) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD). Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 1, Sanctions 1, Refuge (conflits) 4"
+     "raison_couleur": "Vert (Dollar haussier) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD). Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 2, Sanctions 1, Refuge (conflits) 4"
     }
    },
    {
@@ -42997,14 +43014,14 @@
      "titre": "Géopolitique",
      "chiffre": {
       "libelle": "Événements retenus",
-      "valeur": 8.0,
-      "texte": "8",
+      "valeur": 9.0,
+      "texte": "9",
       "unite": "",
       "date": "2026-12-31",
       "source": "fil d'actualité classé par canal (calcul Python)",
       "raison": null
      },
-     "ligne": "Canaux : refuge (conflits) 4, énergie 3, commerce 1, sanctions 1.",
+     "ligne": "Canaux : refuge (conflits) 4, énergie 3, commerce 2, sanctions 1.",
      "verdict": {
       "libelle": "Dollar haussier",
       "classe": "up",
@@ -43014,7 +43031,7 @@
      "a_retenir": "Trois titres du jour alimentent le canal refuge, marqués par des exercices militaires chinois autour de Taïwan et des attaques cybernétiques en Asie.",
      "a_retenir_source": "modèle",
      "texte_indisponible": null,
-     "raison_couleur": "Vert (Dollar haussier) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD). Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 1, Sanctions 1, Refuge (conflits) 4"
+     "raison_couleur": "Vert (Dollar haussier) : dollar : case USD de la matrice d'impact (Soutien : titres du jour au canal « refuge (conflits) » ≥ 3 titres → +1 pour USD). Chiffre du jour : Titres du jour par canal de transmission : Énergie 3, Commerce 2, Sanctions 1, Refuge (conflits) 4"
     },
     {
      "numero": 7,
@@ -45250,7 +45267,7 @@
      "classe": "up"
     },
     "neutralise": null,
-    "note": "seuils haut 3. Canaux : refuge (conflits) 4, énergie 3, commerce 1, sanctions 1.",
+    "note": "seuils haut 3. Canaux : refuge (conflits) 4, énergie 3, commerce 2, sanctions 1.",
     "indicateur": null
    },
    {
@@ -51803,7 +51820,7 @@
       "classe": "up"
      },
      "neutralise": null,
-     "note": "seuils haut 3. Canaux : refuge (conflits) 4, énergie 3, commerce 1, sanctions 1.",
+     "note": "seuils haut 3. Canaux : refuge (conflits) 4, énergie 3, commerce 2, sanctions 1.",
      "indicateur": null
     },
     "chiffres": [
@@ -51819,7 +51836,7 @@
      },
      {
       "libelle": "Titres : commerce",
-      "texte": "1",
+      "texte": "2",
       "date": "2026-12-31",
       "source": "flux RSS du jour, classement par mots-clés (Python)",
       "raison": null,
@@ -52256,7 +52273,7 @@
     "lecture": {
      "texte": "Trois titres du jour alimentent le canal refuge, marqués par des exercices militaires chinois autour de Taïwan et des attaques cybernétiques en Asie. Les tensions sur le pétrole vénézuélien s'ajoutent aux frictions.",
      "source": "modèle",
-     "phrase_python": "Dollar haussier. seuils haut 3. Canaux : refuge (conflits) 4, énergie 3, commerce 1, sanctions 1.",
+     "phrase_python": "Dollar haussier. seuils haut 3. Canaux : refuge (conflits) 4, énergie 3, commerce 2, sanctions 1.",
      "texte_indisponible": null,
      "redige_par": "Flash 3.5",
      "redige_le": "2026-12-31T08:38:25+00:00",
